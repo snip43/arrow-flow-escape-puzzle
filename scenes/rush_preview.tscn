@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/rush_preview.gd" id="preview"]
+[ext_resource type="Script" path="res://ui/rush_board.gd" id="board"]
+
+[node name="RushPreview" type="Control"]
+anchor_right = 1
+anchor_bottom = 1
+script = ExtResource("preview")
+
+[node name="Layout" type="Control" parent="."]
+anchor_right = 1
+anchor_bottom = 1
+
+[node name="Heading" type="Label" parent="Layout"]
+anchor_right = 1
+offset_bottom = 108
+theme_override_font_sizes/font_size = 78
+
+[node name="Info" type="Label" parent="Layout"]
+offset_top = 126
+anchor_right = 0.72
+offset_bottom = 205
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 39
+
+[node name="Lives" type="Label" parent="Layout"]
+anchor_left = 0.72
+anchor_right = 1
+offset_top = 126
+offset_bottom = 205
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 42
+
+[node name="Instruction" type="Label" parent="Layout"]
+anchor_right = 1
+offset_top = 228
+offset_bottom = 366
+theme_override_font_sizes/font_size = 42
+vertical_alignment = 1
+
+[node name="Board" type="Control" parent="Layout"]
+anchor_right = 1
+anchor_bottom = 1
+offset_top = 378
+offset_bottom = -332
+clip_contents = true
+script = ExtResource("board")
+
+[node name="Next" type="Button" parent="Layout"]
+anchor_left = 0.28
+anchor_right = 0.72
+anchor_top = 1
+anchor_bottom = 1
+offset_top = -314
+offset_bottom = -178
+theme_type_variation = &"Primary"
+text = "Next board"
+visible = false
+
+[node name="Footer" type="HBoxContainer" parent="Layout"]
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_top = -155
+theme_override_constants/separation = 18
+
+[node name="Back" type="Button" parent="Layout/Footer"]
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="Settings" type="Button" parent="Layout/Footer"]
+size_flags_horizontal = 3
+text = "Settings"
+
+[node name="Restart" type="Button" parent="Layout/Footer"]
+size_flags_horizontal = 3
+text = "Restart"

@@ -194,3 +194,10 @@ script = ExtResource("coins")
 offset_right = 274
 offset_bottom = 144
 text = "Settings"
+
+[node name="Rush" type="Button" parent="Layout/Menu"]
+offset_top = 164
+offset_right = 360
+offset_bottom = 306
+theme_override_font_sizes/font_size = 42
+text = "Rush Preview"

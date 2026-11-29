@@ -4,7 +4,9 @@ const Game := preload("res://scenes/game.tscn")
 const Session := preload("res://game/player_profile.gd")
 const Economy := Session.Economy
 const Catalog := preload("res://levels/level_catalog.gd")
-enum Screen { MENU, LEVELS, GAME }
+enum Screen { MENU, LEVELS, GAME, RUSH }
+const RushPreview := preload("res://ui/rush_preview.gd")
+var rush: RushPreview
 
 @onready var menu: Control = $Layout/Menu
 @onready var selector: Control = $Layout/Selector
@@ -35,6 +37,7 @@ func _ready() -> void:
 	settings.dismissed.connect(close_settings)
 	menu.get_node("Settings").pressed.connect(open_settings)
 	get_tree().quit_on_go_back = false
+	menu.get_node("Rush").pressed.connect(open_rush)
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Levels").pressed.connect(open_selector)
 	selector.get_node("Back").pressed.connect(button_back)
@@ -68,9 +71,25 @@ func show_menu() -> void:
 	menu.get_node("Levels").theme_type_variation = &"Primary" if count == Session.LAST else &"Button"
 	menu.get_node("Levels").text = "Replay levels" if count == Session.LAST else "Levels"
 
+func open_rush() -> void:
+	if screen != Screen.MENU or settings.visible or cancel_activation: return
+	screen = Screen.RUSH
+	$Layout.hide()
+	rush = preload("res://scenes/rush_preview.tscn").instantiate()
+	rush.navigation_allowed = func(): return not cancel_activation
+	rush.cue.connect(feedback.cue)
+	rush.back_requested.connect(button_back)
+	rush.settings_requested.connect(open_settings)
+	add_child(rush)
+	rush.freeze(suspended or unfocused)
+	feedback.cue("click")
+
 func open_settings() -> void:
 	if settings.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
-	if screen == Screen.GAME:
+	if screen == Screen.RUSH:
+		rush.freeze(true)
+		rush.hide()
+	elif screen == Screen.GAME:
 		game.invalidate_purchase_input()
 		if game.state == game.Attempt.EXITING: game.animation.pause()
 		game.hide()
@@ -86,7 +105,11 @@ func open_settings() -> void:
 func close_settings() -> void:
 	if not settings.visible or cancel_activation: return
 	settings.hide()
-	if screen == Screen.GAME:
+	if screen == Screen.RUSH:
+		rush.show()
+		rush.freeze(suspended or unfocused)
+		rush.get_node("Layout/Footer/Settings").grab_focus()
+	elif screen == Screen.GAME:
 		game.process_mode = Node.PROCESS_MODE_INHERIT
 		game.show()
 		if game.state == game.Attempt.EXITING: game.animation.play()
@@ -203,7 +226,7 @@ func card_pressed(id: int) -> void:
 		open_level(id)
 
 func open_level(id: int) -> bool:
-	if settings.visible or screen == Screen.GAME or cancel_activation or not session.can_play(id):
+	if settings.visible or screen not in [Screen.MENU,Screen.LEVELS] or cancel_activation or not session.can_play(id):
 		return false
 	var opened := enter_level(id)
 	if opened: feedback.cue("click")
@@ -396,6 +419,16 @@ func back() -> void:
 		cancel_activation = false
 		close_settings()
 		return
+	if screen == Screen.RUSH:
+		rush.leave()
+		remove_child(rush)
+		rush.queue_free()
+		rush = null
+		screen = Screen.MENU
+		$Layout.show()
+		menu.get_node("Rush").grab_focus()
+		feedback.cue("click")
+		return
 	if is_instance_valid(game) and game.purchase_pending: return
 	if screen == Screen.GAME:
 		if not clear_attempt(): return
@@ -428,6 +461,7 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and is_instance_valid(game):
 		game.invalidate_purchase_input()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED] and is_node_ready():
+		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible)
 		feedback.set_foreground(not suspended and not unfocused)
 		update_notice()
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_CLOSE_REQUEST] and is_node_ready() and dirty:
