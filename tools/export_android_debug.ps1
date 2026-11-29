@@ -48,7 +48,7 @@ try {
     foreach ($name in 'android_debug.apk','android_release.apk') {
         Copy-Item -LiteralPath (Join-Path $Templates $name) -Destination $templateDir
     }
-    foreach ($name in 'game','levels','scenes','ui','project.godot','export_presets.cfg') {
+    foreach ($name in 'audio','default_bus_layout.tres','game','levels','scenes','ui','project.godot','export_presets.cfg') {
         Copy-Item -LiteralPath (Join-Path $project $name) -Destination $stage -Recurse
     }
     $settings = @(
@@ -77,7 +77,10 @@ try {
     $permissions = & $aapt dump permissions $fresh
     if ($LASTEXITCODE -ne 0) { throw 'aapt dump permissions failed' }
     $permissions | Out-Host
-    if ($permissions -match '^uses-permission') { throw 'The offline game must not request Android permissions.' }
+    $requested = @($permissions | Where-Object { $_ -match '^uses-permission' })
+    if ($requested.Count -ne 1 -or $requested[0] -notmatch "^uses-permission: name='android\.permission\.VIBRATE'$") {
+        throw 'Android feedback requires exactly the VIBRATE permission.'
+    }
     $cert = & $signer verify --verbose --print-certs $fresh
     $code = $LASTEXITCODE
     $cert | Out-Host

@@ -9,6 +9,8 @@ enum Screen { MENU, LEVELS, GAME }
 @onready var menu: Control = $Layout/Menu
 @onready var selector: Control = $Layout/Selector
 @onready var scroll: ScrollContainer = $Layout/Selector/Scroll
+var feedback := preload("res://ui/feedback.gd").new()
+var settings: Control
 var session := Session.new()
 var store := preload("res://game/save_store.gd").new()
 var dirty := false
@@ -25,6 +27,13 @@ var cancel_activation := false
 var last_system_back_frame := -1
 
 func _ready() -> void:
+	add_child(feedback)
+	settings = preload("res://scenes/settings.tscn").instantiate()
+	settings.hide()
+	add_child(settings)
+	settings.requested.connect(change_option)
+	settings.dismissed.connect(close_settings)
+	menu.get_node("Settings").pressed.connect(open_settings)
 	get_tree().quit_on_go_back = false
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Levels").pressed.connect(open_selector)
@@ -59,13 +68,56 @@ func show_menu() -> void:
 	menu.get_node("Levels").theme_type_variation = &"Primary" if count == Session.LAST else &"Button"
 	menu.get_node("Levels").text = "Replay levels" if count == Session.LAST else "Levels"
 
+func open_settings() -> void:
+	if settings.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
+	if screen == Screen.GAME:
+		game.invalidate_purchase_input()
+		if game.state == game.Attempt.EXITING: game.animation.pause()
+		game.hide()
+		game.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		$Layout.hide()
+	move_child(settings,-1)
+	settings.refresh(feedback.preferences.values)
+	settings.show()
+	settings.get_node("Layout/Back").grab_focus()
+	feedback.cue("click")
+
+func close_settings() -> void:
+	if not settings.visible or cancel_activation: return
+	settings.hide()
+	if screen == Screen.GAME:
+		game.process_mode = Node.PROCESS_MODE_INHERIT
+		game.show()
+		if game.state == game.Attempt.EXITING: game.animation.play()
+		game.get_node("%Settings").grab_focus()
+	else:
+		$Layout.show()
+		menu.get_node("Settings").grab_focus()
+	feedback.cue("click")
+
+func change_option(key: String, enabled: bool) -> void:
+	if not settings.visible: return
+	var message := ""
+	if not cancel_activation:
+		if feedback.preferences.set_option(key,enabled):
+			feedback.apply()
+			feedback.cue("click")
+		else:
+			message = "Could not save settings. Try again."
+	settings.refresh(feedback.preferences.values,message)
+
+func gameplay_cue(key: String) -> void:
+	if not session.is_completed(game.level_id): feedback.cue(key)
+
 func play() -> void:
 	if screen == Screen.MENU:
 		open_level(session.next_incomplete())
 
 func open_selector() -> void:
-	if screen == Screen.MENU and not cancel_activation:
+	if screen == Screen.MENU and not settings.visible and not cancel_activation:
 		show_selector()
+		feedback.cue("click")
 
 func show_selector() -> void:
 	screen = Screen.LEVELS
@@ -151,15 +203,19 @@ func card_pressed(id: int) -> void:
 		open_level(id)
 
 func open_level(id: int) -> bool:
-	if screen == Screen.GAME or cancel_activation or not session.can_play(id):
+	if settings.visible or screen == Screen.GAME or cancel_activation or not session.can_play(id):
 		return false
-	return enter_level(id)
+	var opened := enter_level(id)
+	if opened: feedback.cue("click")
+	return opened
 
 func enter_level(id: int) -> bool:
 	origin = screen
 	screen = Screen.GAME
 	$Layout.hide()
 	game = Game.instantiate()
+	game.gameplay_feedback.connect(gameplay_cue)
+	game.navigation_feedback.connect(feedback.cue.bind("click"))
 	game.catalog = catalog
 	game.level_id = id
 	game.attempt_changed.connect(update_notice)
@@ -170,6 +226,8 @@ func enter_level(id: int) -> bool:
 	game.back_requested.connect(button_back)
 	game.allow_next = allow_next
 	add_child(game)
+	game.get_node("%Settings").show()
+	game.get_node("%Settings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt
 	var back_button: Button = game.get_node("%Back")
 	back_button.tooltip_text = "Return to %s. An unfinished board starts over on re-entry." % ("Levels" if origin == Screen.LEVELS else "the menu")
@@ -210,6 +268,7 @@ func level_completed(id: int, source: Control) -> void:
 	if not paid:
 		dirty = true
 		retry_save()
+	if not dirty: feedback.cue("victory",reward.base + reward.bonus > 0)
 
 func retry_save() -> void:
 	if dirty:
@@ -254,7 +313,7 @@ func purchase_checkpoint(kind: String) -> Dictionary:
 func purchase_allowed(ticket: int, source: Variant, price: int) -> bool:
 	return (screen == Screen.GAME and is_instance_valid(source) and source == game
 		and source.is_inside_tree() and source.is_visible_in_tree() and ticket == game.generation
-		and not game.purchase_pending and not suspended and not unfocused and not cancel_activation
+		and not settings.visible and not game.purchase_pending and not suspended and not unfocused and not cancel_activation
 		and not dirty and not store.spending_blocked and session.coins >= price)
 
 func debit(price: int, item: String, checkpoint: Dictionary) -> bool:
@@ -276,6 +335,7 @@ func buy_hint(ticket: int, source: Variant) -> void:
 	cp.used_hint = true
 	cp.hint = id
 	if debit(Economy.HINT,"Hint",cp):
+		feedback.cue("click")
 		game.used_hint = true
 		game.board.hinted = id
 		game.board.queue_redraw()
@@ -293,6 +353,7 @@ func buy_continue(ticket: int, source: Variant) -> void:
 	cp.hint = ""
 	if debit(Economy.CONTINUE_COST,"Continue",cp):
 		game.resume_board()
+		feedback.cue("click")
 	game.purchase_pending = false
 	update_notice()
 
@@ -331,9 +392,14 @@ func button_back() -> void:
 		back()
 
 func back() -> void:
+	if settings.visible:
+		cancel_activation = false
+		close_settings()
+		return
 	if is_instance_valid(game) and game.purchase_pending: return
 	if screen == Screen.GAME:
 		if not clear_attempt(): return
+		feedback.cue("click")
 		game.leave()
 		game.hide()
 		remove_child(game)
@@ -345,6 +411,7 @@ func back() -> void:
 			show_menu()
 	elif screen == Screen.LEVELS:
 		show_menu()
+		feedback.cue("click")
 
 func system_back() -> void:
 	# Some hosts deliver Escape and a system-back notification for one action.
@@ -361,6 +428,7 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and is_instance_valid(game):
 		game.invalidate_purchase_input()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED] and is_node_ready():
+		feedback.set_foreground(not suspended and not unfocused)
 		update_notice()
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_CLOSE_REQUEST] and is_node_ready() and dirty:
 		retry_save()

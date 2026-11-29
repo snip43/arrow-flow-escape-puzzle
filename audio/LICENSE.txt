@@ -1,0 +1,9 @@
+Arrow Flow — original audio assets
+
+click.res, exit.res, blocked.res, victory.res, reward.res and music.res
+were synthesized for this project by tools/generate_feedback_audio.gd.
+The score, oscillator parameters and envelopes are original. No third-party
+recordings, sample libraries or network services were used.
+
+These six audio assets are dedicated to the public domain under CC0 1.0
+Universal. https://creativecommons.org/publicdomain/zero/1.0/

@@ -61,7 +61,9 @@ class Emulator:
 
     def launch(self):
         result = self.shell("am", "start", "-W", "-n", ACTIVITY)
-        require(ACTIVITY in result and "Error:" not in result and "Status: timeout" not in result, result)
+        require(ACTIVITY in result and "Error:" not in result, result)
+        if "Status: timeout" in result:
+            print("Activity manager timed out; checking the actual game frame and process.", flush=True)
         # First launch on a cold software renderer can spend several seconds
         # compiling shaders. Wait for the actual game background at the corner.
         for _ in range(45):
@@ -74,6 +76,7 @@ class Emulator:
             raise RuntimeError("Game frame did not appear. Inspect the AVD for system dialogs.")
         time.sleep(1)
         pid = self.shell("pidof", PACKAGE)
+        require(pid.isdigit(), "No live game process after launch.")
         log = self.run("logcat", "-d", "--pid=" + pid, "-v", "brief")
         require(not any(tag in log for tag in ("SCRIPT ERROR:", "FATAL EXCEPTION", "Failed to load script")),
                 "Application error in PID-scoped logcat.")
@@ -229,10 +232,10 @@ class Emulator:
         finally:
             self.shell("wm", "user-rotation", *rotation)
         self.tap(360, 1190)
-        require(self.game_pixels() != menu, "Levels selector did not open.")
+        wait_for(lambda: self.game_pixels() != menu, "Levels selector did not open.")
         self.shell("input", "keyevent", "4")
         time.sleep(1)
-        require(self.game_pixels() == menu, "Android Back did not restore the menu.")
+        wait_for(lambda: self.game_pixels() == menu, "Android Back did not restore the menu.")
         self.tap(360, 1048)
         wait_for(lambda: self.has_arrow(1,"B"), "Tutorial did not finish loading.")
         self.frame("02_tutorial_emulator")
@@ -244,7 +247,7 @@ class Emulator:
         require(self.game_pixels() == field, "Drag changed the board.")
         self.shell("input", "keyevent", "3")
         self.launch()
-        require(self.game_pixels() == field, "Background/resume changed the board.")
+        wait_for(lambda: self.game_pixels() == field, "Background/resume changed the board.")
         for arrow in CATALOG[0]["solution"]:
             self.move(1, arrow)
         won = self.latest()
@@ -253,6 +256,7 @@ class Emulator:
         first = CATALOG[1]["solution"][0]
         self.move(2, first)
         self.tap(610, 1197)
+        wait_for(lambda: self.latest().get("checkpoint", {}).get("kind") == "hint", "Hint was not published.")
         hint = self.latest()
         cp = hint["checkpoint"]
         require(hint["wallet"]["coins"] == 25 and cp["hint"] and cp["used_hint"] and cp["level"] == 2
@@ -264,12 +268,14 @@ class Emulator:
         blocked = blocked_arrow(CATALOG[1], first)
         for _ in range(3):
             self.tap(*self.arrow(2, blocked))
+        wait_for(lambda: self.latest()["checkpoint"]["state"] == "failed", "Failed state was not published.")
         failed = self.latest()
         require(failed["checkpoint"]["state"] == "failed", "Three blocked moves.")
         self.frame("04_failed_emulator")
         self.tap(360, 692)
         require(self.latest() == failed, "Insufficient funds caused a debit.")
         self.tap(360, 1197)
+        wait_for(lambda: "checkpoint" not in self.latest(), "Restart did not clear the checkpoint.")
         fresh = self.latest()
         require("checkpoint" not in fresh and fresh["wallet"]["coins"] == 25, "Free restart.")
         self.tap(610, 1197)
@@ -284,6 +290,13 @@ class Emulator:
         for _ in range(3):
             self.tap(*self.arrow(100, blocked))
         self.tap(360, 692)
+        # Android input returns before the main thread has necessarily
+        # published its paid checkpoint, especially on a software renderer.
+        wait_for(lambda: self.latest().get("checkpoint", {}).get("kind") == "continue",
+                 "Continue did not publish its checkpoint.")
+        self.verify_continue(first)
+
+    def verify_continue(self, first):
         paid = self.latest()
         cp = paid["checkpoint"]
         require(paid["wallet"]["coins"] == 75 and cp["level"] == 100 and cp["removed"] == [first]
@@ -291,6 +304,7 @@ class Emulator:
         self.recovery("06_continue_restored_emulator")
         self.shell("input", "keyevent", "4")
         time.sleep(1)
+        wait_for(lambda: "checkpoint" not in self.latest(), "Back did not clear the checkpoint.")
         left = self.latest()
         require("checkpoint" not in left and left["wallet"]["coins"] == 75, "Back after recovery.")
         self.test_two_fingers()

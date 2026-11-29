@@ -157,9 +157,9 @@ anchor_left = 0.5
 anchor_top = 1
 anchor_right = 0.5
 anchor_bottom = 1
-offset_left = -235
+offset_left = -103
 offset_top = -160
-offset_right = 235
+offset_right = 214
 unique_name_in_owner = true
 text = "Restart"
 
@@ -169,7 +169,7 @@ visible = false
 anchor_top = 1
 anchor_bottom = 1
 offset_top = -160
-offset_right = 210
+offset_right = 164
 text = "Back"
 
 [node name="SaveNotice" type="Label" parent="Layout"]
@@ -282,3 +282,14 @@ offset_top = 230
 offset_bottom = 390
 theme_type_variation = &"Primary"
 disabled = true
+
+[node name="Settings" type="Button" parent="Layout"]
+unique_name_in_owner = true
+visible = false
+anchor_top = 1
+anchor_bottom = 1
+offset_top = -160
+offset_left = 176
+offset_right = 374
+theme_override_font_sizes/font_size = 36
+text = "Settings"

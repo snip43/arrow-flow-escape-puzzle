@@ -1,5 +1,7 @@
 extends Control
 
+signal gameplay_feedback(cue: String)
+signal navigation_feedback
 signal completed(id: int)
 signal back_requested
 signal stable_changed
@@ -36,7 +38,7 @@ var animation: Tween
 
 func _ready() -> void:
 	board.tapped.connect(move)
-	connect_navigation(%Restart,restart)
+	connect_navigation(%Restart,restart_from_button)
 	connect_navigation(%Next,next_level)
 	connect_navigation(%Back,back_requested.emit)
 	%Hint.button_down.connect(func(): hint_ticket = generation)
@@ -60,7 +62,10 @@ func connect_navigation(button: Button, action: Callable) -> void:
 
 func next_level() -> void:
 	if complete.visible and level_id < 100 and (not allow_next.is_valid() or allow_next.call(level_id + 1)):
-		load_level(level_id + 1)
+		if load_level(level_id + 1): navigation_feedback.emit()
+
+func restart_from_button() -> void:
+	if load_level(level_id): navigation_feedback.emit()
 
 func restart() -> void:
 	load_level(level_id)
@@ -114,6 +119,7 @@ func move(id: String) -> void:
 	if purchase_pending or recovery_locked or state != Attempt.ACTIVE or model.path_for(id).is_empty():
 		return
 	if not model.can_exit(id):
+		var ticket := generation
 		blocked_moves += 1
 		board.reject(id)
 		if level_id > 1:
@@ -125,8 +131,10 @@ func move(id: String) -> void:
 				board.hinted = ""
 				board.set_process_input(false)
 				$Layout/Failed.show()
+			ticket = generation
 			stable_changed.emit()
 			attempt_changed.emit()
+		if generation == ticket: gameplay_feedback.emit("blocked")
 		return
 	hint_ticket = -1
 	board.reset_visuals(false)
@@ -159,6 +167,7 @@ func finish_move(id: String, ticket: int) -> void:
 		completed.emit(level_id)
 	elif removed:
 		stable_changed.emit()
+		if generation == ticket: gameplay_feedback.emit("exit")
 	attempt_changed.emit()
 	if not removed:
 		push_error("Could not commit exit: " + id)
