@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+frames=352800 rate=22050 loop=0..352799 PCM_SHA256=40cfa9ba6e86699cfa147e2cd4676be6804a6bcbdca195ca5414a7c4bcf7d144

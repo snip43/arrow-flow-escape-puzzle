@@ -1,0 +1,5 @@
+11-30 20:05:03.043 21363 21363 I wm_on_paused_called: [205587790,com.godot.game.GodotApp,performPause,96]
+11-30 20:05:03.865   574  2234 I am_proc_died: [0,21363,com.romiqolab.arrowflow,200,2]
+11-30 20:05:03.878   574   589 I wm_new_intent: [0,205587790,78,com.romiqolab.arrowflow/com.godot.game.GodotApp,android.intent.action.MAIN,NULL,NULL,272662528]
+11-30 20:05:04.099   574  2234 I wm_finish_activity: [0,205587790,78,com.romiqolab.arrowflow/com.godot.game.GodotApp,proc died without state saved]
+11-30 20:05:04.358   574   609 I am_proc_start: [0,21928,10190,com.romiqolab.arrowflow,top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]

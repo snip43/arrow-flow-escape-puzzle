@@ -1,0 +1,41 @@
+{"case": "campaign", "result": "PASS", "completed": ["perimeter_01"]}
+{"case": "phase-campaign", "result": "PASS"}
+{"case": "cold", "n": 0, "mode": "classic", "pid": "7415", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "classic", "settings": true, "pid": "7415", "result": "PASS"}
+{"case": "cold", "n": 0, "mode": "rush", "pid": "7631", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "rush", "settings": true, "pid": "7631", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "classic", "pid": "7945", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "classic", "settings": false, "pid": "7945", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "classic", "settings": true, "pid": "7945", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "rush", "pid": "8495", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "rush", "settings": false, "pid": "8495", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "rush", "settings": true, "pid": "8495", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "classic", "pid": "8731", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "classic", "settings": true, "pid": "8731", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "rush", "pid": "8917", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "rush", "settings": true, "pid": "8917", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "classic", "pid": "9155", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "classic", "settings": false, "pid": "9155", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "classic", "settings": true, "pid": "9155", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "rush", "pid": "9897", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "rush", "settings": false, "pid": "9897", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "rush", "settings": true, "pid": "9897", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "classic", "pid": "10268", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "classic", "settings": true, "pid": "10268", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "rush", "pid": "10486", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "rush", "settings": true, "pid": "10486", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "classic", "pid": "10716", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "classic", "settings": false, "pid": "10716", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "classic", "settings": true, "pid": "10716", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "rush", "pid": "10949", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "rush", "settings": false, "pid": "10949", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "rush", "settings": true, "pid": "10949", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "classic", "pid": "11168", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "classic", "settings": true, "pid": "11168", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "rush", "pid": "11324", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "rush", "settings": true, "pid": "11324", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "classic", "pid": "11503", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "classic", "settings": false, "pid": "11503", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "classic", "settings": true, "pid": "11503", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "rush", "pid": "11694", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "rush", "settings": false, "pid": "11694", "result": "PASS"}

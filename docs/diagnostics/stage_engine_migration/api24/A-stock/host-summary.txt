@@ -1,0 +1,4 @@
+11-30 18:56:44.795  6869  6933 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 18:56:45.023  6869  6933 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+11-30 18:56:57.919  6869  6933 V Godot   : OnGodotTerminating
+11-30 18:56:58.367  6869  6869 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6869 (qolab.arrowflow), pid 6869 (qolab.arrowflow)

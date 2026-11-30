@@ -1,0 +1,52 @@
+--------- beginning of main
+11-30 19:41:34.656  3708  3708 V Godot   : OnPause: GodotFragment{d35df16} (f65c9a44-8b28-4461-9f24-cc20967c1a33 id=0x7f07002c)
+11-30 19:41:38.483  3708  3708 V Godot   : OnStop: GodotFragment{d35df16} (f65c9a44-8b28-4461-9f24-cc20967c1a33 id=0x7f07002c)
+11-30 19:41:41.586  3708  3841 V Godot   : OnGodotTerminating
+11-30 19:41:41.709  3708  3708 V Godot   : OnDestroy: GodotFragment{d35df16} (f65c9a44-8b28-4461-9f24-cc20967c1a33 id=0x7f07002c)
+11-30 19:41:42.033  3708  3708 I ArrowFlowHost: Replacing retired Godot process
+11-30 19:41:49.286  5392  5392 V Godot   : Initializing Godot plugin registry
+11-30 19:41:49.789  5392  5392 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+11-30 19:41:50.222  5392  5392 V Godot   : Godot native layer initialization completed: true
+11-30 19:41:50.223  5392  5392 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+11-30 19:41:50.653  5392  5392 V Godot   : Godot native layer setup completed
+11-30 19:41:50.656  5392  5392 V Godot   : OnInitRenderView: GodotFragment{d35df16} (45ab5ce8-c0d6-42c0-ba46-bfd610496faf id=0x7f07002c)
+11-30 19:41:50.774  5392  5392 D Godot   : Render view should be transparent: false
+11-30 19:41:50.784  5392  5392 D Godot   : renderingDevice: opengl3 (ProjectSettings)
+11-30 19:41:50.784  5392  5392 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+11-30 19:41:51.069  5392  5392 V Godot   : OnStart: GodotFragment{d35df16} (45ab5ce8-c0d6-42c0-ba46-bfd610496faf id=0x7f07002c)
+11-30 19:41:51.115  5392  5392 V Godot   : OnResume: GodotFragment{d35df16} (45ab5ce8-c0d6-42c0-ba46-bfd610496faf id=0x7f07002c)
+11-30 19:41:51.648  5392  5482 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-30 19:41:54.268  5392  5482 I godot   : 1:
+11-30 19:41:54.271  5392  5482 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+11-30 19:41:54.271  5392  5482 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 19:41:54.271  5392  5482 E godot   :
+11-30 19:41:54.271  5392  5482 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:262)
+11-30 19:41:54.272  5392  5482 E godot   : ERROR: Method/function failed.
+11-30 19:41:54.272  5392  5482 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:464)
+11-30 19:41:54.282  5392  5482 E godot   : WARNING: shader failed to compile, unable to bind shader.
+11-30 19:41:54.285  5392  5482 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:215)
+11-30 19:41:54.315  5392  5482 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+11-30 19:41:54.636  5392  5482 I godot   :
+11-30 19:42:05.366  5392  5482 V Godot   : OnGodotSetupCompleted
+11-30 19:42:06.146  5392  5482 V Godot   : OnGodotMainLoopStarted
+11-30 19:42:08.190  5392  5482 I godot   : 1:
+11-30 19:42:08.190  5392  5482 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+11-30 19:42:08.190  5392  5482 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 19:42:08.190  5392  5482 E godot   :
+11-30 19:42:08.191  5392  5482 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:262)
+11-30 19:42:08.204  5392  5482 E godot   : ERROR: Method/function failed.
+11-30 19:42:08.204  5392  5482 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:464)
+11-30 19:42:08.333  5392  5482 I godot   : 1:
+11-30 19:42:08.334  5392  5482 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+11-30 19:42:08.334  5392  5482 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 19:42:08.334  5392  5482 E godot   :
+11-30 19:42:08.335  5392  5482 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:262)
+11-30 19:42:08.335  5392  5482 E godot   : ERROR: Method/function failed.
+11-30 19:42:08.336  5392  5482 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:464)
+11-30 19:42:08.378  5392  5482 I godot   : 1:
+11-30 19:42:08.378  5392  5482 E godot   : ERROR: CanvasShaderGLES3: Program linking failed:
+11-30 19:42:08.378  5392  5482 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 19:42:08.378  5392  5482 E godot   :
+11-30 19:42:08.379  5392  5482 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:262)
+11-30 19:42:08.379  5392  5482 E godot   : ERROR: Method/function failed.
+11-30 19:42:08.379  5392  5482 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:464)

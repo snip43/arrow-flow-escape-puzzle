@@ -1,0 +1,10 @@
+campaign 1
+recreate 1
+recording 0
+stress 0
+evidence 0
+followup-campaign 0
+followup-menu-probe 1
+followup-baseline-probe 1
+followup-legacy 0
+followup-evidence 0

@@ -1,0 +1,101 @@
+{"case": "campaign", "result": "PASS", "completed": ["perimeter_01"]}
+{"case": "phase-campaign", "result": "PASS"}
+{"case": "replace", "n": 0, "mode": "menu", "recording": false, "old": "12810", "new": "12945", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 1, "mode": "classic", "recording": true, "old": "12945", "new": "13220", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 2, "mode": "rush", "recording": false, "old": "13220", "new": "14100", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 3, "mode": "menu-settings", "recording": true, "old": "14100", "new": "14403", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 4, "mode": "classic-settings", "recording": false, "old": "14403", "new": "15161", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 5, "mode": "rush-settings", "recording": true, "old": "15161", "new": "15511", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 6, "mode": "classic-moving", "recording": false, "old": "15511", "new": "16301", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 7, "mode": "rush-moving", "recording": true, "old": "16301", "new": "16640", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 8, "mode": "menu", "recording": true, "old": "16640", "new": "17371", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 9, "mode": "classic", "recording": false, "old": "17371", "new": "17804", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 10, "mode": "rush", "recording": true, "old": "17804", "new": "18110", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 11, "mode": "menu-settings", "recording": false, "old": "18110", "new": "18946", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 12, "mode": "classic-settings", "recording": true, "old": "18946", "new": "19283", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 13, "mode": "rush-settings", "recording": false, "old": "19283", "new": "19819", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 14, "mode": "classic-moving", "recording": true, "old": "19819", "new": "20273", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 15, "mode": "rush-moving", "recording": false, "old": "20273", "new": "20775", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 16, "mode": "menu", "recording": false, "old": "20775", "new": "20983", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 17, "mode": "classic", "recording": true, "old": "20983", "new": "21300", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 18, "mode": "rush", "recording": false, "old": "21300", "new": "21761", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 19, "mode": "menu-settings", "recording": true, "old": "21761", "new": "22082", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 20, "mode": "classic-settings", "recording": false, "old": "22082", "new": "22586", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 21, "mode": "rush-settings", "recording": true, "old": "22586", "new": "22905", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 22, "mode": "classic-moving", "recording": false, "old": "22905", "new": "23548", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 23, "mode": "rush-moving", "recording": true, "old": "23548", "new": "23947", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 24, "mode": "menu", "recording": true, "old": "23947", "new": "24546", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 25, "mode": "classic", "recording": false, "old": "24546", "new": "25291", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 26, "mode": "rush", "recording": true, "old": "25291", "new": "25636", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 27, "mode": "menu-settings", "recording": false, "old": "25636", "new": "26252", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 28, "mode": "classic-settings", "recording": true, "old": "26252", "new": "26579", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 29, "mode": "rush-settings", "recording": false, "old": "26579", "new": "27198", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "phase-replace", "result": "PASS"}
+{"case": "phase-configuration", "result": "FAIL", "error": "Settings after night mode"}
+{"case": "cold", "n": 0, "mode": "classic", "pid": "27599", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "classic", "settings": true, "pid": "27599", "result": "PASS"}
+{"case": "cold", "n": 0, "mode": "rush", "pid": "27759", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "rush", "settings": true, "pid": "27759", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "classic", "pid": "27954", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "classic", "settings": false, "pid": "27954", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "classic", "settings": true, "pid": "27954", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "rush", "pid": "28153", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "rush", "settings": false, "pid": "28153", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "rush", "settings": true, "pid": "28153", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "classic", "pid": "28353", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "classic", "settings": true, "pid": "28353", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "rush", "pid": "28506", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "rush", "settings": true, "pid": "28506", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "classic", "pid": "28671", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "classic", "settings": false, "pid": "28671", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "classic", "settings": true, "pid": "28671", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "rush", "pid": "28856", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "rush", "settings": false, "pid": "28856", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "rush", "settings": true, "pid": "28856", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "classic", "pid": "29047", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "classic", "settings": true, "pid": "29047", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "rush", "pid": "29202", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "rush", "settings": true, "pid": "29202", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "classic", "pid": "29372", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "classic", "settings": false, "pid": "29372", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "classic", "settings": true, "pid": "29372", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "rush", "pid": "29554", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "rush", "settings": false, "pid": "29554", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "rush", "settings": true, "pid": "29554", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "classic", "pid": "29751", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "classic", "settings": true, "pid": "29751", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "rush", "pid": "29898", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "rush", "settings": true, "pid": "29898", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "classic", "pid": "30064", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "classic", "settings": false, "pid": "30064", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "classic", "settings": true, "pid": "30064", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "rush", "pid": "30247", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "rush", "settings": false, "pid": "30247", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "rush", "settings": true, "pid": "30247", "result": "PASS"}
+{"case": "cold", "n": 8, "mode": "classic", "pid": "30448", "result": "PASS"}
+{"case": "home", "n": 8, "k": 0, "mode": "classic", "settings": true, "pid": "30448", "result": "PASS"}
+{"case": "cold", "n": 8, "mode": "rush", "pid": "30598", "result": "PASS"}
+{"case": "home", "n": 8, "k": 0, "mode": "rush", "settings": true, "pid": "30598", "result": "PASS"}
+{"case": "cold", "n": 9, "mode": "classic", "pid": "30765", "result": "PASS"}
+{"case": "home", "n": 9, "k": 0, "mode": "classic", "settings": false, "pid": "30765", "result": "PASS"}
+{"case": "home", "n": 9, "k": 1, "mode": "classic", "settings": true, "pid": "30765", "result": "PASS"}
+{"case": "cold", "n": 9, "mode": "rush", "pid": "30945", "result": "PASS"}
+{"case": "home", "n": 9, "k": 0, "mode": "rush", "settings": false, "pid": "30945", "result": "PASS"}
+{"case": "home", "n": 9, "k": 1, "mode": "rush", "settings": true, "pid": "30945", "result": "PASS"}
+{"case": "phase-stress", "result": "PASS"}
+{"case": "replace", "n": "paid-hint", "mode": "paid", "recording": false, "old": "31952", "new": "32110", "profiles": {"preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b", "preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186", "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7", "arrow_flow/save_a.json": "42982f2cd17d7ffbeb21226398625a2390fe9a8399ccabe14584a567ef0478bc", "arrow_flow/save_b.json": "0180e9e71f66cfd1674e52d9aaf6d27cddc9975ba4b6d85dcce58681a1a7aec0"}, "result": "PASS"}
+{"case": "replace", "n": "paid-continue", "mode": "paid", "recording": false, "old": "32660", "new": "460", "profiles": {"preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b", "preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186", "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7", "arrow_flow/save_a.json": "8fb9c733e289b8e5cc5bc8a7a2c8078da75ae6e19c4ddda9ff30e182be956d62", "arrow_flow/save_b.json": "83fb7d612b385f5f913cab1db490c0fc6d015c5c2d4a723a9c0953c4fd9f237a"}, "result": "PASS"}
+{"case": "legacy", "result": "PASS", "rush_progress": ["perimeter_01"]}
+{"case": "phase-legacy", "result": "PASS"}
+{"case": "night-mode-input", "mode": "yes", "restores": "no", "original_pid": "1229", "after": "1229", "result": "PASS"}
+{"case": "configuration-and-process-death", "old": "1229", "new": "2217", "original_night": "no", "profile_hashes": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7", "preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b", "preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186", "arrow_flow/save_a.json": "7b95986bdee1e287e714a0f6c1963f47171c19bce83f92dcf1cdc07489d84d28", "arrow_flow/save_b.json": "83fb7d612b385f5f913cab1db490c0fc6d015c5c2d4a723a9c0953c4fd9f237a"}, "result": "PASS"}
+{"case": "phase-configuration-retest", "result": "PASS"}
+{"case": "steady-classic-plain", "result": "PASS", "pid": "2429"}
+{"case": "steady-classic-capture", "result": "PASS", "pid": "2558"}
+{"case": "steady-rush-plain", "result": "PASS", "pid": "2833"}
+{"case": "steady-rush-capture", "result": "PASS", "pid": "2964"}
+{"case": "recreate-classic-plain", "result": "PASS", "pid": "3204", "after": "3371", "old_activity": "172375859"}
+{"case": "recreate-classic-capture", "result": "PASS", "pid": "3468", "after": "3733", "old_activity": "260831779"}
+{"case": "recreate-rush-plain", "result": "PASS", "pid": "3834", "after": "3991", "old_activity": "31391868"}
+{"case": "recreate-rush-capture", "result": "FAIL", "error": "Rush board 1"}
+{"case": "verified-original-rush-capture", "old": "4513", "new": "4806", "result": "PASS", "recording_bytes": 44616}

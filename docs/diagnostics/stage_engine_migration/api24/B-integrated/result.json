@@ -1,0 +1,31 @@
+{
+  "apk": "4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8",
+  "profiles": {
+    "arrow_flow/save_a.json": "ca674f13ea182c1c8400096715665cd1632ba188c35142fd5679db86ac8d53dd",
+    "rush/progress_0.json": "78b40a4d61df253de7a863a3e589dfb1612058d1f8c629b2cfbdecb0cdc954c0",
+    "preferences/settings_0.json": "516f4d228d73168ca0fbd2ceec31573c4d21fbff72fce3851e505c1060ab2091"
+  },
+  "cycles": [
+    {
+      "n": 0,
+      "recording": false,
+      "old": "5548",
+      "new": "5791",
+      "result": "PASS"
+    },
+    {
+      "n": 1,
+      "recording": true,
+      "old": "5791",
+      "new": "6101",
+      "result": "PASS"
+    },
+    {
+      "n": 2,
+      "recording": false,
+      "old": "6101",
+      "new": "6609",
+      "result": "PASS"
+    }
+  ]
+}

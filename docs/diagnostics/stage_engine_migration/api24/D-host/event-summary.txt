@@ -1,0 +1,1 @@
+11-30 19:39:56.457  3708  3708 I wm_on_create_called: [225259152,com.godot.game.GodotAppLauncher,performCreate,2714]

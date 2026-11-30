@@ -1,0 +1,110 @@
+mix.log
+MIX 1E.3A: 15 checks, 0 failures
+rush-kills.log
+PASS before writer 19348 killed; two cold reads
+PASS after writer 31252 killed; two cold reads
+stage_1a.log
+PASS valid level
+PASS initial free exits north south east west
+PASS blocked and unknown moves preserve ids
+PASS release ray and reject repeat
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS restore occupancy
+PASS solution B
+PASS solution A
+PASS solution H
+PASS solution E
+PASS solution D
+PASS solution C
+PASS solution F
+PASS solution G
+PASS model complete
+PASS bend and gap hit tests
+PASS drag out and back cancels
+PASS emulated mouse ignored
+PASS blocked feedback
+PASS touch press waits
+PASS touch release starts one deferred removal
+PASS restart during animation rejects stale callback
+PASS mouse release commits once
+PASS victory after final tween
+PASS restart after victory
+PASS layout (360, 640)
+PASS layout (412, 915)
+PASS layout (768, 1024)
+PASS layout (900, 600)
+STAGE 1A: 34 checks, 0 failures
+stage_1b.log
+STAGE 1B: 81 checks, 0 failures
+stage_1c.log
+STAGE 1C: 1418 checks, 0 failures
+stage_1d_1.log
+STAGE 1D.1: 449 checks, 0 failures
+stage_1d_2.log
+STAGE 1D.2: 315 checks, 0 failures
+stage_1e_1.log
+STAGE 1E.1: 101 checks, 0 failures
+stage_1e_2a.log
+STAGE 1E.2A: 2636 checks, 0 failures
+stage_1e_2b.log
+WINDOW (360, 640) board_px=(328, 423.3334) continue_px=(168, 53.33334)
+WINDOW (405, 720) board_px=(369, 476.25) continue_px=(189, 60)
+WINDOW (412, 915) board_px=(375.3778, 666.9808) continue_px=(192.2667, 61.05087)
+WINDOW (768, 1024) board_px=(716.8, 677.3334) continue_px=(268.8, 85.33334)
+WINDOW (900, 600) board_px=(870, 396.875) continue_px=(157.5, 50)
+STAGE 1E.2B: 613 checks, 0 failures
+stage_1e_2c.log
+STAGE 1E.2C: 106 checks, 0 failures
+stage_1e_3a.log
+STAGE 1E.3A: 42 checks, 0 failures
+stage_1e_3b_1.log
+WINDOW board=1 arrow=A ticks=165..225 launch=195
+WINDOW board=1 arrow=B ticks=472..532 launch=502
+WINDOW board=1 arrow=C ticks=639..699 launch=669
+WINDOW board=2 arrow=A ticks=90..150 launch=120
+WINDOW board=2 arrow=B ticks=292..352 launch=322
+WINDOW board=2 arrow=C ticks=459..519 launch=489
+WINDOW board=2 arrow=D ticks=806..866 launch=836
+WINDOW board=3 arrow=A ticks=0..60 launch=30
+WINDOW board=3 arrow=B ticks=130..190 launch=160
+WINDOW board=3 arrow=C ticks=275..335 launch=305
+WINDOW board=3 arrow=D ticks=424..484 launch=454
+WINDOW board=3 arrow=E ticks=643..703 launch=673
+STAGE 1E.3B.1: 231 checks, 0 failures
+stage_1e_3b_2.log
+STAGE 1E.3B.2: 331 checks, 0 failures
+stage_1f_1.log
+STAGE 1F.1: 5 safe area checks, 0 failures
+hint 13 cases
+before writer=34144 kill=-1 exit1=0 exit2=0
+prior writer=30056 kill=-1 exit1=0 exit2=0
+renamed writer=24384 kill=-1 exit1=0 exit2=0
+confirmed writer=36492 kill=-1 exit1=0 exit2=0
+applied writer=36540 kill=-1 exit1=0 exit2=0
+motion writer=31504 kill=-1 exit1=0 exit2=0
+stable writer=19772 kill=-1 exit1=0 exit2=0
+win-before writer=1524 kill=-1 exit1=0 exit2=0
+win-after writer=15680 kill=-1 exit1=0 exit2=0
+back-before writer=3756 kill=-1 exit1=0 exit2=0
+back-after writer=13524 kill=-1 exit1=0 exit2=0
+restart-before writer=6128 kill=-1 exit1=0 exit2=0
+restart-after writer=35096 kill=-1 exit1=0 exit2=0
+continue 13 cases
+before writer=3900 kill=-1 exit1=0 exit2=0
+prior writer=6128 kill=-1 exit1=0 exit2=0
+renamed writer=20652 kill=-1 exit1=0 exit2=0
+confirmed writer=35268 kill=-1 exit1=0 exit2=0
+applied writer=32092 kill=-1 exit1=0 exit2=0
+motion writer=33356 kill=-1 exit1=0 exit2=0
+stable writer=10716 kill=-1 exit1=0 exit2=0
+win-before writer=35368 kill=-1 exit1=0 exit2=0
+win-after writer=35372 kill=-1 exit1=0 exit2=0
+back-before writer=3944 kill=-1 exit1=0 exit2=0
+back-after writer=19276 kill=-1 exit1=0 exit2=0
+restart-before writer=24440 kill=-1 exit1=0 exit2=0
+restart-after writer=36004 kill=-1 exit1=0 exit2=0

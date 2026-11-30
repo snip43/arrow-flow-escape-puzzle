@@ -1,0 +1,5 @@
+11-30 20:02:57.177 20987 21031 V Godot   : OnGodotTerminating
+11-30 20:02:57.193 20987 20987 V Godot   : OnDestroy: GodotFragment{65e59b5} (6b21903b-c82e-461d-a140-f380e30ba1fd id=0x7f070033)
+11-30 20:02:57.253 20987 20987 I Process : Sending signal. PID: 20987 SIG: 9
+11-30 20:02:57.452   574  2235 I ActivityManager: Process com.romiqolab.arrowflow (pid 20987) has died: fg  TOP
+11-30 20:02:57.505   574   609 I ActivityManager: Start proc 21363:com.romiqolab.arrowflow/u0a190 for top-activity {com.romiqolab.arrowflow/com.godot.game.GodotApp}

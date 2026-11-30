@@ -1,0 +1,6 @@
+timestamp=2026-11-30 18:55:51.485 pid=6578 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+timestamp=2026-11-30 18:55:50.521 pid=6101 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+timestamp=2026-11-30 18:55:23.834 pid=6037 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0

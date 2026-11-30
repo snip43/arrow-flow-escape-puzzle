@@ -1,0 +1,18 @@
+{
+  "model": "LMR-LX9",
+  "android": "12",
+  "prior_install": true,
+  "sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+  "profile_files": 2,
+  "profile_bytes_unchanged": true,
+  "pid": "17897",
+  "activity": [
+    "Starting: Intent { cmp=com.romiqolab.arrowflow/com.godot.game.GodotApp }",
+    "Status: ok",
+    "LaunchState: COLD",
+    "Activity: com.romiqolab.arrowflow/com.godot.game.GodotApp",
+    "TotalTime: 565",
+    "WaitTime: 569",
+    "Complete"
+  ]
+}

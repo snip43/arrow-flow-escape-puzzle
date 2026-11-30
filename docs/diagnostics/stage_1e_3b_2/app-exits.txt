@@ -1,0 +1,183 @@
+timestamp=2026-11-29 19:20:06.449 pid=9656 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=93MB rss=170MB description=stop com.romiqolab.arrowflow due to from pid 9867 state=empty trace=null
+
+timestamp=2026-11-29 19:21:25.144 pid=9878 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=58MB rss=128MB description=stop com.romiqolab.arrowflow due to from pid 10010 state=empty trace=null
+
+timestamp=2026-11-29 19:22:27.443 pid=10025 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=114MB rss=193MB description=stop com.romiqolab.arrowflow due to from pid 10164 state=empty trace=null
+
+timestamp=2026-11-29 19:24:04.643 pid=10180 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=143MB rss=225MB description=stop com.romiqolab.arrowflow due to from pid 10429 state=empty trace=null
+
+timestamp=2026-11-29 19:25:26.033 pid=10446 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=154MB rss=235MB description=stop com.romiqolab.arrowflow due to from pid 10615 state=empty trace=null
+
+timestamp=2026-11-29 19:27:09.889 pid=10629 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=145MB rss=227MB description=stop com.romiqolab.arrowflow due to from pid 10789 state=empty trace=null
+
+timestamp=2026-11-29 19:28:37.107 pid=10804 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 11011 state=empty trace=null
+
+timestamp=2026-11-29 19:29:11.323 pid=11026 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 11152 state=empty trace=null
+
+timestamp=2026-11-29 19:30:41.929 pid=11166 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=400 pss=155MB rss=236MB description=stop com.romiqolab.arrowflow due to from pid 11587 state=empty trace=null
+
+timestamp=2026-11-29 19:32:03.251 pid=11595 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=400 pss=154MB rss=235MB description=stop com.romiqolab.arrowflow due to from pid 12148 state=empty trace=null
+
+timestamp=2026-11-29 19:33:23.135 pid=12157 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=400 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 12589 state=empty trace=null
+
+timestamp=2026-11-29 19:35:13.566 pid=12600 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=400 pss=145MB rss=227MB description=stop com.romiqolab.arrowflow due to from pid 13148 state=empty trace=null
+
+timestamp=2026-11-29 19:36:47.823 pid=13156 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=143MB rss=225MB description=stop com.romiqolab.arrowflow due to from pid 13440 state=empty trace=null
+
+timestamp=2026-11-29 19:37:22.886 pid=13454 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+importance=100 pss=155MB rss=236MB description=crash state=empty trace=null
+
+timestamp=2026-11-29 19:38:33.543 pid=13818 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+importance=100 pss=148MB rss=229MB description=crash state=empty trace=null
+
+timestamp=2026-11-29 19:40:08.428 pid=14240 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+importance=100 pss=148MB rss=229MB description=crash state=empty trace=null
+
+timestamp=2026-11-29 19:41:41.162 pid=14564 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+importance=100 pss=148MB rss=229MB description=crash state=empty trace=null
+
+timestamp=2026-11-29 19:46:52.404 pid=16413 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 16610 state=empty trace=null
+
+timestamp=2026-11-29 19:47:19.575 pid=16620 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=148MB rss=229MB description=stop com.romiqolab.arrowflow due to from pid 16760 state=empty trace=null
+
+timestamp=2026-11-29 19:47:48.539 pid=16780 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 16939 state=empty trace=null
+
+timestamp=2026-11-29 19:48:17.925 pid=16950 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=148MB rss=229MB description=stop com.romiqolab.arrowflow due to from pid 17137 state=empty trace=null
+
+timestamp=2026-11-29 19:48:47.206 pid=17151 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 17348 state=empty trace=null
+
+timestamp=2026-11-29 19:49:10.179 pid=17360 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 17505 state=empty trace=null
+
+timestamp=2026-11-29 19:49:34.420 pid=17518 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=141MB rss=222MB description=stop com.romiqolab.arrowflow due to from pid 17685 state=empty trace=null
+
+timestamp=2026-11-29 19:50:02.043 pid=17702 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 17883 state=empty trace=null
+
+timestamp=2026-11-29 19:50:28.105 pid=17897 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 18091 state=empty trace=null
+
+timestamp=2026-11-29 19:50:50.128 pid=18103 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 18247 state=empty trace=null
+
+timestamp=2026-11-29 19:51:12.693 pid=18262 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 18416 state=empty trace=null
+
+timestamp=2026-11-29 19:51:40.137 pid=18429 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 18610 state=empty trace=null
+
+timestamp=2026-11-29 19:52:04.735 pid=18621 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 18813 state=empty trace=null
+
+timestamp=2026-11-29 19:52:24.400 pid=18829 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 18961 state=empty trace=null
+
+timestamp=2026-11-29 19:52:44.928 pid=18977 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 19137 state=empty trace=null
+
+timestamp=2026-11-29 19:53:10.306 pid=19153 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=149MB rss=230MB description=stop com.romiqolab.arrowflow due to from pid 19333 state=empty trace=null
+
+timestamp=2026-11-29 19:53:44.036 pid=19349 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 19628 state=empty trace=null
+
+timestamp=2026-11-29 19:54:45.180 pid=19645 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 19905 state=empty trace=null
+
+timestamp=2026-11-29 19:55:12.725 pid=19921 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=142MB rss=223MB description=stop com.romiqolab.arrowflow due to from pid 20114 state=empty trace=null
+
+timestamp=2026-11-29 19:55:27.343 pid=20129 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 20247 state=empty trace=null
+
+timestamp=2026-11-29 19:55:38.401 pid=20261 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null
+
+timestamp=2026-11-29 19:55:59.453 pid=20541 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+importance=100 pss=149MB rss=230MB description=crash state=empty trace=null
+
+timestamp=2026-11-29 19:56:40.085 pid=20819 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=139MB rss=220MB description=stop com.romiqolab.arrowflow due to from pid 21002 state=empty trace=null
+
+timestamp=2026-11-29 19:57:18.273 pid=21016 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 21171 state=empty trace=null
+
+timestamp=2026-11-29 19:58:48.030 pid=21199 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=155MB rss=237MB description=stop com.romiqolab.arrowflow due to from pid 21557 state=empty trace=null
+
+timestamp=2026-11-29 19:58:59.444 pid=21568 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 21657 state=empty trace=null
+
+timestamp=2026-11-29 19:59:24.553 pid=21670 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 21828 state=empty trace=null
+
+timestamp=2026-11-29 19:59:53.977 pid=21856 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 22006 state=empty trace=null
+
+timestamp=2026-11-29 20:00:08.922 pid=22019 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 22109 state=empty trace=null

@@ -1,0 +1,11 @@
+extends SceneTree
+
+func _initialize() -> void:
+	var music: AudioStreamWAV = load("res://audio/music.res")
+	var frames := music.data.size() / 2
+	if music.format != AudioStreamWAV.FORMAT_16_BITS or music.stereo or music.loop_end != frames or music.loop_begin != 0:
+		quit(1)
+		return
+	print("PCM frames=", frames, " original loop_end=", music.loop_end, " new inclusive end=", frames-1)
+	music.loop_end = frames-1
+	quit(0 if ResourceSaver.save(music, "res://audio/music.res")==OK else 1)

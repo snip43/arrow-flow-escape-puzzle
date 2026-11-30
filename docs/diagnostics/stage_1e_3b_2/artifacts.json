@@ -1,0 +1,71 @@
+{
+  "base_commit": "3480c837f958df1efafee3227d2d6acd8a65cb6b",
+  "candidate_apk": {
+    "bytes": 49063704,
+    "godot_libraries_sha256": {
+      "arm64-v8a": "a426523b85ae0a8f404dbdb6f8080b551399447a7c36c89c6eaa0bd0bf025638",
+      "x86_64": "e22959e2b4ef7b4cb8a1da646a6586020ba64fe87ee20b5304128fd0e956e80d"
+    },
+    "sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08"
+  },
+  "digest_rule": "SHA-256 of UTF-8 files_sha256 JSON, keys sorted, compact separators. File digests use bytes on build host.",
+  "files_sha256": {
+    "audio/LICENSE.txt": "d5400734c6eefdff9d238aab245a9a2df30155e04c24b459fa35115a8e4d8b2d",
+    "audio/blocked.res": "237372d6a9a36ad5bcdc000a1e16002affd90097f66a0c95caced6c70d4d9649",
+    "audio/click.res": "086eb29840c0097f76bbc300f8b64be9a67e8c7dabfbbfd2cc1d93a3c9099f6a",
+    "audio/exit.res": "8c75c8bff8ad0dc2d3b206dd2424f1755f6dfefbd54e7062ec477ebb22483770",
+    "audio/music.res": "250213501f0e82260c4782a2257eeabb2e45881b4cc927a14cab358b6053cb03",
+    "audio/reward.res": "f11796b50c415b6e9514c7d19de98500c5cf796f99021ff8f731eeb9ae8d60f6",
+    "audio/victory.res": "9bb319ed8f8820c17520ca18b13e7b8647b5a3e65a1de194aa437e7b6b440b22",
+    "default_bus_layout.tres": "512d23e931bc8a0bb64d154c047faa0016104350f1db49853dd22e150b004a22",
+    "export_presets.cfg": "fc5e7f6c4870d24df49584acc75b0bf88d7f0a24f6160bf9f9f3c0e4930b8b9e",
+    "game/arrow_motion.gd": "e5d48ff7332b01d57c86139cc4e37f6bc0fbc23b8ae5d3ba76c78241e506b6da",
+    "game/board_model.gd": "9cd58e86f54f14bf969435c6aab4f213662fc138ef4f435e4371a8217923d6f6",
+    "game/campaign_session.gd": "9eadb8146d14163972e2e23c946e8f470b66346d7226c227aa319b8aa53fedb6",
+    "game/economy.gd": "6cccdab3446a7b1b1d423af92c7ce540811524c9f5ee77ef11c1d659a077fea9",
+    "game/level_generator.gd": "0b21dc2070aaf43687c980f087105680dcec9ec0cffd0e89f7ef2cb7ac42158b",
+    "game/level_metrics.gd": "116204c2911da8bb71a124de24e5c8c57cc7524a8dd82684f54fd61378338c84",
+    "game/level_solver.gd": "165e798e95c020af35842398eaee5f78fb99b1b51cba98ef5e0052464f92bc9d",
+    "game/paid_checkpoint.gd": "e942e7b32a28fe09569b9fb74ff5cdae6ebee2c09b6d2e87a3a6d6b141c3bd7c",
+    "game/perimeter_patrol.gd": "7f5d4962144a5367745500f3d86a5100bcb53d0c8a8308de7405b17920d9d7e8",
+    "game/player_profile.gd": "27f1a7d3d06547fd936581726fecb5fb73485c329b3effb199030fd5421290c3",
+    "game/rush_attempt.gd": "8d33ced982b733dd5348a70de7dc18e3f30d326f562fcd0ec25ead5c5f67dc35",
+    "game/rush_boards.gd": "76332746561945685cfbae66c2043eb57949931cef2b9ad654c2f7a4dd620d2b",
+    "game/rush_progress.gd": "81ca0a2a98e44866fd032b0cebffd6f1a2c3085b06107468fef83a471682f5a9",
+    "game/save_store.gd": "5d58431a37caa5611db96bc263a10b125d5f846b282e4df362e0cef31966ee4a",
+    "game/settings_store.gd": "ba1093e01c80315385b8b72f24d57dc74c8d739a34af22623dba6613c1718208",
+    "game/tap_tracker.gd": "eafc4d59547b1b2b7f444d000cebd5d464596f4a7d4bdb62cffe8c7f555ae6a7",
+    "levels/data/catalog.json": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+    "levels/level_1.gd": "d1579082878e6ce1b7f4868d96f1bc6bcf682350a389f1b78a8525cb442eadfc",
+    "levels/level_catalog.gd": "659388d0ff32e81e11638f11bef6e3bb142d65a81ec117ec0499980811b50eab",
+    "project.godot": "2481d76002eb88cfc0f37ed5d4ca95d41deafdd2bbf3f058a1cc987a2fc6e7d0",
+    "scenes/app.tscn": "9d38d8393ac9b85b16c6005f0a93a0c9c91e0a0611e7d9bf8f88011840a9d7d5",
+    "scenes/game.tscn": "f9a6255d1ca17e524e839eaa65db7ea71874f5b7dc814769baa79c562b8b5a79",
+    "scenes/rush_hub.tscn": "bd4889d3ef0da9b4c0ed64b77c9eeadd70bce8cbde859606fbc24c5e5eed4786",
+    "scenes/rush_preview.tscn": "fb44c66f2ee60a5b3285c69ef079a6036b1cf61ead596ad0400dc115a3482c29",
+    "scenes/settings.tscn": "bbc90e8e294d52ada4136c0e97aa2fae8c86794cb9c06f0ff484eabc4769bfb1",
+    "ui/android_icon.svg": "b140ca79eae50a9f1a2159fcd46b2464d5497cbec8d52dd3c526f12a435e73e9",
+    "ui/app.gd": "baa2d1f173df0518602d681b3d37098e888f5b88a7635dfc868225667a500db7",
+    "ui/board.gd": "da34677f0b3351f6bd71d3b521e39daa217ac9885729e352fd449dc41610a06f",
+    "ui/coin_balance.gd": "c845803dcab8de27558bfc792c2800a18375a92be7397020de6bceba4b713343",
+    "ui/feedback.gd": "b2344898d46c6197a69da30840882cefa40b7a5b5dfc165ae985086232761823",
+    "ui/flow_mark.gd": "130483ea09512314b05355a4a84e954fd6bfce49939fc8a82f162b44b46227a7",
+    "ui/game.gd": "182ee6e549a3a0c62b511be04230db1f56105c783efc7850f24634eb7e69d503",
+    "ui/gameplay_theme.tres": "544237df3dc5737265bd1ff3e57e8b95c0906a6ed9ddc968cd6e6dcea7419742",
+    "ui/lives_hud.gd": "f126792e8f142d2618ef368d41b1e85d7528d96911ac08935e06e7c7cdd13379",
+    "ui/rush_board.gd": "8549717dc91df77e056fbb067e8e72f97e285f3c05591ce805ac9c80baf41eb5",
+    "ui/rush_hub.gd": "fcd6e473e91bbf7eedbbefeae37d830afef2ca653cf34ccd0f4961c21a311fbe",
+    "ui/rush_preview.gd": "5dbb6e95ac3b3d89f8575d18f417c79481790530a57c79222d23aeafa24ffe61",
+    "ui/safe_layout.gd": "c9f74caefa62fd5cc393615537de4ddc269c7bd5720753a09c2f6e2f28b08c94",
+    "ui/settings_panel.gd": "2223661a5fcbea587b34fb650590ab4804c38cba1f4a62260941c4663b999080"
+  },
+  "rebuilt_base_apk": {
+    "bytes": 49055006,
+    "godot_libraries_sha256": {
+      "arm64-v8a": "a426523b85ae0a8f404dbdb6f8080b551399447a7c36c89c6eaa0bd0bf025638",
+      "x86_64": "e22959e2b4ef7b4cb8a1da646a6586020ba64fe87ee20b5304128fd0e956e80d"
+    },
+    "sha256": "7676a905f2fff1084df9090b6ab64553afe61bbcacecacdee54e1d0a1fd6a541"
+  },
+  "runtime_manifest_sha256": "23494bfa36d490990125730d5ece40f34936c435d2fd135934110f9547961bc9"
+}

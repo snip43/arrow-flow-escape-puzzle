@@ -1,0 +1,320 @@
+replace-0
+11-29 21:22:52.578 12810 12810 I wm_on_destroy_called: [88083112,com.godot.game.GodotApp,performDestroy,326]
+11-29 21:22:52.709 12810 12810 I wm_on_create_called: [164299575,com.godot.game.GodotApp,performCreate,74]
+11-29 21:22:55.115 12945 12945 I wm_on_create_called: [214981788,com.godot.game.GodotApp,performCreate,689]
+11-29 21:22:52.674 12810 12810 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:22:55.511 12945 12983 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:22:52.848 pid=12810 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=128MB rss=182MB description=null state=empty trace=null
+replace-1
+11-29 21:23:11.369 12945 12945 I wm_on_destroy_called: [214981788,com.godot.game.GodotApp,performDestroy,422]
+11-29 21:23:11.493 12945 12945 I wm_on_create_called: [209197050,com.godot.game.GodotApp,performCreate,81]
+11-29 21:23:14.406 13220 13220 I wm_on_create_called: [152054444,com.godot.game.GodotApp,performCreate,852]
+11-29 21:23:11.450 12945 12945 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:23:14.866 13220 13382 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:23:11.668 pid=12945 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=228MB description=null state=empty trace=null
+replace-10
+11-29 21:26:25.049 17804 17804 I wm_on_destroy_called: [106773742,com.godot.game.GodotApp,performDestroy,430]
+11-29 21:26:25.203 17804 17804 I wm_on_create_called: [266758955,com.godot.game.GodotApp,performCreate,83]
+11-29 21:26:27.290 18110 18110 I wm_on_create_called: [148468224,com.godot.game.GodotApp,performCreate,364]
+11-29 21:26:25.157 17804 17804 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:26:27.533 18110 18217 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:26:25.411 pid=17804 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-11
+11-29 21:26:45.338 18110 18110 I wm_on_destroy_called: [148468224,com.godot.game.GodotApp,performDestroy,312]
+11-29 21:26:45.458 18110 18110 I wm_on_create_called: [253990329,com.godot.game.GodotApp,performCreate,40]
+11-29 21:26:47.560 18946 18946 I wm_on_create_called: [245929834,com.godot.game.GodotApp,performCreate,569]
+11-29 21:26:45.436 18110 18110 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:26:47.847 18946 18983 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:26:45.588 pid=18110 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=139MB rss=218MB description=null state=empty trace=null
+replace-12
+11-29 21:27:04.655 18946 18946 I wm_on_destroy_called: [245929834,com.godot.game.GodotApp,performDestroy,517]
+11-29 21:27:04.910 18946 18946 I wm_on_create_called: [85373623,com.godot.game.GodotApp,performCreate,96]
+11-29 21:27:08.270 19283 19283 I wm_on_create_called: [9441734,com.godot.game.GodotApp,performCreate,487]
+11-29 21:27:04.865 18946 18946 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:27:08.626 19283 19430 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:27:05.241 pid=18946 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=229MB description=null state=empty trace=null
+replace-13
+11-29 21:27:29.587 19283 19283 I wm_on_destroy_called: [9441734,com.godot.game.GodotApp,performDestroy,366]
+11-29 21:27:29.731 19283 19283 I wm_on_create_called: [27842858,com.godot.game.GodotApp,performCreate,70]
+11-29 21:27:32.402 19819 19819 I wm_on_create_called: [69019565,com.godot.game.GodotApp,performCreate,755]
+11-29 21:27:29.687 19283 19283 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:27:32.769 19819 19857 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:27:29.953 pid=19283 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=143MB rss=222MB description=null state=empty trace=null
+replace-14
+11-29 21:27:50.410 19819 19819 I wm_on_destroy_called: [69019565,com.godot.game.GodotApp,performDestroy,2095]
+11-29 21:27:50.586 19819 19819 I wm_on_create_called: [203084252,com.godot.game.GodotApp,performCreate,81]
+11-29 21:27:53.942 20273 20273 I wm_on_create_called: [196972921,com.godot.game.GodotApp,performCreate,920]
+11-29 21:27:50.528 19819 19819 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:27:54.545 20273 20425 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:27:50.701 pid=19819 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=148MB rss=228MB description=null state=empty trace=null
+replace-15
+11-29 21:28:14.381 20273 20273 I wm_on_destroy_called: [196972921,com.godot.game.GodotApp,performDestroy,426]
+11-29 21:28:14.501 20273 20273 I wm_on_create_called: [39865622,com.godot.game.GodotApp,performCreate,57]
+11-29 21:28:17.102 20775 20775 I wm_on_create_called: [52948297,com.godot.game.GodotApp,performCreate,813]
+11-29 21:28:14.463 20273 20273 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:28:17.458 20775 20809 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:28:14.675 pid=20273 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-16
+11-29 21:28:30.972 20775 20775 I wm_on_destroy_called: [52948297,com.godot.game.GodotApp,performDestroy,213]
+11-29 21:28:31.100 20775 20775 I wm_on_create_called: [32645732,com.godot.game.GodotApp,performCreate,47]
+11-29 21:28:33.543 20983 20983 I wm_on_create_called: [203740871,com.godot.game.GodotApp,performCreate,673]
+11-29 21:28:31.069 20775 20775 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:28:33.786 20983 21018 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:28:31.310 pid=20775 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=143MB rss=223MB description=null state=empty trace=null
+replace-17
+11-29 21:28:54.051 20983 20983 I wm_on_destroy_called: [203740871,com.godot.game.GodotApp,performDestroy,722]
+11-29 21:28:54.331 20983 20983 I wm_on_create_called: [90515041,com.godot.game.GodotApp,performCreate,66]
+11-29 21:28:56.889 21300 21300 I wm_on_create_called: [223197243,com.godot.game.GodotApp,performCreate,467]
+11-29 21:28:54.298 20983 20983 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:28:57.168 21300 21414 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:28:54.565 pid=20983 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=148MB rss=228MB description=null state=empty trace=null
+replace-18
+11-29 21:29:19.248 21300 21300 I wm_on_destroy_called: [223197243,com.godot.game.GodotApp,performDestroy,497]
+11-29 21:29:19.336 21300 21300 I wm_on_create_called: [253390930,com.godot.game.GodotApp,performCreate,46]
+11-29 21:29:21.268 21761 21761 I wm_on_create_called: [255866353,com.godot.game.GodotApp,performCreate,580]
+11-29 21:29:19.306 21300 21300 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:29:21.548 21761 21799 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:29:19.489 pid=21300 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-19
+11-29 21:29:35.803 21761 21761 I wm_on_destroy_called: [255866353,com.godot.game.GodotApp,performDestroy,740]
+11-29 21:29:35.946 21761 21761 I wm_on_create_called: [234105028,com.godot.game.GodotApp,performCreate,65]
+11-29 21:29:38.545 22082 22082 I wm_on_create_called: [193448946,com.godot.game.GodotApp,performCreate,511]
+11-29 21:29:35.912 21761 21761 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:29:38.840 22082 22176 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:29:36.221 pid=21761 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=138MB rss=218MB description=null state=empty trace=null
+replace-2
+11-29 21:23:34.917 13220 13220 I wm_on_destroy_called: [152054444,com.godot.game.GodotApp,performDestroy,337]
+11-29 21:23:35.052 13220 13220 I wm_on_create_called: [17756898,com.godot.game.GodotApp,performCreate,59]
+11-29 21:23:37.262 14100 14100 I wm_on_create_called: [26548399,com.godot.game.GodotApp,performCreate,502]
+11-29 21:23:35.017 13220 13220 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:23:37.498 14100 14134 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:23:35.159 pid=13220 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=143MB rss=222MB description=null state=empty trace=null
+replace-20
+11-29 21:30:01.246 22082 22082 I wm_on_destroy_called: [193448946,com.godot.game.GodotApp,performDestroy,382]
+11-29 21:30:01.380 22082 22082 I wm_on_create_called: [59642658,com.godot.game.GodotApp,performCreate,44]
+11-29 21:30:04.118 22586 22586 I wm_on_create_called: [186936577,com.godot.game.GodotApp,performCreate,742]
+11-29 21:30:01.346 22082 22082 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:30:04.512 22586 22619 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:30:01.555 pid=22082 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=229MB description=null state=empty trace=null
+replace-21
+11-29 21:30:24.317 22586 22586 I wm_on_destroy_called: [186936577,com.godot.game.GodotApp,performDestroy,266]
+11-29 21:30:24.478 22586 22586 I wm_on_create_called: [89467862,com.godot.game.GodotApp,performCreate,75]
+11-29 21:30:27.341 22905 22905 I wm_on_create_called: [12085001,com.godot.game.GodotApp,performCreate,768]
+11-29 21:30:24.424 22586 22586 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:30:27.766 22905 23068 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:30:24.695 pid=22586 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-22
+11-29 21:30:48.577 22905 22905 I wm_on_destroy_called: [12085001,com.godot.game.GodotApp,performDestroy,1471]
+11-29 21:30:48.708 22905 22905 I wm_on_create_called: [83415293,com.godot.game.GodotApp,performCreate,56]
+11-29 21:30:51.755 23548 23548 I wm_on_create_called: [239381581,com.godot.game.GodotApp,performCreate,1066]
+11-29 21:30:48.672 22905 22905 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:30:52.110 23548 23586 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:30:48.792 pid=22905 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=153MB rss=233MB description=null state=empty trace=null
+replace-23
+11-29 21:31:14.039 23548 23548 I wm_on_destroy_called: [239381581,com.godot.game.GodotApp,performDestroy,1093]
+11-29 21:31:14.255 23548 23548 I wm_on_create_called: [169327561,com.godot.game.GodotApp,performCreate,86]
+11-29 21:31:17.465 23947 23947 I wm_on_create_called: [251175615,com.godot.game.GodotApp,performCreate,835]
+11-29 21:31:14.213 23548 23548 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:31:17.996 23947 24076 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:31:14.377 pid=23548 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-24
+11-29 21:31:31.458 23947 23947 I wm_on_destroy_called: [251175615,com.godot.game.GodotApp,performDestroy,293]
+11-29 21:31:31.673 23947 23947 I wm_on_create_called: [149786709,com.godot.game.GodotApp,performCreate,135]
+11-29 21:31:34.081 24546 24546 I wm_on_create_called: [180161513,com.godot.game.GodotApp,performCreate,419]
+11-29 21:31:31.578 23947 23947 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:31:34.302 24546 24680 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:31:31.851 pid=23947 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=139MB rss=219MB description=null state=empty trace=null
+replace-25
+11-29 21:31:53.140 24546 24546 I wm_on_destroy_called: [180161513,com.godot.game.GodotApp,performDestroy,266]
+11-29 21:31:53.250 24546 24546 I wm_on_create_called: [165789980,com.godot.game.GodotApp,performCreate,51]
+11-29 21:31:55.310 25291 25291 I wm_on_create_called: [230984295,com.godot.game.GodotApp,performCreate,624]
+11-29 21:31:53.223 24546 24546 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:31:55.738 25291 25330 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:31:53.371 pid=24546 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=228MB description=null state=empty trace=null
+replace-26
+11-29 21:32:12.902 25291 25291 I wm_on_destroy_called: [230984295,com.godot.game.GodotApp,performDestroy,460]
+11-29 21:32:13.034 25291 25291 I wm_on_create_called: [180315871,com.godot.game.GodotApp,performCreate,71]
+11-29 21:32:15.774 25636 25636 I wm_on_create_called: [107554329,com.godot.game.GodotApp,performCreate,859]
+11-29 21:32:12.995 25291 25291 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:32:16.280 25636 25739 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:32:13.252 pid=25291 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-27
+11-29 21:32:33.089 25636 25636 I wm_on_destroy_called: [107554329,com.godot.game.GodotApp,performDestroy,333]
+11-29 21:32:33.255 25636 25636 I wm_on_create_called: [77119897,com.godot.game.GodotApp,performCreate,71]
+11-29 21:32:35.969 26252 26252 I wm_on_create_called: [129015896,com.godot.game.GodotApp,performCreate,781]
+11-29 21:32:33.209 25636 25636 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:32:36.343 26252 26293 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:32:33.477 pid=25636 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=139MB rss=218MB description=null state=empty trace=null
+replace-28
+11-29 21:32:55.312 26252 26252 I wm_on_destroy_called: [129015896,com.godot.game.GodotApp,performDestroy,567]
+11-29 21:32:55.523 26252 26252 I wm_on_create_called: [27925911,com.godot.game.GodotApp,performCreate,97]
+11-29 21:32:57.969 26579 26579 I wm_on_create_called: [254600230,com.godot.game.GodotApp,performCreate,352]
+11-29 21:32:55.481 26252 26252 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:32:58.186 26579 26676 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:32:55.757 pid=26252 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=229MB description=null state=empty trace=null
+replace-29
+11-29 21:33:21.147 26579 26579 I wm_on_destroy_called: [254600230,com.godot.game.GodotApp,performDestroy,380]
+11-29 21:33:21.305 26579 26579 I wm_on_create_called: [118290456,com.godot.game.GodotApp,performCreate,65]
+11-29 21:33:24.336 27198 27198 I wm_on_create_called: [42120585,com.godot.game.GodotApp,performCreate,904]
+11-29 21:33:21.271 26579 26579 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:33:24.891 27198 27235 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:33:21.437 pid=26579 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=143MB rss=222MB description=null state=empty trace=null
+replace-3
+11-29 21:23:52.660 14100 14100 I wm_on_destroy_called: [26548399,com.godot.game.GodotApp,performDestroy,441]
+11-29 21:23:52.855 14100 14100 I wm_on_create_called: [83842620,com.godot.game.GodotApp,performCreate,115]
+11-29 21:23:55.441 14403 14403 I wm_on_create_called: [222529625,com.godot.game.GodotApp,performCreate,563]
+11-29 21:23:52.774 14100 14100 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:23:55.839 14403 14569 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:23:53.071 pid=14100 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=139MB rss=219MB description=null state=empty trace=null
+replace-4
+11-29 21:24:14.798 14403 14403 I wm_on_destroy_called: [222529625,com.godot.game.GodotApp,performDestroy,603]
+11-29 21:24:14.936 14403 14403 I wm_on_create_called: [138073207,com.godot.game.GodotApp,performCreate,58]
+11-29 21:24:17.522 15161 15161 I wm_on_create_called: [122160314,com.godot.game.GodotApp,performCreate,734]
+11-29 21:24:14.903 14403 14403 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:24:17.866 15161 15196 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:24:15.187 pid=14403 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=229MB description=null state=empty trace=null
+replace-5
+11-29 21:24:38.143 15161 15161 I wm_on_destroy_called: [122160314,com.godot.game.GodotApp,performDestroy,360]
+11-29 21:24:38.334 15161 15161 I wm_on_create_called: [130593338,com.godot.game.GodotApp,performCreate,64]
+11-29 21:24:41.378 15511 15511 I wm_on_create_called: [118324477,com.godot.game.GodotApp,performCreate,801]
+11-29 21:24:38.291 15161 15161 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:24:41.757 15511 15682 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:24:38.634 pid=15161 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-6
+11-29 21:25:02.149 15511 15511 I wm_on_destroy_called: [118324477,com.godot.game.GodotApp,performDestroy,1051]
+11-29 21:25:02.282 15511 15511 I wm_on_create_called: [127926505,com.godot.game.GodotApp,performCreate,68]
+11-29 21:25:04.585 16301 16301 I wm_on_create_called: [178358834,com.godot.game.GodotApp,performCreate,843]
+11-29 21:25:02.234 15511 15511 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:25:04.915 16301 16335 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:25:02.356 pid=15511 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=229MB description=null state=empty trace=null
+replace-7
+11-29 21:25:22.649 16301 16301 I wm_on_destroy_called: [178358834,com.godot.game.GodotApp,performDestroy,691]
+11-29 21:25:22.791 16301 16301 I wm_on_create_called: [94907959,com.godot.game.GodotApp,performCreate,84]
+11-29 21:25:25.280 16640 16640 I wm_on_create_called: [190918919,com.godot.game.GodotApp,performCreate,365]
+11-29 21:25:22.734 16301 16301 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:25:25.539 16640 16769 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:25:22.942 pid=16301 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=142MB rss=222MB description=null state=empty trace=null
+replace-8
+11-29 21:25:43.021 16640 16640 I wm_on_destroy_called: [190918919,com.godot.game.GodotApp,performDestroy,559]
+11-29 21:25:43.251 16640 16640 I wm_on_create_called: [106593419,com.godot.game.GodotApp,performCreate,135]
+11-29 21:25:45.846 17371 17371 I wm_on_create_called: [201220949,com.godot.game.GodotApp,performCreate,458]
+11-29 21:25:43.177 16640 16640 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:25:46.186 17371 17490 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:25:43.393 pid=16640 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=138MB rss=218MB description=null state=empty trace=null
+replace-9
+11-29 21:26:04.621 17371 17371 I wm_on_destroy_called: [201220949,com.godot.game.GodotApp,performDestroy,307]
+11-29 21:26:04.786 17371 17371 I wm_on_create_called: [254382006,com.godot.game.GodotApp,performCreate,55]
+11-29 21:26:06.967 17804 17804 I wm_on_create_called: [106773742,com.godot.game.GodotApp,performCreate,610]
+11-29 21:26:04.746 17371 17371 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:26:07.231 17804 17843 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:26:04.949 pid=17371 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=149MB rss=228MB description=null state=empty trace=null
+replace-paid-continue
+11-29 21:46:38.170 32660 32660 I wm_on_destroy_called: [180185365,com.godot.game.GodotApp,performDestroy,343]
+11-29 21:46:38.264 32660 32660 I wm_on_create_called: [111950809,com.godot.game.GodotApp,performCreate,40]
+11-29 21:46:40.083   460   460 I wm_on_create_called: [206005144,com.godot.game.GodotApp,performCreate,436]
+11-29 21:46:38.239 32660 32660 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:46:40.299   460   549 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:46:38.371 pid=32660 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=154MB rss=234MB description=null state=empty trace=null
+replace-paid-hint
+11-29 21:45:10.974 31952 31952 I wm_on_destroy_called: [43161101,com.godot.game.GodotApp,performDestroy,386]
+11-29 21:45:11.097 31952 31952 I wm_on_create_called: [259691483,com.godot.game.GodotApp,performCreate,42]
+11-29 21:45:13.329 32110 32110 I wm_on_create_called: [227905186,com.godot.game.GodotApp,performCreate,749]
+11-29 21:45:11.070 31952 31952 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:45:13.622 32110 32148 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+1:
+          timestamp=2026-11-29 21:45:11.208 pid=31952 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=152MB rss=232MB description=null state=empty trace=null

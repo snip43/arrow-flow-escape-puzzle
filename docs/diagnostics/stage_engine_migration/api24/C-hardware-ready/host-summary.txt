@@ -1,0 +1,1 @@
+11-30 19:11:43.920  5154  5338 I godot   : OpenGL API OpenGL ES 3.1 (4.5.0 NVIDIA 566.07) - Compatibility - Using Device: Google (NVIDIA Corporation) - Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2)

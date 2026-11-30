@@ -1,0 +1,6 @@
+--------- beginning of events
+11-30 19:41:38.486  3708  3708 I wm_on_stop_called: [225259152,com.godot.game.GodotAppLauncher,STOP_ACTIVITY_ITEM,44]
+11-30 19:41:41.712  3708  3708 I wm_on_destroy_called: [225259152,com.godot.game.GodotAppLauncher,performDestroy,2441]
+11-30 19:41:42.103  3708  3708 I wm_on_create_called: [127667656,com.godot.game.GodotAppLauncher,performCreate,146]
+11-30 19:41:42.648  1068  1068 I wm_on_stop_called: [153202282,com.google.android.apps.nexuslauncher.NexusLauncherActivity,STOP_ACTIVITY_ITEM,4]
+11-30 19:41:50.933  5392  5392 I wm_on_create_called: [232751328,com.godot.game.GodotAppLauncher,performCreate,2425]

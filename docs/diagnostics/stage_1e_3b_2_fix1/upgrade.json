@@ -1,0 +1,10 @@
+{
+  "apk": "ce747947098b0fa2dc5a72a654cd165c598a962492ac1ee78afc1f06b6074b0c",
+  "prefix": [
+    "perimeter_01"
+  ],
+  "profile_sha256": {
+    "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"
+  },
+  "board_two_open": true
+}

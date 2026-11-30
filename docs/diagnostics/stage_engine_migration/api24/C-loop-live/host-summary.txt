@@ -1,0 +1,3 @@
+11-30 19:14:30.663  5729  5729 D Godot   : Engine already initialized
+11-30 19:14:34.833  5729  5956 V Godot   : OnGodotTerminating
+11-30 19:14:35.575  5729  5729 V GodotActivity: Force quitting Godot instance

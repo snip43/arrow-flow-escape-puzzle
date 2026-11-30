@@ -1,0 +1,13 @@
+package: name='com.romiqolab.arrowflow' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'21'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.VIBRATE'
+native-code: 'arm64-v8a' 'x86_64'
+uses-permission: name='android.permission.VIBRATE'
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Signer #1 certificate SHA-256 digest: 5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45
+SHA256 4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8

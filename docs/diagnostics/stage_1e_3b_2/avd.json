@@ -1,0 +1,246 @@
+{
+  "device": {
+    "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+    "ro.product.model": "sdk_gphone64_x86_64",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.030/10921827:userdebug/dev-keys",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.boot.qemu.avd_name": "ArrowFlow1F1",
+    "geometry": [
+      "Physical size: 720x1280",
+      "Physical density: 320"
+    ]
+  },
+  "snapshots": [
+    {
+      "capture": "initial",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 1011269632,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 986056
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  373M  74% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "stress-classic-0",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 954568704,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 967644
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  372M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "stress-rush-0",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 967049216,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 961152
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "stress-classic-1",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 940961792,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 936420
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "stress-rush-1",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 867897344,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 929196
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "stress-rush-2",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 903737344,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 929072
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-classic-plain",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 681369600,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 920028
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-classic-capture",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 15266095104,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 904292
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-rush-plain",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 15181676544,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 921584
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-rush-capture",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 15103741952,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 915476
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-failure",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 15098900480,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 907792
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "campaign-failure",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 20370354176,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 891152
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  371M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-classic-plain-1795981085411212300",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 20227653632,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 1022088
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  370M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-classic-capture-1795981157954924000",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19687481344,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 996620
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  369M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-rush-plain-1795981251444650400",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19944755200,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 1004012
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  369M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-rush-capture-1795981345685948600",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19922948096,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 1002488
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  368M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "recreate-failure-1795981350018021200",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19875901440,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 985776
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  368M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "final",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19553619968,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 921392
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  359M  75% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "menu-probe-failure",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19550224384,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 1006040
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  358M  76% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "baseline-probe-failure",
+      "apk_sha256": "7676a905f2fff1084df9090b6ab64553afe61bbcacecacdee54e1d0a1fd6a541",
+      "host_free_bytes": 19419676672,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 974080
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  357M  76% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    },
+    {
+      "capture": "final-1795982449652098900",
+      "apk_sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+      "host_free_bytes": 19337658368,
+      "memory_kib": {
+        "MemTotal": 2021096,
+        "MemAvailable": 924096
+      },
+      "data": "/dev/block/dm-40 1.4G 1.0G  357M  76% /data/user/0",
+      "tombstones": "ls: /data/tombstones: Permission denied"
+    }
+  ]
+}

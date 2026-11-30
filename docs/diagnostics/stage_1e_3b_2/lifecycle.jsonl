@@ -1,0 +1,82 @@
+{"case": "install", "sha256": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08", "result": "PASS"}
+{"case": "stress-classic-0", "result": "FAIL", "error": "Classic menu on cold start"}
+{"case": "stress-rush-0", "result": "FAIL", "error": "Classic menu on cold start"}
+{"case": "stress-classic-1", "result": "FAIL", "error": "Classic menu on cold start"}
+{"case": "stress-rush-1", "result": "FAIL", "error": "Rush hub"}
+{"case": "cold", "n": 2, "mode": "classic", "pid": "10446", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "classic", "settings": true, "pid": "10446", "result": "PASS"}
+{"case": "stress-rush-2", "result": "FAIL", "error": "Rush hub"}
+{"case": "cold", "n": 3, "mode": "classic", "pid": "10804", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "classic", "settings": false, "pid": "10804", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "classic", "settings": true, "pid": "10804", "result": "PASS"}
+{"case": "recreate-classic-plain", "result": "FAIL", "error": "No Activity destruction event"}
+{"case": "recreate-classic-capture", "result": "FAIL", "error": "No Activity destruction event"}
+{"case": "recreate-rush-plain", "result": "FAIL", "error": "No Activity destruction event"}
+{"case": "recreate-rush-capture", "result": "FAIL", "error": "No Activity destruction event"}
+{"case": "recreate", "result": "FAIL", "error": "['recreate-classic-plain', 'recreate-classic-capture', 'recreate-rush-plain', 'recreate-rush-capture']"}
+{"case": "campaign", "result": "FAIL", "error": "Locked board opened"}
+{"case": "recreate-classic-plain", "result": "FAIL", "error": "Game menu after recreation"}
+{"case": "recreate-classic-capture", "result": "FAIL", "error": "Game menu after recreation"}
+{"case": "recreate-rush-plain", "result": "FAIL", "error": "Game menu after recreation"}
+{"case": "recreate-rush-capture", "result": "FAIL", "error": "Game menu after recreation"}
+{"case": "recreate", "result": "FAIL", "error": "['recreate-classic-plain', 'recreate-classic-capture', 'recreate-rush-plain', 'recreate-rush-capture']"}
+{"case": "steady-classic-plain", "result": "PASS", "pid": "15018"}
+{"case": "steady-classic-capture", "result": "PASS", "pid": "15244"}
+{"case": "steady-rush-plain", "result": "PASS", "pid": "15488"}
+{"case": "steady-rush-capture", "result": "PASS", "pid": "15631"}
+{"case": "cold", "n": 0, "mode": "classic", "pid": "15859", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "classic", "settings": true, "pid": "15859", "result": "PASS"}
+{"case": "cold", "n": 0, "mode": "rush", "pid": "16028", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "rush", "settings": true, "pid": "16028", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "classic", "pid": "16210", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "classic", "settings": false, "pid": "16210", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "classic", "settings": true, "pid": "16210", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "rush", "pid": "16413", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "rush", "settings": false, "pid": "16413", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "rush", "settings": true, "pid": "16413", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "classic", "pid": "16620", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "classic", "settings": true, "pid": "16620", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "rush", "pid": "16780", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "rush", "settings": true, "pid": "16780", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "classic", "pid": "16950", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "classic", "settings": false, "pid": "16950", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "classic", "settings": true, "pid": "16950", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "rush", "pid": "17151", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "rush", "settings": false, "pid": "17151", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "rush", "settings": true, "pid": "17151", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "classic", "pid": "17360", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "classic", "settings": true, "pid": "17360", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "rush", "pid": "17518", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "rush", "settings": true, "pid": "17518", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "classic", "pid": "17702", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "classic", "settings": false, "pid": "17702", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "classic", "settings": true, "pid": "17702", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "rush", "pid": "17897", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "rush", "settings": false, "pid": "17897", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "rush", "settings": true, "pid": "17897", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "classic", "pid": "18103", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "classic", "settings": true, "pid": "18103", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "rush", "pid": "18262", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "rush", "settings": true, "pid": "18262", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "classic", "pid": "18429", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "classic", "settings": false, "pid": "18429", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "classic", "settings": true, "pid": "18429", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "rush", "pid": "18621", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "rush", "settings": false, "pid": "18621", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "rush", "settings": true, "pid": "18621", "result": "PASS"}
+{"case": "cold", "n": 8, "mode": "classic", "pid": "18829", "result": "PASS"}
+{"case": "home", "n": 8, "k": 0, "mode": "classic", "settings": true, "pid": "18829", "result": "PASS"}
+{"case": "cold", "n": 8, "mode": "rush", "pid": "18977", "result": "PASS"}
+{"case": "home", "n": 8, "k": 0, "mode": "rush", "settings": true, "pid": "18977", "result": "PASS"}
+{"case": "cold", "n": 9, "mode": "classic", "pid": "19153", "result": "PASS"}
+{"case": "home", "n": 9, "k": 0, "mode": "classic", "settings": false, "pid": "19153", "result": "PASS"}
+{"case": "home", "n": 9, "k": 1, "mode": "classic", "settings": true, "pid": "19153", "result": "PASS"}
+{"case": "cold", "n": 9, "mode": "rush", "pid": "19349", "result": "PASS"}
+{"case": "home", "n": 9, "k": 0, "mode": "rush", "settings": false, "pid": "19349", "result": "PASS"}
+{"case": "home", "n": 9, "k": 1, "mode": "rush", "settings": true, "pid": "19349", "result": "PASS"}
+{"case": "campaign", "result": "PASS", "completed": ["perimeter_01"]}
+{"case": "menu-probe", "result": "FAIL", "pid": "20261", "error": "Android recorded APP CRASH for PID 20261"}
+{"case": "menu-probe", "result": "FAIL", "error": "Android recorded APP CRASH for PID 20261"}
+{"case": "baseline-probe", "result": "FAIL", "pid": "20541", "error": "Android recorded APP CRASH for PID 20541"}
+{"case": "baseline-probe", "result": "FAIL", "error": "Android recorded APP CRASH for PID 20541"}
+{"case": "legacy", "result": "PASS", "rush_progress": ["perimeter_01"]}

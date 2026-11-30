@@ -1,0 +1,38 @@
+[
+  {
+    "screen": "levels-360x640.png",
+    "size": [
+      360,
+      640
+    ],
+    "different_pixels": 17263,
+    "total": 230400
+  },
+  {
+    "screen": "levels-412x915.png",
+    "size": [
+      412,
+      915
+    ],
+    "different_pixels": 31233,
+    "total": 376980
+  },
+  {
+    "screen": "main-360x640.png",
+    "size": [
+      360,
+      640
+    ],
+    "different_pixels": 9986,
+    "total": 230400
+  },
+  {
+    "screen": "main-412x915.png",
+    "size": [
+      412,
+      915
+    ],
+    "different_pixels": 12374,
+    "total": 376980
+  }
+]

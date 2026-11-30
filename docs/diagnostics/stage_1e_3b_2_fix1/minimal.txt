@@ -1,0 +1,10 @@
+APK SHA256 5765e2ef29546f8aa09149dcec3e26f945a5ebc70f5f2a632b6adc54f57fb67b
+original PID 4974
+interactive after replacement False
+11-29 21:03:02.161  4974  4974 I wm_on_destroy_called: [192035674,com.godot.game.GodotApp,performDestroy,1023]
+11-29 21:03:03.107  4974  4974 F libc    : Fatal signal 11 (SIGSEGV), code 128 (SI_KERNEL), fault addr 0x0 in tid 4974 (qolab.arrowflow), pid 4974 (qolab.arrowflow)
+11-29 21:03:06.485  5216  5216 F DEBUG   : signal 11 (SIGSEGV), code 128 (SI_KERNEL), fault addr 0x0000000000000000
+0:
+          timestamp=2026-11-29 21:03:06.979 pid=4974 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+          importance=100 pss=113MB rss=192MB description=crash state=empty trace=null

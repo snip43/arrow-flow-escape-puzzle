@@ -1,0 +1,23 @@
+{
+  "baseline": "3480c837f958df1efafee3227d2d6acd8a65cb6b",
+  "git_blobs": {
+    "game/arrow_motion.gd": "11bfcceaad4f82d7039b39d96cc8bed7bbd6ec58",
+    "game/board_model.gd": "3194ceeb8fdf1362a2da53b57263c71f21540a23",
+    "game/campaign_session.gd": "5e35c951bc6334a701825d92c358c8d010f30d93",
+    "game/economy.gd": "0a51b0367596c9d788321930fdf234e2aa6aca5e",
+    "game/level_generator.gd": "1ed42775ea55657c7db2e70062bbd128c7002540",
+    "game/level_metrics.gd": "cfa76f659d6363782c538bd7ec6434307bc0032f",
+    "game/level_solver.gd": "7a1301fefa65b44e8fcd12f950be9ad245125e1b",
+    "game/paid_checkpoint.gd": "22c174cac1e81a92a8fac670577334e48a1671b2",
+    "game/perimeter_patrol.gd": "14a3f18e0d3545103d627d5bb39bbb438ef40ff0",
+    "game/player_profile.gd": "db858274610fce1087084685ef180cbe1ce1fd20",
+    "game/rush_attempt.gd": "872ce9f0b9225d9cd943b88eaa0eae768f49971b",
+    "game/rush_boards.gd": "d5c91b3eaa23f326679f1b755553c6b06b057320",
+    "game/save_store.gd": "218cbcd318c8d2e5e7fbe552035a5d08f0e9f082",
+    "game/settings_store.gd": "748f0f7f789d54afef56f278664221c659bd0370",
+    "game/tap_tracker.gd": "6ac36974553db3b0fef60e419d8fc4443b80055f",
+    "levels/data/catalog.json": "471ade85d6665288a6af925b37eae4c532d6d17e",
+    "levels/level_1.gd": "554b1c200aa008498ce90bdeff1232f89112ca37",
+    "levels/level_catalog.gd": "d50e70a248ffdd1b14aa1f6d3da45a44a2386953"
+  }
+}

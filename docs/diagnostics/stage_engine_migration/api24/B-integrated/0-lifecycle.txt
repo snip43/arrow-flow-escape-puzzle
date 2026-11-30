@@ -1,0 +1,7 @@
+11-30 18:54:59.166   545  1537 I wm_destroy_activity: [0,98836204,16,com.romiqolab.arrowflow/com.godot.game.GodotApp,finish-imm:finishIfPossible]
+11-30 18:54:59.174   545  1537 I wm_create_activity: [0,69648696,16,com.romiqolab.arrowflow/com.godot.game.GodotApp,android.intent.action.MAIN,NULL,NULL,272662528]
+11-30 18:55:00.232  5548  5548 I wm_on_destroy_called: [98836204,com.godot.game.GodotApp,performDestroy,840]
+11-30 18:55:00.600   545  1672 I wm_create_activity: [0,111775327,16,com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix,NULL,NULL,NULL,268435456]
+11-30 18:55:00.641  5548  5548 I wm_on_create_called: [69648696,com.godot.game.GodotApp,performCreate,133]
+11-30 18:55:02.290   545   822 I wm_create_activity: [0,254934032,17,com.romiqolab.arrowflow/com.godot.game.GodotApp,android.intent.action.MAIN,NULL,NULL,268468224]
+11-30 18:55:03.953  5791  5791 I wm_on_create_called: [254934032,com.godot.game.GodotApp,performCreate,603]

@@ -1,0 +1,57 @@
+{
+  "gate": "M",
+  "status": "PASS",
+  "selected": "B",
+  "base": "3480c837f958df1efafee3227d2d6acd8a65cb6b",
+  "jdk": "Microsoft OpenJDK 17.0.20.1+1",
+  "stand": {
+    "api": 34,
+    "width": 720,
+    "height": 1280,
+    "dpi": 320,
+    "abi": "x86_64"
+  },
+  "package": "com.romiqolab.arrowflow",
+  "certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "candidates": {
+    "A": {
+      "engine": "4.3.stable.official.77dcf97d8",
+      "export": "stock",
+      "apk": "7676a905f2fff1084df9090b6ab64553afe61bbcacecacdee54e1d0a1fd6a541",
+      "result": "Native SIGABRT in GodotLib_setup following original destruction"
+    },
+    "B": {
+      "engine": "4.3.stable.official.77dcf97d8",
+      "export": "project Gradle + project Activity + ProcessPhoenix",
+      "gradle": "8.2",
+      "agp": "8.2.0",
+      "sdk_min": 21,
+      "sdk_target": 34,
+      "apk": "4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8",
+      "paid_comparison_recreations": 3
+    },
+    "C": {
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "export": "stock",
+      "apk": "003409063a8e98f4b5b64384fc85ebbfed8a4215764be55d0e106c45d35a1f8b",
+      "sdk_min": 24,
+      "sdk_target": 36,
+      "result": "Canvas shaders fail on SwiftShader. Native SIGSEGV in AudioTrack on both GL backends. Stock lifecycle also closes replacement in the isolated loop experiment."
+    },
+    "D": {
+      "engine": "4.7.2.stable.official.ed1daf0bf",
+      "export": "official Gradle + project GodotHost + ProcessPhoenix",
+      "gradle": "8.11.1",
+      "agp": "8.6.1",
+      "sdk_min": 24,
+      "sdk_target": 36,
+      "apk": "916382d80b3b22787e5f3aa6d17c3ba87a71d22c0731f932bfa7c15d8701ac87",
+      "old_pid": 3708,
+      "new_pid": 5392,
+      "old_activity": 225259152,
+      "new_activity": 232751328,
+      "interactive_after_recreation": false,
+      "result": "Focused replacement rendered only the background color on the original SwiftShader AVD."
+    }
+  }
+}

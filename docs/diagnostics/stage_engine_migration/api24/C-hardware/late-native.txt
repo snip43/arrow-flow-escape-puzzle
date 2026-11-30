@@ -1,0 +1,18 @@
+11-30 19:09:43.122  3055  3452 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7fc53593f000 in tid 3452 (AudioTrack), pid 3055 (qolab.arrowflow)
+11-30 19:09:48.241  4118  4118 F DEBUG   : Cmdline: com.romiqolab.arrowflow
+11-30 19:09:48.242  4118  4118 F DEBUG   : pid: 3055, tid: 3452, name: AudioTrack  >>> com.romiqolab.arrowflow <<<
+11-30 19:09:48.242  4118  4118 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007fc53593f000
+11-30 19:09:48.244  4118  4118 F DEBUG   : backtrace:
+11-30 19:09:48.244  4118  4118 F DEBUG   :       #00 pc 0000000003205ebb  /data/app/~~ceQsOeDRYwJyzPpt5eyh7g==/com.romiqolab.arrowflow-pCt7jdqsJVif59I6Yw9INQ==/lib/x86_64/libgodot_android.so (BuildId: f0c5138191a465a56ba55d32ef7ba7d2ea4a7762)
+11-30 19:09:48.244  4118  4118 F DEBUG   :       #01 pc 00000000037cb8a3  /data/app/~~ceQsOeDRYwJyzPpt5eyh7g==/com.romiqolab.arrowflow-pCt7jdqsJVif59I6Yw9INQ==/lib/x86_64/libgodot_android.so (BuildId: f0c5138191a465a56ba55d32ef7ba7d2ea4a7762)
+11-30 19:09:48.245  4118  4118 F DEBUG   :       #02 pc 00000000037a464c  /data/app/~~ceQsOeDRYwJyzPpt5eyh7g==/com.romiqolab.arrowflow-pCt7jdqsJVif59I6Yw9INQ==/lib/x86_64/libgodot_android.so (BuildId: f0c5138191a465a56ba55d32ef7ba7d2ea4a7762)
+11-30 19:09:48.245  4118  4118 F DEBUG   :       #03 pc 00000000037a211e  /data/app/~~ceQsOeDRYwJyzPpt5eyh7g==/com.romiqolab.arrowflow-pCt7jdqsJVif59I6Yw9INQ==/lib/x86_64/libgodot_android.so (BuildId: f0c5138191a465a56ba55d32ef7ba7d2ea4a7762)
+11-30 19:09:48.245  4118  4118 F DEBUG   :       #04 pc 0000000001218bbd  /data/app/~~ceQsOeDRYwJyzPpt5eyh7g==/com.romiqolab.arrowflow-pCt7jdqsJVif59I6Yw9INQ==/lib/x86_64/libgodot_android.so (BuildId: f0c5138191a465a56ba55d32ef7ba7d2ea4a7762)
+11-30 19:09:48.245  4118  4118 F DEBUG   :       #05 pc 000000000001de2f  /system/lib64/libwilhelm.so (audioTrack_handleMoreData_lockPlay(CAudioPlayer_struct*, android::AudioTrack::Buffer const&)+127) (BuildId: 7a4dae8383567017e13315a30873d309)
+11-30 19:09:48.245  4118  4118 F DEBUG   :       #06 pc 0000000000020b77  /system/lib64/libwilhelm.so (android::AudioTrackCallback::onMoreData(android::AudioTrack::Buffer const&)+39) (BuildId: 7a4dae8383567017e13315a30873d309)
+11-30 19:09:48.246  4118  4118 F DEBUG   :       #07 pc 00000000000a06f9  /system/lib64/libaudioclient.so (android::AudioTrack::processAudioBuffer()+3353) (BuildId: fb58c945492a20e9ef91efdf72274f94)
+11-30 19:09:48.246  4118  4118 F DEBUG   :       #08 pc 000000000009f692  /system/lib64/libaudioclient.so (android::AudioTrack::AudioTrackThread::threadLoop()+274) (BuildId: fb58c945492a20e9ef91efdf72274f94)
+11-30 19:09:48.246  4118  4118 F DEBUG   :       #09 pc 00000000000105b2  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+210) (BuildId: c777bd164e6d4a5c070cb5e2d9bb92e0)
+11-30 19:09:48.247  4118  4118 F DEBUG   :       #10 pc 00000000000ebe72  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+146) (BuildId: 58f47cb2665b829aa74415f458f1922a)
+11-30 19:09:48.247  4118  4118 F DEBUG   :       #11 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+11-30 19:09:48.247  4118  4118 F DEBUG   :       #12 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)

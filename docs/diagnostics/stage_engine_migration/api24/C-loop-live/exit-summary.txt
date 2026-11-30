@@ -1,0 +1,6 @@
+timestamp=2026-11-30 19:14:36.750 pid=5729 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+timestamp=2026-11-30 19:12:16.888 pid=5154 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+timestamp=2026-11-30 19:09:49.054 pid=3055 realUid=10190 packageUid=10190 definingUid=10190 user=0
+process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11

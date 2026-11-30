@@ -1,0 +1,30 @@
+STAGE 1A: 34 checks, 0 failures
+STAGE 1B: 81 checks, 0 failures
+STAGE 1C: 1418 checks, 0 failures
+STAGE 1D.1: 449 checks, 0 failures
+STAGE 1D.2: 315 checks, 0 failures
+STAGE 1E.1: 101 checks, 0 failures
+STAGE 1E.2A: 2636 checks, 0 failures
+STAGE 1E.2B: 613 checks, 0 failures
+STAGE 1E.2C: 106 checks, 0 failures
+STAGE 1E.3A: 42 checks, 0 failures
+WINDOW board=1 arrow=A ticks=165..225 launch=195
+WINDOW board=1 arrow=B ticks=472..532 launch=502
+WINDOW board=1 arrow=C ticks=639..699 launch=669
+WINDOW board=2 arrow=A ticks=90..150 launch=120
+WINDOW board=2 arrow=B ticks=292..352 launch=322
+WINDOW board=2 arrow=C ticks=459..519 launch=489
+WINDOW board=2 arrow=D ticks=806..866 launch=836
+WINDOW board=3 arrow=A ticks=0..60 launch=30
+WINDOW board=3 arrow=B ticks=130..190 launch=160
+WINDOW board=3 arrow=C ticks=275..335 launch=305
+WINDOW board=3 arrow=D ticks=424..484 launch=454
+WINDOW board=3 arrow=E ticks=643..703 launch=673
+STAGE 1E.3B.1: 231 checks, 0 failures
+STAGE 1E.3B.2: 331 checks, 0 failures
+STAGE 1F.1: 5 safe area checks, 0 failures
+MIX 1E.3A: 15 checks, 0 failures
+PASS before writer 38780 killed; two cold reads
+PASS after writer 2412 killed; two cold reads
+hint: 13 real writer terminations, initial and repeated restoration verified
+continue: 13 real writer terminations, initial and repeated restoration verified

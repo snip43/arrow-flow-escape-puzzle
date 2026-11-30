@@ -1,0 +1,10 @@
+APK SHA256 6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08
+original PID 4173
+interactive after replacement False
+11-29 21:01:50.597  4173  4173 I wm_on_destroy_called: [179451462,com.godot.game.GodotApp,performDestroy,817]
+11-29 21:01:51.106  4173  4173 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4173 (qolab.arrowflow), pid 4173 (qolab.arrowflow)
+11-29 21:01:53.403  4704  4704 F DEBUG   : Abort message: 'FORTIFY: pthread_mutex_lock called on a destroyed mutex (0x7437f32f35e0)'
+0:
+          timestamp=2026-11-29 21:01:53.801 pid=4173 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=6
+          importance=100 pss=137MB rss=226MB description=crash state=empty trace=null

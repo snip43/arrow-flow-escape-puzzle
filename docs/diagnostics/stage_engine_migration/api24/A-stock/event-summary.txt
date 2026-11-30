@@ -1,0 +1,4 @@
+11-30 18:56:43.320  6869  6869 I wm_on_create_called: [15083782,com.godot.game.GodotApp,performCreate,1271]
+11-30 18:56:57.400   545  2438 I wm_destroy_activity: [0,15083782,20,com.romiqolab.arrowflow/com.godot.game.GodotApp,finish-imm:finishIfPossible]
+11-30 18:56:57.967  6869  6869 I wm_on_destroy_called: [15083782,com.godot.game.GodotApp,performDestroy,423]
+11-30 18:56:59.996   545  7062 I am_crash: [545,0,com.romiqolab.arrowflow,847789638,Native crash,Aborted,unknown,0,0]

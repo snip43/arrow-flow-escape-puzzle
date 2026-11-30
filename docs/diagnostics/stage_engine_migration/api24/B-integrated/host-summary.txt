@@ -1,0 +1,14 @@
+11-30 18:54:45.061  5548  5609 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 18:54:45.075  5548  5609 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+11-30 18:55:00.155  5548  5609 V Godot   : OnGodotTerminating
+11-30 18:55:00.547  5548  5548 I ArrowFlowHost: Replacing retired Godot process
+11-30 18:55:04.807  5791  5835 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 18:55:04.844  5791  5835 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+11-30 18:55:22.002  5791  5835 V Godot   : OnGodotTerminating
+11-30 18:55:22.446  5791  5791 I ArrowFlowHost: Replacing retired Godot process
+11-30 18:55:27.723  6101  6251 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 18:55:27.750  6101  6251 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+11-30 18:55:50.037  6101  6251 V Godot   : OnGodotTerminating
+11-30 18:55:50.306  6101  6101 I ArrowFlowHost: Replacing retired Godot process
+11-30 18:55:54.828  6609  6646 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+11-30 18:55:54.855  6609  6646 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)

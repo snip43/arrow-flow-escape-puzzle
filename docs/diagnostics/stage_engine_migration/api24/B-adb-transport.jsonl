@@ -1,0 +1,1 @@
+{"case": "phase-campaign", "result": "FAIL", "error": "adb ('shell', 'dumpsys', 'window'): * daemon not running; starting now at tcp:5047\r\ncould not read ok from ADB Server\r\n* failed to start daemon\r\nadb.exe: cannot connect to daemon\r\n"}

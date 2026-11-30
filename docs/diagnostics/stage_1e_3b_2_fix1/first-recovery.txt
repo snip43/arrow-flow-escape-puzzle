@@ -1,0 +1,18 @@
+{
+  "apk": "5e37171057fc85cddaac9dc456eb236a4b81f05b6d64d51529bf9cc8b0a034f6",
+  "old": "5463",
+  "before": {},
+  "trigger": "11-29 21:04:55.000",
+  "new": "5800",
+  "after": {},
+  "outcome": "PASS"
+}
+11-29 21:04:12.765  5463  5463 I wm_on_create_called: [234215699,com.godot.game.GodotApp,performCreate,2117]
+11-29 21:04:58.361  5463  5463 I wm_on_destroy_called: [234215699,com.godot.game.GodotApp,performDestroy,873]
+11-29 21:04:58.865  5463  5463 I wm_on_create_called: [190379658,com.godot.game.GodotApp,performCreate,218]
+11-29 21:05:06.359  5800  5800 I wm_on_create_called: [208155060,com.godot.game.GodotApp,performCreate,1641]
+11-29 21:04:14.481  5463  5510 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+11-29 21:04:58.732  5463  5463 I ArrowFlowHost: Replacing retired Godot process
+11-29 21:05:07.211  5800  5844 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+          timestamp=2026-11-29 21:05:00.593 pid=5463 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9

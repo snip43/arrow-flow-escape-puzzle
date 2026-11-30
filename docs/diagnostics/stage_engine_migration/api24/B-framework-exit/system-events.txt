@@ -1,0 +1,6 @@
+11-30 20:02:56.678 20987 20987 I wm_on_stop_called: [171567961,com.godot.game.GodotApp,STOP_ACTIVITY_ITEM,41]
+11-30 20:02:57.076   574  2585 I wm_create_activity: [0,205587790,78,com.romiqolab.arrowflow/com.godot.game.GodotApp,android.intent.action.MAIN,NULL,NULL,272662528]
+11-30 20:02:57.205 20987 20987 I wm_on_destroy_called: [171567961,com.godot.game.GodotApp,performDestroy,145]
+11-30 20:02:57.452   574  2235 I am_proc_died: [0,20987,com.romiqolab.arrowflow,0,2]
+11-30 20:02:57.504   574   609 I am_proc_start: [0,21363,10190,com.romiqolab.arrowflow,top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]
+11-30 20:02:58.878 21363 21363 I wm_on_create_called: [205587790,com.godot.game.GodotApp,performCreate,413]

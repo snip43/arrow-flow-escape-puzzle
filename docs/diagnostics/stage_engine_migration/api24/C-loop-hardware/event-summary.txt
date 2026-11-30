@@ -1,0 +1,1 @@
+11-30 19:12:50.047  5729  5729 I wm_on_create_called: [266712149,com.godot.game.GodotAppLauncher,performCreate,12367]

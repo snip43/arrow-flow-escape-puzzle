@@ -1,0 +1,147 @@
+11-29 19:19:21.945  9656  9656 V Godot   : OnCreate: GodotFragment{3a79f4} (d5d69378-f4d9-4a2b-b777-71b6f836eb1c id=0x7f070033)
+11-29 19:19:22.026  9656  9656 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (d5d69378-f4d9-4a2b-b777-71b6f836eb1c id=0x7f070033)
+11-29 19:19:58.046  9656  9750 V Godot   : OnGodotSetupCompleted
+11-29 19:20:15.192  9878  9878 V Godot   : OnCreate: GodotFragment{3a79f4} (abcfce69-e320-4a46-9269-877d689748ff id=0x7f070033)
+11-29 19:20:15.274  9878  9878 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (abcfce69-e320-4a46-9269-877d689748ff id=0x7f070033)
+11-29 19:20:52.804  9878  9916 V Godot   : OnGodotSetupCompleted
+11-29 19:21:32.254 10025 10025 V Godot   : OnCreate: GodotFragment{3a79f4} (1e35b886-3ae2-4b71-8eaa-babd8d2be048 id=0x7f070033)
+11-29 19:21:32.283 10025 10025 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (1e35b886-3ae2-4b71-8eaa-babd8d2be048 id=0x7f070033)
+11-29 19:21:57.682 10025 10060 V Godot   : OnGodotSetupCompleted
+11-29 19:22:33.125 10180 10180 V Godot   : OnCreate: GodotFragment{3a79f4} (22868315-9af1-46e7-b123-220a091a08ce id=0x7f070033)
+11-29 19:22:33.174 10180 10180 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (22868315-9af1-46e7-b123-220a091a08ce id=0x7f070033)
+11-29 19:22:50.182 10180 10211 V Godot   : OnGodotSetupCompleted
+11-29 19:24:10.067 10446 10446 V Godot   : OnCreate: GodotFragment{3a79f4} (e7e5a5c3-29b5-41e5-8117-ace7b0fdab14 id=0x7f070033)
+11-29 19:24:10.136 10446 10446 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (e7e5a5c3-29b5-41e5-8117-ace7b0fdab14 id=0x7f070033)
+11-29 19:24:24.389 10446 10479 V Godot   : OnGodotSetupCompleted
+11-29 19:25:35.383 10629 10629 V Godot   : OnCreate: GodotFragment{3a79f4} (905029a3-2d56-4ad2-a753-ac33a08d77b9 id=0x7f070033)
+11-29 19:25:35.413 10629 10629 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (905029a3-2d56-4ad2-a753-ac33a08d77b9 id=0x7f070033)
+11-29 19:25:50.066 10629 10664 V Godot   : OnGodotSetupCompleted
+11-29 19:27:15.731 10804 10804 V Godot   : OnCreate: GodotFragment{3a79f4} (73e987df-12bd-4a55-b347-8425ed83d402 id=0x7f070033)
+11-29 19:27:15.836 10804 10804 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (73e987df-12bd-4a55-b347-8425ed83d402 id=0x7f070033)
+11-29 19:27:32.241 10804 10838 V Godot   : OnGodotSetupCompleted
+11-29 19:28:42.871 11026 11026 V Godot   : OnCreate: GodotFragment{3a79f4} (00599e2f-74c7-4dac-a23c-6e4feacc7e73 id=0x7f070033)
+11-29 19:28:42.901 11026 11026 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (00599e2f-74c7-4dac-a23c-6e4feacc7e73 id=0x7f070033)
+11-29 19:28:57.832 11026 11076 V Godot   : OnGodotSetupCompleted
+11-29 19:29:17.439 11166 11166 V Godot   : OnCreate: GodotFragment{3a79f4} (cf76546e-938a-46ff-aafc-956ee16e7ecd id=0x7f070033)
+11-29 19:29:17.461 11166 11166 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (cf76546e-938a-46ff-aafc-956ee16e7ecd id=0x7f070033)
+11-29 19:29:30.075 11166 11199 V Godot   : OnGodotSetupCompleted
+11-29 19:30:46.316 11595 11595 V Godot   : OnCreate: GodotFragment{3a79f4} (671af066-f05a-45d7-9229-fa0a06d8bb3d id=0x7f070033)
+11-29 19:30:46.336 11595 11595 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (671af066-f05a-45d7-9229-fa0a06d8bb3d id=0x7f070033)
+11-29 19:30:55.076 11595 11631 V Godot   : OnGodotSetupCompleted
+11-29 19:32:05.746 12157 12157 V Godot   : OnCreate: GodotFragment{3a79f4} (9721d7d6-2473-4f94-b3ca-81b28b5c4cde id=0x7f070033)
+11-29 19:32:05.771 12157 12157 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (9721d7d6-2473-4f94-b3ca-81b28b5c4cde id=0x7f070033)
+11-29 19:32:14.354 12157 12190 V Godot   : OnGodotSetupCompleted
+11-29 19:33:26.747 12600 12600 V Godot   : OnCreate: GodotFragment{3a79f4} (d968ac13-73ce-4503-8cf4-67e06648f9d6 id=0x7f070033)
+11-29 19:33:26.800 12600 12600 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (d968ac13-73ce-4503-8cf4-67e06648f9d6 id=0x7f070033)
+11-29 19:33:44.113 12600 12630 V Godot   : OnGodotSetupCompleted
+11-29 19:35:17.516 13156 13156 V Godot   : OnCreate: GodotFragment{3a79f4} (c995078d-c6af-4235-89e3-007565db0859 id=0x7f070033)
+11-29 19:35:17.535 13156 13156 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (c995078d-c6af-4235-89e3-007565db0859 id=0x7f070033)
+11-29 19:35:31.162 13156 13189 V Godot   : OnGodotSetupCompleted
+11-29 19:36:52.027 13454 13454 V Godot   : OnCreate: GodotFragment{3a79f4} (58cd6154-71e4-44b7-a91a-137df2d8912d id=0x7f070033)
+11-29 19:36:52.051 13454 13454 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (58cd6154-71e4-44b7-a91a-137df2d8912d id=0x7f070033)
+11-29 19:37:04.579 13454 13489 V Godot   : OnGodotSetupCompleted
+11-29 19:37:18.997 13454 13454 V Godot   : OnDestroy: GodotFragment{3a79f4} (58cd6154-71e4-44b7-a91a-137df2d8912d id=0x7f070033)
+11-29 19:37:19.287 13454 13454 V Godot   : OnCreate: GodotFragment{c9c8dc5} (cc622beb-3113-4a13-b08c-135b5cd76058 id=0x7f070033)
+11-29 19:37:19.291 13454 13454 V Godot   : OnInitNativeLayer: GodotFragment{c9c8dc5} (cc622beb-3113-4a13-b08c-135b5cd76058 id=0x7f070033)
+11-29 19:38:09.213 13818 13818 V Godot   : OnCreate: GodotFragment{3a79f4} (6f2000f3-b826-41d0-a87b-5ffc637aab28 id=0x7f070033)
+11-29 19:38:09.229 13818 13818 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (6f2000f3-b826-41d0-a87b-5ffc637aab28 id=0x7f070033)
+11-29 19:38:15.801 13818 13853 V Godot   : OnGodotSetupCompleted
+11-29 19:38:31.566 13818 13818 V Godot   : OnDestroy: GodotFragment{3a79f4} (6f2000f3-b826-41d0-a87b-5ffc637aab28 id=0x7f070033)
+11-29 19:38:31.959 13818 13818 V Godot   : OnCreate: GodotFragment{c9c8dc5} (f4e4861d-beb7-49ba-9f59-62874f60ba05 id=0x7f070033)
+11-29 19:38:31.963 13818 13818 V Godot   : OnInitNativeLayer: GodotFragment{c9c8dc5} (f4e4861d-beb7-49ba-9f59-62874f60ba05 id=0x7f070033)
+11-29 19:39:27.780 14240 14240 V Godot   : OnCreate: GodotFragment{3a79f4} (3f525ef5-51d7-4a4d-92ef-658b54e5e4b0 id=0x7f070033)
+11-29 19:39:27.813 14240 14240 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (3f525ef5-51d7-4a4d-92ef-658b54e5e4b0 id=0x7f070033)
+11-29 19:39:41.912 14240 14270 V Godot   : OnGodotSetupCompleted
+11-29 19:40:05.558 14240 14240 V Godot   : OnDestroy: GodotFragment{3a79f4} (3f525ef5-51d7-4a4d-92ef-658b54e5e4b0 id=0x7f070033)
+11-29 19:40:06.217 14240 14240 V Godot   : OnCreate: GodotFragment{c9c8dc5} (3f25953b-2ca1-4e91-bd34-66c9f96f9b5b id=0x7f070033)
+11-29 19:40:06.224 14240 14240 V Godot   : OnInitNativeLayer: GodotFragment{c9c8dc5} (3f25953b-2ca1-4e91-bd34-66c9f96f9b5b id=0x7f070033)
+11-29 19:41:00.317 14564 14564 V Godot   : OnCreate: GodotFragment{3a79f4} (255a28f2-5507-4675-8e93-62397dea4b26 id=0x7f070033)
+11-29 19:41:00.337 14564 14564 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (255a28f2-5507-4675-8e93-62397dea4b26 id=0x7f070033)
+11-29 19:41:15.790 14564 14598 V Godot   : OnGodotSetupCompleted
+11-29 19:41:38.933 14564 14564 V Godot   : OnDestroy: GodotFragment{3a79f4} (255a28f2-5507-4675-8e93-62397dea4b26 id=0x7f070033)
+11-29 19:41:39.415 14564 14564 V Godot   : OnCreate: GodotFragment{c9c8dc5} (e9be5cd9-f9b1-4f7a-b051-6ae5c3a17b01 id=0x7f070033)
+11-29 19:41:39.421 14564 14564 V Godot   : OnInitNativeLayer: GodotFragment{c9c8dc5} (e9be5cd9-f9b1-4f7a-b051-6ae5c3a17b01 id=0x7f070033)
+11-29 19:48:19.745 17151 17151 V Godot   : OnCreate: GodotFragment{3a79f4} (20aa4e59-f7ba-42e8-a6d3-e409dc786c23 id=0x7f070033)
+11-29 19:48:19.756 17151 17151 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (20aa4e59-f7ba-42e8-a6d3-e409dc786c23 id=0x7f070033)
+11-29 19:48:24.995 17151 17183 V Godot   : OnGodotSetupCompleted
+11-29 19:48:48.914 17360 17360 V Godot   : OnCreate: GodotFragment{3a79f4} (eae03dd2-7e20-480d-81d7-036b90d28705 id=0x7f070033)
+11-29 19:48:48.925 17360 17360 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (eae03dd2-7e20-480d-81d7-036b90d28705 id=0x7f070033)
+11-29 19:48:52.961 17360 17393 V Godot   : OnGodotSetupCompleted
+11-29 19:49:12.259 17518 17518 V Godot   : OnCreate: GodotFragment{3a79f4} (edb743d2-1c8d-429c-b963-816261e05499 id=0x7f070033)
+11-29 19:49:12.275 17518 17518 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (edb743d2-1c8d-429c-b963-816261e05499 id=0x7f070033)
+11-29 19:49:18.138 17518 17555 V Godot   : OnGodotSetupCompleted
+11-29 19:49:36.337 17702 17702 V Godot   : OnCreate: GodotFragment{3a79f4} (3202bc57-eee0-44ed-9861-6417cd021cce id=0x7f070033)
+11-29 19:49:36.349 17702 17702 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (3202bc57-eee0-44ed-9861-6417cd021cce id=0x7f070033)
+11-29 19:49:40.547 17702 17740 V Godot   : OnGodotSetupCompleted
+11-29 19:50:04.092 17897 17897 V Godot   : OnCreate: GodotFragment{3a79f4} (fda6adf4-d397-474a-b441-89ed33cfc356 id=0x7f070033)
+11-29 19:50:04.103 17897 17897 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (fda6adf4-d397-474a-b441-89ed33cfc356 id=0x7f070033)
+11-29 19:50:08.342 17897 17930 V Godot   : OnGodotSetupCompleted
+11-29 19:50:29.759 18103 18103 V Godot   : OnCreate: GodotFragment{3a79f4} (7567b083-cafb-436f-8a91-0978e5d8631c id=0x7f070033)
+11-29 19:50:29.770 18103 18103 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (7567b083-cafb-436f-8a91-0978e5d8631c id=0x7f070033)
+11-29 19:50:33.735 18103 18138 V Godot   : OnGodotSetupCompleted
+11-29 19:50:51.998 18262 18262 V Godot   : OnCreate: GodotFragment{3a79f4} (79b29181-1ea7-4ff4-bb5d-9513bdd179e2 id=0x7f070033)
+11-29 19:50:52.009 18262 18262 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (79b29181-1ea7-4ff4-bb5d-9513bdd179e2 id=0x7f070033)
+11-29 19:50:56.099 18262 18293 V Godot   : OnGodotSetupCompleted
+11-29 19:51:14.452 18429 18429 V Godot   : OnCreate: GodotFragment{3a79f4} (7946f430-7dfc-49f6-8875-9b6a3dc0baea id=0x7f070033)
+11-29 19:51:14.461 18429 18429 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (7946f430-7dfc-49f6-8875-9b6a3dc0baea id=0x7f070033)
+11-29 19:51:18.707 18429 18468 V Godot   : OnGodotSetupCompleted
+11-29 19:51:41.816 18621 18621 V Godot   : OnCreate: GodotFragment{3a79f4} (65aafc07-42e5-4804-8c60-480d82f5c95f id=0x7f070033)
+11-29 19:51:41.828 18621 18621 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (65aafc07-42e5-4804-8c60-480d82f5c95f id=0x7f070033)
+11-29 19:51:45.675 18621 18657 V Godot   : OnGodotSetupCompleted
+11-29 19:52:06.300 18829 18829 V Godot   : OnCreate: GodotFragment{3a79f4} (61828e77-636c-4a21-bd30-942958fc52ea id=0x7f070033)
+11-29 19:52:06.308 18829 18829 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (61828e77-636c-4a21-bd30-942958fc52ea id=0x7f070033)
+11-29 19:52:10.041 18829 18863 V Godot   : OnGodotSetupCompleted
+11-29 19:52:25.859 18977 18977 V Godot   : OnCreate: GodotFragment{3a79f4} (918906c6-8fb4-4247-ad98-3218902b4eb5 id=0x7f070033)
+11-29 19:52:25.870 18977 18977 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (918906c6-8fb4-4247-ad98-3218902b4eb5 id=0x7f070033)
+11-29 19:52:29.813 18977 19011 V Godot   : OnGodotSetupCompleted
+11-29 19:52:46.510 19153 19153 V Godot   : OnCreate: GodotFragment{3a79f4} (52fca47e-0f4a-49b8-8279-840034253a28 id=0x7f070033)
+11-29 19:52:46.522 19153 19153 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (52fca47e-0f4a-49b8-8279-840034253a28 id=0x7f070033)
+11-29 19:52:50.340 19153 19187 V Godot   : OnGodotSetupCompleted
+11-29 19:53:11.937 19349 19349 V Godot   : OnCreate: GodotFragment{3a79f4} (b463e0a6-51d2-482b-a54f-2608fee0cf74 id=0x7f070033)
+11-29 19:53:11.947 19349 19349 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (b463e0a6-51d2-482b-a54f-2608fee0cf74 id=0x7f070033)
+11-29 19:53:15.760 19349 19377 V Godot   : OnGodotSetupCompleted
+11-29 19:53:45.760 19645 19645 V Godot   : OnCreate: GodotFragment{3a79f4} (19adaa04-a13b-48ff-b5bf-78d1a6baa7dd id=0x7f070033)
+11-29 19:53:45.770 19645 19645 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (19adaa04-a13b-48ff-b5bf-78d1a6baa7dd id=0x7f070033)
+11-29 19:53:51.411 19645 19675 V Godot   : OnGodotSetupCompleted
+11-29 19:54:47.257 19921 19921 V Godot   : OnCreate: GodotFragment{3a79f4} (ddfad019-03b6-430c-9bbd-fd466e446b83 id=0x7f070033)
+11-29 19:54:47.269 19921 19921 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (ddfad019-03b6-430c-9bbd-fd466e446b83 id=0x7f070033)
+11-29 19:54:51.945 19921 19951 V Godot   : OnGodotSetupCompleted
+11-29 19:55:14.320 20129 20129 V Godot   : OnCreate: GodotFragment{3a79f4} (3c5b68d9-de50-4f9d-a303-094b193c678a id=0x7f070033)
+11-29 19:55:14.332 20129 20129 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (3c5b68d9-de50-4f9d-a303-094b193c678a id=0x7f070033)
+11-29 19:55:18.177 20129 20158 V Godot   : OnGodotSetupCompleted
+11-29 19:55:29.340 20261 20261 V Godot   : OnCreate: GodotFragment{3a79f4} (d4b55189-282f-49cb-a608-8856ecfee6be id=0x7f070033)
+11-29 19:55:29.348 20261 20261 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (d4b55189-282f-49cb-a608-8856ecfee6be id=0x7f070033)
+11-29 19:55:33.207 20261 20290 V Godot   : OnGodotSetupCompleted
+11-29 19:55:37.193 20261 20261 V Godot   : OnDestroy: GodotFragment{3a79f4} (d4b55189-282f-49cb-a608-8856ecfee6be id=0x7f070033)
+11-29 19:55:37.429 20261 20261 V Godot   : OnCreate: GodotFragment{e676f10} (e1099eb0-641d-4d84-a97e-f4427255bf2f id=0x7f070033)
+11-29 19:55:37.431 20261 20261 V Godot   : OnInitNativeLayer: GodotFragment{e676f10} (e1099eb0-641d-4d84-a97e-f4427255bf2f id=0x7f070033)
+11-29 19:55:48.360 20541 20541 V Godot   : OnCreate: GodotFragment{3a79f4} (c17507ef-8df8-4f94-ba10-2484cea250cd id=0x7f070033)
+11-29 19:55:48.368 20541 20541 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (c17507ef-8df8-4f94-ba10-2484cea250cd id=0x7f070033)
+11-29 19:55:53.140 20541 20579 V Godot   : OnGodotSetupCompleted
+11-29 19:55:58.078 20541 20541 V Godot   : OnDestroy: GodotFragment{3a79f4} (c17507ef-8df8-4f94-ba10-2484cea250cd id=0x7f070033)
+11-29 19:55:58.245 20541 20541 V Godot   : OnCreate: GodotFragment{c9c8dc5} (61ed035f-1720-4f84-814e-fc56f0a9c1e4 id=0x7f070033)
+11-29 19:55:58.248 20541 20541 V Godot   : OnInitNativeLayer: GodotFragment{c9c8dc5} (61ed035f-1720-4f84-814e-fc56f0a9c1e4 id=0x7f070033)
+11-29 19:56:09.436 20819 20819 V Godot   : OnCreate: GodotFragment{3a79f4} (02da3c7c-5246-4ad5-bac3-cc49f676383f id=0x7f070033)
+11-29 19:56:09.446 20819 20819 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (02da3c7c-5246-4ad5-bac3-cc49f676383f id=0x7f070033)
+11-29 19:56:15.485 20819 20850 V Godot   : OnGodotSetupCompleted
+11-29 19:56:41.567 21016 21016 V Godot   : OnCreate: GodotFragment{3a79f4} (27a3a0f1-b40a-441b-82d1-c46d52046446 id=0x7f070033)
+11-29 19:56:41.578 21016 21016 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (27a3a0f1-b40a-441b-82d1-c46d52046446 id=0x7f070033)
+11-29 19:56:45.968 21016 21043 V Godot   : OnGodotSetupCompleted
+11-29 19:57:20.352 21199 21199 V Godot   : OnCreate: GodotFragment{3a79f4} (e0072523-696f-4201-9b74-61fb95faa707 id=0x7f070033)
+11-29 19:57:20.363 21199 21199 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (e0072523-696f-4201-9b74-61fb95faa707 id=0x7f070033)
+11-29 19:57:25.245 21199 21226 V Godot   : OnGodotSetupCompleted
+11-29 19:58:49.254 21568 21568 V Godot   : OnCreate: GodotFragment{3a79f4} (c8da9a76-220f-4327-8646-851b232136a9 id=0x7f070033)
+11-29 19:58:49.262 21568 21568 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (c8da9a76-220f-4327-8646-851b232136a9 id=0x7f070033)
+11-29 19:58:52.805 21568 21598 V Godot   : OnGodotSetupCompleted
+11-29 19:59:00.719 21670 21670 V Godot   : OnCreate: GodotFragment{3a79f4} (77b7aaa2-79fb-4f49-8bb7-27644626a2c1 id=0x7f070033)
+11-29 19:59:00.729 21670 21670 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (77b7aaa2-79fb-4f49-8bb7-27644626a2c1 id=0x7f070033)
+11-29 19:59:04.159 21670 21697 V Godot   : OnGodotSetupCompleted
+11-29 19:59:26.154 21856 21856 V Godot   : OnCreate: GodotFragment{3a79f4} (5fa4ad21-4086-4b99-8e7c-7a0c94a033f0 id=0x7f070033)
+11-29 19:59:26.165 21856 21856 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (5fa4ad21-4086-4b99-8e7c-7a0c94a033f0 id=0x7f070033)
+11-29 19:59:30.100 21856 21883 V Godot   : OnGodotSetupCompleted
+11-29 19:59:55.790 22019 22019 V Godot   : OnCreate: GodotFragment{3a79f4} (ba7fb1fe-e03f-4726-91cc-564fcd724e87 id=0x7f070033)
+11-29 19:59:55.800 22019 22019 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (ba7fb1fe-e03f-4726-91cc-564fcd724e87 id=0x7f070033)
+11-29 19:59:59.829 22019 22045 V Godot   : OnGodotSetupCompleted
+11-29 20:00:09.989 22122 22122 V Godot   : OnCreate: GodotFragment{3a79f4} (42218715-5ce5-452d-8d54-32c08b09c8b8 id=0x7f070033)
+11-29 20:00:09.998 22122 22122 V Godot   : OnInitNativeLayer: GodotFragment{3a79f4} (42218715-5ce5-452d-8d54-32c08b09c8b8 id=0x7f070033)
+11-29 20:00:13.278 22122 22149 V Godot   : OnGodotSetupCompleted

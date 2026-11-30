@@ -1,0 +1,40 @@
+{
+  "commit": "3480c837f958df1efafee3227d2d6acd8a65cb6b",
+  "files": {
+    "levels/data/catalog.json": {
+      "base_sha256": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+      "working_sha256": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+      "same_git_blob": true
+    },
+    "game/economy.gd": {
+      "base_sha256": "8b04929d237f4d2b0a692ddfb69de331733a3fcbf9dff51e6722fac7f1976101",
+      "working_sha256": "6cccdab3446a7b1b1d423af92c7ce540811524c9f5ee77ef11c1d659a077fea9",
+      "same_git_blob": true
+    },
+    "game/save_store.gd": {
+      "base_sha256": "ebe950e9fb94bac6fd1934ec889fe60fd4efe3ebaa0ea7153993a2f5b107e13b",
+      "working_sha256": "5d58431a37caa5611db96bc263a10b125d5f846b282e4df362e0cef31966ee4a",
+      "same_git_blob": true
+    },
+    "game/level_solver.gd": {
+      "base_sha256": "165e798e95c020af35842398eaee5f78fb99b1b51cba98ef5e0052464f92bc9d",
+      "working_sha256": "165e798e95c020af35842398eaee5f78fb99b1b51cba98ef5e0052464f92bc9d",
+      "same_git_blob": true
+    },
+    "game/paid_checkpoint.gd": {
+      "base_sha256": "1a2eb6b1a2755d596a5e192224324c7650a6c77253a3fea634b5b27fdca9e3f8",
+      "working_sha256": "e942e7b32a28fe09569b9fb74ff5cdae6ebee2c09b6d2e87a3a6d6b141c3bd7c",
+      "same_git_blob": true
+    },
+    "game/settings_store.gd": {
+      "base_sha256": "d4bff6a6b8d721fd180efb739be414198a2e0e42b05eff84f2a0839bacef79d0",
+      "working_sha256": "ba1093e01c80315385b8b72f24d57dc74c8d739a34af22623dba6613c1718208",
+      "same_git_blob": true
+    },
+    "game/player_profile.gd": {
+      "base_sha256": "15e6ac7d5e97a68305f30801f8fbf59a812a985e4e80944d80ea6d95a0aaa78f",
+      "working_sha256": "27f1a7d3d06547fd936581726fecb5fb73485c329b3effb199030fd5421290c3",
+      "same_git_blob": true
+    }
+  }
+}

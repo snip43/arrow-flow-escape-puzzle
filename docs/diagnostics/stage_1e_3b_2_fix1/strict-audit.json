@@ -1,0 +1,56 @@
+{
+  "no_failed_rows": false,
+  "phases": {
+    "campaign": true,
+    "replace": true,
+    "configuration": false,
+    "stress": true,
+    "legacy": true
+  },
+  "cycles": 30,
+  "coverage": {
+    "menu": 4,
+    "classic": 4,
+    "rush": 4,
+    "menu-settings": 4,
+    "classic-settings": 4,
+    "rush-settings": 4,
+    "classic-moving": 3,
+    "rush-moving": 3
+  },
+  "with_recording": 15,
+  "counts_ok": true,
+  "async_recordings": [
+    "classic-replacement.mp4",
+    "rush-replacement.mp4"
+  ],
+  "all_original_destroyed": true,
+  "fresh_pid_and_sigkill": true,
+  "cold": 20,
+  "home": 30,
+  "paid": [
+    "paid-continue",
+    "paid-hint"
+  ],
+  "configuration": [
+    {
+      "case": "configuration-and-process-death",
+      "old": "1229",
+      "new": "2217",
+      "original_night": "no",
+      "profile_hashes": {
+        "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7",
+        "preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b",
+        "preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186",
+        "arrow_flow/save_a.json": "7b95986bdee1e287e714a0f6c1963f47171c19bce83f92dcf1cdc07489d84d28",
+        "arrow_flow/save_b.json": "83fb7d612b385f5f913cab1db490c0fc6d015c5c2d4a723a9c0953c4fd9f237a"
+      },
+      "result": "PASS"
+    }
+  ],
+  "app_anr_or_crash_events": [],
+  "crash_lines_app": [],
+  "apk_sha256": "ce747947098b0fa2dc5a72a654cd165c598a962492ac1ee78afc1f06b6074b0c",
+  "installed_equal": true,
+  "all_assertions_pass": false
+}

@@ -1,0 +1,2 @@
+11-30 19:14:30.671  5729  5729 I wm_on_create_called: [257729078,com.godot.game.GodotAppLauncher,performCreate,649]
+11-30 19:14:35.123   581   609 I wm_destroy_activity: [0,266712149,25,com.romiqolab.arrowflow/com.godot.game.GodotAppLauncher,finish-imm:idle]

@@ -1,0 +1,2 @@
+11-30 19:02:37.368  7623  7623 I wm_on_create_called: [166496164,com.godot.game.GodotAppLauncher,performCreate,3007]
+11-30 19:03:10.962   545  7782 I am_crash: [545,0,com.romiqolab.arrowflow,847789638,Native crash,Segmentation fault,unknown,0,0]

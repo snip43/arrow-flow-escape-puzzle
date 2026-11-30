@@ -1,0 +1,26 @@
+{
+  "base": "3480c837f958df1efafee3227d2d6acd8a65cb6b",
+  "gate_0": "PASS",
+  "gate_m": "B, minSdk 21",
+  "gate_a": "BLOCKED",
+  "gate_b": "not started",
+  "godot": "4.3.stable.official.77dcf97d8",
+  "apk_sha256": "4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8",
+  "size": 54473755,
+  "installed_at_stop": "ce747947098b0fa2dc5a72a654cd165c598a962492ac1ee78afc1f06b6074b0c",
+  "desktop": {
+    "suites": 13,
+    "assertions": 6362,
+    "failures": 0,
+    "mixer": 15,
+    "paid_kills": 26
+  },
+  "android_new_apk": {
+    "recreation": 0,
+    "cold": 0,
+    "home": 0,
+    "physical": "pending",
+    "update_verified": false
+  },
+  "stand": "free_ram_kib=1433384 free_disk_bytes=1125388288"
+}

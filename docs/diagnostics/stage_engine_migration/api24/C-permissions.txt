@@ -1,0 +1,2 @@
+package: com.romiqolab.arrowflow
+uses-permission: name='android.permission.VIBRATE'
