@@ -1,0 +1,275 @@
+{
+  "01-menu.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3c207348c48ddd0c7542417861e841cd4e850b261d454fffb5839314b76b1ff7"
+  },
+  "02-exit-dialog.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "ca8a21624f4f86bcef443aa930ded635e2be3beb945e6031765f61e1ee7e770c"
+  },
+  "03-exit-canceled.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3c207348c48ddd0c7542417861e841cd4e850b261d454fffb5839314b76b1ff7"
+  },
+  "04-classic-list-top.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "5ec91a51f34736a4c1e7b048e0d418c5dc54dff9a0756124d8fd892a5757522e"
+  },
+  "05-classic-list-scrolled.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "eba7f45de91ca28aa523130cd036087eb834e65414ee75dc8cb122ceb491188f"
+  },
+  "06-classic-list-return.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "0351376daf71f64bee124eaefbe479230f66008b16a6bab0fba5a7273c884130"
+  },
+  "07-classic-board.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "9bc89cdb0d80d13f6cd8b0b63b096cd77ed2598928fb7ca05d9462ebc1b2857e"
+  },
+  "07b-classic-settings.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "b11378030ad479df568b43422e8ae1f4e19266580be3443b7683adf6b7bf4c94"
+  },
+  "08-classic-settings-back.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "236e0df9f06eb7e9aadc2010eb6032d548ac2a35ea2f25d24e924f6bed8b0ad5"
+  },
+  "09-edge-canceled.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "5ec91a51f34736a4c1e7b048e0d418c5dc54dff9a0756124d8fd892a5757522e"
+  },
+  "10-edge-back.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3c207348c48ddd0c7542417861e841cd4e850b261d454fffb5839314b76b1ff7"
+  },
+  "10_android_main.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3c207348c48ddd0c7542417861e841cd4e850b261d454fffb5839314b76b1ff7"
+  },
+  "11-rush-levels.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "d5451cf8d23be8209d991bc62f27625b8618e7dcb04fec3dd8898fcbb454eb1b"
+  },
+  "11b-rush-settings.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "b11378030ad479df568b43422e8ae1f4e19266580be3443b7683adf6b7bf4c94"
+  },
+  "11_android_hub.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "c01f0fafd74fc10319901c2cc31b540567bf8061fa4b02cac46d5b425c3407af"
+  },
+  "12-rush-resumed.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "d8644604ef21ba01ec076a305fc70ec9e5be093c50bb7bc3b09e744a2ad7c7a0"
+  },
+  "12_android_levels_locked.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "b525ab062e871ee0533e7a15fa08290d2a4d71136fa93a9fce6067541f5020c5"
+  },
+  "13-rush-defeat.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "d1c2d143c454b4cac78d20a5eda879769cb43f85e80beda2d5b86771551ca42a"
+  },
+  "13_android_tutorial.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3a676b7ce32eba7e16c6245e390fc5256c05dc2e61893fedc8c47d50d0cd15df"
+  },
+  "14-classic-victory.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3fe254da736ec3b178a47b618d93cdb9577edb5a4fb97ca1a8f96fa77384ab00"
+  },
+  "14_android_patrol_hit.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "311b20d2f88295b4bc9c0ab422f4101a43b07cca5d2fc0ed93559ea8914fc03b"
+  },
+  "15-classic-victory-back.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "6fe97fc5e83f04ff58c9ea875d05daab5e36cc1b248b6ee864325af307b92d0d"
+  },
+  "15_android_victory.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "eae052e1b0681c5bc145b11914291c39b0c727514b29d3289e6a13b8e154c80c"
+  },
+  "16_android_cold_unlock.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "e4bfa32a176fe93370139ac13999f33de29ffaaa7de130abfba3e084fa7a6584"
+  },
+  "17_android_replay.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "654452cacd10878eff8dccc41f80007a35a66d8ed7d87138af689690b0087341"
+  },
+  "18_android_classic.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "9bc89cdb0d80d13f6cd8b0b63b096cd77ed2598928fb7ca05d9462ebc1b2857e"
+  },
+  "20_paid_leave_dialog.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "a30d0c2dcd32fd3b1b01fdf5a2c2221b61bfc629b977cd140e17fce57ecfde5d"
+  },
+  "paid-after-update.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "1a78f3a5eb2473d2e8fc713be0e85a61694eabd0af149d0585b32affb6d9545b"
+  },
+  "paid-before-update.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "1a78f3a5eb2473d2e8fc713be0e85a61694eabd0af149d0585b32affb6d9545b"
+  },
+  "paid-leave.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "a30d0c2dcd32fd3b1b01fdf5a2c2221b61bfc629b977cd140e17fce57ecfde5d"
+  },
+  "replace-0.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "aecdfb74a117e8f8dd31211997f951c742636666c710ed832437bc943191d773"
+  },
+  "replace-1.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "aecdfb74a117e8f8dd31211997f951c742636666c710ed832437bc943191d773"
+  },
+  "replace-2.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "aecdfb74a117e8f8dd31211997f951c742636666c710ed832437bc943191d773"
+  },
+  "replace-29.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "aecdfb74a117e8f8dd31211997f951c742636666c710ed832437bc943191d773"
+  },
+  "replace-paid-continue.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "e904dff31958d5c358126fec8ab73d7def54eaf5f89f0607af4ba6e3c97f6010"
+  },
+  "replace-paid-hint.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "7d11adeaafaa81b6b0661615bb98149e2531413fcbb5d0949736a1e515c2a70e"
+  },
+  "rush-board-1.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "e72e0b32a739d57e2f7d8131ae734558df63a589c08a2c931ce6cc5d0360f3d6"
+  },
+  "rush-board-2.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "ecbd1635756301cfe6714ad213571256a5978599e525658ce6331f88d1963f2e"
+  },
+  "rush-board-3.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "1283d22b09bc58864d0cfebb19591da3c3260de0c90fc5f71de8fd0e4487d47f"
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "replace-0": {
+    "events": [
+      "11-30 22:22:38.038 20854 20854 I wm_on_destroy_called: [105735094,com.godot.game.GodotApp,performDestroy,113]",
+      "11-30 22:22:38.082 20854 20854 I wm_on_create_called: [171721410,com.godot.game.GodotApp,performCreate,27]",
+      "11-30 22:22:38.989 21014 21014 I wm_on_create_called: [21378583,com.godot.game.GodotApp,performCreate,233]",
+      "11-30 22:22:38.099   574   609 I am_proc_start: [0,20992,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:22:38.112   574   872 I am_proc_died: [0,20854,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:22:38.351   574   609 I am_proc_start: [0,21014,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:22:38.368   574  1750 I am_proc_died: [0,20992,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:22:38.115 pid=20854 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null"
+  },
+  "replace-1": {
+    "events": [
+      "11-30 22:22:52.602 21014 21014 I wm_on_destroy_called: [21378583,com.godot.game.GodotApp,performDestroy,132]",
+      "11-30 22:22:52.699 21014 21014 I wm_on_create_called: [237112371,com.godot.game.GodotApp,performCreate,41]",
+      "11-30 22:22:54.425 21358 21358 I wm_on_create_called: [242327571,com.godot.game.GodotApp,performCreate,467]",
+      "11-30 22:22:52.763   574   609 I am_proc_start: [0,21299,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:22:52.822   574  1750 I am_proc_died: [0,21014,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:22:53.323   574   609 I am_proc_start: [0,21358,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:22:53.433   574   902 I am_proc_died: [0,21299,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:22:52.829 pid=21014 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=149MB rss=232MB description=null state=empty trace=null"
+  },
+  "replace-10": {
+    "events": [
+      "11-30 22:25:46.777 24781 24781 I wm_on_destroy_called: [34565304,com.godot.game.GodotApp,performDestroy,270]",
+      "11-30 22:25:46.943 24781 24781 I wm_on_create_called: [91401733,com.godot.game.GodotApp,performCreate,78]",
+      "11-30 22:25:49.127 25206 25206 I wm_on_create_called: [75180845,com.godot.game.GodotApp,performCreate,680]",
+      "11-30 22:25:46.991   574   609 I am_proc_start: [0,25130,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:25:47.023   574  1752 I am_proc_died: [0,24781,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:25:47.687   574   609 I am_proc_start: [0,25206,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:25:47.720   574  2235 I am_proc_died: [0,25130,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:25:47.030 pid=24781 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=141MB rss=224MB description=null state=empty trace=null"
+  },
+  "replace-11": {
+    "events": [
+      "11-30 22:26:05.693 25206 25206 I wm_on_destroy_called: [75180845,com.godot.game.GodotApp,performDestroy,146]",
+      "11-30 22:26:05.768 25206 25206 I wm_on_create_called: [258498094,com.godot.game.GodotApp,performCreate,28]",
+      "11-30 22:26:07.482 25578 25578 I wm_on_create_called: [69974966,com.godot.game.GodotApp,performCreate,604]",
+      "11-30 22:26:05.788   574   609 I am_proc_start: [0,25551,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:26:05.816   574  2234 I am_proc_died: [0,25206,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:26:06.170   574   609 I am_proc_start: [0,25578,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:26:06.210   574  2577 I am_proc_died: [0,25551,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:26:05.825 pid=25206 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=137MB rss=219MB description=null state=empty trace=null"
+  },
+  "replace-12": {
+    "events": [
+      "11-30 22:26:24.479 25578 25578 I wm_on_destroy_called: [69974966,com.godot.game.GodotApp,performDestroy,225]",
+      "11-30 22:26:24.585 25578 25578 I wm_on_create_called: [192228856,com.godot.game.GodotApp,performCreate,34]",
+      "11-30 22:26:26.480 25976 25976 I wm_on_create_called: [124338540,com.godot.game.GodotApp,performCreate,492]",
+      "11-30 22:26:24.611   574   609 I am_proc_start: [0,25913,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:26:24.694   574  2577 I am_proc_died: [0,25578,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:26:25.297   574   609 I am_proc_start: [0,25976,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:26:25.332   574  1451 I am_proc_died: [0,25913,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:26:24.694 pid=25578 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=147MB rss=230MB description=null state=empty trace=null"
+  },
+  "replace-13": {
+    "events": [
+      "11-30 22:26:48.609 25976 25976 I wm_on_destroy_called: [124338540,com.godot.game.GodotApp,performDestroy,106]",
+      "11-30 22:26:48.688 25976 25976 I wm_on_create_called: [153936136,com.godot.game.GodotApp,performCreate,45]",
+      "11-30 22:26:49.983 26403 26403 I wm_on_create_called: [167289166,com.godot.game.GodotApp,performCreate,416]",
+      "11-30 22:26:48.698   574   609 I am_proc_start: [0,26378,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:26:48.776   574  2235 I am_proc_died: [0,25976,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:26:49.059   574   609 I am_proc_start: [0,26403,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:26:49.116   574  1451 I am_proc_died: [0,26378,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:26:48.781 pid=25976 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=140MB rss=223MB description=null state=empty trace=null"
+  },
+  "replace-14": {
+    "events": [
+      "11-30 22:27:09.801 26403 26403 I wm_on_destroy_called: [167289166,com.godot.game.GodotApp,performDestroy,1834]",
+      "11-30 22:27:09.880 26403 26403 I wm_on_create_called: [73588681,com.godot.game.GodotApp,performCreate,52]",
+      "11-30 22:27:11.625 26907 26907 I wm_on_create_called: [211285673,com.godot.game.GodotApp,performCreate,438]",
+      "11-30 22:27:09.894   574   609 I am_proc_start: [0,26840,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:27:09.946   574  2568 I am_proc_died: [0,26403,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:27:10.444   574   609 I am_proc_start: [0,26907,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:27:10.460   574  1622 I am_proc_died: [0,26840,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:27:09.954 pid=26403 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=146MB rss=229MB description=null state=empty trace=null"
+  },
+  "replace-15": {
+    "events": [
+      "11-30 22:27:30.757 26907 26907 I wm_on_destroy_called: [211285673,com.godot.game.GodotApp,performDestroy,139]",
+      "11-30 22:27:30.935 26907 26907 I wm_on_create_called: [142522166,com.godot.game.GodotApp,performCreate,59]",
+      "11-30 22:27:32.397 27307 27307 I wm_on_create_called: [202364932,com.godot.game.GodotApp,performCreate,393]",
+      "11-30 22:27:30.961   574   609 I am_proc_start: [0,27279,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:27:31.050   574  2583 I am_proc_died: [0,26907,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:27:31.431   574   609 I am_proc_start: [0,27307,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:27:31.460   574  2579 I am_proc_died: [0,27279,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:27:31.051 pid=26907 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=140MB rss=223MB description=null state=empty trace=null"
+  },
+  "replace-16": {
+    "events": [
+      "11-30 22:27:45.966 27307 27307 I wm_on_destroy_called: [202364932,com.godot.game.GodotApp,performDestroy,96]",
+      "11-30 22:27:46.123 27307 27307 I wm_on_create_called: [214876723,com.godot.game.GodotApp,performCreate,28]",
+      "11-30 22:27:47.506 27555 27555 I wm_on_create_called: [95507987,com.godot.game.GodotApp,performCreate,367]",
+      "11-30 22:27:46.142   574   609 I am_proc_start: [0,27525,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:27:46.195   574  1622 I am_proc_died: [0,27307,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:27:46.555   574  2579 I am_proc_died: [0,27525,com.romiqolab.arrowflow:phoenix,0,2]",
+      "11-30 22:27:46.590   574   609 I am_proc_start: [0,27555,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:27:46.204 pid=27307 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=137MB rss=219MB description=null state=empty trace=null"
+  },
+  "replace-17": {
+    "events": [
+      "11-30 22:28:02.531 27555 27555 I wm_on_destroy_called: [95507987,com.godot.game.GodotApp,performDestroy,216]",
+      "11-30 22:28:02.718 27555 27555 I wm_on_create_called: [215050223,com.godot.game.GodotApp,performCreate,144]",
+      "11-30 22:28:04.609 27939 27939 I wm_on_create_called: [267733677,com.godot.game.GodotApp,performCreate,486]",
+      "11-30 22:28:02.751   574   609 I am_proc_start: [0,27877,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:28:02.771   574  2581 I am_proc_died: [0,27555,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:28:03.324   574   872 I am_proc_died: [0,27877,com.romiqolab.arrowflow:phoenix,905,19]",
+      "11-30 22:28:03.339   574   609 I am_proc_start: [0,27939,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:28:02.772 pid=27555 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=146MB rss=229MB description=null state=empty trace=null"
+  },
+  "replace-18": {
+    "events": [
+      "11-30 22:28:25.471 27939 27939 I wm_on_destroy_called: [267733677,com.godot.game.GodotApp,performDestroy,468]",
+      "11-30 22:28:25.565 27939 27939 I wm_on_create_called: [32523491,com.godot.game.GodotApp,performCreate,46]",
+      "11-30 22:28:27.394 28361 28361 I wm_on_create_called: [90828995,com.godot.game.GodotApp,performCreate,556]",
+      "11-30 22:28:25.607   574   609 I am_proc_start: [0,28326,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:28:25.660   574  2583 I am_proc_died: [0,27939,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:28:26.123   574   609 I am_proc_start: [0,28361,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:28:26.131   574   589 I am_proc_died: [0,28326,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:28:25.683 pid=27939 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=140MB rss=223MB description=null state=empty trace=null"
+  },
+  "replace-19": {
+    "events": [
+      "11-30 22:28:43.815 28361 28361 I wm_on_destroy_called: [90828995,com.godot.game.GodotApp,performDestroy,197]",
+      "11-30 22:28:43.927 28361 28361 I wm_on_create_called: [251802929,com.godot.game.GodotApp,performCreate,79]",
+      "11-30 22:28:46.160 28733 28733 I wm_on_create_called: [171843601,com.godot.game.GodotApp,performCreate,424]",
+      "11-30 22:28:44.020   574   609 I am_proc_start: [0,28682,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:28:44.029   574  2585 I am_proc_died: [0,28361,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:28:44.807   574   609 I am_proc_start: [0,28733,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:28:44.946   574  2157 I am_proc_died: [0,28682,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:28:44.036 pid=28361 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=136MB rss=219MB description=null state=empty trace=null"
+  },
+  "replace-2": {
+    "events": [
+      "11-30 22:23:12.129 21358 21358 I wm_on_destroy_called: [242327571,com.godot.game.GodotApp,performDestroy,108]",
+      "11-30 22:23:12.201 21358 21358 I wm_on_create_called: [120343541,com.godot.game.GodotApp,performCreate,29]",
+      "11-30 22:23:13.663 21789 21789 I wm_on_create_called: [252952419,com.godot.game.GodotApp,performCreate,424]",
+      "11-30 22:23:12.214   574   609 I am_proc_start: [0,21763,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:23:12.260   574  2579 I am_proc_died: [0,21358,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:23:12.642   574   609 I am_proc_start: [0,21789,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:23:12.665   574  2515 I am_proc_died: [0,21763,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:23:12.263 pid=21358 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=142MB rss=224MB description=null state=empty trace=null"
+  },
+  "replace-20": {
+    "events": [
+      "11-30 22:29:02.113 28733 28733 I wm_on_destroy_called: [171843601,com.godot.game.GodotApp,performDestroy,97]",
+      "11-30 22:29:02.203 28733 28733 I wm_on_create_called: [203307240,com.godot.game.GodotApp,performCreate,24]",
+      "11-30 22:29:03.147 29099 29099 I wm_on_create_called: [37348912,com.godot.game.GodotApp,performCreate,296]",
+      "11-30 22:29:02.233   574   609 I am_proc_start: [0,29074,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:29:02.250   574  1622 I am_proc_died: [0,28733,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:29:02.497   574   609 I am_proc_start: [0,29099,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:29:02.510   574  1622 I am_proc_died: [0,29074,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:29:02.253 pid=28733 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=146MB rss=229MB description=null state=empty trace=null"
+  },
+  "replace-21": {
+    "events": [
+      "11-30 22:29:18.781 29099 29099 I wm_on_destroy_called: [37348912,com.godot.game.GodotApp,performDestroy,128]",
+      "11-30 22:29:18.846 29099 29099 I wm_on_create_called: [176281953,com.godot.game.GodotApp,performCreate,41]",
+      "11-30 22:29:20.154 29506 29506 I wm_on_create_called: [251894849,com.godot.game.GodotApp,performCreate,394]",
+      "11-30 22:29:18.882   574   609 I am_proc_start: [0,29456,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:29:18.895   574  1701 I am_proc_died: [0,29099,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:29:19.271   574   609 I am_proc_start: [0,29506,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:29:19.289   574   651 I am_proc_died: [0,29456,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:29:18.895 pid=29099 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=140MB rss=223MB description=null state=empty trace=null"
+  },
+  "replace-22": {
+    "events": [
+      "11-30 22:29:33.043 29506 29506 I wm_on_destroy_called: [251894849,com.godot.game.GodotApp,performDestroy,528]",
+      "11-30 22:29:33.124 29506 29506 I wm_on_create_called: [4285233,com.godot.game.GodotApp,performCreate,27]",
+      "11-30 22:29:34.417 29851 29851 I wm_on_create_called: [213991082,com.godot.game.GodotApp,performCreate,402]",
+      "11-30 22:29:33.150   574   609 I am_proc_start: [0,29822,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:29:33.189   574   902 I am_proc_died: [0,29506,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:29:33.515   574   609 I am_proc_start: [0,29851,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:29:33.586   574   651 I am_proc_died: [0,29822,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:29:33.195 pid=29506 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=148MB rss=230MB description=null state=empty trace=null"
+  },
+  "replace-23": {
+    "events": [
+      "11-30 22:29:53.475 29851 29851 I wm_on_destroy_called: [213991082,com.godot.game.GodotApp,performDestroy,949]",
+      "11-30 22:29:53.584 29851 29851 I wm_on_create_called: [77570816,com.godot.game.GodotApp,performCreate,59]",
+      "11-30 22:29:55.639 30332 30332 I wm_on_create_called: [190357856,com.godot.game.GodotApp,performCreate,473]",
+      "11-30 22:29:53.652   574   609 I am_proc_start: [0,30264,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:29:53.766   574  2585 I am_proc_died: [0,29851,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:29:54.343   574   609 I am_proc_start: [0,30332,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:29:54.372   574   902 I am_proc_died: [0,30264,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:29:53.767 pid=29851 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=141MB rss=224MB description=null state=empty trace=null"
+  },
+  "replace-24": {
+    "events": [
+      "11-30 22:30:10.273 30332 30332 I wm_on_destroy_called: [190357856,com.godot.game.GodotApp,performDestroy,193]",
+      "11-30 22:30:10.361 30332 30332 I wm_on_create_called: [178080164,com.godot.game.GodotApp,performCreate,44]",
+      "11-30 22:30:12.238 30861 30861 I wm_on_create_called: [245787140,com.godot.game.GodotApp,performCreate,518]",
+      "11-30 22:30:10.398   574   609 I am_proc_start: [0,30794,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:30:10.432   574  2568 I am_proc_died: [0,30332,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:30:11.068   574   609 I am_proc_start: [0,30861,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:30:11.158   574  1580 I am_proc_died: [0,30794,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:30:10.433 pid=30332 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=135MB rss=218MB description=null state=empty trace=null"
+  },
+  "replace-25": {
+    "events": [
+      "11-30 22:30:26.763 30861 30861 I wm_on_destroy_called: [245787140,com.godot.game.GodotApp,performDestroy,107]",
+      "11-30 22:30:26.851 30861 30861 I wm_on_create_called: [223369251,com.godot.game.GodotApp,performCreate,43]",
+      "11-30 22:30:28.226 31251 31251 I wm_on_create_called: [57772929,com.godot.game.GodotApp,performCreate,448]",
+      "11-30 22:30:26.886   574   609 I am_proc_start: [0,31226,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:30:26.961   574  1750 I am_proc_died: [0,30861,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:30:27.333   574   609 I am_proc_start: [0,31251,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:30:27.367   574  1750 I am_proc_died: [0,31226,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:30:26.966 pid=30861 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=146MB rss=229MB description=null state=empty trace=null"
+  },
+  "replace-26": {
+    "events": [
+      "11-30 22:30:45.315 31251 31251 I wm_on_destroy_called: [57772929,com.godot.game.GodotApp,performDestroy,78]",
+      "11-30 22:30:45.384 31251 31251 I wm_on_create_called: [95715901,com.godot.game.GodotApp,performCreate,27]",
+      "11-30 22:30:46.555 31669 31669 I wm_on_create_called: [246910053,com.godot.game.GodotApp,performCreate,331]",
+      "11-30 22:30:45.412   574   609 I am_proc_start: [0,31615,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:30:45.438   574  1752 I am_proc_died: [0,31251,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:30:45.788   574   609 I am_proc_start: [0,31669,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:30:45.812   574  1751 I am_proc_died: [0,31615,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:30:45.445 pid=31251 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=144MB rss=227MB description=null state=empty trace=null"
+  },
+  "replace-27": {
+    "events": [
+      "11-30 22:30:56.993 31669 31669 I wm_on_destroy_called: [246910053,com.godot.game.GodotApp,performDestroy,70]",
+      "11-30 22:30:57.048 31669 31669 I wm_on_create_called: [160386411,com.godot.game.GodotApp,performCreate,23]",
+      "11-30 22:30:57.930 31994 31994 I wm_on_create_called: [222586579,com.godot.game.GodotApp,performCreate,251]",
+      "11-30 22:30:57.064   574   609 I am_proc_start: [0,31969,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:30:57.083   574   902 I am_proc_died: [0,31669,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:30:57.327   574   609 I am_proc_start: [0,31994,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:30:57.335   574   902 I am_proc_died: [0,31969,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:30:57.086 pid=31669 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=148MB rss=230MB description=null state=empty trace=null"
+  },
+  "replace-28": {
+    "events": [
+      "11-30 22:31:11.954 31994 31994 I wm_on_destroy_called: [222586579,com.godot.game.GodotApp,performDestroy,192]",
+      "11-30 22:31:12.055 31994 31994 I wm_on_create_called: [124397122,com.godot.game.GodotApp,performCreate,22]",
+      "11-30 22:31:13.611 32378 32378 I wm_on_create_called: [134593075,com.godot.game.GodotApp,performCreate,327]",
+      "11-30 22:31:12.095   574   609 I am_proc_start: [0,32310,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:31:12.144   574  1748 I am_proc_died: [0,31994,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:31:12.701   574   609 I am_proc_start: [0,32378,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:31:12.704   574  2577 I am_proc_died: [0,32310,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:31:12.153 pid=31994 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=147MB rss=230MB description=null state=empty trace=null"
+  },
+  "replace-29": {
+    "events": [
+      "11-30 22:31:30.360 32378 32378 I wm_on_destroy_called: [134593075,com.godot.game.GodotApp,performDestroy,134]",
+      "11-30 22:31:30.473 32378 32378 I wm_on_create_called: [173604243,com.godot.game.GodotApp,performCreate,62]",
+      "11-30 22:31:31.800 32754 32754 I wm_on_create_called: [176509041,com.godot.game.GodotApp,performCreate,406]",
+      "11-30 22:31:30.491   574   609 I am_proc_start: [0,32731,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:31:30.518   574  1701 I am_proc_died: [0,32378,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:31:30.770   574   609 I am_proc_start: [0,32754,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:31:30.798   574  1701 I am_proc_died: [0,32731,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:31:30.522 pid=32378 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=141MB rss=224MB description=null state=empty trace=null"
+  },
+  "replace-3": {
+    "events": [
+      "11-30 22:23:27.451 21789 21789 I wm_on_destroy_called: [252952419,com.godot.game.GodotApp,performDestroy,107]",
+      "11-30 22:23:27.563 21789 21789 I wm_on_create_called: [264736968,com.godot.game.GodotApp,performCreate,62]",
+      "11-30 22:23:29.749 22188 22188 I wm_on_create_called: [44066750,com.godot.game.GodotApp,performCreate,517]",
+      "11-30 22:23:27.665   574  2577 I am_proc_died: [0,21789,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:23:27.700   574   609 I am_proc_start: [0,22123,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:23:28.473   574   609 I am_proc_start: [0,22188,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:23:28.498   574  2585 I am_proc_died: [0,22123,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:23:27.668 pid=21789 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=138MB rss=221MB description=null state=empty trace=null"
+  },
+  "replace-4": {
+    "events": [
+      "11-30 22:23:44.978 22188 22188 I wm_on_destroy_called: [44066750,com.godot.game.GodotApp,performDestroy,130]",
+      "11-30 22:23:45.058 22188 22188 I wm_on_create_called: [230330862,com.godot.game.GodotApp,performCreate,50]",
+      "11-30 22:23:46.074 22577 22577 I wm_on_create_called: [89759566,com.godot.game.GodotApp,performCreate,305]",
+      "11-30 22:23:45.067   574   609 I am_proc_start: [0,22552,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:23:45.092   574  2581 I am_proc_died: [0,22188,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:23:45.387   574   609 I am_proc_start: [0,22577,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:23:45.407   574   589 I am_proc_died: [0,22552,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:23:45.093 pid=22188 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=148MB rss=230MB description=null state=empty trace=null"
+  },
+  "replace-5": {
+    "events": [
+      "11-30 22:24:01.058 22577 22577 I wm_on_destroy_called: [89759566,com.godot.game.GodotApp,performDestroy,151]",
+      "11-30 22:24:01.167 22577 22577 I wm_on_create_called: [126786037,com.godot.game.GodotApp,performCreate,68]",
+      "11-30 22:24:03.072 23051 23051 I wm_on_create_called: [135542485,com.godot.game.GodotApp,performCreate,395]",
+      "11-30 22:24:01.198   574   609 I am_proc_start: [0,22985,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:24:01.306   574  1623 I am_proc_died: [0,22577,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:24:01.851   574   609 I am_proc_start: [0,23051,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:24:01.974   574  1623 I am_proc_died: [0,22985,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:24:01.313 pid=22577 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=142MB rss=225MB description=null state=empty trace=null"
+  },
+  "replace-6": {
+    "events": [
+      "11-30 22:24:22.527 23051 23051 I wm_on_destroy_called: [135542485,com.godot.game.GodotApp,performDestroy,991]",
+      "11-30 22:24:22.591 23051 23051 I wm_on_create_called: [48253743,com.godot.game.GodotApp,performCreate,33]",
+      "11-30 22:24:24.063 23442 23442 I wm_on_create_called: [75697423,com.godot.game.GodotApp,performCreate,493]",
+      "11-30 22:24:22.607   574   609 I am_proc_start: [0,23413,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:24:22.647   574   589 I am_proc_died: [0,23051,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:24:23.016   574   609 I am_proc_start: [0,23442,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:24:23.043   574  2235 I am_proc_died: [0,23413,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:24:22.647 pid=23051 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=153MB rss=235MB description=null state=empty trace=null"
+  },
+  "replace-7": {
+    "events": [
+      "11-30 22:24:45.333 23442 23442 I wm_on_destroy_called: [75697423,com.godot.game.GodotApp,performDestroy,486]",
+      "11-30 22:24:45.464 23442 23442 I wm_on_create_called: [13258808,com.godot.game.GodotApp,performCreate,47]",
+      "11-30 22:24:47.595 23908 23908 I wm_on_create_called: [175262360,com.godot.game.GodotApp,performCreate,672]",
+      "11-30 22:24:45.513   574   609 I am_proc_start: [0,23857,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:24:45.541   574  2235 I am_proc_died: [0,23442,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:24:46.040   574   609 I am_proc_start: [0,23908,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:24:46.053   574  2515 I am_proc_died: [0,23857,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:24:45.544 pid=23442 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=141MB rss=224MB description=null state=empty trace=null"
+  },
+  "replace-8": {
+    "events": [
+      "11-30 22:25:03.890 23908 23908 I wm_on_destroy_called: [175262360,com.godot.game.GodotApp,performDestroy,278]",
+      "11-30 22:25:04.036 23908 23908 I wm_on_create_called: [117798369,com.godot.game.GodotApp,performCreate,87]",
+      "11-30 22:25:06.066 24396 24396 I wm_on_create_called: [76511425,com.godot.game.GodotApp,performCreate,619]",
+      "11-30 22:25:04.063   574   609 I am_proc_start: [0,24342,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:25:04.108   574  1451 I am_proc_died: [0,23908,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:25:04.679   574   609 I am_proc_start: [0,24396,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:25:04.686   574  1451 I am_proc_died: [0,24342,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:25:04.108 pid=23908 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=137MB rss=220MB description=null state=empty trace=null"
+  },
+  "replace-9": {
+    "events": [
+      "11-30 22:25:22.990 24396 24396 I wm_on_destroy_called: [76511425,com.godot.game.GodotApp,performDestroy,141]",
+      "11-30 22:25:23.121 24396 24396 I wm_on_create_called: [41149016,com.godot.game.GodotApp,performCreate,52]",
+      "11-30 22:25:24.774 24781 24781 I wm_on_create_called: [34565304,com.godot.game.GodotApp,performCreate,466]",
+      "11-30 22:25:23.137   574   609 I am_proc_start: [0,24755,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:25:23.214   574  1451 I am_proc_died: [0,24396,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:25:23.678   574   609 I am_proc_start: [0,24781,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:25:23.692   574  2515 I am_proc_died: [0,24755,com.romiqolab.arrowflow:phoenix,0,2]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:25:23.235 pid=24396 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=149MB rss=231MB description=null state=empty trace=null"
+  },
+  "replace-paid-continue": {
+    "events": [
+      "11-30 22:45:31.609 10106 10106 I wm_on_destroy_called: [185298904,com.godot.game.GodotApp,performDestroy,507]",
+      "11-30 22:45:31.705 10106 10106 I wm_on_create_called: [138051637,com.godot.game.GodotApp,performCreate,46]",
+      "11-30 22:45:33.294 10276 10276 I wm_on_create_called: [149701940,com.godot.game.GodotApp,performCreate,514]",
+      "11-30 22:45:31.728   574   609 I am_proc_start: [0,10245,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:45:31.791   574  1451 I am_proc_died: [0,10106,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:45:32.225   574  1451 I am_proc_died: [0,10245,com.romiqolab.arrowflow:phoenix,905,19]",
+      "11-30 22:45:32.239   574   609 I am_proc_start: [0,10276,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:45:31.798 pid=10106 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=154MB rss=236MB description=null state=empty trace=null"
+  },
+  "replace-paid-hint": {
+    "events": [
+      "11-30 22:44:07.261  9353  9353 I wm_on_destroy_called: [265724818,com.godot.game.GodotApp,performDestroy,164]",
+      "11-30 22:44:07.308  9353  9353 I wm_on_create_called: [223752757,com.godot.game.GodotApp,performCreate,26]",
+      "11-30 22:44:08.509  9544  9544 I wm_on_create_called: [258470237,com.godot.game.GodotApp,performCreate,429]",
+      "11-30 22:44:07.334   574   609 I am_proc_start: [0,9520,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]",
+      "11-30 22:44:07.424   574  2585 I am_proc_died: [0,9353,com.romiqolab.arrowflow,0,2]",
+      "11-30 22:44:07.662   574   609 I am_proc_start: [0,9544,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]",
+      "11-30 22:44:07.693   574  1451 I am_proc_died: [0,9520,com.romiqolab.arrowflow:phoenix,905,19]"
+    ],
+    "exit": "1:\n\n          timestamp=2026-11-30 22:44:07.436 pid=9353 realUid=10190 packageUid=10190 definingUid=10190 user=0\n\n          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9\n\n          importance=100 pss=151MB rss=234MB description=null state=empty trace=null"
+  }
+}

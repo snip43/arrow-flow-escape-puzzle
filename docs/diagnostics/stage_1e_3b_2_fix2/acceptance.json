@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "95ec04ceb834cc9d5e41b0d914b31419bb38c00bedb5540645846db5b72ce419",
+  "phases": [
+    "campaign",
+    "configuration",
+    "legacy",
+    "original-recreation",
+    "recording",
+    "replace",
+    "stress"
+  ],
+  "recreation": 30,
+  "recording": 15,
+  "modes": {
+    "menu": 4,
+    "classic": 4,
+    "rush": 4,
+    "menu-settings": 4,
+    "classic-settings": 4,
+    "rush-settings": 4,
+    "classic-moving": 3,
+    "rush-moving": 3
+  },
+  "paid": [
+    "paid-hint",
+    "paid-continue"
+  ],
+  "cold": 20,
+  "home": 30,
+  "screenshots_sha256": {
+    "10_android_main": "3c207348c48ddd0c7542417861e841cd4e850b261d454fffb5839314b76b1ff7",
+    "11_android_hub": "c01f0fafd74fc10319901c2cc31b540567bf8061fa4b02cac46d5b425c3407af",
+    "12_android_levels_locked": "b525ab062e871ee0533e7a15fa08290d2a4d71136fa93a9fce6067541f5020c5",
+    "13_android_tutorial": "3a676b7ce32eba7e16c6245e390fc5256c05dc2e61893fedc8c47d50d0cd15df",
+    "14_android_patrol_hit": "311b20d2f88295b4bc9c0ab422f4101a43b07cca5d2fc0ed93559ea8914fc03b",
+    "15_android_victory": "eae052e1b0681c5bc145b11914291c39b0c727514b29d3289e6a13b8e154c80c",
+    "16_android_cold_unlock": "e4bfa32a176fe93370139ac13999f33de29ffaaa7de130abfba3e084fa7a6584",
+    "17_android_replay": "654452cacd10878eff8dccc41f80007a35a66d8ed7d87138af689690b0087341",
+    "18_android_classic": "9bc89cdb0d80d13f6cd8b0b63b096cd77ed2598928fb7ca05d9462ebc1b2857e"
+  },
+  "gate": "B",
+  "status": "PASS",
+  "gate_a_commit": "75613417b8fb28276a1d90bca2b9693675247527",
+  "recovery_paths": {
+    "project-phoenix": 32
+  },
+  "apk_bytes": 54480776,
+  "android_inputs": 18,
+  "android_crash_anr": 0,
+  "desktop": {
+    "suites": {
+      "1a": 34,
+      "1b": 81,
+      "1c": 1418,
+      "1d_1": 449,
+      "1d_2": 315,
+      "1e_1": 101,
+      "1e_2a": 2636,
+      "1e_2b": 613,
+      "1e_2c": 106,
+      "1e_3a": 55,
+      "1e_3b_1": 231,
+      "1e_3b_2": 331,
+      "1f_1": 5
+    },
+    "assertions": 6375,
+    "mixer": 15,
+    "paid_forced_terminations": 26,
+    "fix2": 64,
+    "visual": 82
+  },
+  "physical_device": "not connected",
+  "png_count": 39,
+  "disk_guard": {
+    "threshold_bytes": 16106127360,
+    "samples": 81,
+    "lowest_sampled_free_bytes": 47830925312
+  },
+  "source_commit": "eecbc0cb07a241f965ce1ee254cb71467acbab84"
+}

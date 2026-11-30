@@ -1,0 +1,67 @@
+{
+  "first_apk": "befccfb5fa528f83ba0501508a734c31a15d794d41aaddc8b1423bed7d1fb384",
+  "first_matrix_passed": [
+    "campaign",
+    "configuration",
+    "legacy",
+    "original-recreation",
+    "recording",
+    "replace",
+    "stress"
+  ],
+  "remaining_issue": "Immersive SystemUI suppressed a direct edge swipe. Revealing the transient bar first allowed the same swipe.",
+  "blocked": [
+    "Gesture [1796074943662 [21:42:23.662],alw=FALSE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=TRUE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]",
+    "Gesture [1796074952130 [21:42:32.130],alw=FALSE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=TRUE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]"
+  ],
+  "revealed": [
+    "Gesture [1796075103392 [21:45:03.392],alw=TRUE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]"
+  ],
+  "original_capture_sha256": {
+    "failure.png": "5ec91a51f34736a4c1e7b048e0d418c5dc54dff9a0756124d8fd892a5757522e",
+    "after-reveal-probe.png": "3c207348c48ddd0c7542417861e841cd4e850b261d454fffb5839314b76b1ff7"
+  },
+  "final_apk": "95ec04ceb834cc9d5e41b0d914b31419bb38c00bedb5540645846db5b72ce419",
+  "final_direct_edges": {
+    "canceled": "Gesture [1796077140755 [22:19:00.755],alw=TRUE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]",
+    "committed": "Gesture [1796077150479 [22:19:10.479],alw=TRUE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]"
+  },
+  "scroll_observation": "On an intermediate APK run the initial fling reached the last levels and one reverse drag returned to levels 49вЂ“64. The test now uses a bounded sequence of real reverse swipes until the first unlocked card reappears.",
+  "scroll_start_png_sha256": "19d616e2de8e0ac31f993cc2a4ab81067dbbe168eeb418c9e502366dffa5eb84",
+  "scroll_return_png_sha256": "6a4b3157d06572a085618f9c7047a9c0958a2b1891814fe3f388b99bf2d002b2",
+  "direct_edge_candidate": {
+    "apk_sha256": "122ef7a8cf350db5471c127fb4d4f390aee443a92b8e1b1590e44341506f1614",
+    "edge_delivery": "A committed direct swipe returned to the menu and a retracted swipe stayed on the selector.",
+    "defect": "Status and navigation bars stayed visible after SystemUI handled the edge gesture. Board coordinates shifted.",
+    "evidence_png": "5fe05bb120567f64c8af1a2f61aa4bf4d09a6bb69aa3dce0a225ff375cb7835a",
+    "matrix": "Stopped after campaign when the viewport regression had been identified."
+  },
+  "fullscreen_candidate": {
+    "apk_sha256": "d5a3d2549c9399e040bc9d991f89a189a3656761f20b02f2b77b30ea3c1dcfb4",
+    "defect": "The rapid double-Back from Settings returned to the level list instead of the board.",
+    "source": "Android InputDispatcher RecentQueue on API 34",
+    "release_times_ns": [
+      9052895000000,
+      9052947000000
+    ],
+    "interval_ms": 52,
+    "evidence_png": "5ec91a51f34736a4c1e7b048e0d418c5dc54dff9a0756124d8fd892a5757522e"
+  },
+  "wallet_oracle": {
+    "apk_sha256": "95ec04ceb834cc9d5e41b0d914b31419bb38c00bedb5540645846db5b72ce419",
+    "observed": "Returning from first Classic victory correctly changed the amount next to the Levels title; an old whole-header image comparison expected the original wallet.",
+    "evidence_png": "6fe97fc5e83f04ff58c9ea875d05daab5e36cc1b248b6ee864325af307b92d0d",
+    "correction": "Match the title without the wallet, test the displayed fullscreen selector, verify 55 Coins in the saved wallet."
+  },
+  "final_double_back": {
+    "release_times_ns": [
+      9706304000000,
+      9706353000000
+    ],
+    "interval_ms": 49.0,
+    "callbacks": [
+      "11-30 22:18:47.691 18978 18978 D ArrowFlowBack: Committed Back uptimeMs=9706310",
+      "11-30 22:18:47.737 18978 18978 D ArrowFlowBack: Coalesced Back intervalMs=47"
+    ]
+  }
+}

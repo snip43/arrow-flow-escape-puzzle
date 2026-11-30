@@ -1,0 +1,20 @@
+{
+  "previous": "4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8",
+  "apk_sha256": "95ec04ceb834cc9d5e41b0d914b31419bb38c00bedb5540645846db5b72ce419",
+  "profiles_before": {
+    "arrow_flow/save_a.json": "ca674f13ea182c1c8400096715665cd1632ba188c35142fd5679db86ac8d53dd",
+    "preferences/settings_0.json": "516f4d228d73168ca0fbd2ceec31573c4d21fbff72fce3851e505c1060ab2091",
+    "rush/progress_0.json": "78b40a4d61df253de7a863a3e589dfb1612058d1f8c629b2cfbdecb0cdc954c0"
+  },
+  "profiles_after_update": {
+    "arrow_flow/save_a.json": "ca674f13ea182c1c8400096715665cd1632ba188c35142fd5679db86ac8d53dd",
+    "preferences/settings_0.json": "516f4d228d73168ca0fbd2ceec31573c4d21fbff72fce3851e505c1060ab2091",
+    "rush/progress_0.json": "78b40a4d61df253de7a863a3e589dfb1612058d1f8c629b2cfbdecb0cdc954c0"
+  },
+  "coins": 25,
+  "revision": 3,
+  "rush_unlocked": 2,
+  "checkpoint": "hint",
+  "cancel_preserves": true,
+  "confirmed_leave_clears": true
+}

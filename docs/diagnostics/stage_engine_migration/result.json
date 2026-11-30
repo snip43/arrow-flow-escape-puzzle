@@ -6,8 +6,11 @@
   "comparison": "api24/gate-m.json",
   "previous_disk_stop": "result-api21.json",
   "gate_a": "PASS",
-  "gate_b": "NOT_STARTED",
-  "apk_sha256": "4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8",
+  "gate_b": "PASS",
+  "apk_sha256": "95ec04ceb834cc9d5e41b0d914b31419bb38c00bedb5540645846db5b72ce419",
   "gate_a_source": "31ed77577f636a1e8b6d3a033bb35f8380c5ed23",
-  "gate_a_result": "../stage_1e_3b_2_fix1/gate-a/acceptance.json"
+  "gate_a_result": "../stage_1e_3b_2_fix1/gate-a/acceptance.json",
+  "gate_b_source": "eecbc0cb07a241f965ce1ee254cb71467acbab84",
+  "gate_a_apk_sha256": "4a71fe2ec33641c38cc078f76a62a59497b1d02be62b61c4a295d9a83bc71dc8",
+  "gate_b_result": "../stage_1e_3b_2_fix2/acceptance.json"
 }

@@ -1,0 +1,8 @@
+{
+  "case": "paid-dialog-color-probe",
+  "apk_sha256": "befccfb5fa528f83ba0501508a734c31a15d794d41aaddc8b1423bed7d1fb384",
+  "initial_probe": "Timed out while detecting the already visible paid confirmation. The green-channel threshold also selected light caption pixels.",
+  "original_frame_sha256": "a30d0c2dcd32fd3b1b01fdf5a2c2221b61bfc629b977cd140e17fce57ecfde5d",
+  "correction": "Check the full Stay background color at two horizontal positions across a continuous vertical band.",
+  "new_run": "update.json"
+}
