@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_scroll.tscn" id="level_scroll"]
 
 [ext_resource type="Script" path="res://ui/rush_hub.gd" id="hub"]
 
@@ -33,19 +35,25 @@ offset_bottom = 585
 theme_override_font_sizes/font_size = 42
 theme_type_variation = &"Caption"
 
-[node name="Cards" type="VBoxContainer" parent="."]
+[node name="Scroll" parent="." instance=ExtResource("level_scroll")]
 anchor_right = 1
+anchor_bottom = 1
 offset_top = 645
-offset_bottom = 1250
+
+[node name="Cards" type="VBoxContainer" parent="Scroll"]
+size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
-[node name="Board1" type="Button" parent="Cards"]
+[node name="Board1" type="Button" parent="Scroll/Cards"]
+mouse_filter = 1
 custom_minimum_size = Vector2(0,170)
 
-[node name="Board2" type="Button" parent="Cards"]
+[node name="Board2" type="Button" parent="Scroll/Cards"]
+mouse_filter = 1
 custom_minimum_size = Vector2(0,170)
 
-[node name="Board3" type="Button" parent="Cards"]
+[node name="Board3" type="Button" parent="Scroll/Cards"]
+mouse_filter = 1
 custom_minimum_size = Vector2(0,170)
 
 [node name="Play" type="Button" parent="."]

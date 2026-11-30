@@ -61,6 +61,10 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $android = Join-Path $stage 'android/build'
     [IO.Compression.ZipFile]::ExtractToDirectory($sourceZip, $android)
+    $manifestFile = Join-Path $android 'AndroidManifest.xml'
+    [xml]$manifest = Get-Content -Raw -LiteralPath $manifestFile
+    $null = $manifest.manifest.application.SetAttribute('enableOnBackInvokedCallback', 'http://schemas.android.com/apk/res/android', 'true')
+    $manifest.Save($manifestFile)
     [IO.File]::WriteAllText((Join-Path $stage 'android/.build_version'), '4.3.stable')
     New-Item -ItemType File -Force (Join-Path $android '.gdignore') | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/GodotApp.java') -Destination (Join-Path $android 'src/com/godot/game/GodotApp.java') -Force
@@ -100,6 +104,8 @@ try {
     $null = Require-File $fresh
     $badging = & $aapt dump badging $fresh
     if ($LASTEXITCODE -ne 0) { throw 'aapt dump badging failed' }
+    $tree = & $aapt dump xmltree $fresh AndroidManifest.xml
+    if ($LASTEXITCODE -ne 0 -or !($tree -match 'android:enableOnBackInvokedCallback.*0xffffffff')) { throw 'Android system Back callback missing from APK' }
     $summary = $badging | Where-Object { $_ -match '^(package:|sdkVersion:|targetSdkVersion:|native-code:|launchable-activity:|uses-permission)' }
     $summary | Out-Host
     if (!($summary -match "^package: name='com\.romiqolab\.arrowflow'") -or !($summary -match "^native-code:.*'arm64-v8a'.*'x86_64'")) { throw 'Unexpected package ID or ABI' }

@@ -101,7 +101,7 @@ func run() -> void:
 	check(app.screen==app.Screen.RUSH_HUB,"fresh hub")
 	await shot("02_hub")
 	app.rush_hub.get_node("Levels").pressed.emit()
-	check(app.screen==app.Screen.RUSH_LEVELS and app.rush_hub.get_node("Cards/Board2").disabled,"lock")
+	check(app.screen==app.Screen.RUSH_LEVELS and app.rush_hub.get_node("Scroll/Cards/Board2").disabled,"lock")
 	app.enter_rush_board(2)
 	check(app.rush==null,"locked direct routing")
 	await shot("03_locked")

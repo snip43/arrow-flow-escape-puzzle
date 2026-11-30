@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="Scroll" type="ScrollContainer"]
+horizontal_scroll_mode = 0
+follow_focus = true
+scroll_deadzone = 18

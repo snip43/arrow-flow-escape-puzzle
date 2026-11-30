@@ -1,4 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level_scroll.tscn" id="level_scroll"]
+[ext_resource type="PackedScene" path="res://scenes/back_confirmation.tscn" id="back_confirmation"]
 
 [ext_resource type="Script" path="res://ui/app.gd" id="app"]
 [ext_resource type="Theme" path="res://ui/gameplay_theme.tres" id="theme"]
@@ -128,13 +131,10 @@ horizontal_alignment = 0
 theme_override_font_sizes/font_size = 84
 text = "Levels"
 
-[node name="Scroll" type="ScrollContainer" parent="Layout/Selector"]
+[node name="Scroll" parent="Layout/Selector" instance=ExtResource("level_scroll")]
 anchor_right = 1
 anchor_bottom = 1
 offset_top = 336
-horizontal_scroll_mode = 0
-follow_focus = true
-scroll_deadzone = 14
 
 [node name="Groups" type="VBoxContainer" parent="Layout/Selector/Scroll"]
 size_flags_horizontal = 3
@@ -203,6 +203,8 @@ offset_right = 360
 offset_bottom = 306
 theme_override_font_sizes/font_size = 42
 text = "Rush · 0/3"
+
+[node name="BackConfirmation" parent="." instance=ExtResource("back_confirmation")]
 
 [node name="RushHub" parent="Layout" instance=ExtResource("rush_hub")]
 visible = false

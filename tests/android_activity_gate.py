@@ -18,6 +18,7 @@ parser.add_argument('--server-port', type=int, default=5037)
 parser.add_argument('--apk', required=True, type=Path)
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--recovery', choices=('project-phoenix', 'stock'), default='project-phoenix')
+parser.add_argument('--paid-back-confirmation', action='store_true', help='Exercise the FIX2 paid-leave dialog.')
 parser.add_argument('--diagnose', nargs='+', choices=('campaign','replace','configuration','stress','recording','original-recreation','legacy'),
                     help='Run selected phases for diagnosis only. This cannot produce an acceptance result.')
 args = parser.parse_args()
@@ -171,6 +172,21 @@ def rec(d,n,mode,record,paid=None):
     q.row(case='replace',n=n,mode=mode,recording=record,old=old,new=new,old_activity=old_token,
           replacement_activities=sorted(new_tokens),recovery=recovery_path,profiles=before,result='PASS')
 class Target(q.Campaign):
+    def leave_paid_attempt(self):
+        if not args.paid_back_confirmation:
+            return super().leave_paid_attempt()
+        self.shell('input','keyevent','4')
+        from android_ui_regions import stay_center
+        original=self.latest()
+        q.classic.wait_for(lambda:bool(stay_center(self)), 'Paid leave dialog')
+        self.frame_to('20_paid_leave_dialog')
+        self.press(360,stay_center(self))
+        q.classic.wait_for(lambda:not stay_center(self), 'Stay on paid board')
+        assert self.latest()==original
+        self.shell('input','keyevent','4')
+        q.classic.wait_for(lambda:bool(stay_center(self)), 'Paid leave confirmation reopened')
+        self.press(360,stay_center(self)+108)
+
     def raw(self, *args, data=None):
         # A local adb client occasionally fails its host-server handshake on Windows.
         # Retry only observations. Never reissue input, a launch or a profile write.

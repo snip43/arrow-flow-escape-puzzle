@@ -30,6 +30,7 @@ var game
 var fingers := {}
 var cancel_activation := false
 var last_system_back_frame := -1
+@onready var confirmation: Control = $BackConfirmation
 
 func _ready() -> void:
 	add_child(feedback)
@@ -40,6 +41,8 @@ func _ready() -> void:
 	settings.dismissed.connect(close_settings)
 	menu.get_node("Settings").pressed.connect(open_settings)
 	get_tree().quit_on_go_back = false
+	confirmation.get_node("Choices/Stay").pressed.connect(cancel_back)
+	confirmation.get_node("Choices/Leave").pressed.connect(confirm_back)
 	menu.get_node("Rush").pressed.connect(open_rush)
 	menu.get_node("Play").pressed.connect(play)
 	menu.get_node("Levels").pressed.connect(open_selector)
@@ -82,7 +85,7 @@ func show_menu() -> void:
 	menu.get_node("Levels").text = "Replay levels" if count == Session.LAST else "Levels"
 
 func open_rush() -> void:
-	if screen != Screen.MENU or settings.visible or cancel_activation: return
+	if screen != Screen.MENU or settings.visible or confirmation.visible or cancel_activation: return
 	show_rush_hub(false)
 	feedback.cue("click")
 
@@ -120,7 +123,7 @@ func enter_rush_board(index: int) -> void:
 	feedback.cue("click")
 
 func open_settings() -> void:
-	if settings.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
+	if settings.visible or confirmation.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
 	if screen == Screen.RUSH:
 		rush.freeze(true)
 		rush.hide()
@@ -165,15 +168,15 @@ func change_option(key: String, enabled: bool) -> void:
 			message = "Could not save settings. Try again."
 	settings.refresh(feedback.preferences.values,message)
 
-func gameplay_cue(key: String) -> void:
-	if not session.is_completed(game.level_id): feedback.cue(key)
+func gameplay_cue(key: String, source: Control) -> void:
+	if source == game and source.is_visible_in_tree(): feedback.cue(key)
 
 func play() -> void:
 	if screen == Screen.MENU:
 		open_level(session.next_incomplete())
 
 func open_selector() -> void:
-	if screen == Screen.MENU and not settings.visible and not cancel_activation:
+	if screen == Screen.MENU and not settings.visible and not confirmation.visible and not cancel_activation:
 		show_selector()
 		feedback.cue("click")
 
@@ -234,6 +237,7 @@ func build_cards() -> void:
 			grid.add_theme_constant_override("v_separation",14)
 			groups.add_child(grid)
 		var card := Button.new()
+		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.name = "Level%d" % entry.id
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.custom_minimum_size = Vector2(150,168)
@@ -261,7 +265,7 @@ func card_pressed(id: int) -> void:
 		open_level(id)
 
 func open_level(id: int) -> bool:
-	if settings.visible or screen not in [Screen.MENU,Screen.LEVELS] or cancel_activation or not session.can_play(id):
+	if settings.visible or confirmation.visible or screen not in [Screen.MENU,Screen.LEVELS] or cancel_activation or not session.can_play(id):
 		return false
 	var opened := enter_level(id)
 	if opened: feedback.cue("click")
@@ -272,7 +276,7 @@ func enter_level(id: int) -> bool:
 	screen = Screen.GAME
 	$Layout.hide()
 	game = Game.instantiate()
-	game.gameplay_feedback.connect(gameplay_cue)
+	game.gameplay_feedback.connect(gameplay_cue.bind(game))
 	game.navigation_feedback.connect(feedback.cue.bind("click"))
 	game.catalog = catalog
 	game.level_id = id
@@ -320,6 +324,7 @@ func level_completed(id: int, source: Control) -> void:
 	receipt.show()
 	if reward.is_empty():
 		receipt.text = "Already cleared"
+		if not dirty: feedback.cue("victory")
 		return
 	receipt.text = "+%d Coins" % reward.base
 	if reward.bonus > 0: receipt.text += "   ·   Perfect +%d" % reward.bonus
@@ -447,15 +452,78 @@ func update_notice() -> void:
 
 func button_back() -> void:
 	if not cancel_activation:
-		back()
+		request_back()
 
-func back() -> void:
+func request_back() -> void:
+	if confirmation.visible:
+		cancel_back()
+		return
+	if settings.visible:
+		back()
+		return
+	if is_instance_valid(game) and game.purchase_pending: return
+	if screen == Screen.MENU or (screen == Screen.GAME and base_snapshot.has("checkpoint")):
+		var exiting := screen == Screen.MENU
+		confirmation.get_node("Choices/Question").text = "Exit Arrow Flow?" if exiting else "Leave this attempt?"
+		var detail: Label = confirmation.get_node("Choices/Detail")
+		detail.visible = not exiting
+		detail.text = "Leaving clears this paid attempt. Spent Coins are not refunded."
+		confirmation.get_node("Choices/Leave").text = "Exit" if exiting else "Leave"
+		if exiting:
+			$Layout.hide()
+		else:
+			game.invalidate_purchase_input()
+			if game.state == game.Attempt.EXITING: game.animation.pause()
+			game.hide()
+			game.process_mode = Node.PROCESS_MODE_DISABLED
+		confirmation.show()
+		move_child(confirmation,-1)
+		confirmation.get_node("Choices/Stay").grab_focus()
+		return
+	back_from_screen()
+
+func cancel_back() -> void:
+	if not confirmation.visible or cancel_activation: return
+	restore_after_confirmation()
+	feedback.cue("click")
+
+func restore_after_confirmation() -> void:
+	confirmation.hide()
+	if screen == Screen.GAME:
+		game.process_mode = Node.PROCESS_MODE_INHERIT
+		game.show()
+		if game.state == game.Attempt.EXITING: game.animation.play()
+		game.get_node("%Back").grab_focus()
+	else:
+		$Layout.show()
+
+func confirm_back() -> void:
+	if not confirmation.visible or cancel_activation: return
+	if screen == Screen.MENU:
+		retry_save()
+		if dirty:
+			confirmation.get_node("Choices/Detail").show()
+			confirmation.get_node("Choices/Detail").text = "Progress could not be saved. Stay and retry."
+			return
+		confirmation.hide()
+		get_tree().quit()
+	else:
+		restore_after_confirmation()
+		back_from_screen()
+
+func back_from_screen() -> void:
+	var terminal := false
+	if screen == Screen.GAME: terminal = game.state in [game.Attempt.WON,game.Attempt.FAILED]
+	if screen == Screen.RUSH: terminal = rush.attempt.state in [rush.attempt.State.WON,rush.attempt.State.LOST]
+	back(terminal)
+
+func back(to_levels := false) -> void:
 	if settings.visible:
 		cancel_activation = false
 		close_settings()
 		return
 	if screen == Screen.RUSH:
-		leave_rush_board(rush_origin == Screen.RUSH_LEVELS)
+		leave_rush_board(to_levels or rush_origin == Screen.RUSH_LEVELS)
 		return
 	if screen == Screen.RUSH_LEVELS:
 		show_rush_hub(false)
@@ -478,7 +546,7 @@ func back() -> void:
 		remove_child(game)
 		game.queue_free()
 		game = null
-		if origin == Screen.LEVELS:
+		if to_levels or origin == Screen.LEVELS:
 			show_selector()
 		else:
 			show_menu()
@@ -496,11 +564,11 @@ func leave_rush_board(levels: bool) -> void:
 	feedback.cue("click")
 
 func system_back() -> void:
-	# Some hosts deliver Escape and a system-back notification for one action.
 	var frame := Engine.get_process_frames()
-	if frame != last_system_back_frame:
-		last_system_back_frame = frame
-		back()
+	if frame == last_system_back_frame or suspended or unfocused: return
+	last_system_back_frame = frame
+	cancel_activation = false
+	request_back()
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED]:
@@ -525,7 +593,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			get_viewport().set_input_as_handled()
-			system_back()
+			if OS.get_name() != "Android": system_back()
 		elif fingers.is_empty():
 			last_system_back_frame = -1
 			cancel_activation = false

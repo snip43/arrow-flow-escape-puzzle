@@ -11,8 +11,8 @@ func _ready() -> void:
 	$Back.pressed.connect(func(): back_requested.emit())
 	$Play.pressed.connect(play)
 	$Levels.pressed.connect(func(): levels_requested.emit())
-	for i in $Cards.get_child_count():
-		$Cards.get_child(i).pressed.connect(select.bind(i))
+	for i in $Scroll/Cards.get_child_count():
+		$Scroll/Cards.get_child(i).pressed.connect(select.bind(i))
 
 func play() -> void:
 	select(0 if progress.count == progress.IDS.size() else progress.count)
@@ -28,11 +28,11 @@ func refresh(show_levels: bool) -> void:
 	$Detail.text = "Choose an unlocked board." if levels else "Clear each board between patrol passes.\nOnly completed boards are saved."
 	if progress.count == total and not levels: $Detail.text = "Rush complete. Replay any board."
 	$Play.text = "Replay · Board 1" if progress.count == total else ("%s · Board %d" % ["Play" if progress.count == 0 else "Continue",progress.count+1])
-	$Cards.visible = levels
+	$Scroll.visible = levels
 	$Play.visible = not levels
 	$Levels.visible = not levels
-	for i in $Cards.get_child_count():
-		var button: Button = $Cards.get_child(i)
+	for i in $Scroll/Cards.get_child_count():
+		var button: Button = $Scroll/Cards.get_child(i)
 		button.disabled = not progress.unlocked(i)
 		button.text = "Board %d     ·     %s" % [i+1, "Cleared" if i < progress.count else ("Open" if not button.disabled else "Locked")]
 		button.theme_type_variation = &"Primary" if i == progress.count else &"Button"

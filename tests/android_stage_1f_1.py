@@ -302,13 +302,20 @@ class Emulator:
         require(paid["wallet"]["coins"] == 75 and cp["level"] == 100 and cp["removed"] == [first]
                 and cp["errors"] == 3 and cp["lives"] == 1 and cp["kind"] == "continue", "Continue purchase.")
         self.recovery("06_continue_restored_emulator")
-        self.shell("input", "keyevent", "4")
+        self.leave_paid_attempt()
         time.sleep(1)
         wait_for(lambda: "checkpoint" not in self.latest(), "Back did not clear the checkpoint.")
         left = self.latest()
         require("checkpoint" not in left and left["wallet"]["coins"] == 75, "Back after recovery.")
         self.test_two_fingers()
         print("PASS Android emulator smoke and paid recovery", flush=True)
+
+    def leave_paid_attempt(self):
+        self.shell("input", "keyevent", "4")
+        from android_ui_regions import stay_center
+        wait_for(lambda: "checkpoint" not in self.latest() or stay_center(self), "Back from paid board")
+        if "checkpoint" in self.latest():
+            self.tap(360, stay_center(self) + 108)
 
 
 def blocked_arrow(row, removed):
