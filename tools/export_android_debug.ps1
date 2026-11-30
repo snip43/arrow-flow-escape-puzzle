@@ -3,7 +3,9 @@ param(
     [string]$AndroidSdk,
     [string]$Jdk = $env:JAVA_HOME,
     [string]$Templates = (Join-Path $env:APPDATA 'Godot/export_templates/4.3.stable'),
-    [string]$DebugKeystore = (Join-Path $env:USERPROFILE '.android/debug.keystore')
+    [string]$DebugKeystore = (Join-Path $env:USERPROFILE '.android/debug.keystore'),
+    [string]$GradleHome,
+    [string]$GradleDistribution
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
@@ -39,18 +41,45 @@ $stage = Join-Path $work 'project'
 $data = Join-Path $work 'editor_data'
 $output = Join-Path $project 'build/android/arrow-flow-debug.apk'
 $previousJava = $env:JAVA_HOME
+$previousGradle = $env:GRADLE_USER_HOME
 try {
     $env:JAVA_HOME = (Resolve-Path $Jdk).Path
+    if (!$GradleHome) { $GradleHome = Join-Path $project 'build/gradle-home' }
+    $env:GRADLE_USER_HOME = [IO.Path]::GetFullPath($GradleHome)
     $templateDir = Join-Path $data 'export_templates/4.3.stable'
     New-Item -ItemType Directory -Path $stage,$templateDir | Out-Null
     Copy-Item -LiteralPath $engine,$console -Destination $work
     New-Item -ItemType File -Path (Join-Path $work '_sc_') | Out-Null
-    foreach ($name in 'android_debug.apk','android_release.apk') {
+    foreach ($name in 'android_debug.apk','android_release.apk','android_source.zip') {
         Copy-Item -LiteralPath (Join-Path $Templates $name) -Destination $templateDir
     }
     foreach ($name in 'audio','default_bus_layout.tres','game','levels','scenes','ui','project.godot','export_presets.cfg') {
         Copy-Item -LiteralPath (Join-Path $project $name) -Destination $stage -Recurse
     }
+    $sourceZip = Require-File (Join-Path $Templates 'android_source.zip')
+    if ((Get-FileHash $sourceZip).Hash -ne '492ed16bfca85c03125be370e29670e07b457085fce6e06e9bbbca5edb0b556a') { throw 'Expected the official Godot 4.3 Android source template' }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $android = Join-Path $stage 'android/build'
+    [IO.Compression.ZipFile]::ExtractToDirectory($sourceZip, $android)
+    [IO.File]::WriteAllText((Join-Path $stage 'android/.build_version'), '4.3.stable')
+    New-Item -ItemType File -Force (Join-Path $android '.gdignore') | Out-Null
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/GodotApp.java') -Destination (Join-Path $android 'src/com/godot/game/GodotApp.java') -Force
+    $scriptFile = Join-Path $android 'build.gradle'
+    $scriptText = [IO.File]::ReadAllText($scriptFile).Replace("`r`n","`n")
+    $debugBlock = "    signingConfigs {`n        debug {"
+    if (!$scriptText.Contains($debugBlock)) { throw 'Unexpected template signing configuration' }
+    [IO.File]::WriteAllText($scriptFile,$scriptText.Replace($debugBlock,$debugBlock + "`n            enableV1Signing = true`n            enableV2Signing = true`n            enableV3Signing = true"))
+    $props = Join-Path $android 'gradle.properties'
+    [IO.File]::WriteAllText($props, [IO.File]::ReadAllText($props).Replace('-Xmx4536m','-Xmx1536m') + "`norg.gradle.workers.max=2`norg.gradle.daemon=false`n")
+    $wrapper = Join-Path $android 'gradle/wrapper/gradle-wrapper.properties'
+    $wrapperText = [IO.File]::ReadAllText($wrapper)
+    $distributionHash = '38f66cd6eef217b4c35855bb11ea4e9fbc53594ccccb5fb82dfd317ef8c2c5a3'
+    if ($GradleDistribution) {
+        $zip = Require-File $GradleDistribution
+        if ((Get-FileHash $zip).Hash -ne $distributionHash) { throw 'Expected the official Gradle 8.2 bin distribution' }
+        $wrapperText = $wrapperText -replace '(?m)^distributionUrl=[^\r\n]+', ('distributionUrl=' + ([uri]$zip).AbsoluteUri)
+    }
+    [IO.File]::WriteAllText($wrapper,$wrapperText + "`ndistributionSha256Sum=$distributionHash`n")
     $settings = @(
         '[gd_resource type="EditorSettings" format=3]', '[resource]',
         ('export/android/android_sdk_path = "{0}"' -f (Resolve-Path $AndroidSdk).Path.Replace('\','/')),
@@ -84,7 +113,11 @@ try {
     $cert = & $signer verify --verbose --print-certs $fresh
     $code = $LASTEXITCODE
     $cert | Out-Host
-    if ($code -ne 0 -or !($cert -match 'certificate DN:.*CN=Android Debug')) { throw 'Android debug signature verification failed' }
+    if ($code -ne 0 -or !($cert -match 'certificate SHA-256 digest: 5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45')) { throw 'Android update certificate mismatch' }
+    if (!($summary -match "^sdkVersion:'21'$") -or !($summary -match "^targetSdkVersion:'34'$")) { throw 'Unexpected Android SDK requirements' }
+    foreach ($scheme in 'v1','v2','v3') {
+        if (!($cert -match "^Verified using $scheme scheme .*: true")) { throw "Missing signature scheme $scheme" }
+    }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [IO.Compression.ZipFile]::OpenRead($fresh)
     try {
@@ -107,6 +140,7 @@ try {
     Write-Output "APK=$output bytes=$((Get-Item -LiteralPath $output).Length) SHA256=$digest"
 } finally {
     $env:JAVA_HOME = $previousJava
+    $env:GRADLE_USER_HOME = $previousGradle
     if ((Test-Path -LiteralPath $work) -and
         [IO.Path]::GetFullPath($work) -eq [IO.Path]::Combine($tempRoot,$uniqueName) -and $uniqueName -match '^arrow-flow-export-[0-9a-f]{32}$') {
         Remove-Item -LiteralPath $work -Recurse -Force

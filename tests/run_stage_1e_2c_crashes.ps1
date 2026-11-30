@@ -44,7 +44,16 @@ foreach ($kind in $Kinds) {
                 Start-Sleep -Milliseconds 30
             }
             if (!(Test-Path -LiteralPath $marker)) { throw (Get-Content -LiteralPath (Join-Path $scratch 'writer.log') -Raw) }
-            $stamp = Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json
+            # The completed marker can still be briefly locked by a Windows file scanner.
+            for ($readAttempt = 0; ; $readAttempt++) {
+                try {
+                    $stamp = Get-Content -LiteralPath $marker -Raw -ErrorAction Stop | ConvertFrom-Json
+                    break
+                } catch [System.IO.IOException] {
+                    if ($readAttempt -ge 30) { throw }
+                    Start-Sleep -Milliseconds 100
+                }
+            }
             if ($stamp.pid -ne $writer.Id -or $stamp.errors -ne 0 -or $stamp.kind -ne $kind -or $stamp.boundary -ne $boundary) { throw 'Writer marker mismatch' }
             $writer.Kill()
             if (!$writer.WaitForExit(5000) -or $writer.ExitCode -eq 0) { throw 'Writer did not exit forcibly' }

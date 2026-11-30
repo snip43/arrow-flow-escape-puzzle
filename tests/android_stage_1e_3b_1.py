@@ -49,6 +49,7 @@ def run(device, video=False):
     classic.wait_for(menu_ready, "Classic Play did not load")
     before = classic_bytes()
     device.tap(125, 185)
+    device.tap(360, 1048)  # Play in the Rush hub
     classic.wait_for(lambda: patrol() >= 0, "Rush patrol did not appear")
     full = hud()
     edge = patrol()
@@ -102,8 +103,11 @@ def run(device, video=False):
     else:
         raise RuntimeError("No moving-arrow collision observed")
     device.shell("input", "keyevent", "4")
+    classic.wait_for(menu_ready, "Back did not open Rush hub")
+    device.shell("input", "keyevent", "4")
     classic.wait_for(menu_ready, "Back did not open Classic menu")
     device.tap(125, 185)
+    device.tap(360, 1048)  # Play in the Rush hub
     classic.wait_for(lambda: patrol() >= 0, "Could not re-enter Rush")
     device.shell("am", "force-stop", classic.PACKAGE)
     new_pid = device.launch()

@@ -4,7 +4,10 @@ const Game := preload("res://scenes/game.tscn")
 const Session := preload("res://game/player_profile.gd")
 const Economy := Session.Economy
 const Catalog := preload("res://levels/level_catalog.gd")
-enum Screen { MENU, LEVELS, GAME, RUSH }
+enum Screen { MENU, LEVELS, GAME, RUSH, RUSH_HUB, RUSH_LEVELS }
+var rush_origin := Screen.RUSH_HUB
+var rush_progress := preload("res://game/rush_progress.gd").new()
+@onready var rush_hub = $Layout/RushHub
 const RushPreview := preload("res://ui/rush_preview.gd")
 var rush: RushPreview
 
@@ -43,6 +46,11 @@ func _ready() -> void:
 	selector.get_node("Back").pressed.connect(button_back)
 	resized.connect(update_margins)
 	update_margins()
+	rush_progress.restore()
+	rush_hub.progress = rush_progress
+	rush_hub.board_requested.connect(enter_rush_board)
+	rush_hub.levels_requested.connect(open_rush_levels)
+	rush_hub.back_requested.connect(button_back)
 	store.restore()
 	base_snapshot = store.last_snapshot.duplicate()
 	session.restore_profile(base_snapshot)
@@ -62,6 +70,8 @@ func show_menu() -> void:
 	$Layout.show()
 	selector.hide()
 	menu.show()
+	rush_hub.hide()
+	update_rush_entry()
 	var count := session.completed_count()
 	menu.get_node("Progress").text = "%d / 100 completed" % count
 	menu.get_node("Track").value = count
@@ -73,9 +83,34 @@ func show_menu() -> void:
 
 func open_rush() -> void:
 	if screen != Screen.MENU or settings.visible or cancel_activation: return
+	show_rush_hub(false)
+	feedback.cue("click")
+
+func update_rush_entry() -> void:
+	menu.get_node("Rush").text = "Rush · %d/%d" % [rush_progress.count,rush_progress.IDS.size()]
+
+func show_rush_hub(levels: bool) -> void:
+	screen = Screen.RUSH_LEVELS if levels else Screen.RUSH_HUB
+	$Layout.show()
+	menu.hide()
+	selector.hide()
+	rush_hub.refresh(levels)
+	rush_hub.show()
+
+func open_rush_levels() -> void:
+	if screen == Screen.RUSH_HUB and not cancel_activation:
+		show_rush_hub(true)
+		feedback.cue("click")
+
+func enter_rush_board(index: int) -> void:
+	if screen not in [Screen.RUSH_HUB,Screen.RUSH_LEVELS] or cancel_activation or not rush_progress.unlocked(index): return
+	rush_origin = screen
 	screen = Screen.RUSH
 	$Layout.hide()
 	rush = preload("res://scenes/rush_preview.tscn").instantiate()
+	rush.initial_board = index
+	rush.progress = rush_progress
+	rush.levels_requested.connect(leave_rush_board.bind(true))
 	rush.navigation_allowed = func(): return not cancel_activation
 	rush.cue.connect(feedback.cue)
 	rush.back_requested.connect(button_back)
@@ -420,12 +455,17 @@ func back() -> void:
 		close_settings()
 		return
 	if screen == Screen.RUSH:
-		rush.leave()
-		remove_child(rush)
-		rush.queue_free()
-		rush = null
+		leave_rush_board(rush_origin == Screen.RUSH_LEVELS)
+		return
+	if screen == Screen.RUSH_LEVELS:
+		show_rush_hub(false)
+		feedback.cue("click")
+		return
+	if screen == Screen.RUSH_HUB:
+		rush_hub.hide()
 		screen = Screen.MENU
-		$Layout.show()
+		update_rush_entry()
+		menu.show()
 		menu.get_node("Rush").grab_focus()
 		feedback.cue("click")
 		return
@@ -445,6 +485,15 @@ func back() -> void:
 	elif screen == Screen.LEVELS:
 		show_menu()
 		feedback.cue("click")
+
+func leave_rush_board(levels: bool) -> void:
+	if screen != Screen.RUSH: return
+	rush.leave()
+	remove_child(rush)
+	rush.queue_free()
+	rush = null
+	show_rush_hub(levels)
+	feedback.cue("click")
 
 func system_back() -> void:
 	# Some hosts deliver Escape and a system-back notification for one action.

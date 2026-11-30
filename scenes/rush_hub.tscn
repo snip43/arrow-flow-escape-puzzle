@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/rush_hub.gd" id="hub"]
+
+[node name="RushHub" type="Control"]
+anchor_right = 1
+anchor_bottom = 1
+script = ExtResource("hub")
+
+[node name="Back" type="Button" parent="."]
+offset_right = 220
+offset_bottom = 150
+text = "Back"
+
+[node name="Progress" type="Label" parent="."]
+anchor_left = 0.4
+anchor_right = 1
+offset_bottom = 150
+horizontal_alignment = 2
+theme_type_variation = &"Caption"
+theme_override_font_sizes/font_size = 42
+
+[node name="Title" type="Label" parent="."]
+anchor_right = 1
+offset_top = 228
+offset_bottom = 400
+theme_override_font_sizes/font_size = 104
+
+[node name="Detail" type="Label" parent="."]
+anchor_right = 1
+offset_top = 421
+offset_bottom = 585
+theme_override_font_sizes/font_size = 42
+theme_type_variation = &"Caption"
+
+[node name="Cards" type="VBoxContainer" parent="."]
+anchor_right = 1
+offset_top = 645
+offset_bottom = 1250
+theme_override_constants/separation = 24
+
+[node name="Board1" type="Button" parent="Cards"]
+custom_minimum_size = Vector2(0,170)
+
+[node name="Board2" type="Button" parent="Cards"]
+custom_minimum_size = Vector2(0,170)
+
+[node name="Board3" type="Button" parent="Cards"]
+custom_minimum_size = Vector2(0,170)
+
+[node name="Play" type="Button" parent="."]
+anchor_top = 1
+anchor_bottom = 1
+anchor_right = 1
+offset_top = -390
+offset_bottom = -218
+theme_type_variation = &"Primary"
+
+[node name="Levels" type="Button" parent="."]
+anchor_top = 1
+anchor_bottom = 1
+anchor_right = 1
+offset_top = -186
+offset_bottom = -14
+text = "Levels"

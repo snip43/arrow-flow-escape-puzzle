@@ -2,6 +2,15 @@ extends "res://tests/capture_stage_1e_1.gd"
 
 const Attempt := preload("res://game/rush_attempt.gd")
 
+var capture_progress := Fixture.make_store()
+
+func mount() -> void:
+	if is_instance_valid(app): app.free()
+	app = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	app.store = store
+	app.rush_progress.directory = capture_progress.directory
+	root.add_child(app)
+
 func stage_id() -> String:
 	return "1e_3b_1"
 
@@ -28,6 +37,7 @@ func run() -> void:
 	mount()
 	await shot("01_menu")
 	app.menu.get_node("Rush").pressed.emit()
+	app.rush_hub.play()
 	var r = app.rush
 	var a: Attempt = r.attempt
 	r.set_process(false)
@@ -59,10 +69,11 @@ func run() -> void:
 		if index<2: r.navigate("next")
 	await shot("07_victory")
 	app.back()
+	app.back()
 	app.play()
 	check(app.game.level_id==1 and app.session.coins==50,"Classic frame")
 	await shot("08_classic")
 	app.free()
-	check(Fixture.clean(store),"clean fixture")
+	check(Fixture.clean(store) and Fixture.clean(capture_progress),"clean fixtures")
 	print("CAPTURE Rush: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)

@@ -179,8 +179,10 @@ func interface_tests() -> void:
 	var original := profile_bytes(store)
 	var app = App.instantiate()
 	app.store = store
+	app.rush_progress.directory = store.directory.path_join("rush_fixture")
 	root.add_child(app)
 	app.menu.get_node("Rush").pressed.emit()
+	app.rush_hub.play()
 	var r = app.rush
 	var a: Attempt = r.attempt
 	var board = r.board
@@ -223,9 +225,10 @@ func interface_tests() -> void:
 	r.navigate("restart")
 	r.on_tap("A")
 	app.back()
-	check(app.screen==app.Screen.MENU and app.rush==null and a.state==a.State.CLOSED and profile_bytes(store)==original,"Back during exit preserves profile")
-	app.open_rush()
+	check(app.screen==app.Screen.RUSH_HUB and app.rush==null and a.state==a.State.CLOSED and profile_bytes(store)==original,"Back during exit preserves profile")
+	app.rush_hub.play()
 	check(app.rush.attempt.tick==0 and app.rush.attempt.lives==3,"session-only")
+	app.back()
 	app.back()
 	app.play()
 	check(app.game.level_id==2 and app.session.coins==96,"Classic still default")

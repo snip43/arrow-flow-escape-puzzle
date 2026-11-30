@@ -1,10 +1,12 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://ui/app.gd" id="app"]
 [ext_resource type="Theme" path="res://ui/gameplay_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://ui/flow_mark.gd" id="mark"]
 
 [ext_resource type="Script" path="res://ui/coin_balance.gd" id="coins"]
+
+[ext_resource type="PackedScene" path="res://scenes/rush_hub.tscn" id="rush_hub"]
 
 [node name="App" type="Control"]
 anchor_right = 1
@@ -200,4 +202,7 @@ offset_top = 164
 offset_right = 360
 offset_bottom = 306
 theme_override_font_sizes/font_size = 42
-text = "Rush Preview"
+text = "Rush · 0/3"
+
+[node name="RushHub" parent="Layout" instance=ExtResource("rush_hub")]
+visible = false
