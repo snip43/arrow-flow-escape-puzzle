@@ -1,0 +1,32 @@
+extends "res://tests/stage_1e_3b_1.gd"
+
+func run() -> void:
+	var a := Attempt.new()
+	a.reset(19)
+	var board: Dictionary = Boards.BOARDS[19].duplicate(true)
+	board.lap = 11.0
+	board.phase = fposmod(board.phase+0.5,1)
+	var second := Patrol.new(board)
+	board.phase = fposmod(board.phase+0.5,1)
+	var first := Patrol.new(board)
+	var earliest := 0
+	for key in a.model.ids():
+		var move := Motion.new(a.model.path_for(key),a.model.size)
+		var duration := (move.travel+0.75)/a.EXIT_SPEED
+		var margin := 0.5/16*first.speed*(1+(first.FIN+first.WING)/first.CORNER)
+		var found := false
+		for center in range(earliest+30,earliest+30+1320,15):
+			var safe := true
+			for sub in 8:
+				var t := center/120.0-0.25+(sub+0.5)*0.5/8
+				if first.swept(move,0,t,duration,a.EXIT_SPEED,margin) or second.swept(move,0,t,duration,a.EXIT_SPEED,margin):
+					safe = false
+					break
+			if safe:
+				print(key," joint window ",center-30,"..",center+30)
+				earliest = center+ceili(duration*120)+12
+				found = true
+				break
+		check(found and a.model.remove(key),"joint solution move "+key)
+	print("Dual patrol prototype: ",checks," checks, ",failures," failures")
+	quit(1 if failures else 0)

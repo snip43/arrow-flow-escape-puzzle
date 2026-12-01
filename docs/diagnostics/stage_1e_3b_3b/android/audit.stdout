@@ -1,0 +1,41 @@
+{
+  "apk_sha256": "d141bbc5dca39cd2ca531f5ee23ef60daf95dc64b9a89eb68a89b2033113714f",
+  "phases": [
+    "campaign",
+    "configuration",
+    "legacy",
+    "original-recreation",
+    "recording",
+    "replace",
+    "stress"
+  ],
+  "recreation": 30,
+  "recording": 15,
+  "modes": {
+    "menu": 4,
+    "classic": 4,
+    "rush": 4,
+    "menu-settings": 4,
+    "classic-settings": 4,
+    "rush-settings": 4,
+    "classic-moving": 3,
+    "rush-moving": 3
+  },
+  "paid": [
+    "paid-hint",
+    "paid-continue"
+  ],
+  "cold": 20,
+  "home": 30,
+  "screenshots_sha256": {
+    "10_android_main": "f37d9f9f125fc3761d89833ea62e6ea750f6e4cdb7d93c0cef545a865cea6b55",
+    "11_android_hub": "97aabb657308e88b560a7e29e6c4a8d61ed138f5274c4965831e466f16797f6d",
+    "12_android_levels_locked": "06331954a1860e3ae4e3f6a3b8a3fdd9e7bac79c3ba76a81a25da9d6fe0cc107",
+    "13_android_tutorial": "6a47780ecf7ff996de6c2884b4788cf6de4018b84931d16cc251b9ea0113d650",
+    "14_android_patrol_hit": "524f4414f66e01cdd6766a6e74d178f589502ff3629680c53ca8554eeb5bfdb2",
+    "15_android_victory": "dba4e5b5ee434edd438898dfbc4b08d73e75968cf30da2546687c1f4708189f0",
+    "16_android_cold_unlock": "e3373406d11bd8da0ae0922d0b317ff7f05df14d682154e24542a5c07f621774",
+    "17_android_replay": "7881e5e1107acc5fa9d945795da26da59990c10ba058f5a4dc84ee9afb60ce3b",
+    "18_android_classic": "9bc89cdb0d80d13f6cd8b0b63b096cd77ed2598928fb7ca05d9462ebc1b2857e"
+  }
+}

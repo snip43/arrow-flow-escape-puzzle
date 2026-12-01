@@ -1,0 +1,37 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+PASS valid level
+PASS initial free exits north south east west
+PASS blocked and unknown moves preserve ids
+PASS release ray and reject repeat
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS reject invalid geometry atomically
+PASS restore occupancy
+PASS solution B
+PASS solution A
+PASS solution H
+PASS solution E
+PASS solution D
+PASS solution C
+PASS solution F
+PASS solution G
+PASS model complete
+PASS bend and gap hit tests
+PASS drag out and back cancels
+PASS emulated mouse ignored
+PASS blocked feedback
+PASS touch press waits
+PASS touch release starts one deferred removal
+PASS restart during animation rejects stale callback
+PASS mouse release commits once
+PASS victory after final tween
+PASS restart after victory
+PASS layout (360, 640)
+PASS layout (412, 915)
+PASS layout (768, 1024)
+PASS layout (900, 600)
+STAGE 1A: 34 checks, 0 failures

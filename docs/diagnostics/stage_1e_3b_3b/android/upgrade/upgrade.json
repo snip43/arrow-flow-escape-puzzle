@@ -1,0 +1,12 @@
+{
+  "previous": "7e32cd07db08319609cb8206cb762547b654e0fdbe7f517d33ca5f5eaf86b66a",
+  "apk": "d141bbc5dca39cd2ca531f5ee23ef60daf95dc64b9a89eb68a89b2033113714f",
+  "legacy_slot_hashes": {
+    "rush/progress_0.json": "9154768d7b6ba9e3b3a69a0bda52d61283e19db74b52820fcf45139f474d653f",
+    "rush/progress_1.json": "5c3788eb80211da34a9c96af6153b2989e99f7ab761b230c95d85549dc7c0d5e"
+  },
+  "equal_after_update": true,
+  "old_prefix": 20,
+  "late_prefix": 99,
+  "device": "ArrowFlow1F1 API 34"
+}

@@ -1,0 +1,3 @@
+import exit=0
+validate_rush_catalog exit=0
+stage_1e_3b_3b exit=0
