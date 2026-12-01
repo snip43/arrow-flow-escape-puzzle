@@ -1,0 +1,26 @@
+{
+  "start": "12-01 20:56:36.948",
+  "model": "LMR-LX9",
+  "api": "31",
+  "abi": "arm64-v8a",
+  "previous": "6bdf3edeabc22b05b9934d839ba445333b44ea372786e079f20326022da3af08",
+  "installed": "95ec04ceb834cc9d5e41b0d914b31419bb38c00bedb5540645846db5b72ce419",
+  "before": {
+    "arrow_flow/save_a.json": "c0f575c6cb94af7f83ef0bbba86a2966fea15adb8e972fd11386368e19741e66",
+    "arrow_flow/save_b.json": "e0284f5cc1918df9c0b38109c4e9c1c78039dc9577c1f40670e2da3fe68b0643",
+    "rush/progress_0.json": "73a37807d0f7aeb993fdedc04f69c25f9026a51abfe296e3a84da98836a7ec50",
+    "rush/progress_1.json": "8d77e2c2925617bc9ff34ccb1340a2201f8ab1c65833dae3096dd9451b68d746",
+    "preferences/settings_0.json": "2b484f84ebe10ebd5052a9e106c8315f0ad628697615e160d98272020b118ae5",
+    "preferences/settings_1.json": "b387132716537f267027e7327035c53ff693efa2fff9c0290db10dfe92e513b6"
+  },
+  "after": {
+    "arrow_flow/save_a.json": "c0f575c6cb94af7f83ef0bbba86a2966fea15adb8e972fd11386368e19741e66",
+    "arrow_flow/save_b.json": "e0284f5cc1918df9c0b38109c4e9c1c78039dc9577c1f40670e2da3fe68b0643",
+    "rush/progress_0.json": "73a37807d0f7aeb993fdedc04f69c25f9026a51abfe296e3a84da98836a7ec50",
+    "rush/progress_1.json": "8d77e2c2925617bc9ff34ccb1340a2201f8ab1c65833dae3096dd9451b68d746",
+    "preferences/settings_0.json": "2b484f84ebe10ebd5052a9e106c8315f0ad628697615e160d98272020b118ae5",
+    "preferences/settings_1.json": "b387132716537f267027e7327035c53ff693efa2fff9c0290db10dfe92e513b6"
+  },
+  "result": "Performing Streamed Install\r\nSuccess",
+  "navigation": "100"
+}
