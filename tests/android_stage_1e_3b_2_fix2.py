@@ -180,9 +180,17 @@ def navigation(device, apk, output):
     committed=new_allowed_edge(device,before)
     device.hub()
     device.levels()
+    def first_rush_card(p):
+        return q.color(p,100,516) in (bytes.fromhex('8ce9cf'),bytes.fromhex('acf4df'))
+    device.ready(first_rush_card,'First Rush card visible')
     device.shell('input','swipe','360','515','380','301','450')
-    device.ready(lambda p:q.color(p,224,207)==bytes.fromhex('f1f8f7') and not device.patrol(p),'Short Rush list stays in place')
+    device.ready(lambda p:q.color(p,224,207)==bytes.fromhex('f1f8f7') and not first_rush_card(p),'Rush list scrolls from unlocked card')
     shot('11-rush-levels','swipe starting on Rush Board 1')
+    for _ in range(8):
+        device.shell('input','swipe','330','520','370','1165','530')
+        if first_rush_card(device.game_pixels(1280)):
+            break
+    device.ready(first_rush_card,'Rush list returned to top')
     device.press(360,516)
     device.screen(device.patrol,'Rush tap after swipe')
     device.settings('rush')

@@ -65,6 +65,9 @@ func settle_board(r) -> void:
 
 func layout_check(panel: Control) -> void:
 	for child in panel.find_children("*","Button",true,false):
+		if child.get_parent().name == &"Cards":
+			check(child.size.y>=132 and child.size.x<=panel.size.x,"scroll target dimensions")
+			continue
 		if child.is_visible_in_tree():
 			check(root.get_visible_rect().encloses(child.get_global_rect()) and child.size.y>=132,"visible target "+child.name)
 	if panel==app.rush:
@@ -94,7 +97,7 @@ func run() -> void:
 	store_tests()
 	store=Fixture.make_store()
 	mount()
-	check(app.screen==app.Screen.MENU and app.menu.get_node("Rush").text=="Rush · 0/3","menu entry")
+	check(app.screen==app.Screen.MENU and app.menu.get_node("Rush").text=="Rush · 0/20","menu entry")
 	await check_portrait_flow()
 	await shot("01_main")
 	app.open_rush()
@@ -178,7 +181,12 @@ func run() -> void:
 	r.navigate("next")
 	check(r.attempt.index==2,"unlocked board three")
 	settle_board(r)
-	check(app.rush_progress.count==3 and not app.rush_progress.unlocked(3),"complete no fourth")
+	check(app.rush_progress.count==3 and app.rush_progress.unlocked(3),"old prefix unlocks fourth")
+	for index in range(3,20):
+		r.navigate("next")
+		check(r.attempt.index==index,"next board follows catalog")
+		settle_board(r)
+	check(app.rush_progress.count==20 and not app.rush_progress.unlocked(20),"campaign complete")
 	await shot("10_complete")
 	r.navigate("next")
 	check(app.screen==app.Screen.RUSH_LEVELS,"final action to Levels")
@@ -190,14 +198,14 @@ func run() -> void:
 	app.back()
 	check(app.screen==app.Screen.RUSH_HUB,"board Back to hub")
 	app.back()
-	check(app.menu.get_node("Rush").text=="Rush · 3/3" and app.menu.get_node("Play").visible,"Classic remains available")
+	check(app.menu.get_node("Rush").text=="Rush · 20/20" and app.menu.get_node("Play").visible,"Classic remains available")
 	check(bytes_in(store.directory)==classic_bytes and app.session.coins==96,"existing Classic unchanged")
 	app.play()
 	await shot("12_classic")
 	app.buy_hint(app.game.generation,app.game)
 	var paid := bytes_in(store.directory)
 	mount()
-	check(app.screen==app.Screen.GAME and app.game.used_hint and app.rush==null and app.rush_progress.count==3 and bytes_in(store.directory)==paid,"paid Classic checkpoint priority")
+	check(app.screen==app.Screen.GAME and app.game.used_hint and app.rush==null and app.rush_progress.count==20 and bytes_in(store.directory)==paid,"paid Classic checkpoint priority")
 	app.free()
 	for f in [store,rush_files,preference_files]: check(Fixture.clean(f),"clean fixture")
 	print("STAGE 1E.3B.2: %d checks, %d failures"%[checks,failures])

@@ -129,6 +129,11 @@ try {
     try {
         $catalog = $archive.GetEntry('assets/levels/data/catalog.json')
         if (!$catalog) { throw 'Runtime catalogue missing from APK' }
+        $rush = $archive.GetEntry('assets/levels/data/rush.json')
+        if (!$rush) { throw 'Rush catalogue missing from APK' }
+        $rushStream = $rush.Open()
+        try { $rushHash = (Get-FileHash -InputStream $rushStream).Hash } finally { $rushStream.Dispose() }
+        if ($rushHash -ne (Get-FileHash (Join-Path $project 'levels/data/rush.json')).Hash) { throw 'Rush catalogue changed during export' }
         foreach ($folder in 'game','levels','scenes','ui') {
             foreach ($script in Get-ChildItem -LiteralPath (Join-Path $stage $folder) -Recurse -Filter '*.gd') {
                 $entry = 'assets/' + $script.FullName.Substring($stage.Length + 1).Replace('\','/')

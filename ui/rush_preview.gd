@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 func refresh() -> void:
 	var cleared: int = attempt.total - attempt.model.ids().size()
 	$Layout/Heading.text = "Rush"
-	$Layout/Info.text = "Board %d / 3    ·    %d / %d cleared" % [attempt.index+1,cleared,attempt.total]
+	$Layout/Info.text = "Board %d / %d    ·    %d / %d cleared" % [attempt.index+1,progress.IDS.size(),cleared,attempt.total]
 	$Layout/Lives.text = "%d / 3 lives" % attempt.lives
 	var message := "Wait for the red arrow to pass."
 	if attempt.index == 0:

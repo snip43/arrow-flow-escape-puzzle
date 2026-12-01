@@ -44,18 +44,6 @@ offset_top = 645
 size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
-[node name="Board1" type="Button" parent="Scroll/Cards"]
-mouse_filter = 1
-custom_minimum_size = Vector2(0,170)
-
-[node name="Board2" type="Button" parent="Scroll/Cards"]
-mouse_filter = 1
-custom_minimum_size = Vector2(0,170)
-
-[node name="Board3" type="Button" parent="Scroll/Cards"]
-mouse_filter = 1
-custom_minimum_size = Vector2(0,170)
-
 [node name="Play" type="Button" parent="."]
 anchor_top = 1
 anchor_bottom = 1

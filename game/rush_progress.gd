@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Append IDs when adding boards. Display names and art are independent of save IDs.
-const IDS := ["perimeter_01","perimeter_02","perimeter_03"]
+var IDS: Array = preload("res://game/rush_boards.gd").IDS
 var directory: String
 var count := 0
 var revision := 0

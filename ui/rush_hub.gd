@@ -11,8 +11,13 @@ func _ready() -> void:
 	$Back.pressed.connect(func(): back_requested.emit())
 	$Play.pressed.connect(play)
 	$Levels.pressed.connect(func(): levels_requested.emit())
-	for i in $Scroll/Cards.get_child_count():
-		$Scroll/Cards.get_child(i).pressed.connect(select.bind(i))
+	for i in preload("res://game/rush_boards.gd").BOARDS.size():
+		var card := Button.new()
+		card.name = "Board%d" % (i+1)
+		card.mouse_filter = Control.MOUSE_FILTER_PASS
+		card.custom_minimum_size.y = 170
+		$Scroll/Cards.add_child(card)
+		card.pressed.connect(select.bind(i))
 
 func play() -> void:
 	select(0 if progress.count == progress.IDS.size() else progress.count)
