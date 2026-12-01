@@ -1,10 +1,14 @@
 extends "res://tests/stage_1e_3b_1.gd"
 
+func board_limit() -> int: return 20
+
+func trace_directory() -> String: return "res://docs/diagnostics/stage_1e_3b_3a/"
+
 func run() -> void:
 	var catalog: Array = Boards.BOARDS
-	check(catalog.size()==20 and Boards.IDS.size()==catalog.size(),"catalog length")
+	check(catalog.size()>=board_limit() and Boards.IDS.size()==catalog.size(),"accepted catalog prefix and ID count")
 	var traces := []
-	for i in catalog.size():
+	for i in board_limit():
 		var board: Dictionary = catalog[i]
 		check(board.id=="perimeter_%02d" % (i+1),"stable catalog ID")
 		var attempt := Attempt.new()
@@ -32,7 +36,7 @@ func run() -> void:
 			moves.append({"id":key,"path_cells":board.paths[key].size(),"unsafe_samples":hits,"launch_tick":launches[j],"certified_ticks":[launches[j]-30,launches[j]+30]})
 		check(moves.size()==board.paths.size(),"complete trace")
 		traces.append({"id":board.id,"width":board.size.x,"height":board.size.y,"arrows":keys.size(),"occupied_cells":cells,"density":float(cells)/(board.size.x*board.size.y),"lap_seconds":board.lap,"patrol_cells":board.length,"tick_hz":attempt.HZ,"unsafe_fraction":float(unsafe)/(32*keys.size()),"phase_samples_per_move":32,"moves":moves,"launch_ticks_by_fps":passes})
-	var dir := "res://docs/diagnostics/stage_1e_3b_3a/"
+	var dir := trace_directory()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	var file := FileAccess.open(dir+"solutions.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(traces,"  ")+"\n")

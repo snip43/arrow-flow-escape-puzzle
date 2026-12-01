@@ -37,3 +37,5 @@ func _draw() -> void:
 		var axis := (path[-1]-path[-2]).normalized()
 		paint(track.strokes(path,axis),track.PLAYER_RADIUS, RED if attempt.flash == id else get_theme_color("mint","Flow"))
 	paint(track.shape(float(attempt.tick)/attempt.HZ),track.radius,RED)
+	if track.companion != null:
+		paint(track.companion.shape(float(attempt.tick)/attempt.HZ),track.companion.radius,RED)

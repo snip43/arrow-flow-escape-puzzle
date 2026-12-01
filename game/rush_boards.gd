@@ -22,15 +22,56 @@ const ORIGINAL := [
 		"E":[Vector2i(6,4),Vector2i(6,5),Vector2i(5,5)]}}
 ]
 
+const Model := preload("res://game/board_model.gd")
+const CATALOG_PATH := "res://levels/data/rush.json"
+const CATALOG_SIZE := 100
 static var BOARDS: Array = load_catalog()
 static var IDS: Array = BOARDS.map(func(board): return board.id)
 
 static func load_catalog() -> Array:
+	var parser := JSON.new()
+	var error := parser.parse(FileAccess.get_file_as_string(CATALOG_PATH))
+	if error != OK:
+		push_error("Rush catalog %s, line %d: %s" % [CATALOG_PATH, parser.get_error_line(), parser.get_error_message()])
+		return []
+	var boards := decode_catalog(parser.data)
+	if boards.is_empty():
+		push_error("Rush catalog failed schema, ID, geometry or solution validation: " + CATALOG_PATH)
+	return boards
+
+static func valid_number(value: Variant) -> bool:
+	return typeof(value) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(value))
+
+static func valid_pair(pair: Variant) -> bool:
+	if not pair is Array or pair.size() != 2: return false
+	for value in pair:
+		if not valid_number(value) or value != floor(value) or value < 0 or value > 128: return false
+	return true
+
+static func decode_catalog(rows: Variant) -> Array:
+	if not rows is Array or rows.size() + ORIGINAL.size() != CATALOG_SIZE: return []
 	var boards := ORIGINAL.duplicate(true)
-	var rows: Array = JSON.parse_string(FileAccess.get_file_as_string("res://levels/data/rush.json"))
-	for row in rows:
+	for raw in rows:
+		if not raw is Dictionary or raw.get("id") != "perimeter_%02d" % (boards.size()+1): return []
+		if not valid_pair(raw.get("size")) or not raw.get("paths") is Dictionary: return []
+		for key in ["length","lap","radius","phase"]:
+			if not valid_number(raw.get(key)): return []
+		if raw.lap <= 0 or raw.length <= 0 or raw.length >= 2*(raw.size[0]+raw.size[1]) or raw.radius <= 0 or raw.phase < 0 or raw.phase >= 1: return []
+		var row: Dictionary = raw.duplicate(true)
+		if row.has("second_phase"):
+			if not valid_number(row.second_phase) or row.second_phase < 0 or row.second_phase >= 1: return []
+			var perimeter: float = 2*(raw.size[0]+raw.size[1]+2-4*0.55) + TAU*0.55
+			var separation := absf(row.phase-row.second_phase)
+			if minf(separation,1.0-separation)*perimeter <= row.length + 1.0: return []
 		row.size = Vector2i(row.size[0], row.size[1])
 		for key in row.paths:
+			if not row.paths[key] is Array: return []
+			for cell in row.paths[key]:
+				if not valid_pair(cell): return []
 			row.paths[key] = row.paths[key].map(func(cell): return Vector2i(cell[0], cell[1]))
+		var model := Model.new()
+		if not model.load_level(row.size, row.paths): return []
+		for key in row.paths:
+			if not model.remove(key): return []
 		boards.append(row)
 	return boards

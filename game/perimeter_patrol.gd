@@ -14,6 +14,7 @@ var speed: float
 var initial: float
 var body_length: float
 var radius: float
+var companion: RefCounted
 
 func _init(board: Dictionary) -> void:
 	bounds = board.size
@@ -23,6 +24,11 @@ func _init(board: Dictionary) -> void:
 	initial = board.phase * perimeter
 	body_length = board.length
 	radius = board.radius
+	if board.has("second_phase"):
+		var other := board.duplicate()
+		other.phase = other.second_phase
+		other.erase("second_phase")
+		companion = get_script().new(other)
 
 func point(arc: float, tangent := false) -> Vector2:
 	var s := fposmod(arc, perimeter)
@@ -77,6 +83,9 @@ func clearance(motion, distance: float, time: float) -> float:
 # Midpoint separation minus the maximum possible relative displacement bounds
 # clearance over the whole interval. Subdivide only intervals that may touch.
 func swept(motion, distance: float, time: float, seconds: float, exit_speed: float, margin := 0.0) -> bool:
+	return swept_one(motion,distance,time,seconds,exit_speed,margin) or (companion != null and companion.swept_one(motion,distance,time,seconds,exit_speed,margin))
+
+func swept_one(motion, distance: float, time: float, seconds: float, exit_speed: float, margin: float) -> bool:
 	var half := seconds * 0.5
 	var mid := distance + half * exit_speed
 	var head: Vector2 = motion.sample(mid + motion.length)
@@ -88,4 +97,4 @@ func swept(motion, distance: float, time: float, seconds: float, exit_speed: flo
 	var gap := clearance(motion,mid,time+half) - margin
 	if gap > reach + EPS: return false
 	if gap <= 0 or reach <= EPS: return true
-	return swept(motion,distance,time,half,exit_speed,margin) or swept(motion,mid,time+half,half,exit_speed,margin)
+	return swept_one(motion,distance,time,half,exit_speed,margin) or swept_one(motion,mid,time+half,half,exit_speed,margin)

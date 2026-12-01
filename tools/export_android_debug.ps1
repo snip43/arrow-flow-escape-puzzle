@@ -99,6 +99,10 @@ try {
         if ($code -ne 0 -or $lines -match '(?i)(?:SCRIPT ERROR|ERROR):') { throw "Godot failed (exit $code)" }
     }
     Invoke-Godot @('--editor','--import')
+    $catalogCheck = Join-Path $stage 'validate_rush_catalog.gd'
+    Copy-Item -LiteralPath (Join-Path $project 'tests/validate_rush_catalog.gd') -Destination $catalogCheck
+    Invoke-Godot @('--script','res://validate_rush_catalog.gd')
+    Remove-Item -LiteralPath $catalogCheck
     $fresh = Join-Path $work 'arrow-flow-debug.apk'
     Invoke-Godot @('--export-debug','Android Debug',$fresh)
     $null = Require-File $fresh

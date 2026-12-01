@@ -52,6 +52,10 @@ func run() -> void:
 	settle_board(r)
 	var finished:=bytes_in(rush_files.directory)
 	r.navigate("next")
+	if app.rush_progress.IDS.size() > 20:
+		check(app.rush.attempt.index==20,"completed first twenty unlock board 21")
+		app.back()
+		app.open_rush_levels()
 	app.rush_hub.select(19)
 	r=app.rush
 	r.set_process(false)

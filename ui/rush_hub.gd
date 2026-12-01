@@ -36,6 +36,10 @@ func refresh(show_levels: bool) -> void:
 	$Scroll.visible = levels
 	$Play.visible = not levels
 	$Levels.visible = not levels
+	if total == 0:
+		$Detail.text = tr("Rush catalog unavailable.")
+		$Play.hide()
+		$Levels.hide()
 	for i in $Scroll/Cards.get_child_count():
 		var button: Button = $Scroll/Cards.get_child(i)
 		button.disabled = not progress.unlocked(i)
