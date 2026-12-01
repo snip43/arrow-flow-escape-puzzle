@@ -1,0 +1,28 @@
+{
+  "base": "cafbc98e0e8e55ef470dcd134b3b9db9b62ffa97",
+  "unchanged_git_blobs": {
+    "project.godot": "ecd30aedbf693dd1c5cac43fd2cf76eb3386fcef",
+    "levels/data/catalog.json": "471ade85d6665288a6af925b37eae4c532d6d17e",
+    "levels/level_catalog.gd": "d50e70a248ffdd1b14aa1f6d3da45a44a2386953",
+    "game/level_solver.gd": "7a1301fefa65b44e8fcd12f950be9ad245125e1b",
+    "game/economy.gd": "0a51b0367596c9d788321930fdf234e2aa6aca5e",
+    "game/campaign_session.gd": "5e35c951bc6334a701825d92c358c8d010f30d93",
+    "game/save_store.gd": "218cbcd318c8d2e5e7fbe552035a5d08f0e9f082",
+    "game/paid_checkpoint.gd": "22c174cac1e81a92a8fac670577334e48a1671b2",
+    "game/player_profile.gd": "db858274610fce1087084685ef180cbe1ce1fd20",
+    "game/settings_store.gd": "748f0f7f789d54afef56f278664221c659bd0370",
+    "game/rush_attempt.gd": "872ce9f0b9225d9cd943b88eaa0eae768f49971b",
+    "game/perimeter_patrol.gd": "14a3f18e0d3545103d627d5bb39bbb438ef40ff0",
+    "tools/android/GodotApp.java": "2f2a1ca35126f017714cbe49b0c069d6413d4525",
+    "ui/feedback.gd": "289a8eb50577d1159b6d7490cd4fef7987965ef5",
+    "audio/blocked.res": "5fd7837d03168a23ffa5f750ac20323900fd744a",
+    "audio/click.res": "cbde4a28277449f626ae2bf25fa8b3fdf769ea2b",
+    "audio/exit.res": "85aa9af5b72af915c895eecc58ea860cf9312efa",
+    "audio/music.res": "3bc9f027afe0f375ab6a1746a73e4399942eac01",
+    "audio/reward.res": "72a5d4d12243de1366eb373dc6b7fbbda7f1ee94",
+    "audio/victory.res": "fd4c7f0c25e0fdb569edab2afddfcc7cfd3ad0fd"
+  },
+  "legacy_configs_exact": true,
+  "regenerated": true,
+  "catalog_sha256": "4b1bdb239e6ebc6eaa50018ca6f767fa92804ca64beed6f108a261bbab14563f"
+}

@@ -1,0 +1,15 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+WINDOW board=1 arrow=A ticks=210..270 launch=240
+WINDOW board=1 arrow=B ticks=517..577 launch=547
+WINDOW board=1 arrow=C ticks=684..744 launch=714
+WINDOW board=2 arrow=A ticks=120..180 launch=150
+WINDOW board=2 arrow=B ticks=322..382 launch=352
+WINDOW board=2 arrow=C ticks=489..549 launch=519
+WINDOW board=2 arrow=D ticks=836..896 launch=866
+WINDOW board=3 arrow=A ticks=0..60 launch=30
+WINDOW board=3 arrow=B ticks=130..190 launch=160
+WINDOW board=3 arrow=C ticks=290..350 launch=320
+WINDOW board=3 arrow=D ticks=439..499 launch=469
+WINDOW board=3 arrow=E ticks=673..733 launch=703
+STAGE 1E.3B.1: 537 checks, 0 failures

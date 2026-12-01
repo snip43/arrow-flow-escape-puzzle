@@ -1,0 +1,4 @@
+12-01 19:59:36.602  7965  7965 I wm_on_destroy_called: [219404161,com.godot.game.GodotApp,performDestroy,433]
+12-01 19:59:39.376  8342  8342 I wm_on_create_called: [107451208,com.godot.game.GodotApp,performCreate,789]
+12-01 19:59:37.042   595  1095 I am_proc_died: [0,7965,com.romiqolab.arrowflow,0,2]
+12-01 19:59:37.257   595   628 I am_proc_start: [0,8342,10190,com.romiqolab.arrowflow,top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]

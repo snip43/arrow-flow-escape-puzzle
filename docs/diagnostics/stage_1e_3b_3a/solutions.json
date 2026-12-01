@@ -1,0 +1,3530 @@
+[
+  {
+    "arrows": 3,
+    "density": 0.36,
+    "height": 5,
+    "id": "perimeter_01",
+    "lap_seconds": 12,
+    "launch_ticks_by_fps": {
+      "120": [
+        240,
+        547,
+        714
+      ],
+      "30": [
+        240,
+        547,
+        714
+      ],
+      "60": [
+        240,
+        547,
+        714
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          210,
+          270
+        ],
+        "id": "A",
+        "launch_tick": 240,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          517,
+          577
+        ],
+        "id": "B",
+        "launch_tick": 547,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          684,
+          744
+        ],
+        "id": "C",
+        "launch_tick": 714,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      }
+    ],
+    "occupied_cells": 9,
+    "patrol_cells": 2,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.125,
+    "width": 5
+  },
+  {
+    "arrows": 4,
+    "density": 0.361111111111111,
+    "height": 6,
+    "id": "perimeter_02",
+    "lap_seconds": 8,
+    "launch_ticks_by_fps": {
+      "120": [
+        150,
+        352,
+        519,
+        866
+      ],
+      "30": [
+        150,
+        352,
+        519,
+        866
+      ],
+      "60": [
+        150,
+        352,
+        519,
+        866
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          120,
+          180
+        ],
+        "id": "A",
+        "launch_tick": 150,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          322,
+          382
+        ],
+        "id": "B",
+        "launch_tick": 352,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          489,
+          549
+        ],
+        "id": "C",
+        "launch_tick": 519,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          836,
+          896
+        ],
+        "id": "D",
+        "launch_tick": 866,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 13,
+    "patrol_cells": 2.5,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.1484375,
+    "width": 6
+  },
+  {
+    "arrows": 5,
+    "density": 0.36734693877551,
+    "height": 7,
+    "id": "perimeter_03",
+    "lap_seconds": 5,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        160,
+        320,
+        469,
+        703
+      ],
+      "30": [
+        30,
+        160,
+        320,
+        469,
+        703
+      ],
+      "60": [
+        30,
+        160,
+        320,
+        469,
+        703
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          130,
+          190
+        ],
+        "id": "B",
+        "launch_tick": 160,
+        "path_cells": 4,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          290,
+          350
+        ],
+        "id": "C",
+        "launch_tick": 320,
+        "path_cells": 4,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          439,
+          499
+        ],
+        "id": "D",
+        "launch_tick": 469,
+        "path_cells": 4,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          673,
+          733
+        ],
+        "id": "E",
+        "launch_tick": 703,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 18,
+    "patrol_cells": 3,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.20625,
+    "width": 7
+  },
+  {
+    "arrows": 6,
+    "density": 0.410714285714286,
+    "height": 8,
+    "id": "perimeter_04",
+    "lap_seconds": 8,
+    "launch_ticks_by_fps": {
+      "120": [
+        195,
+        497,
+        701,
+        887,
+        1054,
+        1295
+      ],
+      "30": [
+        195,
+        497,
+        701,
+        887,
+        1054,
+        1295
+      ],
+      "60": [
+        195,
+        497,
+        701,
+        887,
+        1054,
+        1295
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          165,
+          225
+        ],
+        "id": "A",
+        "launch_tick": 195,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          467,
+          527
+        ],
+        "id": "B",
+        "launch_tick": 497,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          671,
+          731
+        ],
+        "id": "C",
+        "launch_tick": 701,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          857,
+          917
+        ],
+        "id": "D",
+        "launch_tick": 887,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1024,
+          1084
+        ],
+        "id": "E",
+        "launch_tick": 1054,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1265,
+          1325
+        ],
+        "id": "F",
+        "launch_tick": 1295,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 23,
+    "patrol_cells": 3.1,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.166666666666667,
+    "width": 7
+  },
+  {
+    "arrows": 7,
+    "density": 0.446428571428571,
+    "height": 8,
+    "id": "perimeter_05",
+    "lap_seconds": 7.88,
+    "launch_ticks_by_fps": {
+      "120": [
+        150,
+        505,
+        635,
+        802,
+        914,
+        1100,
+        1249
+      ],
+      "30": [
+        150,
+        505,
+        635,
+        802,
+        914,
+        1100,
+        1249
+      ],
+      "60": [
+        150,
+        505,
+        635,
+        802,
+        914,
+        1100,
+        1249
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          120,
+          180
+        ],
+        "id": "A",
+        "launch_tick": 150,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          475,
+          535
+        ],
+        "id": "B",
+        "launch_tick": 505,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          605,
+          665
+        ],
+        "id": "C",
+        "launch_tick": 635,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          772,
+          832
+        ],
+        "id": "D",
+        "launch_tick": 802,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          884,
+          944
+        ],
+        "id": "E",
+        "launch_tick": 914,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1070,
+          1130
+        ],
+        "id": "F",
+        "launch_tick": 1100,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1219,
+          1279
+        ],
+        "id": "G",
+        "launch_tick": 1249,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 25,
+    "patrol_cells": 3.2,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.15625,
+    "width": 7
+  },
+  {
+    "arrows": 8,
+    "density": 0.464285714285714,
+    "height": 8,
+    "id": "perimeter_06",
+    "lap_seconds": 7.76,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        179,
+        328,
+        593,
+        723,
+        939,
+        1088,
+        1237
+      ],
+      "30": [
+        30,
+        179,
+        328,
+        593,
+        723,
+        939,
+        1088,
+        1237
+      ],
+      "60": [
+        30,
+        179,
+        328,
+        593,
+        723,
+        939,
+        1088,
+        1237
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          149,
+          209
+        ],
+        "id": "B",
+        "launch_tick": 179,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          298,
+          358
+        ],
+        "id": "C",
+        "launch_tick": 328,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          563,
+          623
+        ],
+        "id": "D",
+        "launch_tick": 593,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          693,
+          753
+        ],
+        "id": "E",
+        "launch_tick": 723,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          909,
+          969
+        ],
+        "id": "F",
+        "launch_tick": 939,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1058,
+          1118
+        ],
+        "id": "G",
+        "launch_tick": 1088,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1207,
+          1267
+        ],
+        "id": "H",
+        "launch_tick": 1237,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 26,
+    "patrol_cells": 3.3,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.1640625,
+    "width": 7
+  },
+  {
+    "arrows": 9,
+    "density": 0.464285714285714,
+    "height": 8,
+    "id": "perimeter_07",
+    "lap_seconds": 7.64,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        123,
+        216,
+        383,
+        587,
+        744,
+        893,
+        1079,
+        1228
+      ],
+      "30": [
+        30,
+        123,
+        216,
+        383,
+        587,
+        744,
+        893,
+        1079,
+        1228
+      ],
+      "60": [
+        30,
+        123,
+        216,
+        383,
+        587,
+        744,
+        893,
+        1079,
+        1228
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          93,
+          153
+        ],
+        "id": "B",
+        "launch_tick": 123,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          186,
+          246
+        ],
+        "id": "C",
+        "launch_tick": 216,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          353,
+          413
+        ],
+        "id": "D",
+        "launch_tick": 383,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          557,
+          617
+        ],
+        "id": "E",
+        "launch_tick": 587,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          714,
+          774
+        ],
+        "id": "F",
+        "launch_tick": 744,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          863,
+          923
+        ],
+        "id": "G",
+        "launch_tick": 893,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1049,
+          1109
+        ],
+        "id": "H",
+        "launch_tick": 1079,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1198,
+          1258
+        ],
+        "id": "I",
+        "launch_tick": 1228,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 26,
+    "patrol_cells": 3.4,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.159722222222222,
+    "width": 7
+  },
+  {
+    "arrows": 10,
+    "density": 0.513888888888889,
+    "height": 9,
+    "id": "perimeter_08",
+    "lap_seconds": 7.52,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        216,
+        346,
+        513,
+        643,
+        773,
+        1057,
+        1363,
+        1654,
+        1803
+      ],
+      "30": [
+        30,
+        216,
+        346,
+        513,
+        643,
+        773,
+        1057,
+        1363,
+        1654,
+        1803
+      ],
+      "60": [
+        30,
+        216,
+        346,
+        513,
+        643,
+        773,
+        1057,
+        1363,
+        1654,
+        1803
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 6,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          186,
+          246
+        ],
+        "id": "B",
+        "launch_tick": 216,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          316,
+          376
+        ],
+        "id": "C",
+        "launch_tick": 346,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          483,
+          543
+        ],
+        "id": "D",
+        "launch_tick": 513,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          613,
+          673
+        ],
+        "id": "E",
+        "launch_tick": 643,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          743,
+          803
+        ],
+        "id": "F",
+        "launch_tick": 773,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1027,
+          1087
+        ],
+        "id": "G",
+        "launch_tick": 1057,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1333,
+          1393
+        ],
+        "id": "H",
+        "launch_tick": 1363,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1624,
+          1684
+        ],
+        "id": "I",
+        "launch_tick": 1654,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1773,
+          1833
+        ],
+        "id": "J",
+        "launch_tick": 1803,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 37,
+    "patrol_cells": 3.5,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.159375,
+    "width": 8
+  },
+  {
+    "arrows": 11,
+    "density": 0.513888888888889,
+    "height": 9,
+    "id": "perimeter_09",
+    "lap_seconds": 7.4,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        197,
+        419,
+        531,
+        680,
+        829,
+        1154,
+        1376,
+        1506,
+        1728,
+        1970
+      ],
+      "30": [
+        30,
+        197,
+        419,
+        531,
+        680,
+        829,
+        1154,
+        1376,
+        1506,
+        1728,
+        1970
+      ],
+      "60": [
+        30,
+        197,
+        419,
+        531,
+        680,
+        829,
+        1154,
+        1376,
+        1506,
+        1728,
+        1970
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          167,
+          227
+        ],
+        "id": "B",
+        "launch_tick": 197,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          389,
+          449
+        ],
+        "id": "C",
+        "launch_tick": 419,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          501,
+          561
+        ],
+        "id": "D",
+        "launch_tick": 531,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          650,
+          710
+        ],
+        "id": "E",
+        "launch_tick": 680,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          799,
+          859
+        ],
+        "id": "F",
+        "launch_tick": 829,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1124,
+          1184
+        ],
+        "id": "G",
+        "launch_tick": 1154,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1346,
+          1406
+        ],
+        "id": "H",
+        "launch_tick": 1376,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1476,
+          1536
+        ],
+        "id": "I",
+        "launch_tick": 1506,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1698,
+          1758
+        ],
+        "id": "J",
+        "launch_tick": 1728,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1940,
+          2000
+        ],
+        "id": "K",
+        "launch_tick": 1970,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 37,
+    "patrol_cells": 3.6,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.159090909090909,
+    "width": 8
+  },
+  {
+    "arrows": 11,
+    "density": 0.527777777777778,
+    "height": 9,
+    "id": "perimeter_10",
+    "lap_seconds": 7.28,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        142,
+        272,
+        365,
+        495,
+        681,
+        848,
+        990,
+        1194,
+        1530,
+        1734
+      ],
+      "30": [
+        30,
+        142,
+        272,
+        365,
+        495,
+        681,
+        848,
+        990,
+        1194,
+        1530,
+        1734
+      ],
+      "60": [
+        30,
+        142,
+        272,
+        365,
+        495,
+        681,
+        848,
+        990,
+        1194,
+        1530,
+        1734
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          112,
+          172
+        ],
+        "id": "B",
+        "launch_tick": 142,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          242,
+          302
+        ],
+        "id": "C",
+        "launch_tick": 272,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          335,
+          395
+        ],
+        "id": "D",
+        "launch_tick": 365,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          465,
+          525
+        ],
+        "id": "E",
+        "launch_tick": 495,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          651,
+          711
+        ],
+        "id": "F",
+        "launch_tick": 681,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          818,
+          878
+        ],
+        "id": "G",
+        "launch_tick": 848,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          960,
+          1020
+        ],
+        "id": "H",
+        "launch_tick": 990,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1164,
+          1224
+        ],
+        "id": "I",
+        "launch_tick": 1194,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1500,
+          1560
+        ],
+        "id": "J",
+        "launch_tick": 1530,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1704,
+          1764
+        ],
+        "id": "K",
+        "launch_tick": 1734,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 38,
+    "patrol_cells": 3.7,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.164772727272727,
+    "width": 8
+  },
+  {
+    "arrows": 12,
+    "density": 0.569444444444444,
+    "height": 9,
+    "id": "perimeter_11",
+    "lap_seconds": 7.16,
+    "launch_ticks_by_fps": {
+      "120": [
+        105,
+        400,
+        549,
+        661,
+        773,
+        977,
+        1332,
+        1591,
+        1758,
+        2145,
+        2331,
+        2443
+      ],
+      "30": [
+        105,
+        400,
+        549,
+        661,
+        773,
+        977,
+        1332,
+        1591,
+        1758,
+        2145,
+        2331,
+        2443
+      ],
+      "60": [
+        105,
+        400,
+        549,
+        661,
+        773,
+        977,
+        1332,
+        1591,
+        1758,
+        2145,
+        2331,
+        2443
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          75,
+          135
+        ],
+        "id": "A",
+        "launch_tick": 105,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          370,
+          430
+        ],
+        "id": "B",
+        "launch_tick": 400,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          519,
+          579
+        ],
+        "id": "C",
+        "launch_tick": 549,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          631,
+          691
+        ],
+        "id": "D",
+        "launch_tick": 661,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          743,
+          803
+        ],
+        "id": "E",
+        "launch_tick": 773,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          947,
+          1007
+        ],
+        "id": "F",
+        "launch_tick": 977,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1302,
+          1362
+        ],
+        "id": "G",
+        "launch_tick": 1332,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1561,
+          1621
+        ],
+        "id": "H",
+        "launch_tick": 1591,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1728,
+          1788
+        ],
+        "id": "I",
+        "launch_tick": 1758,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          2115,
+          2175
+        ],
+        "id": "J",
+        "launch_tick": 2145,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2301,
+          2361
+        ],
+        "id": "K",
+        "launch_tick": 2331,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          2413,
+          2473
+        ],
+        "id": "L",
+        "launch_tick": 2443,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 41,
+    "patrol_cells": 3.8,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.1640625,
+    "width": 8
+  },
+  {
+    "arrows": 13,
+    "density": 0.566666666666667,
+    "height": 10,
+    "id": "perimeter_12",
+    "lap_seconds": 7.04,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        216,
+        402,
+        551,
+        773,
+        952,
+        1119,
+        1305,
+        1509,
+        1639,
+        1843,
+        2102,
+        2288
+      ],
+      "30": [
+        30,
+        216,
+        402,
+        551,
+        773,
+        952,
+        1119,
+        1305,
+        1509,
+        1639,
+        1843,
+        2102,
+        2288
+      ],
+      "60": [
+        30,
+        216,
+        402,
+        551,
+        773,
+        952,
+        1119,
+        1305,
+        1509,
+        1639,
+        1843,
+        2102,
+        2288
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          186,
+          246
+        ],
+        "id": "B",
+        "launch_tick": 216,
+        "path_cells": 6,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          372,
+          432
+        ],
+        "id": "C",
+        "launch_tick": 402,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          521,
+          581
+        ],
+        "id": "D",
+        "launch_tick": 551,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          743,
+          803
+        ],
+        "id": "E",
+        "launch_tick": 773,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          922,
+          982
+        ],
+        "id": "F",
+        "launch_tick": 952,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1089,
+          1149
+        ],
+        "id": "G",
+        "launch_tick": 1119,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1275,
+          1335
+        ],
+        "id": "H",
+        "launch_tick": 1305,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1479,
+          1539
+        ],
+        "id": "I",
+        "launch_tick": 1509,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1609,
+          1669
+        ],
+        "id": "J",
+        "launch_tick": 1639,
+        "path_cells": 3,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1813,
+          1873
+        ],
+        "id": "K",
+        "launch_tick": 1843,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2072,
+          2132
+        ],
+        "id": "L",
+        "launch_tick": 2102,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2258,
+          2318
+        ],
+        "id": "M",
+        "launch_tick": 2288,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 51,
+    "patrol_cells": 3.9,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.165865384615385,
+    "width": 9
+  },
+  {
+    "arrows": 14,
+    "density": 0.588888888888889,
+    "height": 10,
+    "id": "perimeter_13",
+    "lap_seconds": 6.92,
+    "launch_ticks_by_fps": {
+      "120": [
+        105,
+        235,
+        384,
+        672,
+        839,
+        1059,
+        1226,
+        1412,
+        1752,
+        2086,
+        2253,
+        2512,
+        2716,
+        2846
+      ],
+      "30": [
+        105,
+        235,
+        384,
+        672,
+        839,
+        1059,
+        1226,
+        1412,
+        1752,
+        2086,
+        2253,
+        2512,
+        2716,
+        2846
+      ],
+      "60": [
+        105,
+        235,
+        384,
+        672,
+        839,
+        1059,
+        1226,
+        1412,
+        1752,
+        2086,
+        2253,
+        2512,
+        2716,
+        2846
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          75,
+          135
+        ],
+        "id": "A",
+        "launch_tick": 105,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          205,
+          265
+        ],
+        "id": "B",
+        "launch_tick": 235,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          354,
+          414
+        ],
+        "id": "C",
+        "launch_tick": 384,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          642,
+          702
+        ],
+        "id": "D",
+        "launch_tick": 672,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          809,
+          869
+        ],
+        "id": "E",
+        "launch_tick": 839,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1029,
+          1089
+        ],
+        "id": "F",
+        "launch_tick": 1059,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1196,
+          1256
+        ],
+        "id": "G",
+        "launch_tick": 1226,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1382,
+          1442
+        ],
+        "id": "H",
+        "launch_tick": 1412,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1722,
+          1782
+        ],
+        "id": "I",
+        "launch_tick": 1752,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2056,
+          2116
+        ],
+        "id": "J",
+        "launch_tick": 2086,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2223,
+          2283
+        ],
+        "id": "K",
+        "launch_tick": 2253,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2482,
+          2542
+        ],
+        "id": "L",
+        "launch_tick": 2512,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2686,
+          2746
+        ],
+        "id": "M",
+        "launch_tick": 2716,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2816,
+          2876
+        ],
+        "id": "N",
+        "launch_tick": 2846,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 53,
+    "patrol_cells": 4,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.171875,
+    "width": 9
+  },
+  {
+    "arrows": 15,
+    "density": 0.611111111111111,
+    "height": 10,
+    "id": "perimeter_14",
+    "lap_seconds": 6.8,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        123,
+        253,
+        365,
+        587,
+        736,
+        885,
+        1124,
+        1273,
+        1626,
+        1793,
+        1942,
+        2226,
+        2375,
+        2597
+      ],
+      "30": [
+        30,
+        123,
+        253,
+        365,
+        587,
+        736,
+        885,
+        1124,
+        1273,
+        1626,
+        1793,
+        1942,
+        2226,
+        2375,
+        2597
+      ],
+      "60": [
+        30,
+        123,
+        253,
+        365,
+        587,
+        736,
+        885,
+        1124,
+        1273,
+        1626,
+        1793,
+        1942,
+        2226,
+        2375,
+        2597
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          93,
+          153
+        ],
+        "id": "B",
+        "launch_tick": 123,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          223,
+          283
+        ],
+        "id": "C",
+        "launch_tick": 253,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          335,
+          395
+        ],
+        "id": "D",
+        "launch_tick": 365,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          557,
+          617
+        ],
+        "id": "E",
+        "launch_tick": 587,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          706,
+          766
+        ],
+        "id": "F",
+        "launch_tick": 736,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          855,
+          915
+        ],
+        "id": "G",
+        "launch_tick": 885,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1094,
+          1154
+        ],
+        "id": "H",
+        "launch_tick": 1124,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1243,
+          1303
+        ],
+        "id": "I",
+        "launch_tick": 1273,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1596,
+          1656
+        ],
+        "id": "J",
+        "launch_tick": 1626,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1763,
+          1823
+        ],
+        "id": "K",
+        "launch_tick": 1793,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1912,
+          1972
+        ],
+        "id": "L",
+        "launch_tick": 1942,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2196,
+          2256
+        ],
+        "id": "M",
+        "launch_tick": 2226,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2345,
+          2405
+        ],
+        "id": "N",
+        "launch_tick": 2375,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2567,
+          2627
+        ],
+        "id": "O",
+        "launch_tick": 2597,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 55,
+    "patrol_cells": 4.1,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.170833333333333,
+    "width": 9
+  },
+  {
+    "arrows": 16,
+    "density": 0.633333333333333,
+    "height": 10,
+    "id": "perimeter_15",
+    "lap_seconds": 6.68,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        179,
+        309,
+        513,
+        790,
+        1037,
+        1204,
+        1421,
+        1643,
+        1755,
+        1904,
+        2318,
+        2577,
+        2726,
+        3004,
+        3280
+      ],
+      "30": [
+        30,
+        179,
+        309,
+        513,
+        790,
+        1037,
+        1204,
+        1421,
+        1643,
+        1755,
+        1904,
+        2318,
+        2577,
+        2726,
+        3004,
+        3280
+      ],
+      "60": [
+        30,
+        179,
+        309,
+        513,
+        790,
+        1037,
+        1204,
+        1421,
+        1643,
+        1755,
+        1904,
+        2318,
+        2577,
+        2726,
+        3004,
+        3280
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          149,
+          209
+        ],
+        "id": "B",
+        "launch_tick": 179,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          279,
+          339
+        ],
+        "id": "C",
+        "launch_tick": 309,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          483,
+          543
+        ],
+        "id": "D",
+        "launch_tick": 513,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          760,
+          820
+        ],
+        "id": "E",
+        "launch_tick": 790,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1007,
+          1067
+        ],
+        "id": "F",
+        "launch_tick": 1037,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1174,
+          1234
+        ],
+        "id": "G",
+        "launch_tick": 1204,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1391,
+          1451
+        ],
+        "id": "H",
+        "launch_tick": 1421,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1613,
+          1673
+        ],
+        "id": "I",
+        "launch_tick": 1643,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1725,
+          1785
+        ],
+        "id": "J",
+        "launch_tick": 1755,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1874,
+          1934
+        ],
+        "id": "K",
+        "launch_tick": 1904,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2288,
+          2348
+        ],
+        "id": "L",
+        "launch_tick": 2318,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2547,
+          2607
+        ],
+        "id": "M",
+        "launch_tick": 2577,
+        "path_cells": 2,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2696,
+          2756
+        ],
+        "id": "N",
+        "launch_tick": 2726,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2974,
+          3034
+        ],
+        "id": "O",
+        "launch_tick": 3004,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          3250,
+          3310
+        ],
+        "id": "P",
+        "launch_tick": 3280,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 57,
+    "patrol_cells": 4.2,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.177734375,
+    "width": 9
+  },
+  {
+    "arrows": 17,
+    "density": 0.654545454545455,
+    "height": 11,
+    "id": "perimeter_16",
+    "lap_seconds": 6.56,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        234,
+        495,
+        644,
+        756,
+        905,
+        1077,
+        1207,
+        1356,
+        1658,
+        1880,
+        2029,
+        2141,
+        2528,
+        2904,
+        3259,
+        3545
+      ],
+      "30": [
+        30,
+        234,
+        495,
+        644,
+        756,
+        905,
+        1077,
+        1207,
+        1356,
+        1658,
+        1880,
+        2029,
+        2141,
+        2528,
+        2904,
+        3259,
+        3545
+      ],
+      "60": [
+        30,
+        234,
+        495,
+        644,
+        756,
+        905,
+        1077,
+        1207,
+        1356,
+        1658,
+        1880,
+        2029,
+        2141,
+        2528,
+        2904,
+        3259,
+        3545
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 6,
+        "unsafe_samples": 8
+      },
+      {
+        "certified_ticks": [
+          204,
+          264
+        ],
+        "id": "B",
+        "launch_tick": 234,
+        "path_cells": 6,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          465,
+          525
+        ],
+        "id": "C",
+        "launch_tick": 495,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          614,
+          674
+        ],
+        "id": "D",
+        "launch_tick": 644,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          726,
+          786
+        ],
+        "id": "E",
+        "launch_tick": 756,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          875,
+          935
+        ],
+        "id": "F",
+        "launch_tick": 905,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1047,
+          1107
+        ],
+        "id": "G",
+        "launch_tick": 1077,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1177,
+          1237
+        ],
+        "id": "H",
+        "launch_tick": 1207,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1326,
+          1386
+        ],
+        "id": "I",
+        "launch_tick": 1356,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1628,
+          1688
+        ],
+        "id": "J",
+        "launch_tick": 1658,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1850,
+          1910
+        ],
+        "id": "K",
+        "launch_tick": 1880,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1999,
+          2059
+        ],
+        "id": "L",
+        "launch_tick": 2029,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2111,
+          2171
+        ],
+        "id": "M",
+        "launch_tick": 2141,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2498,
+          2558
+        ],
+        "id": "N",
+        "launch_tick": 2528,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2874,
+          2934
+        ],
+        "id": "O",
+        "launch_tick": 2904,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3229,
+          3289
+        ],
+        "id": "P",
+        "launch_tick": 3259,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3515,
+          3575
+        ],
+        "id": "Q",
+        "launch_tick": 3545,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 72,
+    "patrol_cells": 4.3,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.185661764705882,
+    "width": 10
+  },
+  {
+    "arrows": 18,
+    "density": 0.672727272727273,
+    "height": 11,
+    "id": "perimeter_17",
+    "lap_seconds": 6.44,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        197,
+        346,
+        476,
+        588,
+        887,
+        1091,
+        1448,
+        1645,
+        1941,
+        2237,
+        2441,
+        2750,
+        3044,
+        3248,
+        3489,
+        3656,
+        3846
+      ],
+      "30": [
+        30,
+        197,
+        346,
+        476,
+        588,
+        887,
+        1091,
+        1448,
+        1645,
+        1941,
+        2237,
+        2441,
+        2750,
+        3044,
+        3248,
+        3489,
+        3656,
+        3846
+      ],
+      "60": [
+        30,
+        197,
+        346,
+        476,
+        588,
+        887,
+        1091,
+        1448,
+        1645,
+        1941,
+        2237,
+        2441,
+        2750,
+        3044,
+        3248,
+        3489,
+        3656,
+        3846
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 6,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          167,
+          227
+        ],
+        "id": "B",
+        "launch_tick": 197,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          316,
+          376
+        ],
+        "id": "C",
+        "launch_tick": 346,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          446,
+          506
+        ],
+        "id": "D",
+        "launch_tick": 476,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          558,
+          618
+        ],
+        "id": "E",
+        "launch_tick": 588,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          857,
+          917
+        ],
+        "id": "F",
+        "launch_tick": 887,
+        "path_cells": 2,
+        "unsafe_samples": 4
+      },
+      {
+        "certified_ticks": [
+          1061,
+          1121
+        ],
+        "id": "G",
+        "launch_tick": 1091,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1418,
+          1478
+        ],
+        "id": "H",
+        "launch_tick": 1448,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          1615,
+          1675
+        ],
+        "id": "I",
+        "launch_tick": 1645,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          1911,
+          1971
+        ],
+        "id": "J",
+        "launch_tick": 1941,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2207,
+          2267
+        ],
+        "id": "K",
+        "launch_tick": 2237,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2411,
+          2471
+        ],
+        "id": "L",
+        "launch_tick": 2441,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2720,
+          2780
+        ],
+        "id": "M",
+        "launch_tick": 2750,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          3014,
+          3074
+        ],
+        "id": "N",
+        "launch_tick": 3044,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          3218,
+          3278
+        ],
+        "id": "O",
+        "launch_tick": 3248,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3459,
+          3519
+        ],
+        "id": "P",
+        "launch_tick": 3489,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          3626,
+          3686
+        ],
+        "id": "Q",
+        "launch_tick": 3656,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3816,
+          3876
+        ],
+        "id": "R",
+        "launch_tick": 3846,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      }
+    ],
+    "occupied_cells": 74,
+    "patrol_cells": 4.4,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.185763888888889,
+    "width": 10
+  },
+  {
+    "arrows": 18,
+    "density": 0.690909090909091,
+    "height": 11,
+    "id": "perimeter_18",
+    "lap_seconds": 6.32,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        142,
+        291,
+        503,
+        819,
+        1091,
+        1221,
+        1388,
+        1684,
+        1833,
+        2248,
+        2452,
+        2674,
+        2864,
+        3013,
+        3309,
+        3458,
+        3766
+      ],
+      "30": [
+        30,
+        142,
+        291,
+        503,
+        819,
+        1091,
+        1221,
+        1388,
+        1684,
+        1833,
+        2248,
+        2452,
+        2674,
+        2864,
+        3013,
+        3309,
+        3458,
+        3766
+      ],
+      "60": [
+        30,
+        142,
+        291,
+        503,
+        819,
+        1091,
+        1221,
+        1388,
+        1684,
+        1833,
+        2248,
+        2452,
+        2674,
+        2864,
+        3013,
+        3309,
+        3458,
+        3766
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          112,
+          172
+        ],
+        "id": "B",
+        "launch_tick": 142,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          261,
+          321
+        ],
+        "id": "C",
+        "launch_tick": 291,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          473,
+          533
+        ],
+        "id": "D",
+        "launch_tick": 503,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          789,
+          849
+        ],
+        "id": "E",
+        "launch_tick": 819,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          1061,
+          1121
+        ],
+        "id": "F",
+        "launch_tick": 1091,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1191,
+          1251
+        ],
+        "id": "G",
+        "launch_tick": 1221,
+        "path_cells": 6,
+        "unsafe_samples": 8
+      },
+      {
+        "certified_ticks": [
+          1358,
+          1418
+        ],
+        "id": "H",
+        "launch_tick": 1388,
+        "path_cells": 6,
+        "unsafe_samples": 8
+      },
+      {
+        "certified_ticks": [
+          1654,
+          1714
+        ],
+        "id": "I",
+        "launch_tick": 1684,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1803,
+          1863
+        ],
+        "id": "J",
+        "launch_tick": 1833,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2218,
+          2278
+        ],
+        "id": "K",
+        "launch_tick": 2248,
+        "path_cells": 4,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2422,
+          2482
+        ],
+        "id": "L",
+        "launch_tick": 2452,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2644,
+          2704
+        ],
+        "id": "M",
+        "launch_tick": 2674,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2834,
+          2894
+        ],
+        "id": "N",
+        "launch_tick": 2864,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2983,
+          3043
+        ],
+        "id": "O",
+        "launch_tick": 3013,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3279,
+          3339
+        ],
+        "id": "P",
+        "launch_tick": 3309,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          3428,
+          3488
+        ],
+        "id": "Q",
+        "launch_tick": 3458,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          3736,
+          3796
+        ],
+        "id": "R",
+        "launch_tick": 3766,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      }
+    ],
+    "occupied_cells": 76,
+    "patrol_cells": 4.5,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.192708333333333,
+    "width": 10
+  },
+  {
+    "arrows": 19,
+    "density": 0.7,
+    "height": 11,
+    "id": "perimeter_19",
+    "lap_seconds": 6.2,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        142,
+        291,
+        537,
+        667,
+        871,
+        1020,
+        1187,
+        1317,
+        1466,
+        1789,
+        2001,
+        2150,
+        2544,
+        2822,
+        3118,
+        3359,
+        3581,
+        3730
+      ],
+      "30": [
+        30,
+        142,
+        291,
+        537,
+        667,
+        871,
+        1020,
+        1187,
+        1317,
+        1466,
+        1789,
+        2001,
+        2150,
+        2544,
+        2822,
+        3118,
+        3359,
+        3581,
+        3730
+      ],
+      "60": [
+        30,
+        142,
+        291,
+        537,
+        667,
+        871,
+        1020,
+        1187,
+        1317,
+        1466,
+        1789,
+        2001,
+        2150,
+        2544,
+        2822,
+        3118,
+        3359,
+        3581,
+        3730
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          112,
+          172
+        ],
+        "id": "B",
+        "launch_tick": 142,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          261,
+          321
+        ],
+        "id": "C",
+        "launch_tick": 291,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          507,
+          567
+        ],
+        "id": "D",
+        "launch_tick": 537,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          637,
+          697
+        ],
+        "id": "E",
+        "launch_tick": 667,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          841,
+          901
+        ],
+        "id": "F",
+        "launch_tick": 871,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          990,
+          1050
+        ],
+        "id": "G",
+        "launch_tick": 1020,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          1157,
+          1217
+        ],
+        "id": "H",
+        "launch_tick": 1187,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1287,
+          1347
+        ],
+        "id": "I",
+        "launch_tick": 1317,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          1436,
+          1496
+        ],
+        "id": "J",
+        "launch_tick": 1466,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          1759,
+          1819
+        ],
+        "id": "K",
+        "launch_tick": 1789,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          1971,
+          2031
+        ],
+        "id": "L",
+        "launch_tick": 2001,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2120,
+          2180
+        ],
+        "id": "M",
+        "launch_tick": 2150,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2514,
+          2574
+        ],
+        "id": "N",
+        "launch_tick": 2544,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2792,
+          2852
+        ],
+        "id": "O",
+        "launch_tick": 2822,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          3088,
+          3148
+        ],
+        "id": "P",
+        "launch_tick": 3118,
+        "path_cells": 3,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3329,
+          3389
+        ],
+        "id": "Q",
+        "launch_tick": 3359,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          3551,
+          3611
+        ],
+        "id": "R",
+        "launch_tick": 3581,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          3700,
+          3760
+        ],
+        "id": "S",
+        "launch_tick": 3730,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      }
+    ],
+    "occupied_cells": 77,
+    "patrol_cells": 4.6,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.192434210526316,
+    "width": 10
+  },
+  {
+    "arrows": 20,
+    "density": 0.71969696969697,
+    "height": 12,
+    "id": "perimeter_20",
+    "lap_seconds": 6.08,
+    "launch_ticks_by_fps": {
+      "120": [
+        30,
+        197,
+        559,
+        843,
+        1145,
+        1380,
+        1611,
+        1910,
+        2151,
+        2337,
+        2467,
+        2597,
+        2727,
+        2949,
+        3135,
+        3265,
+        3506,
+        3728,
+        3877,
+        4379
+      ],
+      "30": [
+        30,
+        197,
+        559,
+        843,
+        1145,
+        1380,
+        1611,
+        1910,
+        2151,
+        2337,
+        2467,
+        2597,
+        2727,
+        2949,
+        3135,
+        3265,
+        3506,
+        3728,
+        3877,
+        4379
+      ],
+      "60": [
+        30,
+        197,
+        559,
+        843,
+        1145,
+        1380,
+        1611,
+        1910,
+        2151,
+        2337,
+        2467,
+        2597,
+        2727,
+        2949,
+        3135,
+        3265,
+        3506,
+        3728,
+        3877,
+        4379
+      ]
+    },
+    "moves": [
+      {
+        "certified_ticks": [
+          0,
+          60
+        ],
+        "id": "A",
+        "launch_tick": 30,
+        "path_cells": 6,
+        "unsafe_samples": 8
+      },
+      {
+        "certified_ticks": [
+          167,
+          227
+        ],
+        "id": "B",
+        "launch_tick": 197,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          529,
+          589
+        ],
+        "id": "C",
+        "launch_tick": 559,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          813,
+          873
+        ],
+        "id": "D",
+        "launch_tick": 843,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1115,
+          1175
+        ],
+        "id": "E",
+        "launch_tick": 1145,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1350,
+          1410
+        ],
+        "id": "F",
+        "launch_tick": 1380,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1581,
+          1641
+        ],
+        "id": "G",
+        "launch_tick": 1611,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          1880,
+          1940
+        ],
+        "id": "H",
+        "launch_tick": 1910,
+        "path_cells": 5,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2121,
+          2181
+        ],
+        "id": "I",
+        "launch_tick": 2151,
+        "path_cells": 6,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          2307,
+          2367
+        ],
+        "id": "J",
+        "launch_tick": 2337,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2437,
+          2497
+        ],
+        "id": "K",
+        "launch_tick": 2467,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          2567,
+          2627
+        ],
+        "id": "L",
+        "launch_tick": 2597,
+        "path_cells": 3,
+        "unsafe_samples": 5
+      },
+      {
+        "certified_ticks": [
+          2697,
+          2757
+        ],
+        "id": "M",
+        "launch_tick": 2727,
+        "path_cells": 6,
+        "unsafe_samples": 8
+      },
+      {
+        "certified_ticks": [
+          2919,
+          2979
+        ],
+        "id": "N",
+        "launch_tick": 2949,
+        "path_cells": 6,
+        "unsafe_samples": 7
+      },
+      {
+        "certified_ticks": [
+          3105,
+          3165
+        ],
+        "id": "O",
+        "launch_tick": 3135,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3235,
+          3295
+        ],
+        "id": "P",
+        "launch_tick": 3265,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3476,
+          3536
+        ],
+        "id": "Q",
+        "launch_tick": 3506,
+        "path_cells": 4,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3698,
+          3758
+        ],
+        "id": "R",
+        "launch_tick": 3728,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      },
+      {
+        "certified_ticks": [
+          3847,
+          3907
+        ],
+        "id": "S",
+        "launch_tick": 3877,
+        "path_cells": 6,
+        "unsafe_samples": 8
+      },
+      {
+        "certified_ticks": [
+          4349,
+          4409
+        ],
+        "id": "T",
+        "launch_tick": 4379,
+        "path_cells": 5,
+        "unsafe_samples": 6
+      }
+    ],
+    "occupied_cells": 95,
+    "patrol_cells": 4.7,
+    "phase_samples_per_move": 32,
+    "tick_hz": 120,
+    "unsafe_fraction": 0.1984375,
+    "width": 11
+  }
+]
