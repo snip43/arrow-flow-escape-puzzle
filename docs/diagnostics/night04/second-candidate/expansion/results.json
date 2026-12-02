@@ -1,0 +1,269 @@
+{
+  "installed_sha256": "6d297a49eea6621b931b8971d8e39ed76463d226bd7107033f3b4a9e4f60d626",
+  "effects": {
+    "reverse": {
+      "spent": 50,
+      "receipt": "6063dc47ce81b2c617a9a4947db0707fbc6d2a23b10298e8d4f129e54c0ed76e",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          197976
+        ],
+        "pulse": 0,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": true,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 338
+      },
+      "stock": 0,
+      "tick_at_stop": 480,
+      "pid_before": "6808",
+      "pid_after": "7061",
+      "frames": [
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 4100,
+          "caption_error": 0.04034,
+          "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
+          "tick_before": 498,
+          "tick_after": 576,
+          "sha256": "3ee3919c7c745eb6449a61165c429e27fca4e67ab6e3db8b9c4f3678860bbce4"
+        },
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 3,
+          "red_pixels": 4095,
+          "caption_error": 0.04034,
+          "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
+          "tick_before": 599,
+          "tick_after": 665,
+          "sha256": "06fb8ec0a986c094f0461315f98c237d275cf59d5f1392068bdbae82ba1a93e6"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "8c5e46ab253db89ab7a378eba43ec62de937e54c70bde2a6d6156e446d800b55",
+        "arrow_flow/save_b.json": "5047c9f92fc3c8b2dc124f821a4f25cd7586d34227fd388a1083a7117119555e",
+        "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+        "preferences/stickers_arrow_flow_1.json": "c6cfe7195d65b1f2753c9c2399e911de12ea59166a58ddc304a9566ca7a348b2"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "8c5e46ab253db89ab7a378eba43ec62de937e54c70bde2a6d6156e446d800b55",
+        "arrow_flow/save_b.json": "5047c9f92fc3c8b2dc124f821a4f25cd7586d34227fd388a1083a7117119555e",
+        "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+        "preferences/stickers_arrow_flow_1.json": "c6cfe7195d65b1f2753c9c2399e911de12ea59166a58ddc304a9566ca7a348b2"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": null,
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "5047c9f92fc3c8b2dc124f821a4f25cd7586d34227fd388a1083a7117119555e"
+    },
+    "ghost": {
+      "spent": 125,
+      "receipt": "1349b8d4360b480c78a342bb18d8cb17652bcb9912f20750ddde42626a5f001e",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          427778
+        ],
+        "pulse": 0,
+        "remaining": [
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 544
+      },
+      "stock": 0,
+      "tick_at_stop": 586,
+      "pid_before": "7341",
+      "pid_after": "7648",
+      "frames": [
+        {
+          "arrows": [
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 4033,
+          "tick_before": 635,
+          "tick_after": 686,
+          "sha256": "1e46b6db94cabc5cae7d35f204f02eb1d5b0e4efca4277ba4617da037d8fe18e"
+        },
+        {
+          "arrows": [
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 4167,
+          "tick_before": 703,
+          "tick_after": 752,
+          "sha256": "2e108ced601ff2aa9438eacd2b35b3edbc8109cd507312aff528a520df58bfea"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "293c21964454045a81be838758fb3c29c191ff219df5da3a84d4dd934d675c1c",
+        "arrow_flow/save_b.json": "013746f5632de3d2be4b13359b25483486ec8b62a462be71cd5b7356686f3c01",
+        "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+        "preferences/stickers_arrow_flow_1.json": "c6cfe7195d65b1f2753c9c2399e911de12ea59166a58ddc304a9566ca7a348b2"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "293c21964454045a81be838758fb3c29c191ff219df5da3a84d4dd934d675c1c",
+        "arrow_flow/save_b.json": "013746f5632de3d2be4b13359b25483486ec8b62a462be71cd5b7356686f3c01",
+        "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+        "preferences/stickers_arrow_flow_1.json": "c6cfe7195d65b1f2753c9c2399e911de12ea59166a58ddc304a9566ca7a348b2"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": "A",
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "013746f5632de3d2be4b13359b25483486ec8b62a462be71cd5b7356686f3c01"
+    },
+    "pulse": {
+      "spent": 200,
+      "receipt": "0a1cbee753acbc04288b1e40fe61718ec23979583414185b1a958f081233f054",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          221528
+        ],
+        "pulse": 1200,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 247
+      },
+      "stock": 0,
+      "tick_at_stop": 377,
+      "pid_before": "7918",
+      "pid_after": "8167",
+      "frames": [
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 0,
+          "caption_error": 0.07995,
+          "displayed_seconds": 9,
+          "remaining_ticks_min": 976,
+          "remaining_ticks_max": 1052,
+          "tick_before": 395,
+          "tick_after": 471,
+          "sha256": "d72d92300f75a4c426af7ac91e420aefdbdc1c065fac2f0dd7c8e9ac13c4980c"
+        },
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 0,
+          "caption_error": 0.08111,
+          "displayed_seconds": 8,
+          "remaining_ticks_min": 886,
+          "remaining_ticks_max": 949,
+          "tick_before": 498,
+          "tick_after": 561,
+          "sha256": "5a9a028d98a374969767acb983d6cfd1b189227a0055db9e4649aa03426e24a8"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "21b9238aa068f03c402fc0253538c1230e5124e3eec7bb5bf7072c7698c73bd5",
+        "arrow_flow/save_b.json": "87409f67ece3db66661e7da028c946ca346fc8dcfc67614c4263800be97d71a4",
+        "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+        "preferences/stickers_arrow_flow_1.json": "c6cfe7195d65b1f2753c9c2399e911de12ea59166a58ddc304a9566ca7a348b2"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "21b9238aa068f03c402fc0253538c1230e5124e3eec7bb5bf7072c7698c73bd5",
+        "arrow_flow/save_b.json": "87409f67ece3db66661e7da028c946ca346fc8dcfc67614c4263800be97d71a4",
+        "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+        "preferences/stickers_arrow_flow_1.json": "c6cfe7195d65b1f2753c9c2399e911de12ea59166a58ddc304a9566ca7a348b2"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": null,
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "87409f67ece3db66661e7da028c946ca346fc8dcfc67614c4263800be97d71a4"
+    }
+  }
+}

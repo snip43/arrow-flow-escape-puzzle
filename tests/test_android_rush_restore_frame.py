@@ -1,4 +1,6 @@
 """Offline regressions for the AVD frame reader. No gameplay screenshots are generated."""
+import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 import unittest
@@ -25,6 +27,29 @@ class RestoreFrameTests(unittest.TestCase):
             png = (PROOF / (item + "-applied.png")).read_bytes()
             for other in ITEMS:
                 self.assertEqual(inspect_frame(png, other) is not None, other == item)
+
+    def test_published_restorations(self):
+        first = ROOT / "docs/diagnostics/stage_1e_4b_2/android/targeted-restoration"
+        second = PROOF / "targeted-restoration"
+        night = ROOT / "docs/screenshots/night04/android-second/expansion"
+        metadata = ROOT / "docs/diagnostics/night04/second-candidate/expansion/results.json"
+        for images, ledger, night04 in ((first, first/"results.json", False),
+                                       (second, second/"results.json", False),
+                                       (night, metadata, True)):
+            cases = json.loads(ledger.read_bytes())["effects"]
+            for item in ITEMS:
+                case = cases[item]
+                self.assertNotEqual(case["pid_before"],case["pid_after"])
+                self.assertEqual(case["slots_before"],case["slots_after"])
+                for suffix, fact in zip(("-restored.png","-restored-next.png"),case["frames"],strict=True):
+                    frame = (images/(item+suffix)).read_bytes()
+                    self.assertEqual(hashlib.sha256(frame).hexdigest(),fact["sha256"])
+                    found = inspect_frame(frame,item,night04=night04)
+                    self.assertIsNotNone(found)
+                    self.assertEqual(found["arrows"],fact["arrows"])
+                    self.assertEqual(found["red_pixels"],fact["red_pixels"])
+                    if item=="pulse":
+                        self.assertEqual(found["displayed_seconds"],fact["displayed_seconds"])
 
     def test_timer_values(self):
         # Compose in-memory recognition fixtures from the Godot caption atlas.

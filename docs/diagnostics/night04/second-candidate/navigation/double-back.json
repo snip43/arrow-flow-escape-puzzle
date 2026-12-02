@@ -1,0 +1,11 @@
+{
+  "release_times_ns": [
+    624961000000,
+    625012000000
+  ],
+  "interval_ms": 51.0,
+  "callbacks": [
+    "12-02 21:13:41.985 10499 10499 D ArrowFlowBack: Committed Back uptimeMs=624964",
+    "12-02 21:13:42.036 10499 10499 D ArrowFlowBack: Coalesced Back intervalMs=51"
+  ]
+}
