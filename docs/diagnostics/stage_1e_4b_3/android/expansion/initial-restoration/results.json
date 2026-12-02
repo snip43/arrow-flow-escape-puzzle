@@ -1,0 +1,91 @@
+{
+  "installed_sha256": "4ad64528ee107905a62824aa9a790c552c4577b1b9c9694d9789c784190d6b71",
+  "effects": {
+    "reverse": {
+      "spent": 50,
+      "receipt": "ecc2777c6807a673ff1603490cb03b85c7e814ad0b494a20d69b803575a98582",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          185476
+        ],
+        "pulse": 0,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": true,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 320
+      },
+      "stock": 0,
+      "tick_at_stop": 485,
+      "pid_before": "5545",
+      "pid_after": "5787"
+    },
+    "ghost": {
+      "spent": 125,
+      "receipt": "3338049171e84a31020e2cc6b0395e3e786b7ec414a8a0a49868aa413b960492",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          563889
+        ],
+        "pulse": 0,
+        "remaining": [
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 740
+      },
+      "stock": 0,
+      "tick_at_stop": 834,
+      "pid_before": "5954",
+      "pid_after": "6231"
+    },
+    "pulse": {
+      "spent": 200,
+      "receipt": "fecb0f4ca9ef82db3d26c1c4b23e56a5aa75b308f730dd270ce907c335e9dfb0",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          333333
+        ],
+        "pulse": 1200,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 408
+      },
+      "stock": 0,
+      "tick_at_stop": 580,
+      "pid_before": "6398",
+      "pid_after": "6631"
+    }
+  }
+}
