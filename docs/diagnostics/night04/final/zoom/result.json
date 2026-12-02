@@ -1,0 +1,15 @@
+{
+  "installed_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "driver": "UI Automator TwoPointerTest",
+  "pid": "5740",
+  "changed_pixels": {
+    "pinch": 56551,
+    "pan": 63474,
+    "reset": 0
+  },
+  "slots": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/stickers_arrow_flow_0.json": "42ff44a041cc5578c9979785c4ed98abf44469d5b3e100c74d488417c1bdee02",
+    "preferences/stickers_arrow_flow_1.json": "51490b0b7e54e703c911a266a6416dfe3ca8d6d14eb04eb7acf16260244b6e2d"
+  }
+}
