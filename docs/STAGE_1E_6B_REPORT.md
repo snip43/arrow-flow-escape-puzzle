@@ -1,4 +1,4 @@
-# Темы · PENDING ANDROID QA
+# Темы · проверено на Android Emulator
 
 В настройках доступны тёмная, светлая и системная темы. Исходный тёмный вариант остаётся выбором по умолчанию. Палитра задаёт фон, текст, состояния кнопок, стрелки, трассу и патруль. Системный выбор считывает оформление платформы при открытии игры и возвращении фокуса. Отдельные слоты настроек отображения используют проверку записанного файла и чередование ревизий.
 
@@ -7,3 +7,7 @@ Godot 4.3 подтвердил переключение, контраст све
 Светлая тема первого APK восстановилась после смены процесса Android. [Холодный запуск](screenshots/night04/android/presentation/light-menu-after-cold.png).
 
 На втором APK реальная смена Android UI mode отобразила обе палитры при выбранном системном оформлении. Тема и язык сохранены в ревизии 4, игровые слоты сохранены. [Тёмная](screenshots/night04/android-second/presentation/system-yes.png) · [Светлая](screenshots/night04/android-second/presentation/system-no.png).
+
+На третьем APK сверены оба переключения системного оформления, сохранность игровых данных и холодный запуск PID 5079 → 5301. [Протокол](diagnostics/night04/final/presentation/result.json) · [Тёмное оформление](screenshots/night04/android-final/presentation/system-yes.png) · [Светлое](screenshots/night04/android-final/presentation/system-no.png).
+
+Итоговая проверка Gate 4 выполнена на Android APK с SHA-256 `afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527`. [Матрица этого APK](diagnostics/night04/final/acceptance.json).
