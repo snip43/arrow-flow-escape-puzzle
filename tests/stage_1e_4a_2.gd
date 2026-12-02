@@ -27,7 +27,13 @@ func run() -> void:
 	check(app.boosters.visible and store.last_snapshot.inventory.stock.hint==1,"starter available")
 	await shot("panel")
 	var id: String=g.free_target()
+	var ready_at_press := {"focused":not app.unfocused,"suspended":app.suspended,"eligible":app.panel_allowed(),
+		"cancel_activation":app.cancel_activation,"stock":store.last_snapshot.inventory.stock.hint,"target":id}
 	app.boosters.buttons.hint.pressed.emit()
+	if capture or g.board.hinted != id:
+		print("CLASSIC_HINT ",JSON.stringify({"at_press":ready_at_press,"shown":g.board.hinted,
+			"seconds":g.hint_seconds,"stock_after":store.last_snapshot.inventory.stock.hint,
+			"revision_after":store.last_snapshot.revision,"process":OS.get_process_id()}))
 	check(g.board.hinted==id and g.hint_seconds>4.9 and g.hint_seconds<=5.0,"timed target")
 	var paid:=store.last_snapshot.duplicate(true)
 	check(paid.coins==200 and paid.inventory.stock.hint==0 and paid.checkpoint.assist.target==id,"one item and one recorded target")
