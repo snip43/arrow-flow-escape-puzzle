@@ -83,6 +83,7 @@ func open(album:Album) -> void:
 	album.restore()
 	heading.text = tr("Sticker album")
 	streak.text = "Classic  %d     Rush  %d     ·     %s  %d" % [album.values.classic_streak,album.values.rush_streak,title("daily_best"),album.values.daily]
+	if not album.last_error.is_empty(): streak.text = tr(album.last_error)
 	close_button.text = tr("Back")
 	for card in grid.get_children(): card.free()
 	for key in Album.THRESHOLDS:

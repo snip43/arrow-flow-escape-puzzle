@@ -216,7 +216,7 @@ func refresh() -> void:
 	strip.visible = $Layout/Boosters.visible and selection.is_empty()
 	coins.visible = store != null
 	if store != null:
-		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}))
+		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}),store.last_snapshot.get("revision",0))
 		coins.text = "%d Coins" % store.last_snapshot.get("coins",0)
 	$Layout/Boosters.text = Text.label("shop_cancel") if not selection.is_empty() else tr("Бустеры")
 	show_effects()

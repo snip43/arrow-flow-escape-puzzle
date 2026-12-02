@@ -1,0 +1,9 @@
+{
+  "stage": "Gate B targeted",
+  "status": "FAILED BEFORE EFFECT",
+  "apk_sha256": "4ad64528ee107905a62824aa9a790c552c4577b1b9c9694d9789c784190d6b71",
+  "step": "Fresh Classic menu did not pass the 45s focus and two-frame readiness check",
+  "boot": "System UI ANR during boot, launcher subsequently stable",
+  "restored_original_airplane": 0,
+  "new_gameplay_frames": 0
+}

@@ -88,12 +88,12 @@ func _ready() -> void:
 	session.restore_profile(base_snapshot)
 	album.folder = display.folder
 	album.profile_name = store.directory.get_file()
-	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
 	add_child(collection)
 	add_child(collection.toast)
 	collection.hide()
 	collection.dismissed.connect(close_collection)
 	album.unlocked.connect(collection.announce)
+	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
 	album.unlocked.connect(func(_keys): feedback.queue_achievement())
 	menu.get_node("Collection").pressed.connect(open_collection)
 	update_appearance()
@@ -732,7 +732,7 @@ func update_notice() -> void:
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
 		opener.disabled=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
 		game.strip.visible = not opener.disabled and not label.visible and not legacy
-		if game.strip.visible: game.strip.refresh(base_snapshot.get("inventory",{}).get("stock",{}))
+		if game.strip.visible: game.strip.refresh(base_snapshot.get("inventory",{}).get("stock",{}),base_snapshot.get("revision",0))
 
 func button_back() -> void:
 	if not cancel_activation:
@@ -891,6 +891,8 @@ func system_back() -> void:
 	request_back()
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED and is_node_ready():
+		album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready() and display.values.appearance == "system":
 		update_appearance()
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED]:

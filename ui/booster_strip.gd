@@ -8,6 +8,10 @@ var slots: Array[Button] = []
 var page := 0
 var pages := 1
 var stock := {}
+var revision := -1
+var last_item := ""
+var last_press_ms := -1000
+var presses := {}
 
 func _ready() -> void:
 	anchor_right = 1
@@ -20,7 +24,8 @@ func _ready() -> void:
 		var button := Button.new()
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
 		button.add_theme_font_size_override("font_size",32)
-		button.pressed.connect(func(): selected.emit(PAGES[page][index]))
+		button.button_down.connect(func(): presses[index] = [page,revision])
+		button.pressed.connect(activate.bind(index))
 		button.clip_text = true
 		add_child(button)
 		slots.append(button)
@@ -32,7 +37,20 @@ func _ready() -> void:
 		add_child(next)
 	refresh(stock)
 
-func refresh(counts:Dictionary) -> void:
+func activate(index:int) -> void:
+	var current := [page,revision]
+	var valid:bool = presses.get(index,current)==current
+	presses.erase(index)
+	if not valid or not is_visible_in_tree(): return
+	var item:String = PAGES[page][index]
+	var now := Time.get_ticks_msec()
+	if item==last_item and now-last_press_ms<400: return
+	last_item=item
+	last_press_ms=now
+	selected.emit(item)
+
+func refresh(counts:Dictionary, profile_revision := -1) -> void:
+	if profile_revision >= 0: revision = profile_revision
 	stock = counts
 	for i in slots.size():
 		var item:String = PAGES[page][i]

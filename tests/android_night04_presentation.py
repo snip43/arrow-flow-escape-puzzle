@@ -1,0 +1,92 @@
+"""Check the released candidate's display settings and album on the dedicated AVD."""
+import argparse
+import hashlib
+import json
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image
+import android_rush_boosters as qa
+
+
+def preferences(device):
+    records = []
+    for slot in ("display_0.json", "display_1.json"):
+        path = "files/preferences/" + slot
+        if slot in device.shell("run-as", qa.PKG, "ls", "files/preferences").split():
+            records.append(json.loads(device.raw("exec-out", "run-as", qa.PKG, "cat", path)))
+    return max(records, key=lambda row: row["revision"]) if records else {}
+
+
+def run(args):
+    d = qa.q.Campaign(args.adb, args.serial, args.server_port)
+    assert d.shell("getprop","ro.boot.qemu.avd_name").strip() == "ArrowFlow1F1"
+    digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
+    assert qa.installed(d) == digest
+    out = args.output
+    out.mkdir(parents=True,exist_ok=False)
+    qa.archive(d,out/"earlier-qa-profile")
+    qa.seed(d,dict(schema_version=3,revision=10,campaign=dict(completed_count=1),wallet=dict(coins=271)))
+    d.start_activity()
+    d.menu_ready()
+    snapshot = d.latest()
+    slots = qa.profiles(d)
+    frames = {}
+
+    def capture(name, background, predicate):
+        def is_screen():
+            if not d.focused():
+                return False
+            png = d.frame()
+            im = Image.open(BytesIO(png)).convert("RGB")
+            if im.size!=(720,1280) or im.getpixel((10,300))!=background or not predicate(im):
+                return False
+            (out/(name+".png")).write_bytes(png)
+            frames[name] = hashlib.sha256(png).hexdigest()
+            return True
+        qa.WAIT(is_screen,name)
+
+    dark = (16,29,39)
+    light = (243,246,243)
+    green = (0,96,78)
+    def ink(im, box, color):
+        return im.crop(box).getdata().count(color) if hasattr(im.getdata(),"count") else sum(n for n,rgb in im.crop(box).getcolors(65536) if rgb==color)
+    def settings(im):
+        return ink(im,(520,450,685,610),green)>1500 and ink(im,(50,635,657,805),(220,232,227))>3000
+
+    d.press(120,80)
+    d.screen(lambda p:qa.q.color(p,100,1200)==qa.BUTTON,"Settings Back")
+    d.press(360,670)
+    qa.WAIT(lambda:preferences(d).get("values",{}).get("appearance")=="light","light persisted")
+    capture("settings-light-ru",light,settings)
+    for locale in ("en","zh_CN"):
+        d.press(360,758)
+        qa.WAIT(lambda:preferences(d).get("values",{}).get("language")==locale,"locale "+locale)
+        capture("settings-light-"+locale,light,settings)
+    assert len(set(frames.values())) == 3
+    before = d.pid()
+    record = preferences(d)
+    d.shell("am","force-stop",qa.PKG)
+    d.start_activity()
+    qa.WAIT(lambda:d.focused() and d.pid().isdigit() and d.pid()!=before,"cold process")
+    capture("light-menu-after-cold",light,lambda im:ink(im,(40,990,680,1100),green)>10000)
+    assert preferences(d)==record and snapshot==d.latest() and slots==qa.profiles(d)
+    d.press(300,82)
+    capture("sticker-album",light,lambda im:ink(im,(28,135,180,620),(133,84,0))>50)
+    d.shell("input","keyevent","4")
+    capture("menu-after-back",light,lambda im:ink(im,(40,990,680,1100),green)>10000)
+    d.assert_no_crash(before)
+    d.assert_no_crash(d.pid())
+    assert snapshot==d.latest() and slots==qa.profiles(d)
+    (out/"result.json").write_text(json.dumps(dict(installed_sha256=digest,pid_before=before,pid_after=d.pid(),
+        settings=record,slots_before=slots,slots_after=qa.profiles(d),frames=frames),indent=2))
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--adb",required=True)
+    parser.add_argument("--serial",required=True)
+    parser.add_argument("--server-port",type=int,required=True)
+    parser.add_argument("--apk",type=Path,required=True)
+    parser.add_argument("--output",type=Path,required=True)
+    run(parser.parse_args())

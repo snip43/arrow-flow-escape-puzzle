@@ -64,6 +64,7 @@ func failed() -> bool:
 
 func visit(classic_count:int,rush_count:int,local_date:Dictionary) -> bool:
 	var day := floori(Time.get_unix_time_from_datetime_dict({"year":local_date.year,"month":local_date.month,"day":local_date.day})/86400.0)
+	if values.has("day_index") and last_error.is_empty() and day<=values.day_index and classic_count<=values.classic and rush_count<=values.rush: return true
 	return transact(func(row):
 		row.classic = maxi(row.classic,clampi(classic_count,0,100))
 		row.rush = maxi(row.rush,clampi(rush_count,0,100))
