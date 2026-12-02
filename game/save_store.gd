@@ -2,8 +2,9 @@ extends RefCounted
 
 const Session := preload("res://game/campaign_session.gd")
 const Economy := preload("res://game/economy.gd")
-const VERSION := 4
+const VERSION := 5
 const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
+const ASSIST_FORMAT := "arrow_flow_classic_v5"
 const Inventory := preload("res://game/booster_inventory.gd")
 const Guard := preload("res://game/profile_write_guard.gd")
 var checkpoints := preload("res://game/paid_checkpoint.gd").new()
@@ -85,8 +86,9 @@ func read_slot(path: String) -> Dictionary:
 		return {"state":"invalid"}
 	# Dispatch future migrations here, before decoding a version-specific payload.
 	if version > VERSION: return {"state":"future"}
-	if version==VERSION and row.get("format")!=INVENTORY_FORMAT: return {"state":"future"}
-	if version==3 or version==VERSION:
+	if version==4 and row.get("format")!=INVENTORY_FORMAT: return {"state":"future"}
+	if version==VERSION and row.get("format")!=ASSIST_FORMAT: return {"state":"future"}
+	if version==3 or version==4 or version==VERSION:
 		return decode_profile(row,content)
 	var grammar := v1_record if version == 1 else v2_record
 	if grammar.search(content)==null or not exact_integers(content): return {"state":"invalid"}
@@ -124,23 +126,26 @@ func decode_profile(row: Dictionary, content: String) -> Dictionary:
 	var coins = row.wallet.get("coins")
 	if not whole(count,0,Session.LAST) or not whole(coins,0,Economy.LIMIT): return {"state":"invalid"}
 	var state := {"state":"valid","count":int(count),"coins":int(coins),"revision":int(row.revision)}
-	if row.schema_version==VERSION:
-		var inventory := Inventory.decode(row.get("inventory"))
+	if row.schema_version>=4:
+		var inventory := Inventory.decode(row.get("inventory"),row.schema_version==VERSION)
 		if inventory.is_empty(): return {"state":"invalid"}
 		state.inventory = inventory
 	if row.has("checkpoint"):
 		if not row.checkpoint is Dictionary: return {"state":"invalid"}
 		var cp := checkpoints.decode(row.checkpoint,int(count))
 		if cp.is_empty(): return {"state":"invalid"}
+		if cp.has("assist") and (row.schema_version!=VERSION or cp.assist.receipt!=state.inventory.last_classic_use): return {"state":"invalid"}
 		state.checkpoint = cp
 	var ordered := ordered_fields(row,document(state))
 	if JSON.stringify(ordered,"",false)!=whitespace.sub(content,"",true): return {"state":"invalid"}
 	return state
 
 static func document(snapshot: Dictionary) -> Dictionary:
-	var row := {"schema_version":VERSION if snapshot.has("inventory") else 3,"revision":snapshot.revision,"campaign":{"completed_count":int(snapshot.count)},"wallet":{"coins":int(snapshot.coins)}}
+	var row := {"schema_version":3,"revision":snapshot.revision,"campaign":{"completed_count":int(snapshot.count)},"wallet":{"coins":int(snapshot.coins)}}
 	if snapshot.has("inventory"):
-		row.format = INVENTORY_FORMAT
+		var assisted: bool = snapshot.inventory.has("last_classic_use")
+		row.schema_version = VERSION if assisted else 4
+		row.format = ASSIST_FORMAT if assisted else INVENTORY_FORMAT
 		row.inventory = snapshot.inventory
 	if snapshot.has("checkpoint"): row.checkpoint = snapshot.checkpoint
 	return row
@@ -271,6 +276,33 @@ func inventory_operation(action: String, item: String, token: Dictionary, sequen
 	bag.stock[item] += 1
 	bag.receipt = id
 	return save_profile(base.count,coins,base,base.get("checkpoint",{}),bag,true)
+
+# Publish the post-action board before showing its effect. On a last arrow
+# the same revision claims the campaign reward and stores the victory.
+func consume_classic(item: String, target: String, token: Dictionary, before: Dictionary, expected: Dictionary) -> bool:
+	if item not in ["hint","portal","eraser"] or spending_blocked or needs_reload: return false
+	if not whole(before.get("level"),2,100): return false
+	var id := Inventory.receipt(token,"classic/%d/%s"%[before.level,target],item,0)
+	if id.is_empty() or last_snapshot.is_empty(): return false
+	var bag: Dictionary = last_snapshot.get("inventory",Inventory.initial()).duplicate(true)
+	if bag.receipt==id: return verifies_snapshot()
+	if last_snapshot!=expected or token.base!=expected.revision or bag.stock[item]<1: return false
+	if before.has("assist")!=expected.get("checkpoint",{}).has("assist"): return false
+	if expected.has("checkpoint"):
+		for field in ["level","state","removed","lives","errors","origin","used_hint"]:
+			if before.get(field)!=expected.checkpoint.get(field): return false
+		if before.get("assist",{}).get("erased",[])!=expected.checkpoint.get("assist",{}).get("erased",[]): return false
+	var cp := checkpoints.apply_classic(before,item,target,token.nonce,id)
+	if cp.is_empty(): return false
+	var recipient := preload("res://game/player_profile.gd").new()
+	if not recipient.restore_profile(expected) or not recipient.can_play(cp.level): return false
+	if cp.state=="won":
+		var reward := recipient.first_clear(cp.level,false)
+		cp.assist.reward = reward.get("base",-1)
+	bag.stock[item] -= 1
+	bag.receipt = id
+	bag.last_classic_use = id
+	return save_profile(recipient.completed_count(),recipient.coins,expected,cp,bag,true)
 
 func save_profile(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint: Dictionary, inventory: Dictionary, inventory_change: bool) -> bool:
 	if needs_reload: return false

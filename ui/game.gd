@@ -8,6 +8,7 @@ signal stable_changed
 signal attempt_changed
 signal hint_requested(ticket: int)
 signal continue_requested(ticket: int)
+signal eraser_selected(id: String)
 enum Attempt { ACTIVE, EXITING, FAILED, WON, LEFT }
 const Economy := preload("res://game/economy.gd")
 var state := Attempt.ACTIVE
@@ -22,6 +23,12 @@ var blocked_moves := 0
 var used_hint := false
 var hint_ticket := -1
 var reward_ticket := -1
+const HINT_SECONDS := 5.0
+var assistance := {}
+var hint_seconds := 0.0
+var choosing_eraser := false
+var assisted_animation := false
+var clock_running: Callable
 
 const Model := preload("res://game/board_model.gd")
 const Level := preload("res://levels/level_1.gd")
@@ -94,6 +101,10 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	recovery_locked = false
 	blocked_moves = 0
 	used_hint = false
+	assistance={}
+	hint_seconds=0.0
+	choosing_eraser=false
+	assisted_animation=false
 	board.hinted = ""
 	$Layout/Overlay/Reward.hide()
 	level_id = id
@@ -118,6 +129,9 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 func move(id: String) -> void:
 	if purchase_pending or recovery_locked or state != Attempt.ACTIVE or model.path_for(id).is_empty():
 		return
+	if choosing_eraser:
+		eraser_selected.emit(id)
+		return
 	if not model.can_exit(id):
 		var ticket := generation
 		blocked_moves += 1
@@ -129,6 +143,7 @@ func move(id: String) -> void:
 				state = Attempt.FAILED
 				invalidate_purchase_input()
 				board.hinted = ""
+				hint_seconds = 0.0
 				board.set_process_input(false)
 				$Layout/Failed.show()
 			ticket = generation
@@ -140,7 +155,9 @@ func move(id: String) -> void:
 	board.reset_visuals(false)
 	state = Attempt.EXITING
 	board.locked = true
-	board.hinted = ""
+	if hint_seconds<=0.0 or board.hinted==id:
+		board.hinted = ""
+		hint_seconds = 0.0
 	attempt_changed.emit()
 	board.motion = board.Motion.new(model.path_for(id), model.size)
 	board.exiting = id
@@ -175,6 +192,9 @@ func finish_move(id: String, ticket: int) -> void:
 func hint_candidate() -> String:
 	if not is_inside_tree() or level_id == 1 or state != Attempt.ACTIVE or not board.hinted.is_empty() or process_mode == Node.PROCESS_MODE_DISABLED:
 		return ""
+	return free_target()
+
+func free_target() -> String:
 	var ids := model.ids()
 	ids.sort()
 	for id in ids:
@@ -191,6 +211,7 @@ func request_continue() -> void:
 	continue_requested.emit(ticket)
 
 func invalidate_purchase_input() -> void:
+	choosing_eraser=false
 	for button in navigation_presses:
 		navigation_presses[button] = []
 	hint_ticket = -1
@@ -212,28 +233,87 @@ func resume_board() -> void:
 	attempt_changed.emit()
 
 func checkpoint(origin: String, kind: String, operation: String) -> Dictionary:
-	return {"catalog":preload("res://game/paid_checkpoint.gd").CATALOG_ID,"level":level_id,
+	var cp := {"catalog":preload("res://game/paid_checkpoint.gd").CATALOG_ID,"level":level_id,
 		"origin":origin,"kind":kind,"operation":operation,"removed":removed_ids.duplicate(),
 		"lives":lives,"errors":blocked_moves,"state":"failed" if state==Attempt.FAILED else "active",
 		"used_hint":used_hint,"hint":board.hinted}
+	if not assistance.is_empty():
+		cp.assist=assistance.duplicate(true)
+		cp.assist.timed=hint_seconds>0.0 and board.hinted!=""
+	return cp
 
 func restore_checkpoint(cp: Dictionary) -> void:
 	# The store already validated this history against the same catalogue.
 	rebuild_level(cp.level)
+	assistance=cp.get("assist",{}).duplicate(true)
 	for id in cp.removed:
-		model.remove(id)
+		if id in assistance.get("erased",[]): model.erase(id)
+		else: model.remove(id)
 	removed_ids = cp.removed.duplicate()
 	lives = cp.lives
 	blocked_moves = cp.errors
 	used_hint = cp.used_hint
 	board.hinted = cp.hint
+	hint_seconds=HINT_SECONDS if assistance.get("timed",false) and cp.hint!="" else 0.0
 	state = Attempt.FAILED if cp.state=="failed" else Attempt.ACTIVE
+	if cp.state=="won":
+		state=Attempt.WON
+		complete.show()
+		$Layout/Overlay.show()
+		%Next.visible=level_id<100
+		$Layout/Overlay/Reward.text="Already cleared" if assistance.reward<0 else "+%d Coins"%assistance.reward
+		$Layout/Overlay/Reward.show()
+		reward_ticket=generation
 	$Layout/Failed.visible = state==Attempt.FAILED
 	board.set_process_input(state==Attempt.ACTIVE)
 	$Layout/Lives.set_lives(lives)
 	update_progress()
 	board.queue_redraw()
 	attempt_changed.emit()
+
+func _process(delta: float) -> void:
+	if hint_seconds<=0 or (clock_running.is_valid() and not clock_running.call()): return
+	hint_seconds=maxf(0,hint_seconds-delta)
+	if hint_seconds==0:
+		board.hinted=""
+		board.queue_redraw()
+		attempt_changed.emit()
+
+func show_assisted_action(cp: Dictionary) -> void:
+	if cp.assist.item=="hint":
+		restore_checkpoint(cp)
+		gameplay_feedback.emit("click")
+		return
+	# The journal already holds the post-action board. The pre-action model
+	# remains only to draw the selected path until its presentation finishes.
+	var id: String=cp.assist.target
+	board.reset_visuals()
+	if cp.hint=="":
+		board.hinted=""
+		hint_seconds=0
+	choosing_eraser=false
+	assisted_animation=true
+	state=Attempt.EXITING
+	board.locked=true
+	animation=create_tween()
+	if cp.assist.item=="portal":
+		board.exiting=id
+		board.motion=board.Motion.new(model.path_for(id),model.size)
+		animation.tween_method(board.advance,0.0,board.motion.travel,board.motion.travel/SPEED)
+	else:
+		board.erasing=id
+		animation.tween_method(board.fade_arrow,1.0,0.0,0.22)
+	animation.tween_callback(finish_assistance.bind(cp,generation))
+	attempt_changed.emit()
+
+func finish_assistance(cp: Dictionary, ticket: int) -> void:
+	if not assisted_animation or generation!=ticket: return
+	var remaining := hint_seconds
+	restore_checkpoint(cp)
+	if cp.assist.timed:
+		hint_seconds=remaining
+		if remaining<=0: board.hinted=""
+	gameplay_feedback.emit("victory" if state==Attempt.WON else "exit")
 
 func update_progress() -> void:
 	var cleared := total - model.ids().size()

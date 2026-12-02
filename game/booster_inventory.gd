@@ -16,8 +16,8 @@ static func initial() -> Dictionary:
 static func integer(v: Variant, hi: int) -> bool:
 	return typeof(v) in [TYPE_INT,TYPE_FLOAT] and v>=0 and v<=hi and floor(v)==v
 
-static func decode(raw: Variant) -> Dictionary:
-	if not raw is Dictionary or raw.size()!=4 or raw.get("starter_claimed") != true or typeof(raw.get("starter_claimed"))!=TYPE_BOOL: return {}
+static func decode(raw: Variant, assisted := false) -> Dictionary:
+	if not raw is Dictionary or raw.size()!=(5 if assisted else 4) or raw.get("starter_claimed") != true or typeof(raw.get("starter_claimed"))!=TYPE_BOOL: return {}
 	if not raw.get("stock") is Dictionary or raw.stock.size()!=ITEMS.size(): return {}
 	if not raw.get("receipt") is String or not integer(raw.get("reward_sequence"),2147483647): return {}
 	if raw.receipt!="" and (raw.receipt.length()!=64 or not raw.receipt.is_valid_hex_number(false) or raw.receipt!=raw.receipt.to_lower() or raw.receipt[0] in ["+","-"]): return {}
@@ -27,6 +27,10 @@ static func decode(raw: Variant) -> Dictionary:
 		result.stock[id] = int(raw.stock[id])
 	result.receipt = raw.receipt
 	result.reward_sequence = int(raw.reward_sequence)
+	if assisted:
+		var use_id = raw.get("last_classic_use")
+		if not use_id is String or use_id.length()!=64 or not use_id.is_valid_hex_number(false) or use_id!=use_id.to_lower() or use_id[0] in ["+","-"]: return {}
+		result.last_classic_use = use_id
 	return result
 
 static func ticket(revision: int) -> Dictionary:

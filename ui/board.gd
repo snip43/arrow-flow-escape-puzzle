@@ -13,6 +13,8 @@ const HIT_RADIUS := 0.38
 const SLOP := 0.24
 var motion: Motion
 var distance := 0.0
+var erasing := ""
+var opacity := 1.0
 var clip := Control.new()
 var ink := Node2D.new()
 
@@ -74,6 +76,8 @@ func reset_visuals(reset_input := true) -> void:
 		tap.clear()
 	locked = false
 	exiting = ""
+	erasing = ""
+	opacity = 1.0
 	motion = null
 	distance = 0.0
 	flashed = ""
@@ -90,6 +94,10 @@ func reject(id: String) -> void:
 
 func advance(value: float) -> void:
 	distance = value
+	queue_redraw()
+
+func fade_arrow(value: float) -> void:
+	opacity=value
 	queue_redraw()
 
 func _draw() -> void:
@@ -118,6 +126,7 @@ func draw_arrows() -> void:
 			color = get_theme_color("gold","Flow")
 			stroke = s * 0.21
 			ink.draw_arc(center(path[0]),s*0.21,0,TAU,32,color,s*0.055,true)
+		if id==erasing: color.a*=opacity
 		var head := center(path[-1])
 		var axis := (head - center(path[-2])).normalized()
 		var side := axis.orthogonal()

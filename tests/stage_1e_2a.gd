@@ -270,8 +270,14 @@ func free_campaign() -> void:
 
 func hints() -> void:
 	for balance in [0,29,30,31]:
-		setup(1,balance)
+		# The old direct Hint is still available on an existing paid board.
+		# Produce such a checkpoint through the real Continue transaction.
+		setup(1,balance+E.CONTINUE_COST)
 		app.play()
+		for i in 3: block()
+		app.buy_continue(app.game.generation,app.game)
+		var revision: int=store.inspect().revision
+		check(app.session.coins==balance and store.inspect().checkpoint.kind=="continue","old paid board for direct-Hint GUI")
 		await process_frame
 		var g = app.game
 		var hint: Button = g.get_node("%Hint")
@@ -286,7 +292,7 @@ func hints() -> void:
 		check(app.session.coins==balance-(30 if paid else 0),"viewport input buys once")
 		buy()
 		check(app.session.coins==balance-(30 if paid else 0) and g.model.ids()==ids and not g.board.locked,"hint purchase is not a move")
-		check(g.used_hint==paid and g.board.hinted==(first if paid else "") and store.inspect().revision==(2 if paid else 1),"one confirmed debit")
+		check(g.used_hint==paid and g.board.hinted==(first if paid else "") and store.inspect().revision==revision+(1 if paid else 0),"one confirmed debit")
 		if paid:
 			check(g.model.can_exit(first),"hint free in current model")
 			var other: Array = ids.filter(func(id): return id!=first and g.model.can_exit(id))

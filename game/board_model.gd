@@ -56,6 +56,11 @@ func can_exit(id: String) -> bool:
 func remove(id: String) -> bool:
 	if not can_exit(id):
 		return false
+	return erase(id)
+
+# Classic eraser selection intentionally bypasses the exit-ray rule.
+func erase(id: String) -> bool:
+	if not _paths.has(id): return false
 	for cell in _paths[id]:
 		_occupied.erase(cell)
 	_paths.erase(id)

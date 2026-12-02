@@ -16,6 +16,9 @@ var rush: RushPreview
 @onready var scroll: ScrollContainer = $Layout/Selector/Scroll
 var feedback := preload("res://ui/feedback.gd").new()
 var settings: Control
+var boosters := preload("res://ui/classic_boosters.gd").new()
+var booster_token := {}
+var booster_generation := -1
 var session := Session.new()
 var store := preload("res://game/save_store.gd").new()
 var dirty := false
@@ -34,6 +37,11 @@ var last_system_back_frame := -1
 
 func _ready() -> void:
 	add_child(feedback)
+	add_child(boosters)
+	boosters.hide()
+	boosters.selected.connect(select_booster)
+	boosters.buy_confirmed.connect(confirm_booster_purchase)
+	boosters.dismissed.connect(booster_back)
 	settings = preload("res://scenes/settings.tscn").instantiate()
 	settings.hide()
 	add_child(settings)
@@ -124,6 +132,7 @@ func enter_rush_board(index: int) -> void:
 	feedback.cue("click")
 
 func open_settings() -> void:
+	if boosters.visible: return
 	if settings.visible or confirmation.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
 	if screen == Screen.RUSH:
 		rush.freeze(true)
@@ -184,7 +193,8 @@ func change_option(key: String, enabled: bool) -> void:
 	settings.refresh(feedback.preferences.values,message)
 
 func gameplay_cue(key: String, source: Control) -> void:
-	if source == game and source.is_visible_in_tree(): feedback.cue(key)
+	if source == game and source.is_visible_in_tree():
+		feedback.cue(key,key=="victory" and game.assistance.get("reward",0)>0)
 
 func play() -> void:
 	if screen == Screen.MENU:
@@ -306,6 +316,9 @@ func enter_level(id: int) -> bool:
 	game.get_node("%Settings").show()
 	game.get_node("%Settings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt
+	game.connect_navigation(game.get_node("%Boosters"),open_boosters)
+	game.eraser_selected.connect(erase_target)
+	game.clock_running=func(): return not suspended and not unfocused and game.is_visible_in_tree()
 	var back_button: Button = game.get_node("%Back")
 	back_button.tooltip_text = "Return to %s. An unfinished board starts over on re-entry." % ("Levels" if origin == Screen.LEVELS else "the menu")
 	back_button.show()
@@ -405,6 +418,7 @@ func debit(price: int, item: String, checkpoint: Dictionary) -> bool:
 	return true
 
 func buy_hint(ticket: int, source: Variant) -> void:
+	if is_instance_valid(game) and not game.assistance.is_empty(): return
 	if not purchase_allowed(ticket,source,Economy.HINT): return
 	var id: String = game.hint_candidate()
 	if id.is_empty(): return
@@ -418,6 +432,97 @@ func buy_hint(ticket: int, source: Variant) -> void:
 		game.board.hinted = id
 		game.board.queue_redraw()
 	game.purchase_pending = false
+	update_notice()
+
+func open_boosters() -> void:
+	if game.choosing_eraser:
+		game.choosing_eraser=false
+		booster_token={}
+		update_notice()
+		return
+	if not purchase_allowed(game.generation,game,0) or game.state!=game.Attempt.ACTIVE or game.level_id<2 or game.recovery_locked: return
+	if not store.ensure_inventory():
+		update_notice()
+		return
+	base_snapshot=store.last_snapshot.duplicate(true)
+	booster_token=store.Inventory.ticket(base_snapshot.revision)
+	booster_generation=game.generation
+	game.invalidate_purchase_input()
+	game.hide()
+	game.process_mode=Node.PROCESS_MODE_DISABLED
+	move_child(boosters,-1)
+	boosters.purchase=""
+	boosters.show()
+	refresh_boosters()
+
+func refresh_boosters(notice := "") -> void:
+	var free: bool=game.free_target()!=""
+	boosters.refresh(base_snapshot.inventory.stock,session.coins,free,game.board.hinted=="" and free,notice)
+
+func close_boosters() -> void:
+	boosters.hide()
+	boosters.purchase=""
+	game.show()
+	game.process_mode=Node.PROCESS_MODE_INHERIT
+	game.board.tap.clear()
+	game.get_node("%Boosters").grab_focus()
+	update_notice()
+
+func booster_back() -> void:
+	if not boosters.visible or cancel_activation: return
+	if boosters.purchase!="":
+		boosters.purchase=""
+		refresh_boosters()
+	else: close_boosters()
+
+func panel_allowed() -> bool:
+	return boosters.visible and screen==Screen.GAME and booster_generation==game.generation and game.state==game.Attempt.ACTIVE and not suspended and not unfocused and not cancel_activation and not dirty and not game.purchase_pending and not game.recovery_locked and not store.spending_blocked
+
+func select_booster(item: String) -> void:
+	if not panel_allowed() or boosters.purchase!="" or not boosters.NAMES.has(item): return
+	if item in ["hint","portal"] and game.free_target()=="": return
+	if item=="hint" and game.board.hinted!="": return
+	if base_snapshot.inventory.stock[item]==0:
+		boosters.purchase=item
+		refresh_boosters()
+		return
+	close_boosters()
+	if item=="eraser":
+		game.choosing_eraser=true
+		update_notice()
+	else:
+		use_booster(item,game.free_target())
+
+func confirm_booster_purchase() -> void:
+	if not panel_allowed() or boosters.purchase=="": return
+	var item: String=boosters.purchase
+	if base_snapshot.inventory.stock[item]!=0: return
+	if not store.inventory_operation("buy",item,booster_token):
+		refresh_boosters("Покупка не подтверждена.")
+		return
+	base_snapshot=store.last_snapshot.duplicate(true)
+	session.restore_profile(base_snapshot)
+	booster_token={}
+	close_boosters()
+	feedback.cue("click")
+
+func erase_target(id: String) -> void:
+	if game.choosing_eraser: use_booster("eraser",id)
+
+func use_booster(item: String, target: String) -> void:
+	if target=="" or booster_token.is_empty() or game.state!=game.Attempt.ACTIVE or not purchase_allowed(booster_generation,game,0): return
+	var before: Dictionary=game.checkpoint("levels" if origin==Screen.LEVELS else "menu","booster",booster_token.nonce)
+	game.purchase_pending=true
+	var ok := store.consume_classic(item,target,booster_token,before,base_snapshot)
+	game.purchase_pending=false
+	game.choosing_eraser=false
+	booster_token={}
+	if ok:
+		base_snapshot=store.last_snapshot.duplicate(true)
+		session.restore_profile(base_snapshot)
+		game.show_assisted_action(base_snapshot.checkpoint)
+	elif store.needs_reload: game.recovery_locked=true
+	elif store.notice==store.UNSAVED: store.notice="Действие не сохранено. Попробуйте ещё раз."
 	update_notice()
 
 func buy_continue(ticket: int, source: Variant) -> void:
@@ -447,7 +552,8 @@ func update_notice() -> void:
 		label.text = store.notice
 		var failed: bool = game.state == game.Attempt.FAILED
 		var price := Economy.CONTINUE_COST if failed else Economy.HINT
-		if store.notice.is_empty() and game.level_id > 1 and not game.complete.visible and session.coins < price:
+		var legacy: bool=base_snapshot.has("checkpoint") and not base_snapshot.checkpoint.has("assist")
+		if (failed or legacy) and store.notice.is_empty() and game.level_id > 1 and not game.complete.visible and session.coins < price:
 			label.text = "Not enough coins"
 		label.visible = not label.text.is_empty()
 		game.get_node("Layout/Tutorial").visible = game.level_id == 1 and not game.complete.visible and store.notice.is_empty()
@@ -456,7 +562,16 @@ func update_notice() -> void:
 		wallet.show()
 		var hint: Button = game.get_node("%Hint")
 		hint.text = "Hint · %d" % Economy.HINT
-		hint.visible = not failed
+		hint.visible = not failed and legacy
+		var opener: Button=game.get_node("%Boosters")
+		opener.visible=not failed and not game.complete.visible
+		opener.offset_top=-292 if legacy else -160
+		opener.offset_bottom=-170 if legacy else 0
+		label.offset_right=-266 if legacy else 0
+		opener.text="Отмена" if game.choosing_eraser else "Бустеры"
+		if game.choosing_eraser:
+			label.text="Выберите стрелку для ластика"
+			label.show()
 		var blocked: bool = game.purchase_pending or suspended or unfocused or dirty or store.spending_blocked
 		var resume: Button = game.get_node("%Continue")
 		resume.disabled = not failed or blocked or session.coins < Economy.CONTINUE_COST
@@ -464,12 +579,21 @@ func update_notice() -> void:
 			var info: Label = game.get_node("Layout/Failed/Panel/Description")
 			info.text = "Restart for free to try again." if resume.disabled else "Resume this board with %d life." % Economy.CONTINUE_LIVES
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
+		opener.disabled=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
 
 func button_back() -> void:
 	if not cancel_activation:
 		request_back()
 
 func request_back() -> void:
+	if boosters.visible:
+		booster_back()
+		return
+	if is_instance_valid(game) and game.choosing_eraser:
+		game.choosing_eraser=false
+		booster_token={}
+		update_notice()
+		return
 	if confirmation.visible:
 		cancel_back()
 		return
@@ -594,6 +718,9 @@ func _notification(what: int) -> void:
 		game.invalidate_purchase_input()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED] and is_node_ready():
 		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible)
+		if is_instance_valid(game) and game.assisted_animation:
+			if suspended or unfocused or settings.visible or confirmation.visible: game.animation.pause()
+			else: game.animation.play()
 		feedback.set_foreground(not suspended and not unfocused)
 		update_notice()
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_CLOSE_REQUEST] and is_node_ready() and dirty:

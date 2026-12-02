@@ -255,6 +255,7 @@ class Emulator:
         self.tap(360, 785)
         first = CATALOG[1]["solution"][0]
         self.move(2, first)
+        self.prepare_direct_hint(first)
         self.tap(610, 1197)
         wait_for(lambda: self.latest().get("checkpoint", {}).get("kind") == "hint", "Hint was not published.")
         hint = self.latest()
@@ -262,6 +263,13 @@ class Emulator:
         require(hint["wallet"]["coins"] == 25 and cp["hint"] and cp["used_hint"] and cp["level"] == 2
                 and cp["lives"] == 3 and cp["removed"] == [first], "Hint purchase.")
         self.test_paid_attempts(first)
+
+    def prepare_direct_hint(self, first):
+        # The old purchase UI is retained on genuine legacy paid attempts.
+        fixture = ROOT / "docs/diagnostics/stage_1e_4a_2/fixtures/legacy-hint.json"
+        if fixture.exists():
+            from android_classic_boosters import restore_legacy_input
+            restore_legacy_input(self,fixture.read_bytes())
 
     def test_paid_attempts(self, first):
         self.recovery("03_hint_restored_emulator")
