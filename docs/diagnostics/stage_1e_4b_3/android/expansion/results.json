@@ -3,7 +3,7 @@
   "effects": {
     "reverse": {
       "spent": 50,
-      "receipt": "ecc2777c6807a673ff1603490cb03b85c7e814ad0b494a20d69b803575a98582",
+      "receipt": "583bef4c41b03798a96e2797120f76f136ae0a3674c5fd52e7a1137c8474fd3a",
       "board": {
         "board": "perimeter_01",
         "freeze": 0,
@@ -11,7 +11,7 @@
         "mode": "rush",
         "phase_delay": 0,
         "phases": [
-          185476
+          325059
         ],
         "pulse": 0,
         "remaining": [
@@ -23,16 +23,72 @@
         "shield": false,
         "slow": 0,
         "state": 0,
-        "tick": 320
+        "tick": 521
       },
       "stock": 0,
-      "tick_at_stop": 485,
-      "pid_before": "5545",
-      "pid_after": "5787"
+      "tick_at_stop": 752,
+      "pid_before": "4874",
+      "pid_after": "5380",
+      "frames": [
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 4096,
+          "caption_error": 0.10767,
+          "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
+          "tick_before": 841,
+          "tick_after": 966,
+          "sha256": "2c30eb171a4db9e88a3d4be6e464b08422ebbf47569809623512b1611fe2d10e"
+        },
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 3,
+          "red_pixels": 3968,
+          "caption_error": 0.10767,
+          "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
+          "tick_before": 1002,
+          "tick_after": 1090,
+          "sha256": "ef801224ab6a241e02ad32b4caebd7752f6dc4cc578cf5c556be821219811ab2"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "884ea1706e408155d13380499471267341c9c534f4afdef3daa02575b40e791d",
+        "arrow_flow/save_b.json": "f7352316ae673676b64ebfb1c12fdf9398280749d8e5225c4bdd539fb1b6089b"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "884ea1706e408155d13380499471267341c9c534f4afdef3daa02575b40e791d",
+        "arrow_flow/save_b.json": "f7352316ae673676b64ebfb1c12fdf9398280749d8e5225c4bdd539fb1b6089b"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": null,
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "f7352316ae673676b64ebfb1c12fdf9398280749d8e5225c4bdd539fb1b6089b"
     },
     "ghost": {
       "spent": 125,
-      "receipt": "3338049171e84a31020e2cc6b0395e3e786b7ec414a8a0a49868aa413b960492",
+      "receipt": "a2f2514dba56bbb456e1df75c73d82330f0e3db2eb409ade3867961ade885af2",
       "board": {
         "board": "perimeter_01",
         "freeze": 0,
@@ -40,7 +96,7 @@
         "mode": "rush",
         "phase_delay": 0,
         "phases": [
-          563889
+          637500
         ],
         "pulse": 0,
         "remaining": [
@@ -51,16 +107,66 @@
         "shield": false,
         "slow": 0,
         "state": 0,
-        "tick": 740
+        "tick": 846
       },
       "stock": 0,
-      "tick_at_stop": 834,
-      "pid_before": "5954",
-      "pid_after": "6231"
+      "tick_at_stop": 1037,
+      "pid_before": "5840",
+      "pid_after": "6234",
+      "frames": [
+        {
+          "arrows": [
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 3993,
+          "tick_before": 1087,
+          "tick_after": 1187,
+          "sha256": "ae96b079d19ccce14f9ae82eee4baf008beedfa4e09c44eef498ec19b0aa9234"
+        },
+        {
+          "arrows": [
+            "B",
+            "C"
+          ],
+          "track_sides": 3,
+          "red_pixels": 3998,
+          "tick_before": 1225,
+          "tick_after": 1330,
+          "sha256": "03cc7c0c82f2ad3e3ca310395d09d12f24818c0b3bd58f6359549168750bac9e"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "3c3445652d790118969f5b629ec43275add012b124f93b535a24c3dd9f12b1a5",
+        "arrow_flow/save_b.json": "1d77983980e44f441c660911aac49ff39550041eafe24c5cc4404cf55438c48c"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "3c3445652d790118969f5b629ec43275add012b124f93b535a24c3dd9f12b1a5",
+        "arrow_flow/save_b.json": "1d77983980e44f441c660911aac49ff39550041eafe24c5cc4404cf55438c48c"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": "A",
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "1d77983980e44f441c660911aac49ff39550041eafe24c5cc4404cf55438c48c"
     },
     "pulse": {
       "spent": 200,
-      "receipt": "fecb0f4ca9ef82db3d26c1c4b23e56a5aa75b308f730dd270ce907c335e9dfb0",
+      "receipt": "f3b8092da569b22fbbf33039be4744935d0c7e8d13d2e9188012b1effc3d739c",
       "board": {
         "board": "perimeter_01",
         "freeze": 0,
@@ -68,7 +174,7 @@
         "mode": "rush",
         "phase_delay": 0,
         "phases": [
-          333333
+          429167
         ],
         "pulse": 1200,
         "remaining": [
@@ -80,12 +186,75 @@
         "shield": false,
         "slow": 0,
         "state": 0,
-        "tick": 408
+        "tick": 546
       },
       "stock": 0,
-      "tick_at_stop": 580,
-      "pid_before": "6398",
-      "pid_after": "6631"
+      "tick_at_stop": 744,
+      "pid_before": "6501",
+      "pid_after": "6754",
+      "frames": [
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 0,
+          "caption_error": 0.01004,
+          "displayed_seconds": 8,
+          "remaining_ticks_min": 904,
+          "remaining_ticks_max": 985,
+          "tick_before": 761,
+          "tick_after": 842,
+          "sha256": "0abd9c25f9a739425a2ccd8280d007a62e17ef4587eeda806d6498a1228ddd4b"
+        },
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 0,
+          "caption_error": 0.00795,
+          "displayed_seconds": 7,
+          "remaining_ticks_min": 769,
+          "remaining_ticks_max": 880,
+          "tick_before": 866,
+          "tick_after": 977,
+          "sha256": "d3e20e5003190a7425221c7b291c3fef07ca93e1c908718be484c1eda5f60f2b"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "c4e020e499f044bd5e35c6d9fc5f88edde6b08cdc08c2f4b3bc3d23c9c66e775",
+        "arrow_flow/save_b.json": "0ba32413ceb265c1ace4f882809936bffd86858868a2d906a765051a8fa7d9e8"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "c4e020e499f044bd5e35c6d9fc5f88edde6b08cdc08c2f4b3bc3d23c9c66e775",
+        "arrow_flow/save_b.json": "0ba32413ceb265c1ace4f882809936bffd86858868a2d906a765051a8fa7d9e8"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": null,
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "0ba32413ceb265c1ace4f882809936bffd86858868a2d906a765051a8fa7d9e8"
     }
-  }
+  },
+  "scope": "Targeted cold restoration on the installed Gate B APK",
+  "full_run": "targeted-restoration/",
+  "previous_results": "initial-restoration/results.json"
 }

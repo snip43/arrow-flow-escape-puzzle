@@ -1,11 +1,12 @@
 """Upgrade the accepted v6 APK and exercise the new Rush items on ArrowFlow1F1."""
 import argparse
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 import time
-from xml.etree import ElementTree
+from PIL import Image
 
 import android_rush_boosters as qa
 from android_rush_restore_frame import inspect_frame
@@ -26,14 +27,13 @@ def wait_menu(d, out):
             if not all(re.search(r"Application Not Responding: (?:com\.android\.systemui|android)\}", line)
                        for line in focus if "Application Not Responding:" in line):
                 raise
-            xml_path = "/data/local/tmp/arrow-flow-night04-dialog.xml"
-            d.shell("uiautomator", "dump", xml_path)
-            dialog = ElementTree.fromstring(d.shell("cat", xml_path))
-            button = dialog.find(".//*[@resource-id='android:id/aerr_wait']")
-            if button is None:
+            # uiautomator can itself time out while System UI is busy. Verify
+            # the complete title, both choices and their positions on this AVD.
+            observed = Image.open(BytesIO(d.frame())).convert("RGB")
+            dialog = observed.crop((88,510,636,780))
+            if observed.size != (720,1280) or hashlib.sha256(dialog.tobytes()).hexdigest() != "406f681f8f62b49764d78cc766d40e040312511d667f72538f6a0649391bfde1":
                 raise
-            x1, y1, x2, y2 = map(int, re.findall(r"\d+", button.attrib["bounds"]))
-            d.press((x1+x2)//2, (y1+y2)//2)
+            d.press(245,738)  # Wait in the positively identified system dialog.
         elif not d.pid().isdigit():
             raise
         d.menu_ready()
