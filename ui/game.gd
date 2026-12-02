@@ -42,6 +42,9 @@ var total := 0
 var allow_next: Callable
 var generation := 0
 var animation: Tween
+signal board_started
+var challenge_sequence := 0
+var challenge_started := -1
 var strip := preload("res://ui/booster_strip.gd").new()
 
 func _ready() -> void:
@@ -52,7 +55,7 @@ func _ready() -> void:
 	connect_navigation(%Back,back_requested.emit)
 	%Hint.button_down.connect(func(): hint_ticket = generation)
 	%Hint.pressed.connect(request_hint)
-	%Continue.text = "Continue · %d" % Economy.CONTINUE_COST
+	%Continue.text = tr("Continue · %d") % Economy.CONTINUE_COST
 	%Continue.button_down.connect(func(): continue_ticket = generation)
 	%Continue.pressed.connect(request_continue)
 	resized.connect(update_safe_margins)
@@ -118,7 +121,7 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	board.model = model
 	total = model.ids().size()
 	update_progress()
-	$Layout/Level.text = "LEVEL %d" % id
+	$Layout/Level.text = tr("LEVEL %d") % id
 	$Layout/Tier.text = data.tier
 	$Layout/Tutorial.visible = id == 1
 	$Layout/Overlay.hide()
@@ -126,6 +129,7 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	complete.text = "ALL LEVELS COMPLETE" if id == 100 else "LEVEL COMPLETE"
 	complete.visible = false
 	%Next.visible = false
+	if discard_saved: board_started.emit()
 	attempt_changed.emit()
 	return true
 
@@ -320,7 +324,7 @@ func finish_assistance(cp: Dictionary, ticket: int) -> void:
 
 func update_progress() -> void:
 	var cleared := total - model.ids().size()
-	$Layout/Count.text = "%d / %d cleared" % [cleared,total]
+	$Layout/Count.text = tr("%d / %d cleared") % [cleared,total]
 	$Layout/Track.max_value = total
 	$Layout/Track.value = cleared
 

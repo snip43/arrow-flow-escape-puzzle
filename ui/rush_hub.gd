@@ -29,10 +29,10 @@ func refresh(show_levels: bool) -> void:
 	levels = show_levels
 	var total: int = progress.IDS.size()
 	$Title.text = "Rush levels" if levels else "Rush"
-	$Progress.text = "%d / %d completed" % [progress.count,total]
+	$Progress.text = tr("%d / %d completed") % [progress.count,total]
 	$Detail.text = "Choose an unlocked board." if levels else "Clear each board between patrol passes.\nPaid attempts resume after a restart."
 	if progress.count == total and not levels: $Detail.text = "Rush complete. Replay any board."
-	$Play.text = "Replay · Board 1" if progress.count == total else ("%s · Board %d" % ["Play" if progress.count == 0 else "Continue",progress.count+1])
+	$Play.text = "Replay · Board 1" if progress.count == total else (tr("%s · Board %d") % [tr("Play") if progress.count == 0 else tr("Continue"),progress.count+1])
 	$Scroll.visible = levels
 	$Play.visible = not levels
 	$Levels.visible = not levels
@@ -43,5 +43,5 @@ func refresh(show_levels: bool) -> void:
 	for i in $Scroll/Cards.get_child_count():
 		var button: Button = $Scroll/Cards.get_child(i)
 		button.disabled = not progress.unlocked(i)
-		button.text = "Board %d     ·     %s" % [i+1, "Cleared" if i < progress.count else ("Open" if not button.disabled else "Locked")]
+		button.text = tr("Board %d     ·     %s") % [i+1, tr("Cleared") if i < progress.count else (tr("Open") if not button.disabled else tr("Locked"))]
 		button.theme_type_variation = &"Primary" if i == progress.count else &"Button"

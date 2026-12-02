@@ -68,20 +68,23 @@ func resize_panel() -> void:
 	shop_button.offset_top = shop_button.offset_bottom - 136
 
 func refresh(stock: Dictionary, coins: int, free_arrow: bool, hint_available: bool, notice := "", unavailable := {}) -> void:
-	message.text=notice if notice!="" else "Монеты · %d" % coins
+	var strings := preload("res://ui/rush_text.gd")
+	message.text=notice if notice!="" else tr("Balance · %d") % coins
 	for item in buttons:
 		var b: Button=buttons[item]
+		var item_label:String = strings.label(item)
+		b.tooltip_text = strings.label(item+"_help")
 		b.visible=purchase==""
 		b.disabled=unavailable.get(item,false) or (item=="hint" and not hint_available) or (item=="portal" and not free_arrow)
 		if purchase==item:
 			var price: int=Inventory.ITEMS[item][0]
-			message.text="%s · %d Coins. На счёте %d." % [item_names[item],price,coins] if notice=="" else notice
-			confirm.text="Купить за %d Coins" % price
+			message.text=tr("%s · %d Coins. Balance %d.") % [item_label,price,coins] if notice=="" else notice
+			confirm.text=strings.label("shop_confirm") % price
 			confirm.disabled=coins<price
 		elif stock[item]==0:
-			b.text="%s · 0   Купить…" % item_names[item]
+			b.text=tr("%s · 0   Buy…") % item_label
 		else:
-			b.text="%s · %d" % [item_names[item],stock[item]]
+			b.text="%s · %d" % [item_label,stock[item]]
 	cancel.text="Отмена" if purchase!="" else "Назад"
 	confirm.visible=purchase!=""
 	shop_button.visible=purchase.is_empty()

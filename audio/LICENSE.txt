@@ -7,3 +7,8 @@ recordings, sample libraries or network services were used.
 
 These six audio assets are dedicated to the public domain under CC0 1.0
 Universal. https://creativecommons.org/publicdomain/zero/1.0/
+
+The same CC0 1.0 dedication covers hint, portal, eraser, freeze, slow,
+shield, reverse, ghost, pulse and achievement (.res). The note sequences
+are written in the same generator. Run with -- --signatures-only to
+regenerate these ten files independently of the original recordings.

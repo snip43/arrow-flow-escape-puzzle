@@ -6,6 +6,22 @@ const FOLDER := "res://audio/"
 
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(FOLDER)
+	# These short melodic signatures are separate from the original six assets.
+	var motifs := {"hint":[76,83],"portal":[59,66,78],"eraser":[72,64,57],
+		"freeze":[86,81,86],"slow":[67,62],"shield":[48,55,60],
+		"reverse":[74,69,74],"ghost":[79,82],"pulse":[52,64,76],
+		"achievement":[67,71,74,83]}
+	for key in motifs:
+		var signature := []
+		for i in motifs[key].size():
+			signature.append([i*0.058,motifs[key][i],0.16,0.16])
+		if not bake(key,0.18+0.058*(signature.size()-1),signature,false):
+			quit(1)
+			return
+	if "--signatures-only" in OS.get_cmdline_user_args():
+		print("Generated %d original effect signatures" % motifs.size())
+		quit(0)
+		return
 	var cues := {
 		"click": [0.09, [[0,74,0.075,0.17]]],
 		"exit": [0.23, [[0,69,0.13,0.20],[0.075,76,0.14,0.14]]],

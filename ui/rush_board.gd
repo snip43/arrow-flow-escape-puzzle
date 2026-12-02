@@ -2,7 +2,6 @@ extends "res://ui/board.gd"
 
 const Attempt := preload("res://game/rush_attempt.gd")
 var attempt: Attempt
-const RED := Color("#ff625f")
 
 func spacing() -> float:
 	return zoom_factor * minf(size.x / (model.size.x + 2.1), size.y / (model.size.y + 2.1))
@@ -39,6 +38,7 @@ func paint(batch:Strokes,segments:PackedVector2Array,r:float,tint:Color) -> void
 func _draw() -> void:
 	if attempt==null or attempt.patrol==null:return
 	var track=attempt.patrol
+	var red := get_theme_color("patrol","Flow") if has_theme_color("patrol","Flow") else Color("#ff625f")
 	scale_px=spacing()
 	origin_px=center(Vector2.ZERO)
 	var stationary_state:=[attempt.generation,size,origin_px,scale_px,model.ids().size(),attempt.moving,attempt.flash,attempt.hint_id]
@@ -49,7 +49,7 @@ func _draw() -> void:
 		var previous:=origin_px+Vector2(track.point(0))*scale_px
 		for i in range(1,161):
 			var point:=origin_px+Vector2(track.point(i*track.perimeter/160))*scale_px
-			batch.line(previous,point,r,Color("#41525d"))
+			batch.line(previous,point,r,get_theme_color("track","Flow") if has_theme_color("track","Flow") else Color("#41525d"))
 			previous=point
 		var tint:=get_theme_color("dot","Flow")
 		for x in model.size.x:
@@ -59,8 +59,8 @@ func _draw() -> void:
 			if id==attempt.moving:continue
 			var path:=PackedVector2Array(model.path_for(id))
 			var direction:Vector2=(path[-1]-path[-2]).normalized()
-			var arrow_color:=Color("#ffd175") if attempt.hint_id==id else get_theme_color("mint","Flow")
-			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,RED if attempt.flash==id else arrow_color)
+			var arrow_color:=get_theme_color("gold","Flow") if attempt.hint_id==id else get_theme_color("mint","Flow")
+			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,red if attempt.flash==id else arrow_color)
 		stationary.mesh=batch.mesh()
 	var dynamic_state:=[attempt.generation,size,origin_px,scale_px,attempt.moving,attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
 	if dynamic_state!=moving_key:
@@ -68,10 +68,10 @@ func _draw() -> void:
 		var batch:=Strokes.new()
 		if not attempt.moving.is_empty():
 			var path:PackedVector2Array=attempt.motion.section(attempt.distance)
-			var flight_color:=Color("#ad9bff") if attempt.ghost_flight else get_theme_color("mint","Flow")
+			var flight_color:=get_theme_color("ghost","Flow") if attempt.ghost_flight else get_theme_color("mint","Flow")
 			paint(batch,track.strokes(path,(path[-1]-path[-2]).normalized()),track.PLAYER_RADIUS,flight_color)
 		if attempt.pulse_ticks==0:
-			paint(batch,track.shape(attempt.phase_time()),track.radius,RED)
+			paint(batch,track.shape(attempt.phase_time()),track.radius,red)
 			if track.companion!=null:
-				paint(batch,track.companion.shape(attempt.phase_time()),track.companion.radius,RED)
+				paint(batch,track.companion.shape(attempt.phase_time()),track.companion.radius,red)
 		mobile.mesh=batch.mesh()

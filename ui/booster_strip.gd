@@ -13,8 +13,8 @@ func _ready() -> void:
 	anchor_right = 1
 	anchor_top = 1
 	anchor_bottom = 1
-	offset_top = -292
-	offset_bottom = -168
+	offset_top = -296
+	offset_bottom = -162
 	add_theme_constant_override("separation",10)
 	for index in 3:
 		var button := Button.new()

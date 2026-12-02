@@ -6,6 +6,9 @@ var progress: Progress
 var initial_board := 0
 var publication_ticket := -1
 var saved := false
+signal board_started
+signal outcome(won:bool)
+var challenge_sequence := 0
 var advice := ""
 var logical_block := false
 signal back_requested
@@ -93,6 +96,7 @@ func start(index: int) -> void:
 	advice = ""
 	board.reset_view()
 	attempt.reset(index)
+	board_started.emit()
 	refresh()
 
 func allowed() -> bool:
@@ -148,6 +152,7 @@ func on_feedback(key: String) -> void:
 		advice = ""
 	elif key == "victory":
 		publish_win(attempt.generation)
+	if attempt.state == attempt.State.LOST: outcome.emit(false)
 	cue.emit(key)
 	refresh()
 
@@ -156,6 +161,7 @@ func publish_win(ticket: int, retry := false) -> void:
 	if ticket == publication_ticket and not retry: return
 	publication_ticket = ticket
 	saved = progress.complete(attempt.index)
+	if saved: outcome.emit(true)
 	refresh()
 
 func freeze(value: bool) -> void:
@@ -190,8 +196,8 @@ func _process(delta: float) -> void:
 func refresh() -> void:
 	var cleared: int = attempt.total - attempt.model.ids().size()
 	$Layout/Heading.text = "Rush"
-	$Layout/Info.text = "Board %d / %d    ·    %d / %d cleared" % [attempt.index+1,progress.IDS.size(),cleared,attempt.total]
-	$Layout/Lives.text = "%d / 3 lives" % attempt.lives
+	$Layout/Info.text = tr("Board %d / %d    ·    %d / %d cleared") % [attempt.index+1,progress.IDS.size(),cleared,attempt.total]
+	$Layout/Lives.text = tr("%d / 3 lives") % attempt.lives
 	var message := "Wait for the red arrow to pass."
 	if attempt.index == 0:
 		message = "Tap the straight up arrow when the top lane is clear." if "A" in attempt.model.ids() else "Follow each tip. Check its path and time the tail."
@@ -199,8 +205,8 @@ func refresh() -> void:
 	if attempt.state == attempt.State.WON:
 		if not saved: message = "Progress could not be saved. Retry to unlock."
 		elif attempt.index + 1 == progress.IDS.size(): message = "Rush complete · All boards cleared"
-		else: message = "Board cleared · Board %d unlocked" % [attempt.index+2]
-	if attempt.state == attempt.State.LOST: message = "Out of lives. " + advice
+		else: message = tr("Board cleared · Board %d unlocked") % [attempt.index+2]
+	if attempt.state == attempt.State.LOST: message = tr("Out of lives. ") + tr(advice)
 	$Layout/Instruction.text = message
 	$Layout/Next.visible = attempt.state == attempt.State.WON
 	$Layout/Next.text = "Retry save" if not saved else ("Levels" if attempt.index+1 == progress.IDS.size() else "Next board")
@@ -227,10 +233,10 @@ func show_effects() -> void:
 	if attempt.ghost_flight: marks.append(Text.label("ghost"))
 	if attempt.pulse_ticks>0:
 		var name:=Text.label("returning") if attempt.pulse_ticks<=attempt.HZ else Text.label("pulse")
-		marks.append("%s · %d с" % [name,ceili(float(attempt.pulse_ticks)/attempt.HZ)])
-	if attempt.freeze_ticks>0: marks.append("❄  %d с"%ceili(float(attempt.freeze_ticks)/attempt.HZ))
-	if attempt.slow_ticks>0: marks.append("🐌  ½×  %d с"%ceili(float(attempt.slow_ticks)/attempt.HZ))
-	if attempt.shield or attempt.shield_flight: marks.append("🛡  Выход защищён" if attempt.shield_flight else "🛡  Щит готов")
+		marks.append(tr("%s · %d s") % [name,ceili(float(attempt.pulse_ticks)/attempt.HZ)])
+	if attempt.freeze_ticks>0: marks.append(tr("❄  %d s")%ceili(float(attempt.freeze_ticks)/attempt.HZ))
+	if attempt.slow_ticks>0: marks.append(tr("½×  %d s")%ceili(float(attempt.slow_ticks)/attempt.HZ))
+	if attempt.shield or attempt.shield_flight: marks.append("🛡  "+tr("Exit protected" if attempt.shield_flight else "Shield ready"))
 	$Layout/ActiveEffects.text="   ·   ".join(marks)
 	$Layout/ActiveEffects.visible=not marks.is_empty() and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
 	$Layout/Instruction.visible = not $Layout/ActiveEffects.visible or not selection.is_empty()
@@ -337,7 +343,7 @@ func select_item(item:String) -> void:
 		attempt.shared=true
 		attempt.extended=true
 		attempt.launch(target,attempt.generation)
-		cue.emit("click")
+		cue.emit(item)
 		refresh()
 		return
 	if not PaidState.restore(attempt,store.rush_board()):
@@ -346,7 +352,7 @@ func select_item(item:String) -> void:
 		return
 	attempt.remainder=fraction
 	close_panel()
-	cue.emit("click")
+	cue.emit(item)
 
 func cancel_ghost() -> void:
 	if selection.is_empty(): return
@@ -371,7 +377,7 @@ func erase_selected(id:String) -> void:
 		return
 	attempt.remainder=fraction
 	advice=""
-	cue.emit("exit")
+	cue.emit("eraser")
 	if attempt.state==attempt.State.WON: publish_win(attempt.generation)
 	refresh()
 
@@ -391,6 +397,7 @@ func launch_selected_ghost(id:String) -> void:
 		lock_recovery()
 		return
 	advice=Text.label("ghost")
+	cue.emit("ghost")
 	refresh()
 
 func buy_item() -> void:

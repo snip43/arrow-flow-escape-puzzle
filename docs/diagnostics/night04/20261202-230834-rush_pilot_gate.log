@@ -1,0 +1,26 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+PHASE 0 30 freeze 602 [51389]
+PHASE 0 30 slow 1802 [676389]
+PHASE 0 60 freeze 602 [51389]
+PHASE 0 60 slow 1802 [676389]
+PHASE 0 120 freeze 602 [51389]
+PHASE 0 120 slow 1802 [676389]
+PHASE 54 30 freeze 602 [75289,575289]
+PHASE 54 30 slow 1802 [700289,200289]
+PHASE 54 60 freeze 602 [75289,575289]
+PHASE 54 60 slow 1802 [700289,200289]
+PHASE 54 120 freeze 602 [75289,575289]
+PHASE 54 120 slow 1802 [700289,200289]
+PHASE 99 30 freeze 602 [68989,568989]
+PHASE 99 30 slow 1802 [693989,193989]
+PHASE 99 60 freeze 602 [68989,568989]
+PHASE 99 60 slow 1802 [693989,193989]
+PHASE 99 120 freeze 602 [68989,568989]
+PHASE 99 120 slow 1802 [693989,193989]
+CONTACT {"board":"perimeter_55","end":178,"lives":2,"phases":[182233,682233],"removed":false,"shield":false,"start":156}
+CONTACT {"board":"perimeter_55","end":300,"lives":3,"phases":[182233,682233],"removed":true,"shield":true,"start":156}
+FRAME_COMMIT_US board=55 item=freeze n=50 median=12 max=81
+FRAME_COMMIT_US board=55 item=slow n=50 median=11 max=70
+FRAME_COMMIT_US board=55 item=shield n=50 median=14 max=112
+Rush pilot: 214 checks, 0 failures

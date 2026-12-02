@@ -15,6 +15,12 @@ var rush: RushPreview
 @onready var selector: Control = $Layout/Selector
 @onready var scroll: ScrollContainer = $Layout/Selector/Scroll
 var feedback := preload("res://ui/feedback.gd").new()
+const Palette := preload("res://ui/flow_palette.gd")
+const Language := preload("res://ui/interface_language.gd")
+var display := preload("res://game/display_preferences.gd").new()
+var album := preload("res://game/sticker_album.gd").new()
+var collection := preload("res://ui/sticker_collection.gd").new()
+var palette:Theme
 var settings: Control
 var boosters := preload("res://ui/classic_boosters.gd").new()
 var shop := preload("res://ui/booster_shop.gd").new()
@@ -38,6 +44,9 @@ var last_system_back_frame := -1
 
 func _ready() -> void:
 	add_child(feedback)
+	display.folder = feedback.preferences.folder
+	display.restore()
+	Language.install(display.values.language)
 	add_child(boosters)
 	boosters.hide()
 	boosters.selected.connect(select_booster)
@@ -56,6 +65,7 @@ func _ready() -> void:
 	settings.hide()
 	add_child(settings)
 	settings.requested.connect(change_option)
+	settings.display_requested.connect(change_display)
 	settings.dismissed.connect(close_settings)
 	settings.inventory_requested.connect(open_inventory)
 	menu.get_node("Settings").pressed.connect(open_settings)
@@ -76,6 +86,17 @@ func _ready() -> void:
 	store.restore()
 	base_snapshot = store.last_snapshot.duplicate()
 	session.restore_profile(base_snapshot)
+	album.folder = display.folder
+	album.profile_name = store.directory.get_file()
+	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
+	add_child(collection)
+	add_child(collection.toast)
+	collection.hide()
+	collection.dismissed.connect(close_collection)
+	album.unlocked.connect(collection.announce)
+	album.unlocked.connect(func(_keys): feedback.queue_achievement())
+	menu.get_node("Collection").pressed.connect(open_collection)
+	update_appearance()
 	show_menu()
 	var pending_rush:=store.rush_board()
 	var pending_index:=rush_progress.IDS.find(pending_rush.get("board"))
@@ -91,6 +112,47 @@ func _ready() -> void:
 func update_margins() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,$Layout,1200)
 
+func open_collection() -> void:
+	if screen != Screen.MENU or not menu.is_visible_in_tree() or cancel_activation: return
+	$Layout.hide()
+	collection.open(album)
+
+func close_collection() -> void:
+	collection.hide()
+	$Layout.show()
+	menu.get_node("Collection").grab_focus()
+
+func record_classic_win(source:Control,paid:bool) -> void:
+	var seconds := -1.0 if source.challenge_started<0 else (Time.get_ticks_msec()-int(source.challenge_started))/1000.0
+	album.finish("classic",source.challenge_sequence,true,session.completed_count(),source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,paid or source.used_hint)
+
+func update_appearance() -> void:
+	palette = Palette.create(display.values.appearance)
+	Palette.apply(self,palette)
+	settings.refresh_display(display.values)
+	if is_instance_valid(rush):
+		rush.board.static_key.clear()
+		rush.board.moving_key.clear()
+		rush.board.queue_redraw()
+
+func change_display(key:String) -> void:
+	if not settings.visible or cancel_activation or not display.CHOICES.has(key): return
+	var options:Array = display.CHOICES[key]
+	var next:String = options[(options.find(display.values[key])+1)%options.size()]
+	if not display.write_option(key,next):
+		settings.refresh(feedback.preferences.values,tr("Could not save settings. Try again."))
+		return
+	Language.install(display.values.language)
+	update_appearance()
+	if screen == Screen.MENU:
+		show_menu()
+		$Layout.hide()
+	elif screen == Screen.RUSH: rush.refresh()
+	elif screen == Screen.GAME:
+		game.update_progress()
+		game.get_node("Layout/Lives").set_lives(game.lives)
+	settings.refresh(feedback.preferences.values)
+
 func show_menu() -> void:
 	retry_save()
 	screen = Screen.MENU
@@ -100,11 +162,11 @@ func show_menu() -> void:
 	rush_hub.hide()
 	update_rush_entry()
 	var count := session.completed_count()
-	menu.get_node("Progress").text = "%d / 100 completed" % count
+	menu.get_node("Progress").text = tr("%d / 100 completed") % count
 	menu.get_node("Track").value = count
 	menu.get_node("Play").visible = count < Session.LAST
 	var action := "Play" if count == 0 else "Continue"
-	menu.get_node("Play").text = "%s · Level %d" % [action, session.next_incomplete()]
+	menu.get_node("Play").text = tr("%s · Level %d") % [tr(action), session.next_incomplete()]
 	menu.get_node("Levels").theme_type_variation = &"Primary" if count == Session.LAST else &"Button"
 	menu.get_node("Levels").text = "Replay levels" if count == Session.LAST else "Levels"
 
@@ -141,6 +203,10 @@ func enter_rush_board(index: int) -> void:
 	rush.progress = rush_progress
 	rush.store=store
 	rush.restore_paid=not pending.is_empty()
+	rush.board_started.connect(func():
+		rush.challenge_sequence = album.begin("rush",rush.restore_paid and rush.attempt.generation==1))
+	rush.outcome.connect(func(won):
+		album.finish("rush",rush.challenge_sequence,won,rush_progress.count,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid))
 	rush.profile_changed.connect(rush_profile_changed)
 	rush.levels_requested.connect(leave_rush_board.bind(true))
 	rush.navigation_allowed = func(): return not cancel_activation and not suspended and not unfocused and not settings.visible
@@ -148,6 +214,7 @@ func enter_rush_board(index: int) -> void:
 	rush.back_requested.connect(button_back)
 	rush.settings_requested.connect(open_settings)
 	add_child(rush)
+	Palette.apply(rush,palette)
 	rush.panel.shop_requested.connect(open_shop)
 	rush.freeze(suspended or unfocused)
 	feedback.cue("click")
@@ -244,7 +311,9 @@ func open_inventory() -> void:
 		return
 	base_snapshot = store.last_snapshot.duplicate(true)
 	var stock: Dictionary = base_snapshot.inventory.stock
-	settings.show_inventory(tr("Монеты: %d\n\nЛампочка: %d\nПортал: %d\nЛастик: %d\nЗаморозка: %d\nЗамедление: %d\nЩит: %d") % [base_snapshot.coins,stock.hint,stock.portal,stock.eraser,stock.freeze,stock.slow,stock.shield])
+	var lines := PackedStringArray([tr("Balance · %d") % base_snapshot.coins])
+	for item in store.Inventory.ITEMS: lines.append("%s: %d" % [preload("res://ui/rush_text.gd").label(item),stock[item]])
+	settings.show_inventory("\n".join(lines))
 
 func change_option(key: String, enabled: bool) -> void:
 	if not settings.visible: return
@@ -259,6 +328,10 @@ func change_option(key: String, enabled: bool) -> void:
 
 func gameplay_cue(key: String, source: Control) -> void:
 	if source == game and source.is_visible_in_tree():
+		if key=="blocked" and game.state==game.Attempt.FAILED:
+			album.finish("classic",game.challenge_sequence,false,0,false,-1,0,false)
+		if key=="victory" and game.state==game.Attempt.WON and not dirty:
+			record_classic_win(game,base_snapshot.has("checkpoint"))
 		feedback.cue(key,key=="victory" and game.assistance.get("reward",0)>0)
 
 func play() -> void:
@@ -278,7 +351,7 @@ func show_selector() -> void:
 	retry_save()
 	if cards.is_empty():
 		build_cards()
-	selector.get_node("Progress").text = "%d / 100 completed" % session.completed_count()
+	selector.get_node("Progress").text = tr("%d / 100 completed") % session.completed_count()
 	for id in cards:
 		var card: Button = cards[id]
 		card.disabled = not session.can_play(id)
@@ -370,6 +443,10 @@ func enter_level(id: int) -> bool:
 	game.navigation_feedback.connect(feedback.cue.bind("click"))
 	game.catalog = catalog
 	game.level_id = id
+	game.board_started.connect(func():
+		var cold:bool = game.generation==1 and base_snapshot.has("checkpoint")
+		game.challenge_sequence = album.begin("classic",cold)
+		game.challenge_started = -1 if cold else Time.get_ticks_msec())
 	game.attempt_changed.connect(update_notice)
 	game.stable_changed.connect(save_stable_attempt)
 	game.hint_requested.connect(buy_hint.bind(game))
@@ -378,6 +455,7 @@ func enter_level(id: int) -> bool:
 	game.back_requested.connect(button_back)
 	game.allow_next = allow_next
 	add_child(game)
+	Palette.apply(game,palette)
 	game.get_node("%Settings").show()
 	game.get_node("%Settings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt
@@ -422,14 +500,16 @@ func level_completed(id: int, source: Control) -> void:
 	receipt.show()
 	if reward.is_empty():
 		receipt.text = "Already cleared"
+		if not dirty: record_classic_win(source,paid)
 		if not dirty: feedback.cue("victory")
 		return
 	receipt.text = "+%d Coins" % reward.base
-	if reward.bonus > 0: receipt.text += "   ·   Perfect +%d" % reward.bonus
+	if reward.bonus > 0: receipt.text += tr("   ·   Perfect +%d") % reward.bonus
 	if not paid:
 		dirty = true
 		retry_save()
 	if not dirty: feedback.cue("victory",reward.base + reward.bonus > 0)
+	if not dirty: record_classic_win(source,paid)
 
 func retry_save() -> void:
 	if dirty:
@@ -591,6 +671,7 @@ func use_booster(item: String, target: String) -> void:
 		base_snapshot=store.last_snapshot.duplicate(true)
 		session.restore_profile(base_snapshot)
 		game.show_assisted_action(base_snapshot.checkpoint)
+		feedback.cue(item)
 	elif store.needs_reload: game.recovery_locked=true
 	elif store.notice==store.UNSAVED: store.notice="Действие не сохранено. Попробуйте ещё раз."
 	update_notice()
@@ -631,7 +712,7 @@ func update_notice() -> void:
 		wallet.set_balance(session.coins)
 		wallet.show()
 		var hint: Button = game.get_node("%Hint")
-		hint.text = "Hint · %d" % Economy.HINT
+		hint.text = tr("Hint · %d") % Economy.HINT
 		hint.visible = not failed and legacy
 		var opener: Button=game.get_node("%Boosters")
 		opener.visible=not failed and not game.complete.visible
@@ -647,7 +728,7 @@ func update_notice() -> void:
 		resume.disabled = not failed or blocked or session.coins < Economy.CONTINUE_COST
 		if failed:
 			var info: Label = game.get_node("Layout/Failed/Panel/Description")
-			info.text = "Restart for free to try again." if resume.disabled else "Resume this board with %d life." % Economy.CONTINUE_LIVES
+			info.text = "Restart for free to try again." if resume.disabled else tr("Resume this board with %d life.") % Economy.CONTINUE_LIVES
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
 		opener.disabled=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
 		game.strip.visible = not opener.disabled and not label.visible and not legacy
@@ -658,6 +739,9 @@ func button_back() -> void:
 		request_back()
 
 func request_back() -> void:
+	if collection.visible:
+		close_collection()
+		return
 	if shop.visible:
 		shop.back()
 		return
@@ -740,6 +824,9 @@ func back_from_screen() -> void:
 	back(terminal)
 
 func back(to_levels := false) -> void:
+	if collection.visible:
+		close_collection()
+		return
 	if shop.visible:
 		shop.back()
 		return
@@ -804,6 +891,8 @@ func system_back() -> void:
 	request_back()
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready() and display.values.appearance == "system":
+		update_appearance()
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED]:
 		suspended = what == NOTIFICATION_APPLICATION_PAUSED
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN]:

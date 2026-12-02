@@ -1,0 +1,108 @@
+extends "res://game/settings_store.gd"
+
+const Guard = preload("res://game/profile_write_guard.gd")
+const MODES := ["classic","rush"]
+const THRESHOLDS := {"first":[1],"classic":[10,50,100],"rush":[10,50,100],
+	"clean":[1],"unassisted":[1],"best":[3,5,10],"fast":[1],"morning":[1],"day":[1],"night":[1],"daily_best":[1,3,7,14,30]}
+const CAP := 2147483647
+var profile_name := "arrow_flow"
+var last_error := ""
+signal unlocked(keys:Array)
+
+func defaults() -> Dictionary:
+	var row := {"day_index":0,"daily":0,"daily_best":0}
+	for key in THRESHOLDS: row[key] = 0
+	for mode in MODES:
+		for suffix in ["_sequence","_finished","_streak","_used"]:
+			row[mode+suffix] = 0
+	return row
+
+func slot(i:int) -> String:
+	return folder.path_join("stickers_%s_%d.json" % [profile_name,i])
+
+func valid(key:String,value:Variant) -> bool:
+	return defaults().has(key) and (value is int or value is float) and is_finite(value) and value==floor(value) and value>=0 and value<=CAP
+
+func read_record(path:String) -> Dictionary:
+	var record := super.read_record(path)
+	if not record.is_empty():
+		for key in record["values"]: record["values"][key] = int(record["values"][key])
+	return record
+
+func earned(record:Dictionary) -> Array:
+	var keys := []
+	for kind in THRESHOLDS:
+		for threshold in THRESHOLDS[kind]:
+			if record.get(kind,0) >= threshold: keys.append("%s_%d" % [kind,threshold])
+	return keys
+
+# Serialize read-modify-publish and verify the alternate slot using the same
+# project lock and verified record writer as the settings and profile services.
+func transact(change:Callable) -> bool:
+	last_error = ""
+	if DirAccess.make_dir_recursive_absolute(folder) != OK: return failed()
+	var token := Guard.take(folder)
+	if token.is_empty(): return failed()
+	restore()
+	for i in 2:
+		if FileAccess.file_exists(slot(i)) and read_record(slot(i)).is_empty():
+			Guard.release(token)
+			return failed()
+	var previous := earned(values)
+	var next := values.duplicate()
+	change.call(next)
+	var ok := next == values or write_values(next)
+	Guard.release(token)
+	if not ok: return failed()
+	var gained := earned(values).filter(func(key):return key not in previous)
+	if not gained.is_empty(): unlocked.emit(gained)
+	return true
+
+func failed() -> bool:
+	last_error = "Sticker progress could not be saved."
+	return false
+
+func visit(classic_count:int,rush_count:int,local_date:Dictionary) -> bool:
+	var day := floori(Time.get_unix_time_from_datetime_dict({"year":local_date.year,"month":local_date.month,"day":local_date.day})/86400.0)
+	return transact(func(row):
+		row.classic = maxi(row.classic,clampi(classic_count,0,100))
+		row.rush = maxi(row.rush,clampi(rush_count,0,100))
+		row.first = int(row.classic+row.rush>0)
+		if day > row.day_index:
+			row.daily = mini(30,row.daily+1) if day == row.day_index+1 else 1
+			row.day_index = day
+			row.daily_best = maxi(row.daily_best,row.daily)
+	)
+
+func begin(mode:String,recovered:bool) -> int:
+	if mode not in MODES: return 0
+	if recovered:
+		restore()
+		return int(values[mode+"_sequence"])
+	var ok := transact(func(row):
+		if row[mode+"_sequence"] < CAP:
+			row[mode+"_sequence"] += 1
+			row[mode+"_used"] = 0
+	)
+	return int(values[mode+"_sequence"]) if ok and values[mode+"_sequence"]<CAP else 0
+
+func used(mode:String,sequence:int) -> void:
+	if sequence<=0 or mode not in MODES: return
+	transact(func(row):
+		if row[mode+"_sequence"] == sequence: row[mode+"_used"] = 1)
+
+func finish(mode:String,sequence:int,won:bool,count:int,clean:bool,seconds:float,hour:int,assisted:bool) -> void:
+	if sequence<=0 or mode not in MODES: return
+	transact(func(row):
+		if row[mode+"_sequence"] != sequence or row[mode+"_finished"]>=sequence: return
+		if won: row[mode+"_finished"] = sequence
+		row[mode+"_streak"] = mini(10,row[mode+"_streak"]+1) if won else 0
+		if not won: return
+		row.first = 1
+		row[mode] = maxi(row[mode],clampi(count,0,100))
+		row.best = maxi(row.best,row[mode+"_streak"])
+		if clean: row.clean = 1
+		if not assisted and row[mode+"_used"] == 0: row.unassisted = 1
+		if seconds>=0 and seconds<=30: row.fast = 1
+		row["morning" if hour>=5 and hour<12 else ("day" if hour>=12 and hour<20 else "night")] = 1
+	)

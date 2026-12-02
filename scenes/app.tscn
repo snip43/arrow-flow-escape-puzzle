@@ -212,6 +212,13 @@ offset_top = 164
 offset_bottom = 306
 theme_override_font_sizes/font_size = 42
 
+[node name="Collection" type="Button" parent="Layout/Menu"]
+anchor_left = 0.29
+anchor_right = 0.54
+offset_bottom = 144
+theme_override_font_sizes/font_size = 35
+text = "Sticker album"
+
 [node name="BackConfirmation" parent="." instance=ExtResource("back_confirmation")]
 
 [node name="RushHub" parent="Layout" instance=ExtResource("rush_hub")]

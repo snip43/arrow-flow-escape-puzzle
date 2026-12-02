@@ -2,16 +2,18 @@ extends ColorRect
 
 signal dismissed
 signal inventory_requested
+signal display_requested(key:String)
 signal requested(key: String, enabled: bool)
 
 const LABELS := {"music":"Music", "sfx":"Sound effects", "vibration":"Vibration"}
 var switches := {}
+var display_buttons := {}
 @onready var layout: Control = $Layout
 
 func _ready() -> void:
 	for key in LABELS:
 		var row := HBoxContainer.new()
-		row.custom_minimum_size.y = 178
+		row.custom_minimum_size.y = 114
 		$Layout/Rows.add_child(row)
 		var label := Label.new()
 		label.text = LABELS[key]
@@ -26,6 +28,12 @@ func _ready() -> void:
 		row.add_child(toggle)
 		switches[key] = toggle
 		toggle.toggled.connect(func(enabled: bool): requested.emit(key,enabled))
+	for key in ["appearance","language"]:
+		var button := Button.new()
+		button.custom_minimum_size.y = 116
+		$Layout/Rows.add_child(button)
+		display_buttons[key] = button
+		button.pressed.connect(func(): display_requested.emit(key))
 	$Layout/Back.pressed.connect(dismissed.emit)
 	$Layout/Inventory.pressed.connect(inventory_requested.emit)
 	resized.connect(update_layout)
@@ -33,6 +41,10 @@ func _ready() -> void:
 
 func update_layout() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,layout,1200)
+
+func refresh_display(values:Dictionary) -> void:
+	display_buttons.appearance.text = "%s · %s" % [tr("Theme"),tr({"dark":"Dark","light":"Light","system":"System"}[values.appearance])]
+	display_buttons.language.text = "%s · %s" % [tr("Language"),{"ru":"Русский","en":"English","zh_CN":"简体中文"}[values.language]]
 
 func refresh(values: Dictionary, message := "") -> void:
 	for key in switches:
