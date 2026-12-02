@@ -1,0 +1,11 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 566.07 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3050 Laptop GPU
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+Rush expansion movie: 597 frames, 0 failures
+----------------
+Done recording movie at path: [project]/build/qa-day03-b/expansion.avi
+597 frames at 30 FPS (movie length: 00:00:19), recorded in 00:00:16 (118% of real-time speed).
+CPU time: 0.44 seconds (average: 0.74 ms/frame)
+GPU time: 0.08 seconds (average: 0.13 ms/frame)
+----------------

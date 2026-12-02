@@ -1,0 +1,8 @@
+ERROR: timed target
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: one item and one recorded target
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: active Hint button disabled
+   at: push_error (core/variant/variant_utility.cpp:1092)
+SCRIPT ERROR: Invalid access to property or key 'board' on a base object of type 'Nil'.
+          at: run (res://tests/stage_1e_4a_2.gd:53)
