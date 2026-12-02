@@ -1,0 +1,331 @@
+[
+  [
+    "stock-panel",
+    {
+      "campaign": {
+        "completed_count": 1
+      },
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 0,
+        "hint": "",
+        "kind": "hint",
+        "level": 2,
+        "lives": 3,
+        "operation": "5f768bd73eb3d131b6430ee02cba7dcb",
+        "origin": "menu",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": true
+      },
+      "format": "arrow_flow_inventory_v4",
+      "inventory": {
+        "receipt": "",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 13,
+      "schema_version": 4,
+      "wallet": {
+        "coins": 55
+      }
+    }
+  ],
+  [
+    "bulb",
+    {
+      "campaign": {
+        "completed_count": 1
+      },
+      "checkpoint": {
+        "assist": {
+          "erased": [],
+          "item": "hint",
+          "mode": "classic",
+          "receipt": "1aa82ec9809f7422bef87cdb23464b811b9da234463439cc0e358a9f531c2bc6",
+          "reward": -1,
+          "target": "a03",
+          "timed": true
+        },
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 0,
+        "hint": "a03",
+        "kind": "booster",
+        "level": 2,
+        "lives": 3,
+        "operation": "0c1d3af6000841ea75e140eb94c25777",
+        "origin": "menu",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": true
+      },
+      "format": "arrow_flow_classic_v5",
+      "inventory": {
+        "last_classic_use": "1aa82ec9809f7422bef87cdb23464b811b9da234463439cc0e358a9f531c2bc6",
+        "receipt": "1aa82ec9809f7422bef87cdb23464b811b9da234463439cc0e358a9f531c2bc6",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 0,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 14,
+      "schema_version": 5,
+      "wallet": {
+        "coins": 55
+      }
+    }
+  ],
+  [
+    "empty-confirmation",
+    {
+      "campaign": {
+        "completed_count": 1
+      },
+      "checkpoint": {
+        "assist": {
+          "erased": [],
+          "item": "hint",
+          "mode": "classic",
+          "receipt": "1aa82ec9809f7422bef87cdb23464b811b9da234463439cc0e358a9f531c2bc6",
+          "reward": -1,
+          "target": "a03",
+          "timed": true
+        },
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 0,
+        "hint": "a03",
+        "kind": "booster",
+        "level": 2,
+        "lives": 3,
+        "operation": "0c1d3af6000841ea75e140eb94c25777",
+        "origin": "menu",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": true
+      },
+      "format": "arrow_flow_classic_v5",
+      "inventory": {
+        "last_classic_use": "1aa82ec9809f7422bef87cdb23464b811b9da234463439cc0e358a9f531c2bc6",
+        "receipt": "1aa82ec9809f7422bef87cdb23464b811b9da234463439cc0e358a9f531c2bc6",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 0,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 14,
+      "schema_version": 5,
+      "wallet": {
+        "coins": 55
+      }
+    }
+  ],
+  [
+    "portal",
+    {
+      "campaign": {
+        "completed_count": 1
+      },
+      "checkpoint": {
+        "assist": {
+          "erased": [],
+          "item": "portal",
+          "mode": "classic",
+          "receipt": "3b8f472d0fcb5310fdd5022c144dc6492caccb10a4c067d7591501957beb3d4e",
+          "reward": -1,
+          "target": "a03",
+          "timed": false
+        },
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 0,
+        "hint": "",
+        "kind": "booster",
+        "level": 2,
+        "lives": 3,
+        "operation": "3348847a720e778106a1e92df903fb8d",
+        "origin": "menu",
+        "removed": [
+          "a00",
+          "a03"
+        ],
+        "state": "active",
+        "used_hint": true
+      },
+      "format": "arrow_flow_classic_v5",
+      "inventory": {
+        "last_classic_use": "3b8f472d0fcb5310fdd5022c144dc6492caccb10a4c067d7591501957beb3d4e",
+        "receipt": "3b8f472d0fcb5310fdd5022c144dc6492caccb10a4c067d7591501957beb3d4e",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 0,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 16,
+      "schema_version": 5,
+      "wallet": {
+        "coins": 25
+      }
+    }
+  ],
+  [
+    "erased",
+    {
+      "campaign": {
+        "completed_count": 1
+      },
+      "checkpoint": {
+        "assist": {
+          "erased": [
+            "a01"
+          ],
+          "item": "eraser",
+          "mode": "classic",
+          "receipt": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+          "reward": -1,
+          "target": "a01",
+          "timed": false
+        },
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 0,
+        "hint": "",
+        "kind": "booster",
+        "level": 2,
+        "lives": 3,
+        "operation": "841569b26c099d069386f37360e43d09",
+        "origin": "menu",
+        "removed": [
+          "a00",
+          "a03",
+          "a01"
+        ],
+        "state": "active",
+        "used_hint": true
+      },
+      "format": "arrow_flow_classic_v5",
+      "inventory": {
+        "last_classic_use": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+        "receipt": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 0,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 0,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 17,
+      "schema_version": 5,
+      "wallet": {
+        "coins": 25
+      }
+    }
+  ],
+  [
+    "insufficient-coins",
+    {
+      "campaign": {
+        "completed_count": 1
+      },
+      "checkpoint": {
+        "assist": {
+          "erased": [
+            "a01"
+          ],
+          "item": "eraser",
+          "mode": "classic",
+          "receipt": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+          "reward": -1,
+          "target": "a01",
+          "timed": false
+        },
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 0,
+        "hint": "",
+        "kind": "booster",
+        "level": 2,
+        "lives": 3,
+        "operation": "841569b26c099d069386f37360e43d09",
+        "origin": "menu",
+        "removed": [
+          "a00",
+          "a03",
+          "a01"
+        ],
+        "state": "active",
+        "used_hint": true
+      },
+      "format": "arrow_flow_classic_v5",
+      "inventory": {
+        "last_classic_use": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+        "receipt": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 0,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 0,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 17,
+      "schema_version": 5,
+      "wallet": {
+        "coins": 25
+      }
+    }
+  ]
+]

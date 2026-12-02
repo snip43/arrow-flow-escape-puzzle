@@ -1,0 +1,12 @@
+{
+  "previous": "8aa89124a88048f88a072438b11dc2177c03d0bf0312874314b03f77c694723b",
+  "installed": "f6189c37658403b24237fc4e41869335c49ee8ef7f15fe6e94ef8615b0e73111",
+  "before": {
+    "arrow_flow/save_a.json": "65c5b6c0532fa9178c81cd25ab1bf214543b60b0b335c3491c19d9572923fe73",
+    "arrow_flow/save_b.json": "29793f79917e56ddaa728a16e5ed2ba46e1486c698c465d1c45b2d926d9431f1"
+  },
+  "after": {
+    "arrow_flow/save_a.json": "65c5b6c0532fa9178c81cd25ab1bf214543b60b0b335c3491c19d9572923fe73",
+    "arrow_flow/save_b.json": "29793f79917e56ddaa728a16e5ed2ba46e1486c698c465d1c45b2d926d9431f1"
+  }
+}

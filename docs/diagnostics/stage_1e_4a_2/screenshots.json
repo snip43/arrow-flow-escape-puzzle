@@ -1,0 +1,163 @@
+{
+  "432x960-confirm-purchase.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "88a5850706cf1f2ef3240a69385a56638f079235b3f66984194bdc664bf8c04a"
+  },
+  "432x960-erasing.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "baaf16cf4c1ca10b5a75b64b6f3a141d989d0dbdd0525129644940caa7e9693e"
+  },
+  "432x960-hint.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "b05be6fa4cf3208e3d7adc84613fc895c4b87b9df9612276453a451f0490c5a2"
+  },
+  "432x960-last-eraser.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "c328d99eff76af673517048354cb8dfe1895474937f1be6b67e6eded5792e256"
+  },
+  "432x960-panel.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "10f9a92559355b0f09413b55c630c81e2a252cc10ccdca086c4787727314a1cf"
+  },
+  "432x960-portal.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "82528b95656b853a10df6c51f466515bd2f2e4a84e3c803d2868d68f576d355f"
+  },
+  "432x960-select-eraser.png": {
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "a513598469c67292540457dc978e9ba5e55f9621cd183fccb38460b120aa2f86"
+  },
+  "540x960-confirm-purchase.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "844c4114ccd6dd4d5fe757e67b3698a068ac4684438d354e31fe01d653d0b3a5"
+  },
+  "540x960-erasing.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "dddd263d543e1e2902e4c008ff6719c4a8917ec8a3aab0d367f8a13a92c1a548"
+  },
+  "540x960-hint.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "231b24c8c97eaf5a766d5d9a5b44d2540f1fd37b01c2dff28a906ea47837f6d4"
+  },
+  "540x960-last-eraser.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "456b0de10d05965dd52565dca4c698a192459ae2ba6a7b81786715e05d551ba9"
+  },
+  "540x960-panel.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "d8f4a260f9e1f133108ed9b76543c86f9f7b6517cbe94f71ebbcd31375e6ce85"
+  },
+  "540x960-portal.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "2d18778f56f2867f9f4c7758ddeb95a749489947b110923ca1fb0e717acca95e"
+  },
+  "540x960-select-eraser.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "9ce4658a9ae20baa84582955002df6b98d17d4d92be7bef2bce51f80f2072130"
+  },
+  "android-bulb.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "551cb9bcf50fd2be0ee96f32c2dce6cd4eb5c9d4e57e226898b15f2573098369"
+  },
+  "android-empty-confirmation.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "e88e1ccea528a194b4f4690c7fbf98d942bc1be48d64627e7042f2999fc0aeec"
+  },
+  "android-erased.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "9be0543cce970fbffd3e7145f5e0b561689a49a2452e8370abda4218a911b03d"
+  },
+  "android-gate-b1-paid-hint.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "c01eceb13daeb968ed04aacd133002be4d1aba092e55b15704b43e1ef91185b9"
+  },
+  "android-insufficient-coins.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "891d7d799a70781f61d063434f7d2a98424b3a769d849239d4d40f4edad6dd48"
+  },
+  "android-low-funds-legacy.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "127368feaad46c4d649755b9dea0f41beaf834b6a8af5ce6659de5bee26f36cd"
+  },
+  "android-old-board-after-update.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "2a2caf07f4f9b64dcfd79ac75ff0ec73041ebe12d41293cd46dd4d1ff28e3924"
+  },
+  "android-portal.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "e43bf1cc029039539ba8599c1295bea00412998f969e36cbdc02ce1cb47ab922"
+  },
+  "android-stock-panel.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "3f8bdbc9419add6ee09cfe28bca09f2ce1b5eb81b52e84a6bf70ed7c3f0b365c"
+  }
+}

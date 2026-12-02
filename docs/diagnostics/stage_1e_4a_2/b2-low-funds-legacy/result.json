@@ -1,0 +1,56 @@
+{
+  "balance": 25,
+  "price": 30,
+  "target": "a03",
+  "before": {
+    "arrow_flow/save_a.json": "829bb4e2ee6686790c9515ef0d02e7f3da899f83abeee6e5c8696067f72daa69",
+    "arrow_flow/save_b.json": "3daab756d74b4bc710ca84a8e914de011fdfad308f0e39db0b44c56390b1edaa"
+  },
+  "after": {
+    "arrow_flow/save_a.json": "829bb4e2ee6686790c9515ef0d02e7f3da899f83abeee6e5c8696067f72daa69",
+    "arrow_flow/save_b.json": "3daab756d74b4bc710ca84a8e914de011fdfad308f0e39db0b44c56390b1edaa"
+  },
+  "state": {
+    "campaign": {
+      "completed_count": 1
+    },
+    "checkpoint": {
+      "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+      "errors": 0,
+      "hint": "",
+      "kind": "hint",
+      "level": 2,
+      "lives": 3,
+      "operation": "93f1845e5bb077fd18b028230f67dd64",
+      "origin": "menu",
+      "removed": [
+        "a00",
+        "a03"
+      ],
+      "state": "active",
+      "used_hint": true
+    },
+    "format": "arrow_flow_inventory_v4",
+    "inventory": {
+      "receipt": "",
+      "reward_sequence": 0,
+      "starter_claimed": true,
+      "stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      }
+    },
+    "revision": 15,
+    "schema_version": 4,
+    "wallet": {
+      "coins": 25
+    }
+  }
+}
