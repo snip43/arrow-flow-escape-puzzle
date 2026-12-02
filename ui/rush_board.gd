@@ -12,30 +12,62 @@ func handle_pointer(event: InputEvent) -> void:
 	locked = attempt.state != attempt.State.ACTIVE
 	super.handle_pointer(event)
 
-func paint(segments: PackedVector2Array, radius: float, color: Color) -> void:
-	var r := spacing() * radius
-	for i in range(0, segments.size(), 2):
-		var a := center(segments[i])
-		var b := center(segments[i+1])
-		draw_line(a,b,color,2*r,true)
-		draw_circle(a,r,color,true,-1,true)
-		draw_circle(b,r,color,true,-1,true)
+const Strokes:=preload("res://ui/rush_strokes.gd")
+var stationary:=MeshInstance2D.new()
+var mobile:=MeshInstance2D.new()
+var static_key:=[]
+var moving_key:=[]
+var scale_px:=0.0
+var origin_px:=Vector2.ZERO
+
+func _ready() -> void:
+	super._ready()
+	clip.hide()
+	var shader:=Shader.new()
+	shader.code="shader_type canvas_item; void fragment(){float d=length(UV); float w=max(fwidth(d),0.001); COLOR.a *= 1.0-smoothstep(1.0-0.5*w,1.0+0.5*w,d);}"
+	var brush:=ShaderMaterial.new()
+	brush.shader=shader
+	for layer in [stationary,mobile]:
+		layer.material=brush
+		add_child(layer)
+
+func paint(batch:Strokes,segments:PackedVector2Array,r:float,tint:Color) -> void:
+	for i in range(0,segments.size(),2):
+		batch.line(origin_px+segments[i]*scale_px,origin_px+segments[i+1]*scale_px,r*scale_px,tint)
 
 func _draw() -> void:
-	if attempt == null or attempt.patrol == null: return
-	var track = attempt.patrol
-	var line := PackedVector2Array()
-	for i in 161:
-		line.append(center(track.point(track.perimeter*i/160.0)))
-	draw_polyline(line,Color("#41525d"),maxf(2,spacing()*0.032),true)
-	for x in model.size.x:
-		for y in model.size.y:
-			draw_circle(center(Vector2(x,y)), spacing()*0.027,get_theme_color("dot","Flow"),true,-1,true)
-	for id in model.ids():
-		var path := PackedVector2Array(model.path_for(id))
-		if attempt.moving == id: path = attempt.motion.section(attempt.distance)
-		var axis := (path[-1]-path[-2]).normalized()
-		paint(track.strokes(path,axis),track.PLAYER_RADIUS, RED if attempt.flash == id else get_theme_color("mint","Flow"))
-	paint(track.shape(float(attempt.tick)/attempt.HZ),track.radius,RED)
-	if track.companion != null:
-		paint(track.companion.shape(float(attempt.tick)/attempt.HZ),track.companion.radius,RED)
+	if attempt==null or attempt.patrol==null:return
+	var track=attempt.patrol
+	scale_px=spacing()
+	origin_px=center(Vector2.ZERO)
+	var stationary_state:=[attempt.generation,size,model.ids().size(),attempt.moving,attempt.flash]
+	if stationary_state!=static_key:
+		static_key=stationary_state
+		var batch:=Strokes.new()
+		var r:=maxf(2,scale_px*.032)*.5
+		var previous:=origin_px+Vector2(track.point(0))*scale_px
+		for i in range(1,161):
+			var point:=origin_px+Vector2(track.point(i*track.perimeter/160))*scale_px
+			batch.line(previous,point,r,Color("#41525d"))
+			previous=point
+		var tint:=get_theme_color("dot","Flow")
+		for x in model.size.x:
+			for y in model.size.y:
+				batch.dot(origin_px+Vector2(x,y)*scale_px,scale_px*.027,tint)
+		for id in model.ids():
+			if id==attempt.moving:continue
+			var path:=PackedVector2Array(model.path_for(id))
+			var direction:Vector2=(path[-1]-path[-2]).normalized()
+			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,RED if attempt.flash==id else get_theme_color("mint","Flow"))
+		stationary.mesh=batch.mesh()
+	var dynamic_state:=[attempt.generation,size,attempt.moving,attempt.distance,attempt.phase_time()]
+	if dynamic_state!=moving_key:
+		moving_key=dynamic_state
+		var batch:=Strokes.new()
+		if not attempt.moving.is_empty():
+			var path:PackedVector2Array=attempt.motion.section(attempt.distance)
+			paint(batch,track.strokes(path,(path[-1]-path[-2]).normalized()),track.PLAYER_RADIUS,get_theme_color("mint","Flow"))
+		paint(batch,track.shape(attempt.phase_time()),track.radius,RED)
+		if track.companion!=null:
+			paint(batch,track.companion.shape(attempt.phase_time()),track.companion.radius,RED)
+		mobile.mesh=batch.mesh()

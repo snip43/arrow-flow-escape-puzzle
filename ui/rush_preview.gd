@@ -15,8 +15,30 @@ var attempt := preload("res://game/rush_attempt.gd").new()
 @onready var board = $Layout/Board
 var skip_resume_frame := false
 var navigation_allowed: Callable
+const PaidState := preload("res://game/rush_paid_state.gd")
+const ItemPanel := preload("res://ui/classic_boosters.gd")
+const Store := preload("res://game/save_store.gd")
+signal profile_changed
+var store: Store
+var panel := ItemPanel.new()
+var panel_token := {}
+var panel_base := {}
+var panel_epoch := -1
+var external_pause := false
+var paid := false
+var recovery_failed := false
+var restore_paid := false
 
 func _ready() -> void:
+	panel.heading="Бустеры Rush"
+	panel.item_names={"freeze":"❄ Заморозка","slow":"🐌 Замедление","shield":"🛡 Щит"}
+	panel.descriptions={"freeze":"Остановить патрули на 5 секунд","slow":"Замедлить патрули вдвое на 15 секунд","shield":"Защитить один выход при столкновении"}
+	add_child(panel)
+	panel.hide()
+	panel.selected.connect(select_item)
+	panel.buy_confirmed.connect(buy_item)
+	panel.dismissed.connect(panel_back)
+	$Layout/Boosters.pressed.connect(open_panel)
 	board.attempt = attempt
 	board.model = attempt.model
 	board.tapped.connect(on_tap)
@@ -28,12 +50,24 @@ func _ready() -> void:
 	resized.connect(layout_board)
 	layout_board()
 	start(initial_board)
+	if restore_paid and store!=null:
+		paid=true
+		var recovered:=store.resume_rush()
+		if recovered.is_empty() or not PaidState.restore(attempt,recovered):
+			lock_recovery()
+		elif attempt.state==attempt.State.WON:
+			publish_win(attempt.generation)
+		refresh()
+
+func _exit_tree() -> void:
+	if store!=null: store.rush_clock.release()
 
 func layout_board() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,$Layout,1200)
 
 func start(index: int) -> void:
 	if progress == null or not progress.unlocked(index): return
+	if paid and not discard_paid():return
 	saved = false
 	advice = ""
 	board.tap.clear()
@@ -41,7 +75,7 @@ func start(index: int) -> void:
 	refresh()
 
 func allowed() -> bool:
-	return not attempt.paused and (not navigation_allowed.is_valid() or navigation_allowed.call())
+	return not recovery_failed and not attempt.paused and (not navigation_allowed.is_valid() or navigation_allowed.call())
 
 func navigate(action: String) -> void:
 	if not allowed(): return
@@ -63,12 +97,23 @@ func navigate(action: String) -> void:
 
 func on_tap(id: String) -> void:
 	if not allowed(): return
+	if paid:
+		if attempt.state!=attempt.State.ACTIVE or not id in attempt.model.ids():return
+		if not store.rush_turn(PaidState.snapshot(attempt),id,store.last_snapshot):
+			write_refused()
+			return
+		profile_changed.emit()
 	logical_block = attempt.state == attempt.State.ACTIVE and not attempt.model.can_exit(id)
 	attempt.launch(id,attempt.generation)
 	logical_block = false
 	refresh()
 
 func on_feedback(key: String) -> void:
+	if key=="shield":
+		advice="Щит сработал. Выход защищён до конца."
+		cue.emit("click")
+		refresh()
+		return
 	if key == "blocked":
 		advice = "Path blocked. Clear the arrow in front." if logical_block else "Patrol hit. Wait for the red arrow to pass."
 	elif key == "exit":
@@ -86,6 +131,8 @@ func publish_win(ticket: int, retry := false) -> void:
 	refresh()
 
 func freeze(value: bool) -> void:
+	external_pause=value
+	value=value or panel.visible or recovery_failed
 	if value == attempt.paused: return
 	attempt.paused = value
 	board.tap.clear()
@@ -103,6 +150,12 @@ func _process(delta: float) -> void:
 	if attempt.paused: return
 	if attempt.state not in [attempt.State.ACTIVE,attempt.State.MOVING] and attempt.flash.is_empty(): return
 	attempt.advance(delta)
+	if paid and attempt.state==attempt.State.ACTIVE and not store.rush_clock.advance(attempt.tick):
+		var recovered:=store.resume_rush()
+		if not recovered.is_empty(): PaidState.restore(attempt,recovered)
+		lock_recovery()
+		return
+	if paid:show_effects()
 	board.queue_redraw()
 
 func refresh() -> void:
@@ -124,4 +177,112 @@ func refresh() -> void:
 	$Layout/Next.text = "Retry save" if not saved else ("Levels" if attempt.index+1 == progress.IDS.size() else "Next board")
 	$Layout/Footer/Restart.text = "Replay" if saved else "Restart"
 	board.locked = attempt.state != attempt.State.ACTIVE
+	$Layout/Boosters.visible=store!=null and attempt.state==attempt.State.ACTIVE and not recovery_failed
+	show_effects()
 	board.queue_redraw()
+
+func show_effects() -> void:
+	var marks:=PackedStringArray()
+	if attempt.freeze_ticks>0: marks.append("❄  %d с"%ceili(float(attempt.freeze_ticks)/attempt.HZ))
+	if attempt.slow_ticks>0: marks.append("🐌  ½×  %d с"%ceili(float(attempt.slow_ticks)/attempt.HZ))
+	if attempt.shield or attempt.shield_flight: marks.append("🛡  Выход защищён" if attempt.shield_flight else "🛡  Щит готов")
+	$Layout/ActiveEffects.text="   ·   ".join(marks)
+	$Layout/ActiveEffects.visible=not marks.is_empty() and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
+
+func open_panel() -> void:
+	if store==null or not allowed() or attempt.state!=attempt.State.ACTIVE:return
+	if not store.ensure_inventory():
+		write_refused()
+		return
+	profile_changed.emit()
+	panel_epoch=attempt.generation
+	panel_base=store.last_snapshot.duplicate(true)
+	panel_token=store.Inventory.ticket(panel_base.revision)
+	panel.purchase=""
+	panel.show()
+	$Layout.hide()
+	freeze(external_pause)
+	refresh_panel()
+
+func refresh_panel(notice:="") -> void:
+	var timed:=attempt.freeze_ticks>0 or attempt.slow_ticks>0
+	panel.refresh(panel_base.inventory.stock,panel_base.coins,true,true,notice,{"freeze":timed,"slow":timed,"shield":attempt.shield})
+
+func panel_allowed() -> bool:
+	return panel.visible and not external_pause and not recovery_failed and panel_epoch==attempt.generation and attempt.state==attempt.State.ACTIVE and (not navigation_allowed.is_valid() or navigation_allowed.call())
+
+func close_panel() -> void:
+	panel.hide()
+	panel.purchase=""
+	panel_token={}
+	$Layout.show()
+	freeze(external_pause)
+	$Layout/Boosters.grab_focus()
+	refresh()
+
+func panel_back() -> void:
+	if not panel_allowed():return
+	if panel.purchase!="":
+		panel.purchase=""
+		refresh_panel()
+	else:close_panel()
+
+func select_item(item:String) -> void:
+	if not panel_allowed() or panel.purchase!="" or not panel.buttons.has(item) or panel.buttons[item].disabled:return
+	if panel_base.inventory.stock[item]==0:
+		panel.purchase=item
+		refresh_panel()
+		return
+	var before:=PaidState.snapshot(attempt)
+	if not store.consume_rush(item,panel_token,before,panel_base,progress.count):
+		if store.needs_reload:
+			close_panel()
+			lock_recovery()
+		else:refresh_panel("Применение не подтверждено.")
+		return
+	var fraction:=attempt.remainder
+	paid=true
+	profile_changed.emit()
+	if not PaidState.restore(attempt,store.rush_board()):
+		close_panel()
+		lock_recovery()
+		return
+	attempt.remainder=fraction
+	close_panel()
+	cue.emit("click")
+
+func buy_item() -> void:
+	if not panel_allowed() or panel.purchase=="" or panel_base.inventory.stock[panel.purchase]!=0:return
+	if not store.inventory_operation("buy",panel.purchase,panel_token):
+		refresh_panel("Покупка не подтверждена.")
+		return
+	profile_changed.emit()
+	close_panel()
+	cue.emit("click")
+
+func discard_paid() -> bool:
+	if not paid:return true
+	var committed:=store.rush_board()
+	if committed.is_empty():return false
+	if committed.state==attempt.State.WON and not progress.complete(PaidState.Boards.IDS.find(committed.board)):
+		advice="Не удалось записать победу. Повторите выход."
+		refresh()
+		return false
+	if not store.clear_rush(store.last_snapshot):
+		write_refused()
+		return false
+	paid=false
+	profile_changed.emit()
+	return true
+
+func write_refused() -> void:
+	if store.needs_reload:lock_recovery()
+	else:
+		advice="Действие не сохранено. Попробуйте ещё раз."
+		refresh()
+
+func lock_recovery() -> void:
+	recovery_failed=true
+	advice="Оплаченное состояние недоступно. Откройте игру заново."
+	freeze(external_pause)
+	refresh()

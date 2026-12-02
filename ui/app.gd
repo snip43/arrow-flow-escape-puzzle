@@ -67,7 +67,12 @@ func _ready() -> void:
 	base_snapshot = store.last_snapshot.duplicate()
 	session.restore_profile(base_snapshot)
 	show_menu()
-	if base_snapshot.has("checkpoint"):
+	var pending_rush:=store.rush_board()
+	var pending_index:=rush_progress.IDS.find(pending_rush.get("board"))
+	if not pending_rush.is_empty() and not store.spending_blocked and rush_progress.unlocked(pending_index):
+		show_rush_hub(true)
+		enter_rush_board(pending_index)
+	elif base_snapshot.has("checkpoint"):
 		var cp: Dictionary = base_snapshot.checkpoint
 		if cp.origin=="levels": screen = Screen.LEVELS
 		enter_level(cp.level)
@@ -116,14 +121,19 @@ func open_rush_levels() -> void:
 
 func enter_rush_board(index: int) -> void:
 	if screen not in [Screen.RUSH_HUB,Screen.RUSH_LEVELS] or cancel_activation or not rush_progress.unlocked(index): return
+	var pending:=store.rush_board()
+	if not pending.is_empty() and pending.board!=rush_progress.IDS[index]: return
 	rush_origin = screen
 	screen = Screen.RUSH
 	$Layout.hide()
 	rush = preload("res://scenes/rush_preview.tscn").instantiate()
 	rush.initial_board = index
 	rush.progress = rush_progress
+	rush.store=store
+	rush.restore_paid=not pending.is_empty()
+	rush.profile_changed.connect(rush_profile_changed)
 	rush.levels_requested.connect(leave_rush_board.bind(true))
-	rush.navigation_allowed = func(): return not cancel_activation
+	rush.navigation_allowed = func(): return not cancel_activation and not suspended and not unfocused and not settings.visible
 	rush.cue.connect(feedback.cue)
 	rush.back_requested.connect(button_back)
 	rush.settings_requested.connect(open_settings)
@@ -131,8 +141,14 @@ func enter_rush_board(index: int) -> void:
 	rush.freeze(suspended or unfocused)
 	feedback.cue("click")
 
+func rush_profile_changed() -> void:
+	base_snapshot=store.last_snapshot.duplicate(true)
+	session.restore_profile(base_snapshot)
+	update_notice()
+
 func open_settings() -> void:
 	if boosters.visible: return
+	if is_instance_valid(rush) and rush.panel.visible:return
 	if settings.visible or confirmation.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
 	if screen == Screen.RUSH:
 		rush.freeze(true)
@@ -586,6 +602,9 @@ func button_back() -> void:
 		request_back()
 
 func request_back() -> void:
+	if is_instance_valid(rush) and rush.panel.visible:
+		rush.panel_back()
+		return
 	if boosters.visible:
 		booster_back()
 		return
@@ -695,10 +714,18 @@ func back(to_levels := false) -> void:
 
 func leave_rush_board(levels: bool) -> void:
 	if screen != Screen.RUSH: return
+	var returning_to_classic: bool=rush.paid and base_snapshot.has("checkpoint")
+	if not rush.recovery_failed and not rush.discard_paid(): return
 	rush.leave()
 	remove_child(rush)
 	rush.queue_free()
 	rush = null
+	if returning_to_classic and not store.needs_reload:
+		var cp: Dictionary=base_snapshot.checkpoint
+		screen=Screen.LEVELS if cp.origin=="levels" else Screen.MENU
+		enter_level(cp.level)
+		game.restore_checkpoint(cp)
+		return
 	show_rush_hub(levels)
 	feedback.cue("click")
 

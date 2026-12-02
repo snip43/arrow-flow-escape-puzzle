@@ -2,9 +2,12 @@ extends RefCounted
 
 const Session := preload("res://game/campaign_session.gd")
 const Economy := preload("res://game/economy.gd")
-const VERSION := 5
+const VERSION := 6
 const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
 const ASSIST_FORMAT := "arrow_flow_classic_v5"
+const RUSH_FORMAT := "arrow_flow_rush_v6"
+const RushState := preload("res://game/rush_paid_state.gd")
+var rush_clock:=preload("res://game/rush_clock.gd").new()
 const Inventory := preload("res://game/booster_inventory.gd")
 const Guard := preload("res://game/profile_write_guard.gd")
 var checkpoints := preload("res://game/paid_checkpoint.gd").new()
@@ -87,8 +90,9 @@ func read_slot(path: String) -> Dictionary:
 	# Dispatch future migrations here, before decoding a version-specific payload.
 	if version > VERSION: return {"state":"future"}
 	if version==4 and row.get("format")!=INVENTORY_FORMAT: return {"state":"future"}
-	if version==VERSION and row.get("format")!=ASSIST_FORMAT: return {"state":"future"}
-	if version==3 or version==4 or version==VERSION:
+	if version==5 and row.get("format")!=ASSIST_FORMAT: return {"state":"future"}
+	if version==6 and row.get("format")!=RUSH_FORMAT: return {"state":"future"}
+	if version>=3 and version<=VERSION:
 		return decode_profile(row,content)
 	var grammar := v1_record if version == 1 else v2_record
 	if grammar.search(content)==null or not exact_integers(content): return {"state":"invalid"}
@@ -127,14 +131,17 @@ func decode_profile(row: Dictionary, content: String) -> Dictionary:
 	if not whole(count,0,Session.LAST) or not whole(coins,0,Economy.LIMIT): return {"state":"invalid"}
 	var state := {"state":"valid","count":int(count),"coins":int(coins),"revision":int(row.revision)}
 	if row.schema_version>=4:
-		var inventory := Inventory.decode(row.get("inventory"),row.schema_version==VERSION)
+		var raw=row.get("inventory")
+		if not raw is Dictionary: return {"state":"invalid"}
+		var assisted: bool=row.schema_version==5 or (row.schema_version==6 and raw.has("last_classic_use"))
+		var inventory := Inventory.decode(raw,assisted,row.schema_version==6)
 		if inventory.is_empty(): return {"state":"invalid"}
 		state.inventory = inventory
 	if row.has("checkpoint"):
 		if not row.checkpoint is Dictionary: return {"state":"invalid"}
 		var cp := checkpoints.decode(row.checkpoint,int(count))
 		if cp.is_empty(): return {"state":"invalid"}
-		if cp.has("assist") and (row.schema_version!=VERSION or cp.assist.receipt!=state.inventory.last_classic_use): return {"state":"invalid"}
+		if cp.has("assist") and (row.schema_version<5 or cp.assist.receipt!=state.inventory.get("last_classic_use","")): return {"state":"invalid"}
 		state.checkpoint = cp
 	var ordered := ordered_fields(row,document(state))
 	if JSON.stringify(ordered,"",false)!=whitespace.sub(content,"",true): return {"state":"invalid"}
@@ -144,8 +151,11 @@ static func document(snapshot: Dictionary) -> Dictionary:
 	var row := {"schema_version":3,"revision":snapshot.revision,"campaign":{"completed_count":int(snapshot.count)},"wallet":{"coins":int(snapshot.coins)}}
 	if snapshot.has("inventory"):
 		var assisted: bool = snapshot.inventory.has("last_classic_use")
-		row.schema_version = VERSION if assisted else 4
+		row.schema_version = 5 if assisted else 4
 		row.format = ASSIST_FORMAT if assisted else INVENTORY_FORMAT
+		if snapshot.inventory.has("rush_use"):
+			row.schema_version=VERSION
+			row.format=RUSH_FORMAT
 		row.inventory = snapshot.inventory
 	if snapshot.has("checkpoint"): row.checkpoint = snapshot.checkpoint
 	return row
@@ -303,6 +313,92 @@ func consume_classic(item: String, target: String, token: Dictionary, before: Di
 	bag.receipt = id
 	bag.last_classic_use = id
 	return save_profile(recipient.completed_count(),recipient.coins,expected,cp,bag,true)
+
+func rush_board() -> Dictionary:
+	return last_snapshot.get("inventory",{}).get("rush_use",{}).get("board",{}).duplicate(true)
+
+func resume_rush() -> Dictionary:
+	var board:=rush_board()
+	if board.is_empty() or needs_reload or spending_blocked or not rush_clock.acquire(directory): return {}
+	var record: Dictionary=last_snapshot.inventory.rush_use
+	if not rush_clock.attach(directory,record.receipt,board):
+		freeze("Rush time could not be verified. Spending is paused.")
+		return {}
+	return RushState.idle(board,rush_clock.tick) if board.state==RushState.Attempt.State.ACTIVE else board
+
+func consume_rush(item: String, token: Dictionary, before: Dictionary, expected: Dictionary, unlocked_count: int) -> bool:
+	if needs_reload or spending_blocked or item not in ["freeze","slow","shield"]: return false
+	if not RushState.integer(before.get("tick"),0,RushState.TICK_LIMIT):return false
+	var index:=RushState.Boards.IDS.find(before.get("board"))
+	if index<0 or index>unlocked_count: return false
+	var receipt:=Inventory.receipt(token,"rush/"+str(before.board),item,0)
+	if receipt.is_empty(): return false
+	var bag: Dictionary=last_snapshot.get("inventory",Inventory.initial()).duplicate(true)
+	if bag.receipt==receipt: return verifies_snapshot()
+	if last_snapshot!=expected or token.base!=expected.revision or bag.stock[item]<=0: return false
+	var active:=rush_board()
+	if not active.is_empty() and (before.tick<rush_clock.tick or RushState.idle(active,before.tick)!=before): return false
+	var after:=RushState.projection(before,item)
+	if after.is_empty() or not rush_clock.acquire(directory): return false
+	if not active.is_empty() and rush_clock.identity!=rush_clock.key(bag.rush_use.receipt,active): return false
+	if not rush_clock.prepare(directory,receipt,after):
+		if active.is_empty(): rush_clock.release()
+		return false
+	bag.stock[item]-=1
+	bag.receipt=receipt
+	bag.rush_use={"receipt":receipt,"item":item,"board":after}
+	if not save_profile(expected.count,expected.coins,expected,expected.get("checkpoint",{}),bag,true):
+		if active.is_empty(): rush_clock.release()
+		return false
+	return attach_committed_clock(receipt,after)
+
+func rush_turn(before: Dictionary, target: String, expected: Dictionary) -> bool:
+	if needs_reload or spending_blocked or last_snapshot!=expected: return false
+	if not RushState.integer(before.get("tick"),0,RushState.TICK_LIMIT):return false
+	var active:=rush_board()
+	if active.is_empty() or rush_clock.lock.is_empty() or rush_clock.tick>before.tick or RushState.idle(active,before.tick)!=before: return false
+	if target.is_empty(): return rush_clock.advance(before.tick)
+	var after:=RushState.after_launch(before,target)
+	if after.is_empty(): return false
+	if active==after: return verifies_snapshot()
+	var receipt: String=last_snapshot.inventory.rush_use.receipt
+	if not rush_clock.prepare(directory,receipt,after):return false
+	if not save_rush_board(after,expected):return false
+	return attach_committed_clock(receipt,after)
+
+func attach_committed_clock(receipt:String,board:Dictionary) -> bool:
+	if not rush_clock.attach(directory,receipt,board):
+		return freeze("Rush move committed. Reopen to restore it.")
+	prune_rush_clocks()
+	return true
+
+func prune_rush_clocks() -> void:
+	if rush_clock.lock.is_empty(): return
+	var keep:=[]
+	for slot in SLOTS:
+		var record:=read_slot(directory.path_join(slot))
+		if record.state not in ["valid","missing"]:return
+		var use: Dictionary=record.get("inventory",{}).get("rush_use",{})
+		if not use.get("board",{}).is_empty():
+			keep.append(rush_clock.path(directory,rush_clock.key(use.receipt,use.board)).get_file())
+	for name in DirAccess.get_files_at(directory):
+		var hash_name:=name.trim_prefix("rush_").trim_suffix(".clock")
+		if name!="rush_"+hash_name+".clock" or hash_name.length()!=24 or not hash_name.is_valid_hex_number(false):continue
+		if not name in keep: DirAccess.remove_absolute(directory.path_join(name))
+
+func clear_rush(expected: Dictionary) -> bool:
+	if needs_reload or last_snapshot!=expected: return false
+	if rush_board().is_empty(): return true
+	if rush_clock.lock.is_empty() or not save_rush_board({},expected):return false
+	rush_clock.close_file()
+	prune_rush_clocks()
+	rush_clock.release()
+	return true
+
+func save_rush_board(after: Dictionary, expected: Dictionary) -> bool:
+	var bag: Dictionary=expected.inventory.duplicate(true)
+	bag.rush_use.board=after
+	return save_profile(expected.count,expected.coins,expected,expected.get("checkpoint",{}),bag,true)
 
 func save_profile(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint: Dictionary, inventory: Dictionary, inventory_change: bool) -> bool:
 	if needs_reload: return false

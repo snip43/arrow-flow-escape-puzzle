@@ -22,7 +22,7 @@ func _initialize() -> void:
 	store.restore()
 	var before:=hashes(store)
 	if phase in ["install","read"]:
-		ok=ok and store.VERSION==5 and store.last_snapshot.checkpoint.state=="won" and store.last_snapshot.count==2 and store.last_snapshot.coins==60 and store.last_snapshot.inventory.stock.eraser==0
+		ok=ok and store.VERSION>=5 and store.document(store.last_snapshot).schema_version==5 and store.last_snapshot.checkpoint.state=="won" and store.last_snapshot.count==2 and store.last_snapshot.coins==60 and store.last_snapshot.inventory.stock.eraser==0
 	else:
 		ok=ok and store.VERSION==4 and store.spending_blocked and store.notice==store.FUTURE
 		ok=ok and not Fixture.seed_profile(store,18,999)

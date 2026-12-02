@@ -30,7 +30,7 @@ func refresh(show_levels: bool) -> void:
 	var total: int = progress.IDS.size()
 	$Title.text = "Rush levels" if levels else "Rush"
 	$Progress.text = "%d / %d completed" % [progress.count,total]
-	$Detail.text = "Choose an unlocked board." if levels else "Clear each board between patrol passes.\nOnly completed boards are saved."
+	$Detail.text = "Choose an unlocked board." if levels else "Clear each board between patrol passes.\nPaid attempts resume after a restart."
 	if progress.count == total and not levels: $Detail.text = "Rush complete. Replay any board."
 	$Play.text = "Replay · Board 1" if progress.count == total else ("%s · Board %d" % ["Play" if progress.count == 0 else "Continue",progress.count+1])
 	$Scroll.visible = levels

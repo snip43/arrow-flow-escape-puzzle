@@ -82,19 +82,20 @@ func clearance(motion, distance: float, time: float) -> float:
 
 # Midpoint separation minus the maximum possible relative displacement bounds
 # clearance over the whole interval. Subdivide only intervals that may touch.
-func swept(motion, distance: float, time: float, seconds: float, exit_speed: float, margin := 0.0) -> bool:
-	return swept_one(motion,distance,time,seconds,exit_speed,margin) or (companion != null and companion.swept_one(motion,distance,time,seconds,exit_speed,margin))
+func swept(motion, distance: float, time: float, seconds: float, exit_speed: float, margin := 0.0, rate := 1.0) -> bool:
+	return swept_one(motion,distance,time,seconds,exit_speed,margin,rate) or (companion != null and companion.swept_one(motion,distance,time,seconds,exit_speed,margin,rate))
 
-func swept_one(motion, distance: float, time: float, seconds: float, exit_speed: float, margin: float) -> bool:
+func swept_one(motion, distance: float, time: float, seconds: float, exit_speed: float, margin: float, rate := 1.0) -> bool:
 	var half := seconds * 0.5
 	var mid := distance + half * exit_speed
 	var head: Vector2 = motion.sample(mid + motion.length)
-	var red := point(initial + (time + half) * speed)
-	var reach := (exit_speed + speed * (1.0 + (FIN + WING) / CORNER)) * half
+	var midpoint_time := time + half * rate
+	var red := point(initial + midpoint_time * speed)
+	var reach := (exit_speed + speed * rate * (1.0 + (FIN + WING) / CORNER)) * half
 	# Conservative broad phase: every material point lies within these two lengths.
 	if head.distance_to(red) > motion.length + body_length + 2*(FIN+WING) + radius + PLAYER_RADIUS + reach + margin:
 		return false
-	var gap := clearance(motion,mid,time+half) - margin
+	var gap := clearance(motion,mid,midpoint_time) - margin
 	if gap > reach + EPS: return false
 	if gap <= 0 or reach <= EPS: return true
-	return swept_one(motion,distance,time,half,exit_speed,margin) or swept_one(motion,mid,time+half,half,exit_speed,margin)
+	return swept_one(motion,distance,time,half,exit_speed,margin,rate) or swept_one(motion,mid,midpoint_time,half,exit_speed,margin,rate)
