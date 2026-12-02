@@ -11,18 +11,20 @@ import zipfile
 
 BASE = "3666a9d48643556e6f27706468f9eb9e45cf307b"
 
-def run(engine, proof, output):
+def run(engine, proof, output, expanded=False, current=None):
     output.mkdir(parents=True, exist_ok=False)
     project = output / "previous"
     archive = output / "previous.zip"
-    subprocess.run(["git","archive","-o",str(archive),BASE,"game","audio","ui","scenes","levels","tests","project.godot","default_bus_layout.tres"],check=True)
+    previous = "c28e84d3381151b11e41ea16f7317c5778d33b85" if expanded else BASE
+    subprocess.run(["git","archive","-o",str(archive),previous,"game","audio","ui","scenes","levels","tests","project.godot","default_bus_layout.tres"],check=True)
     with zipfile.ZipFile(archive) as bundle:
         bundle.extractall(project)
     shutil.copyfile("tests/rush_downgrade_reader.gd",project/"tests/rush_downgrade_reader.gd")
     data = output / "data"
     ident = "af_test_" + uuid.uuid4().hex
-    row = next(r for r in json.loads((proof/"results.json").read_bytes()) if r["item"]=="freeze" and r["boundary"]=="clock")
-    case = proof/"freeze-clock"
+    item = "reverse" if expanded else "freeze"
+    row = next(r for r in json.loads((proof/"results.json").read_bytes()) if r["item"]==item and r["boundary"]=="clock")
+    case = proof/(item+"-clock")
     # Godot's app data path must come from the same project settings on both builds.
     project_name = next(l.split('"')[1] for l in Path("project.godot").read_text().splitlines() if l.startswith("config/name="))
     profile = data/"Godot"/"app_userdata"/project_name.replace(":","-")/ident
@@ -40,14 +42,16 @@ def run(engine, proof, output):
         (output/(name+".log")).write_bytes(log)
         assert result.returncode==0 and b"SCRIPT ERROR" not in log,(name,log)
     engine_run("import",project,["--editor","--import"])
-    for phase, folder in [("old",project),("read",Path.cwd())]:
+    for phase, folder in [("old6" if expanded else "old",project),("read7" if expanded else "read",current or Path.cwd())]:
         engine_run(phase,folder,["--script","res://tests/rush_downgrade_reader.gd","--",ident,phase])
         assert snapshot()==hashes
     (output/"verified.json").write_text(json.dumps(hashes,indent=2)+"\n")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expanded",action="store_true")
+    parser.add_argument("--current",type=Path)
     for key in ("engine","proof","output"):
         parser.add_argument(key,type=Path)
     args=parser.parse_args()
-    run(args.engine.resolve(),args.proof.resolve(),args.output.resolve())
+    run(args.engine.resolve(),args.proof.resolve(),args.output.resolve(),args.expanded,args.current)

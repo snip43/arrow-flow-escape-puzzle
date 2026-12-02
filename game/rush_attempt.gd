@@ -31,14 +31,22 @@ var slow_ticks := 0
 var phase_delay_halves := 0
 var shield := false
 var shield_flight := false
+var extended := false
+var pulse_ticks := 0
+var ghost_flight := false
 
 func phase_time() -> float:
 	return float(2*tick-phase_delay_halves)/(2*HZ)
 
 func can_activate(item: String) -> bool:
 	if paused or state!=State.ACTIVE: return false
+	return effects_compatible(item)
+
+func effects_compatible(item: String) -> bool:
 	match item:
-		"freeze","slow": return freeze_ticks==0 and slow_ticks==0
+		"freeze","slow","pulse": return freeze_ticks==0 and slow_ticks==0 and pulse_ticks==0 and not patrol.reversed
+		"reverse": return freeze_ticks==0 and slow_ticks==0 and pulse_ticks==0
+		"ghost": return not shield
 		"shield": return not shield
 	return false
 
@@ -48,6 +56,17 @@ func activate(item: String) -> bool:
 		"freeze": freeze_ticks=Effects.FREEZE_SECONDS*HZ
 		"slow": slow_ticks=Effects.SLOW_SECONDS*HZ
 		"shield": shield=true
+		"reverse": patrol.set_reversed(not patrol.reversed)
+		"pulse": pulse_ticks=Effects.PULSE_SECONDS*HZ
+		"ghost": return false  # A ghost needs an explicit launch target.
+	if item in Effects.EXPANSION: extended=true
+	return true
+
+func launch_ghost(id: String) -> bool:
+	if not can_activate("ghost") or not model.can_exit(id): return false
+	launch(id,generation)
+	extended=true
+	ghost_flight=true
 	return true
 
 func reset(board_index: int) -> void:
@@ -63,6 +82,9 @@ func reset(board_index: int) -> void:
 	phase_delay_halves=0
 	shield=false
 	shield_flight=false
+	extended=false
+	pulse_ticks=0
+	ghost_flight=false
 	lives = 3
 	tick = 0
 	remainder = 0
@@ -87,6 +109,7 @@ func launch(id: String, ticket: int) -> void:
 		return
 	moving = id
 	shield_flight = false
+	ghost_flight = false
 	motion = Motion.new(model.path_for(id),model.size)
 	start_tick = tick
 	distance = 0
@@ -117,6 +140,8 @@ func advance(delta: float) -> void:
 		if paused or generation!=epoch: break
 		var previous_phase := phase_time()
 		var rate := 1.0
+		var intangible := pulse_ticks>0
+		if intangible: pulse_ticks-=1
 		if freeze_ticks>0:
 			rate=0.0
 			phase_delay_halves+=2
@@ -125,6 +150,9 @@ func advance(delta: float) -> void:
 			rate=Effects.HALF_RATE
 			phase_delay_halves+=1
 			slow_ticks-=1
+		elif patrol.reversed:
+			rate=-1.0
+			phase_delay_halves+=4
 		tick += 1
 		if tick >= flash_until: flash = ""
 		if state != State.MOVING: continue
@@ -132,7 +160,7 @@ func advance(delta: float) -> void:
 		var limit := motion.travel + 0.75
 		var next := minf(limit, float(tick-start_tick)*EXIT_SPEED/HZ)
 		var duration := (next-distance)/EXIT_SPEED
-		var hit := not shield_flight and patrol.swept(motion,distance,previous_phase,duration,EXIT_SPEED,0.0,rate)
+		var hit := not (intangible or ghost_flight or shield_flight) and patrol.swept(motion,distance,previous_phase,duration,EXIT_SPEED,0.0,rate)
 		if hit and not shield:
 			penalty(moving)
 		else:
@@ -147,6 +175,7 @@ func advance(delta: float) -> void:
 				moving = ""
 				motion = null
 				shield_flight=false
+				ghost_flight=false
 				state = State.WON if model.ids().is_empty() else State.ACTIVE
 				feedback.emit("victory" if state == State.WON else "exit")
 		if state in [State.WON,State.LOST]: break

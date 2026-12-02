@@ -2,7 +2,8 @@ extends RefCounted
 
 const Session := preload("res://game/campaign_session.gd")
 const Economy := preload("res://game/economy.gd")
-const VERSION := 6
+const VERSION := 7
+const EXPANDED_FORMAT := "arrow_flow_rush_v7"
 const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
 const ASSIST_FORMAT := "arrow_flow_classic_v5"
 const RUSH_FORMAT := "arrow_flow_rush_v6"
@@ -92,6 +93,7 @@ func read_slot(path: String) -> Dictionary:
 	if version==4 and row.get("format")!=INVENTORY_FORMAT: return {"state":"future"}
 	if version==5 and row.get("format")!=ASSIST_FORMAT: return {"state":"future"}
 	if version==6 and row.get("format")!=RUSH_FORMAT: return {"state":"future"}
+	if version==7 and row.get("format")!=EXPANDED_FORMAT: return {"state":"future"}
 	if version>=3 and version<=VERSION:
 		return decode_profile(row,content)
 	var grammar := v1_record if version == 1 else v2_record
@@ -133,8 +135,9 @@ func decode_profile(row: Dictionary, content: String) -> Dictionary:
 	if row.schema_version>=4:
 		var raw=row.get("inventory")
 		if not raw is Dictionary: return {"state":"invalid"}
-		var assisted: bool=row.schema_version==5 or (row.schema_version==6 and raw.has("last_classic_use"))
-		var inventory := Inventory.decode(raw,assisted,row.schema_version==6)
+		var assisted: bool=row.schema_version==5 or (row.schema_version>=6 and raw.has("last_classic_use"))
+		var rush: bool=row.schema_version==6 or (row.schema_version==7 and raw.has("rush_use"))
+		var inventory := Inventory.decode(raw,assisted,rush,row.schema_version==7)
 		if inventory.is_empty(): return {"state":"invalid"}
 		state.inventory = inventory
 	if row.has("checkpoint"):
@@ -154,8 +157,11 @@ static func document(snapshot: Dictionary) -> Dictionary:
 		row.schema_version = 5 if assisted else 4
 		row.format = ASSIST_FORMAT if assisted else INVENTORY_FORMAT
 		if snapshot.inventory.has("rush_use"):
-			row.schema_version=VERSION
+			row.schema_version=6
 			row.format=RUSH_FORMAT
+		if snapshot.inventory.has("rush_rules"):
+			row.schema_version=7
+			row.format=EXPANDED_FORMAT
 		row.inventory = snapshot.inventory
 	if snapshot.has("checkpoint"): row.checkpoint = snapshot.checkpoint
 	return row
@@ -284,6 +290,7 @@ func inventory_operation(action: String, item: String, token: Dictionary, sequen
 		_:
 			return false
 	bag.stock[item] += 1
+	if item in RushState.Attempt.Effects.EXPANSION: bag.rush_rules=2
 	bag.receipt = id
 	return save_profile(base.count,coins,base,base.get("checkpoint",{}),bag,true)
 
@@ -326,19 +333,21 @@ func resume_rush() -> Dictionary:
 		return {}
 	return RushState.idle(board,rush_clock.tick) if board.state==RushState.Attempt.State.ACTIVE else board
 
-func consume_rush(item: String, token: Dictionary, before: Dictionary, expected: Dictionary, unlocked_count: int) -> bool:
-	if needs_reload or spending_blocked or item not in ["freeze","slow","shield"]: return false
+func consume_rush(item: String, token: Dictionary, before: Dictionary, expected: Dictionary, unlocked_count: int, target := "") -> bool:
+	if needs_reload or spending_blocked or (item not in RushState.Attempt.Effects.IDS and item not in RushState.Attempt.Effects.EXPANSION): return false
 	if not RushState.integer(before.get("tick"),0,RushState.TICK_LIMIT):return false
 	var index:=RushState.Boards.IDS.find(before.get("board"))
 	if index<0 or index>unlocked_count: return false
-	var receipt:=Inventory.receipt(token,"rush/"+str(before.board),item,0)
+	var action:="rush/"+str(before.board)
+	if item=="ghost": action+="/"+target
+	var receipt:=Inventory.receipt(token,action,item,0)
 	if receipt.is_empty(): return false
 	var bag: Dictionary=last_snapshot.get("inventory",Inventory.initial()).duplicate(true)
 	if bag.receipt==receipt: return verifies_snapshot()
 	if last_snapshot!=expected or token.base!=expected.revision or bag.stock[item]<=0: return false
 	var active:=rush_board()
 	if not active.is_empty() and (before.tick<rush_clock.tick or RushState.idle(active,before.tick)!=before): return false
-	var after:=RushState.projection(before,item)
+	var after:=RushState.projection(before,item,target)
 	if after.is_empty() or not rush_clock.acquire(directory): return false
 	if not active.is_empty() and rush_clock.identity!=rush_clock.key(bag.rush_use.receipt,active): return false
 	if not rush_clock.prepare(directory,receipt,after):
@@ -347,6 +356,8 @@ func consume_rush(item: String, token: Dictionary, before: Dictionary, expected:
 	bag.stock[item]-=1
 	bag.receipt=receipt
 	bag.rush_use={"receipt":receipt,"item":item,"board":after}
+	if item in RushState.Attempt.Effects.EXPANSION: bag.rush_rules=2
+	if item=="ghost": bag.rush_use.target=target
 	if not save_profile(expected.count,expected.coins,expected,expected.get("checkpoint",{}),bag,true):
 		if active.is_empty(): rush_clock.release()
 		return false

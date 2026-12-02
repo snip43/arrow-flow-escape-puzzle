@@ -2,6 +2,7 @@ extends "res://ui/board.gd"
 
 const Attempt := preload("res://game/rush_attempt.gd")
 var attempt: Attempt
+signal gesture_cancelled
 const RED := Color("#ff625f")
 
 func spacing() -> float:
@@ -11,6 +12,7 @@ func handle_pointer(event: InputEvent) -> void:
 	if not is_visible_in_tree() or attempt == null or attempt.paused: return
 	locked = attempt.state != attempt.State.ACTIVE
 	super.handle_pointer(event)
+	if tap.cancelled: gesture_cancelled.emit()
 
 const Strokes:=preload("res://ui/rush_strokes.gd")
 var stationary:=MeshInstance2D.new()
@@ -60,14 +62,16 @@ func _draw() -> void:
 			var direction:Vector2=(path[-1]-path[-2]).normalized()
 			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,RED if attempt.flash==id else get_theme_color("mint","Flow"))
 		stationary.mesh=batch.mesh()
-	var dynamic_state:=[attempt.generation,size,attempt.moving,attempt.distance,attempt.phase_time()]
+	var dynamic_state:=[attempt.generation,size,attempt.moving,attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
 	if dynamic_state!=moving_key:
 		moving_key=dynamic_state
 		var batch:=Strokes.new()
 		if not attempt.moving.is_empty():
 			var path:PackedVector2Array=attempt.motion.section(attempt.distance)
-			paint(batch,track.strokes(path,(path[-1]-path[-2]).normalized()),track.PLAYER_RADIUS,get_theme_color("mint","Flow"))
-		paint(batch,track.shape(attempt.phase_time()),track.radius,RED)
-		if track.companion!=null:
-			paint(batch,track.companion.shape(attempt.phase_time()),track.companion.radius,RED)
+			var flight_color:=Color("#ad9bff") if attempt.ghost_flight else get_theme_color("mint","Flow")
+			paint(batch,track.strokes(path,(path[-1]-path[-2]).normalized()),track.PLAYER_RADIUS,flight_color)
+		if attempt.pulse_ticks==0:
+			paint(batch,track.shape(attempt.phase_time()),track.radius,RED)
+			if track.companion!=null:
+				paint(batch,track.companion.shape(attempt.phase_time()),track.companion.radius,RED)
 		mobile.mesh=batch.mesh()

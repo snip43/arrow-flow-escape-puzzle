@@ -15,6 +15,14 @@ var initial: float
 var body_length: float
 var radius: float
 var companion: RefCounted
+var reversed := false
+
+func set_reversed(value: bool) -> void:
+	reversed = value
+	if companion != null: companion.set_reversed(value)
+
+func head_arc(time: float) -> float:
+	return initial + speed * time - (body_length if reversed else 0.0)
 
 func _init(board: Dictionary) -> void:
 	bounds = board.size
@@ -62,12 +70,13 @@ static func strokes(path: PackedVector2Array, heading: Vector2) -> PackedVector2
 	return ends
 
 func shape(time: float) -> PackedVector2Array:
-	var arc := initial + speed * time
+	var arc := head_arc(time)
+	var direction := -1.0 if reversed else 1.0
 	var pieces := ceili(body_length / 0.14)
 	var path := PackedVector2Array()
 	for i in range(pieces + 1):
-		path.append(point(arc - body_length * (1.0 - float(i)/pieces)))
-	return strokes(path, point(arc,true))
+		path.append(point(arc - direction * body_length * (1.0 - float(i)/pieces)))
+	return strokes(path, point(arc,true) * direction)
 
 func clearance(motion, distance: float, time: float) -> float:
 	var path: PackedVector2Array = motion.section(distance)
@@ -90,8 +99,8 @@ func swept_one(motion, distance: float, time: float, seconds: float, exit_speed:
 	var mid := distance + half * exit_speed
 	var head: Vector2 = motion.sample(mid + motion.length)
 	var midpoint_time := time + half * rate
-	var red := point(initial + midpoint_time * speed)
-	var reach := (exit_speed + speed * rate * (1.0 + (FIN + WING) / CORNER)) * half
+	var red := point(head_arc(midpoint_time))
+	var reach := (exit_speed + speed * absf(rate) * (1.0 + (FIN + WING) / CORNER)) * half
 	# Conservative broad phase: every material point lies within these two lengths.
 	if head.distance_to(red) > motion.length + body_length + 2*(FIN+WING) + radius + PLAYER_RADIUS + reach + margin:
 		return false

@@ -16,7 +16,11 @@ var attempt := preload("res://game/rush_attempt.gd").new()
 var skip_resume_frame := false
 var navigation_allowed: Callable
 const PaidState := preload("res://game/rush_paid_state.gd")
-const ItemPanel := preload("res://ui/classic_boosters.gd")
+const ItemPanel := preload("res://ui/rush_boosters.gd")
+const Text := preload("res://ui/rush_text.gd")
+var choosing_ghost := false
+var ghost_token := {}
+var ghost_base := {}
 const Store := preload("res://game/save_store.gd")
 signal profile_changed
 var store: Store
@@ -38,10 +42,12 @@ func _ready() -> void:
 	panel.selected.connect(select_item)
 	panel.buy_confirmed.connect(buy_item)
 	panel.dismissed.connect(panel_back)
+	panel.page_changed.connect(refresh_panel)
 	$Layout/Boosters.pressed.connect(open_panel)
 	board.attempt = attempt
 	board.model = attempt.model
 	board.tapped.connect(on_tap)
+	board.gesture_cancelled.connect(cancel_ghost)
 	attempt.feedback.connect(on_feedback)
 	$Layout/Footer/Back.pressed.connect(navigate.bind("back"))
 	$Layout/Footer/Restart.pressed.connect(navigate.bind("restart"))
@@ -69,6 +75,7 @@ func start(index: int) -> void:
 	if progress == null or not progress.unlocked(index): return
 	if paid and not discard_paid():return
 	saved = false
+	cancel_ghost()
 	advice = ""
 	board.tap.clear()
 	attempt.reset(index)
@@ -79,6 +86,9 @@ func allowed() -> bool:
 
 func navigate(action: String) -> void:
 	if not allowed(): return
+	if choosing_ghost:
+		cancel_ghost()
+		if action=="back": return
 	match action:
 		"back": back_requested.emit()
 		"settings": settings_requested.emit()
@@ -97,6 +107,9 @@ func navigate(action: String) -> void:
 
 func on_tap(id: String) -> void:
 	if not allowed(): return
+	if choosing_ghost:
+		launch_selected_ghost(id)
+		return
 	if paid:
 		if attempt.state!=attempt.State.ACTIVE or not id in attempt.model.ids():return
 		if not store.rush_turn(PaidState.snapshot(attempt),id,store.last_snapshot):
@@ -131,6 +144,7 @@ func publish_win(ticket: int, retry := false) -> void:
 	refresh()
 
 func freeze(value: bool) -> void:
+	if value: cancel_ghost()
 	external_pause=value
 	value=value or panel.visible or recovery_failed
 	if value == attempt.paused: return
@@ -183,6 +197,11 @@ func refresh() -> void:
 
 func show_effects() -> void:
 	var marks:=PackedStringArray()
+	if attempt.patrol!=null and attempt.patrol.reversed: marks.append("↶  "+Text.label("reversed"))
+	if attempt.ghost_flight: marks.append(Text.label("ghost"))
+	if attempt.pulse_ticks>0:
+		var name:=Text.label("returning") if attempt.pulse_ticks<=attempt.HZ else Text.label("pulse")
+		marks.append("%s · %d с" % [name,ceili(float(attempt.pulse_ticks)/attempt.HZ)])
 	if attempt.freeze_ticks>0: marks.append("❄  %d с"%ceili(float(attempt.freeze_ticks)/attempt.HZ))
 	if attempt.slow_ticks>0: marks.append("🐌  ½×  %d с"%ceili(float(attempt.slow_ticks)/attempt.HZ))
 	if attempt.shield or attempt.shield_flight: marks.append("🛡  Выход защищён" if attempt.shield_flight else "🛡  Щит готов")
@@ -191,6 +210,7 @@ func show_effects() -> void:
 
 func open_panel() -> void:
 	if store==null or not allowed() or attempt.state!=attempt.State.ACTIVE:return
+	cancel_ghost()
 	if not store.ensure_inventory():
 		write_refused()
 		return
@@ -199,14 +219,20 @@ func open_panel() -> void:
 	panel_base=store.last_snapshot.duplicate(true)
 	panel_token=store.Inventory.ticket(panel_base.revision)
 	panel.purchase=""
+	panel.page=0
 	panel.show()
 	$Layout.hide()
 	freeze(external_pause)
 	refresh_panel()
 
 func refresh_panel(notice:="") -> void:
-	var timed:=attempt.freeze_ticks>0 or attempt.slow_ticks>0
-	panel.refresh(panel_base.inventory.stock,panel_base.coins,true,true,notice,{"freeze":timed,"slow":timed,"shield":attempt.shield})
+	var unavailable:={}
+	for id in panel.item_names:
+		unavailable[id]=not attempt.effects_compatible(id)
+	if notice=="" and panel.page==1:
+		if attempt.shield: notice=Text.label("shield_conflict")
+		elif attempt.patrol.reversed or attempt.pulse_ticks+attempt.freeze_ticks+attempt.slow_ticks>0: notice=Text.label("timing_conflict")
+	panel.refresh(panel_base.inventory.stock,panel_base.coins,true,true,notice,unavailable)
 
 func panel_allowed() -> bool:
 	return panel.visible and not external_pause and not recovery_failed and panel_epoch==attempt.generation and attempt.state==attempt.State.ACTIVE and (not navigation_allowed.is_valid() or navigation_allowed.call())
@@ -228,10 +254,18 @@ func panel_back() -> void:
 	else:close_panel()
 
 func select_item(item:String) -> void:
-	if not panel_allowed() or panel.purchase!="" or not panel.buttons.has(item) or panel.buttons[item].disabled:return
+	if not panel_allowed() or panel.purchase!="" or not panel.buttons.has(item) or not panel.buttons[item].visible or panel.buttons[item].disabled:return
 	if panel_base.inventory.stock[item]==0:
 		panel.purchase=item
 		refresh_panel()
+		return
+	if item=="ghost":
+		ghost_token=panel_token.duplicate(true)
+		ghost_base=panel_base.duplicate(true)
+		close_panel()
+		choosing_ghost=true
+		advice=Text.label("ghost_help")
+		refresh()
 		return
 	var before:=PaidState.snapshot(attempt)
 	if not store.consume_rush(item,panel_token,before,panel_base,progress.count):
@@ -250,6 +284,32 @@ func select_item(item:String) -> void:
 	attempt.remainder=fraction
 	close_panel()
 	cue.emit("click")
+
+func cancel_ghost() -> void:
+	if not choosing_ghost: return
+	choosing_ghost=false
+	ghost_token={}
+	ghost_base={}
+	advice=Text.label("cancelled")
+	refresh()
+
+func launch_selected_ghost(id:String) -> void:
+	if not attempt.model.can_exit(id):
+		advice=Text.label("blocked")
+		refresh()
+		return
+	var ok:=store.consume_rush("ghost",ghost_token,PaidState.snapshot(attempt),ghost_base,progress.count,id)
+	cancel_ghost()
+	if not ok:
+		write_refused()
+		return
+	paid=true
+	profile_changed.emit()
+	if not attempt.launch_ghost(id):
+		lock_recovery()
+		return
+	advice=Text.label("ghost")
+	refresh()
 
 func buy_item() -> void:
 	if not panel_allowed() or panel.purchase=="" or panel_base.inventory.stock[panel.purchase]!=0:return

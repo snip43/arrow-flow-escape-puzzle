@@ -7,12 +7,15 @@ import subprocess
 import time
 import uuid
 
-def run(engine,project,fixture,out):
+def run(engine,project,fixture,out,expanded=False):
     assert not engine.name.lower().endswith("_console.exe")
     out.mkdir(parents=True,exist_ok=False)
     results=[]
-    for item in ("freeze","slow","shield"):
-        for boundary in ("before","renamed","activated","torn-clock","clock","exit-before","exit-renamed","exit-presented"):
+    for item in (("reverse","ghost","pulse") if expanded else ("freeze","slow","shield")):
+        boundaries=("before","renamed","activated","torn-clock","clock","exit-before","exit-renamed","exit-presented")
+        if expanded:
+            boundaries+=("victory-before","victory-renamed","victory-presented")
+        for boundary in boundaries:
             case=out/(item+"-"+boundary)
             case.mkdir()
             shutil.copyfile(fixture,case/"legacy.json")
@@ -51,6 +54,7 @@ def run(engine,project,fixture,out):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--expanded",action="store_true")
     for name in ("engine","project","fixture","out"):p.add_argument(name,type=Path)
     args=p.parse_args()
-    run(*(v.resolve() for v in (args.engine,args.project,args.fixture,args.out)))
+    run(*(v.resolve() for v in (args.engine,args.project,args.fixture,args.out)),expanded=args.expanded)

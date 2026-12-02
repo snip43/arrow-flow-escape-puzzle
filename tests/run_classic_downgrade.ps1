@@ -1,6 +1,7 @@
-param([Parameter(Mandatory)][string]$GodotConsole,[Parameter(Mandatory)][string]$Proof,[Parameter(Mandatory)][string]$Output)
+param([Parameter(Mandatory)][string]$GodotConsole,[Parameter(Mandatory)][string]$Proof,[Parameter(Mandatory)][string]$Output,[string]$CurrentProject)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (!$CurrentProject) { $CurrentProject=$root }
 $editor=(Resolve-Path $GodotConsole).Path
 $proofDir=(Resolve-Path $Proof).Path
 $out=(New-Item -ItemType Directory -Path $Output).FullName
@@ -25,7 +26,7 @@ try{
     & $editor --headless --editor --path $old --import *> "$out/import.log"
     if($LASTEXITCODE){throw 'Could not import B1'}
     foreach($phase in 'install','old','read'){
-        $project=if($phase -eq 'old'){$old}else{$root}
+        $project=if($phase -eq 'old'){$old}else{$CurrentProject}
         & $editor --headless --path $project --script res://tests/classic_downgrade_reader.gd -- $profile $phase $out *> "$out/$phase.log"
         if($LASTEXITCODE){throw "Downgrade failed at $phase"}
     }

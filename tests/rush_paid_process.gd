@@ -24,8 +24,14 @@ func run() -> void:
 	s.restore()
 	var a:=R.Attempt.new()
 	a.reset(54)
+	var victory:=boundary.begins_with("victory-")
+	if victory:
+		while a.model.ids().size()>(2 if item=="ghost" else 1):
+			var next:String=a.model.ids().filter(func(id):return a.model.can_exit(id))[0]
+			a.model.remove(next)
 	a.advance(1.3)
 	var before:=R.snapshot(a)
+	var pick: String=a.model.ids().filter(func(id):return a.model.can_exit(id))[0] if item=="ghost" else ""
 	var token:={"nonce":"15".repeat(16),"base":0}
 	if phase=="seed":
 		ok=ok and s.inventory_operation("confirmed_reward",item,s.Inventory.ticket(s.last_snapshot.revision),1)
@@ -36,26 +42,36 @@ func run() -> void:
 		match phase:
 			"write":
 				s.boundary=boundary if boundary in ["before","renamed"] else ""
-				ok=s.consume_rush(item,token,before,s.last_snapshot,54)
+				ok=s.consume_rush(item,token,before,s.last_snapshot,54,pick)
 				if ok:
 					s.boundary=boundary
 					s.cross("activated")
-					ok=s.rush_clock.advance(before.tick+23)
+					ok=s.rush_clock.advance(s.rush_board().tick+23)
 				if ok and boundary=="torn-clock":
 					var clock=s.rush_clock
 					clock.stream.seek((1-clock.slot)*clock.WIDTH)
-					clock.stream.store_buffer(clock.row(clock.identity,before.tick+41).slice(0,13))
+					clock.stream.store_buffer(clock.row(clock.identity,s.rush_board().tick+41).slice(0,13))
 					clock.stream.flush()
 					s.cross("torn-clock")
 				if ok:
-					ok=s.rush_clock.advance(before.tick+41)
+					ok=s.rush_clock.advance(s.rush_board().tick+41)
 					s.cross("clock")
-				if ok and boundary.begins_with("exit-"):
-					var active:=R.idle(s.rush_board(),before.tick+41)
+				if ok and (boundary.begins_with("exit-") or victory):
+					var active:=R.idle(s.rush_board(),s.rush_board().tick+41)
 					var target: String=active.remaining.front()
 					var expected:=R.after_launch(active,target)
+					if victory:
+						var deadline:int=active.tick+4000
+						while expected.state!=a.State.WON and active.tick<deadline:
+							active=R.idle(s.rush_board(),active.tick+12)
+							expected=R.after_launch(active,target)
+						ok=expected.state==a.State.WON and s.rush_clock.advance(active.tick)
+						write_json(folder.path_join("pre_win.json"),active)
+						if not ok:
+							quit(1)
+							return
 					write_json(folder.path_join("outcome.json"),expected)
-					s.boundary=boundary.trim_prefix("exit-")
+					s.boundary=boundary.get_slice("-",1)
 					ok=s.rush_turn(active,target,s.last_snapshot)
 					if ok: s.cross("presented")
 			"compete":
@@ -67,15 +83,17 @@ func run() -> void:
 				if boundary=="before":
 					ok=ok and s.rush_board().is_empty() and s.last_snapshot.inventory.stock[item]==stock
 				else:
-					ok=ok and s.last_snapshot.inventory.stock[item]==stock-1 and s.consume_rush(item,token,before,{},54)
+					ok=ok and s.last_snapshot.inventory.stock[item]==stock-1 and s.consume_rush(item,token,before,{},54,pick)
 					var board:=s.resume_rush()
-					var expected:=R.projection(before,item)
-					if boundary in ["exit-renamed","exit-presented"]:
+					var expected:=R.projection(before,item,pick)
+					if boundary in ["exit-renamed","exit-presented","victory-renamed","victory-presented"]:
 						expected=R.decode(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("outcome.json"))))
+					elif boundary=="victory-before":
+						expected=R.decode(JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("pre_win.json"))))
 					elif boundary in ["clock","exit-before"]:
-						expected=R.idle(expected,before.tick+41)
+						expected=R.idle(expected,expected.tick+41)
 					elif boundary=="torn-clock":
-						expected=R.idle(expected,before.tick+23)
+						expected=R.idle(expected,expected.tick+23)
 					ok=ok and board==expected
 					if not ok: print("RECOVER actual=",JSON.stringify(board)," expected=",JSON.stringify(expected)," notice=",s.notice)
 					s.rush_clock.release()

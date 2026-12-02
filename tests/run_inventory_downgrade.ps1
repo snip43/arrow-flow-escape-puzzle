@@ -1,10 +1,12 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$GodotConsole,
-    [Parameter(Mandatory)][string]$Output
+    [Parameter(Mandatory)][string]$Output,
+    [string]$CurrentProject
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (!$CurrentProject) { $CurrentProject=$root }
 $editor = (Resolve-Path -LiteralPath $GodotConsole).Path
 $out = (New-Item -ItemType Directory -Path $Output).FullName
 $base = '543301cfc45d86845b73c35631f0cc7bf6548c45'
@@ -18,7 +20,7 @@ $previousData = $env:APPDATA
 $env:APPDATA = (New-Item -Type Directory -Path "$out/data").FullName
 $profile = 'af_test_' + [guid]::NewGuid().ToString('N')
 function Invoke-Current([string]$phase) {
-    & $editor --headless --path $root --script res://tests/inventory_process.gd -- $phase $profile buy none $out *> "$out/$phase.log"
+    & $editor --headless --path $CurrentProject --script res://tests/inventory_process.gd -- $phase $profile buy none $out *> "$out/$phase.log"
     if ($LASTEXITCODE) { throw "Current reader failed at $phase" }
 }
 try {
