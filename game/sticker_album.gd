@@ -75,13 +75,18 @@ func failed() -> bool:
 	last_error = "Sticker progress could not be saved."
 	return false
 
-func visit(classic_count:int,rush_count:int,local_date:Dictionary) -> bool:
+func visit(classic_count:int,rush_count:int,local_date:Dictionary,recovered_modes:Array=[]) -> bool:
 	var day := floori(Time.get_unix_time_from_datetime_dict({"year":local_date.year,"month":local_date.month,"day":local_date.day})/86400.0)
-	if values.has("day_index") and last_error.is_empty() and day<=values.day_index and classic_count<=values.classic and rush_count<=values.rush: return true
+	if values.has("day_index") and last_error.is_empty() and day<=values.day_index and classic_count<=values.classic and rush_count<=values.rush:
+		if recovered_modes.all(func(mode):return mode in MODES and values[mode+"_sequence"]>0): return true
 	return transact(func(row):
 		row.classic = maxi(row.classic,clampi(classic_count,0,100))
 		row.rush = maxi(row.rush,clampi(rush_count,0,100))
 		row.first = int(row.classic+row.rush>0)
+		# An attempt paid on a pre-album release has no sequence yet. Enroll
+		# it in the migration publication before the board restores its state.
+		for mode in recovered_modes:
+			if mode in MODES and row[mode+"_sequence"]==0: row[mode+"_sequence"] = 1
 		if day > row.day_index:
 			row.daily = mini(30,row.daily+1) if day == row.day_index+1 else 1
 			row.day_index = day

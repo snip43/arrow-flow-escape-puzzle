@@ -57,6 +57,24 @@ func exercise(board, id:int) -> void:
 		board.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 		touch(board,0,at,false)
 		check(launches == [key],"stale release after focus loss")
+		touch(board,0,at,true)
+		var cancelled := InputEventScreenTouch.new()
+		cancelled.index = 0
+		cancelled.position = at
+		cancelled.canceled = true
+		board.handle_pointer(cancelled)
+		check(launches == [key],"Android ACTION_CANCEL consumes the contact")
+		for press in 2:
+			var down := InputEventScreenTouch.new()
+			down.position = at
+			down.pressed = true
+			down.double_tap = press == 1
+			board.handle_pointer(down)
+			touch(board,0,at,false)
+			# The first accepted move locks the board during its presentation.
+			board.locked = true
+		check(launches == [key,key],"rapid double tap starts one move while the board is locked")
+		board.locked = false
 		tested = true
 		break
 	check(tested and board.model.ids() == ids,"geometry retained")

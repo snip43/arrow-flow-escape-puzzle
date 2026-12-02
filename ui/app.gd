@@ -95,16 +95,19 @@ func _ready() -> void:
 	collection.hide()
 	collection.dismissed.connect(close_collection)
 	album.unlocked.connect(collection.announce)
-	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
 	var classic_cp:Dictionary = base_snapshot.get("checkpoint",{})
-	album.reconcile("classic",session.completed_count(),not classic_cp.is_empty() and classic_cp.state!="won",base_snapshot.revision if classic_cp.get("state")=="won" else 0)
 	var rush_cp:Dictionary = store.rush_board()
+	var recovered_modes := []
+	if not classic_cp.is_empty(): recovered_modes.append("classic")
+	if not rush_cp.is_empty(): recovered_modes.append("rush")
+	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system(),recovered_modes)
+	album.reconcile("classic",session.completed_count(),not classic_cp.is_empty() and classic_cp.state!="won",base_snapshot.revision if classic_cp.get("state")=="won" else 0)
 	album.reconcile("rush",rush_progress.count,not rush_cp.is_empty() and rush_cp.state!=preload("res://game/rush_attempt.gd").State.WON)
 	album.unlocked.connect(func(_keys): feedback.queue_achievement())
 	menu.get_node("Collection").pressed.connect(open_collection)
 	update_appearance()
 	show_menu()
-	var pending_rush:=store.rush_board()
+	var pending_rush:=rush_cp
 	var pending_index:=rush_progress.IDS.find(pending_rush.get("board"))
 	if not pending_rush.is_empty() and not store.spending_blocked and rush_progress.unlocked(pending_index):
 		show_rush_hub(true)

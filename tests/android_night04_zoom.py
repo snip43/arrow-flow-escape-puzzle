@@ -49,6 +49,17 @@ def run(args):
     moved=frame("classic-pan")
     pan=difference(zoomed,moved)
     assert pan>3500,"Single-finger pan did not move the enlarged field"
+    d.home()
+    d.start_activity()
+    qa.WAIT(lambda:d.pid()==pid and d.focused(),"Return to the same zoomed board")
+    def resumed_field():
+        png=d.frame()
+        field=Image.open(BytesIO(png)).convert("RGB").crop((36,245,684,1000))
+        if difference(field,moved)>=100: return False
+        (out/"classic-pan-after-home.png").write_bytes(png)
+        return True
+    qa.WAIT(resumed_field,"Zoom, pan and arrow positions held across Home/Return")
+    assert d.latest()==before and slots==qa.profiles(d)
     d.shell("input","keyevent","4")
     qa.WAIT(lambda:d.has_arrow(2,arrow),"Back restored original arrow coordinates")
     restored=frame("classic-reset")

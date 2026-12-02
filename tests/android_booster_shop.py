@@ -11,6 +11,43 @@ import android_rush_boosters as qa
 BASE = "4ad64528ee107905a62824aa9a790c552c4577b1b9c9694d9789c784190d6b71"
 
 
+def verify_migrated_win(d,out,starting):
+    """Finish the eraser attempt bought in the pre-album APK."""
+    def album():
+        names=d.shell("run-as",qa.PKG,"ls","files/preferences").split()
+        rows=[json.loads(d.raw("exec-out","run-as",qa.PKG,"cat","files/preferences/"+name))
+              for name in names if name in ("stickers_arrow_flow_0.json","stickers_arrow_flow_1.json")]
+        return max(rows,key=lambda row:row["revision"])
+    initial=album()
+    assert initial["values"]["rush_sequence"]==1 and initial["values"]["rush_finished"]==0
+    snapshot=starting["inventory"]["rush_use"]["board"]
+    assert snapshot["remaining"]==["A","C"] and snapshot["lives"]==3
+    for arrow,x,y in (("A",360,560),("C",544,840)):
+        for _ in range(3):
+            d.screen(lambda p:qa.q.RED in p[850*qa.q.ROW:977*qa.q.ROW],"Patrol clear for "+arrow)
+            before=d.latest()["inventory"]["rush_use"]["board"]
+            d.tap(x,y)
+            qa.WAIT(lambda:d.latest()["inventory"]["rush_use"]["board"]!=before,"Durable paid turn "+arrow)
+            after=d.latest()["inventory"]["rush_use"]["board"]
+            if arrow not in after["remaining"]: break
+            assert after["lives"]==before["lives"]-1 and after["lives"]>0
+            d.screen(lambda p:qa.q.RED not in p[850*qa.q.ROW:977*qa.q.ROW],"Patrol leaves lane")
+        else: raise RuntimeError("Could not complete inherited paid attempt")
+    qa.WAIT(lambda:d.progress()==["perimeter_01"] and album()["values"]["rush_finished"]==1,"Campaign and album committed")
+    earned=album()
+    assert earned["values"]["rush_streak"]==1 and earned["values"]["unassisted"]==0
+    assert earned["values"]["clean"]==int(after["lives"]==3)
+    assert starting["wallet"]==d.latest()["wallet"]
+    pid=d.pid()
+    slots=qa.profiles(d)
+    (out/"inherited-win.png").write_bytes(d.frame())
+    d.shell("am","force-stop",qa.PKG)
+    d.start_activity()
+    qa.WAIT(lambda:d.focused() and d.pid().isdigit() and d.pid()!=pid,"Independent victory process")
+    d.screen(d.patrol,"Restored tutorial perimeter")
+    assert album()==earned and slots==qa.profiles(d) and starting["wallet"]==d.latest()["wallet"]
+    (out/"inherited-win.json").write_text(json.dumps(dict(before=initial,after=earned,pid=pid,cold_pid=d.pid(),slots=slots),indent=2))
+
 def run(args):
     d = qa.q.Campaign(args.adb, args.serial, args.server_port)
     out = args.output
@@ -40,6 +77,8 @@ def run(args):
         assert album["values"]["classic"] == before["campaign"]["completed_count"] and album["values"]["daily"] == 1
     (out / "upgrade.png").write_bytes(d.frame())
     (out / "upgrade.json").write_text(json.dumps(dict(previous=BASE, installed=digest, slots=slots, after=upgraded_slots), indent=2))
+
+    if args.verify_migrated_win: verify_migrated_win(d,out,before)
 
     def shop():
         d.screen(lambda p: qa.q.color(p, 85, 200) == qa.BUTTON and qa.q.color(p, 85, 1207) == qa.BUTTON, "Shop list")
@@ -110,6 +149,7 @@ if __name__ == "__main__":
     p.add_argument("--adb", required=True)
     p.add_argument("--serial", required=True)
     p.add_argument("--server-port", type=int, required=True)
+    p.add_argument("--verify-migrated-win",action="store_true")
     p.add_argument("--apk", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     run(p.parse_args())

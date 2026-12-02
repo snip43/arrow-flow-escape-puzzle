@@ -3,6 +3,10 @@ extends RefCounted
 const BoosterText := preload("res://ui/rush_text.gd")
 # Stable source messages also serve as the English translation.
 const MESSAGES := {
+	"Hint not purchased. Please retry.":["Не удалось купить подсказку. Повторите попытку.","未能购买提示，请重试。"],
+	"Continue not purchased. Please retry.":["Не удалось купить продолжение. Повторите попытку.","未能购买继续机会，请重试。"],
+	"Return to Levels. An unfinished board starts over on re-entry.":["Вернуться к уровням. Незавершённое поле начнётся заново.","返回关卡列表。再次进入时将重新开始未完成的关卡。"],
+	"Return to the menu. An unfinished board starts over on re-entry.":["Вернуться в меню. Незавершённое поле начнётся заново.","返回主菜单。再次进入时将重新开始未完成的关卡。"],
 	"Balance · %d":["Монеты · %d","余额 · %d"], "%s · %d Coins. Balance %d.":["%s · %d Coins. На счёте %d.","%s · %d Coins。余额 %d。"],
 	"%s · 0   Buy…":["%s · 0   Купить…","%s · 0   购买…"],
 	"Shield triggered. This exit is protected.":["Щит сработал. Выход защищён до конца.","护盾已触发，本次离场受到保护。"],

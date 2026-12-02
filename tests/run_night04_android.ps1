@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [Parameter(Mandatory)][string]$Python,
     [Parameter(Mandatory)][ValidateSet('upgrade','presentation','zoom','shared','expansion','original','performance','navigation','matrix')][string[]]$Phases,
+    [switch]$VerifyMigratedWin,
     [string]$Adb = "$env:LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe"
 )
 $ErrorActionPreference='Stop'
@@ -36,7 +37,9 @@ foreach($phase in $Phases){
             if((Get-FileHash $old).Hash.ToLowerInvariant() -ne '4ad64528ee107905a62824aa9a790c552c4577b1b9c9694d9789c784190d6b71'){throw 'Baseline APK mismatch'}
             $install=& $Adb @transport install -r $old
             if($LASTEXITCODE -or $install -notcontains 'Success'){throw 'Baseline install failed'}
-            Invoke-QA $phase (@('-B','tests/android_booster_shop.py')+$common)
+            $upgradeArgs=@('-B','tests/android_booster_shop.py')+$common
+            if($VerifyMigratedWin){$upgradeArgs+='--verify-migrated-win'}
+            Invoke-QA $phase $upgradeArgs
         }
         'presentation'{Invoke-QA $phase (@('-B','tests/android_night04_presentation.py')+$common)}
         'zoom'{Invoke-QA $phase (@('-B','tests/android_night04_zoom.py')+$common)}
