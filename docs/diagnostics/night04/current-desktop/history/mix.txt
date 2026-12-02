@@ -1,0 +1,19 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+Mixer rate 48000
+click peak=0.06841672211885
+exit peak=0.09174233675003
+blocked peak=0.1002981364727
+victory peak=0.10307629406452
+reward peak=0.07165936380625
+hint peak=0.10327513515949
+portal peak=0.10452936589718
+eraser peak=0.1078943759203
+freeze peak=0.10238799452782
+slow peak=0.09887003898621
+shield peak=0.10485056787729
+reverse peak=0.10431522876024
+ghost peak=0.10273979604244
+pulse peak=0.10287745296955
+achievement peak=0.10333631932735
+MIX 1E.3A: 35 checks, 0 failures

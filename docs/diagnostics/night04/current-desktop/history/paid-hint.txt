@@ -1,0 +1,13 @@
+hint before killed=18064 exit=-1 restored=22376,33428 checks=4+4
+hint prior killed=33288 exit=-1 restored=15644,24272 checks=22+22
+hint renamed killed=12572 exit=-1 restored=5256,29128 checks=22+22
+hint confirmed killed=23008 exit=-1 restored=37524,30256 checks=22+22
+hint applied killed=23652 exit=-1 restored=38820,1208 checks=22+22
+hint motion killed=25664 exit=-1 restored=38748,26780 checks=22+22
+hint stable killed=6552 exit=-1 restored=16056,38248 checks=21+21
+hint win-before killed=30512 exit=-1 restored=3684,37772 checks=16+16
+hint win-after killed=38296 exit=-1 restored=17540,20012 checks=4+4
+hint back-before killed=38732 exit=-1 restored=27600,3980 checks=22+22
+hint back-after killed=6052 exit=-1 restored=13188,37836 checks=4+4
+hint restart-before killed=26948 exit=-1 restored=26776,14460 checks=22+22
+hint restart-after killed=10188 exit=-1 restored=27772,4400 checks=4+4

@@ -15,7 +15,7 @@ function Invoke-Phase([string]$phase) {
     if ($Capture -and $phase -ne 'cleanup') { $options += '--capture' }
     $output = & $Godot @options
     $code = $LASTEXITCODE
-    $output | Out-Host
+    $output | Write-Output
     $tag = $Stage.ToUpperInvariant()
     $marker = $output | Select-String "^STAGE_${tag}_PROCESS $phase PID=(\d+) checks=\d+ failures=0$"
     if ($code -ne 0 -or !$marker) { throw "$phase failed (exit $code)" }

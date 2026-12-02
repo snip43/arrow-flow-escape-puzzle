@@ -1,0 +1,8 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+WINDOW (360, 640) board_px=(328, 423.3334) continue_px=(168, 53.33334)
+WINDOW (405, 720) board_px=(369, 476.25) continue_px=(189, 60)
+WINDOW (412, 915) board_px=(375.3778, 666.9808) continue_px=(192.2667, 61.05087)
+WINDOW (768, 1024) board_px=(716.8, 677.3334) continue_px=(268.8, 85.33334)
+WINDOW (900, 600) board_px=(870, 396.875) continue_px=(157.5, 50)
+STAGE 1E.2B: 613 checks, 0 failures
