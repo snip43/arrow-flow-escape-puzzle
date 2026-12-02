@@ -1,0 +1,5 @@
+
+12-02 02:47:07.055 13565 13600 D EGL_emulation: app_time_stats: avg=8445.43ms min=8445.43ms max=8445.43ms count=1
+12-02 02:47:13.162 13565 13600 D EGL_emulation: app_time_stats: avg=6105.86ms min=6105.86ms max=6105.86ms count=1
+12-02 02:47:20.638 13565 13600 D EGL_emulation: app_time_stats: avg=7475.26ms min=7475.26ms max=7475.26ms count=1
+12-02 02:47:26.813 13565 13600 D EGL_emulation: app_time_stats: avg=6174.40ms min=6174.40ms max=6174.40ms count=1

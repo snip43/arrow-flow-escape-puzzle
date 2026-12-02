@@ -1,0 +1,15 @@
+portrait exit=0
+tall exit=0
+movie exit=0
+1b exit=0
+1c exit=0
+1d_1 exit=0
+1d_2 exit=0
+1e_3b_1 exit=0
+1e_3b_2 exit=0
+1e_3b_2_fix2 exit=0
+1e_3b_3a exit=0
+1e_3a exit=0
+1e_1 relaunch exit=0
+1e_2a relaunch exit=0
+1e_2b relaunch exit=0

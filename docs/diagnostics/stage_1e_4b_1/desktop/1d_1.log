@@ -1,0 +1,11 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+LAYOUT (360, 640) board=[P: (16, 103), S: (328, 423.3334)] cell_px=25.5 restart=(105.6667, 53.33331)
+level=2 first_px=(70.20834, 146.1131) last_px=(334.7917, 561.8868) step_px=37.7976190476191
+level=40 first_px=(55.71062, 141.9709) last_px=(349.2894, 566.0291) step_px=32.6198630136986
+level=100 first_px=(44.70632, 138.8268) last_px=(360.2937, 569.1732) step_px=28.6897590361446
+LAYOUT (405, 720) board=[P: (18, 115.875), S: (369, 476.25)] cell_px=28.69 restart=(118.875, 60)
+LAYOUT (412, 915) board=[P: (18.31111, 117.9045), S: (375.3778, 666.9808)] cell_px=29.79 restart=(120.9296, 61.0509)
+LAYOUT (768, 1024) board=[P: (25.6, 164.8), S: (716.8, 677.3334)] cell_px=40.8 restart=(169.0667, 85.33331)
+LAYOUT (900, 600) board=[P: (15, 96.5625), S: (870, 396.875)] cell_px=23.91 restart=(99.0625, 50)
+STAGE 1D.1: 449 checks, 0 failures

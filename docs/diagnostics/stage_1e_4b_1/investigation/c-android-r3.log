@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_rush_boosters.py", line 172, in <module>
+    result=upgrade(dev,args.apk,args.output) if args.phase=="upgrade" else exercise(dev,args.output,json.loads(args.contact_map.read_bytes()))
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_rush_boosters.py", line 113, in exercise
+    WAIT(lambda:clock(d,freeze)-freeze["board"]["tick"]>=600,"Freeze expired on active clock")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 33, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Freeze expired on active clock

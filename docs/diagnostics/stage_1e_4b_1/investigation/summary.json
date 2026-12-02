@@ -1,0 +1,26 @@
+{
+  "B2-board55": {
+    "samples": 14,
+    "median_ms": 1651.6,
+    "min_ms": 1509.46,
+    "max_ms": 1935.62
+  },
+  "R2-board1": {
+    "samples": 21,
+    "median_ms": 254.98,
+    "min_ms": 203.72,
+    "max_ms": 299.35
+  },
+  "R2-board55-paid": {
+    "samples": 4,
+    "median_ms": 6824.83,
+    "min_ms": 6105.86,
+    "max_ms": 8445.43
+  },
+  "R2-board55": {
+    "samples": 14,
+    "median_ms": 1722.9699999999998,
+    "min_ms": 1647.83,
+    "max_ms": 1854.53
+  }
+}

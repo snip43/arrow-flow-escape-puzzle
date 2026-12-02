@@ -1,0 +1,11 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 566.07 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3050 Laptop GPU
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+Rush movie: 735 frames; 68 checks; 0 failures
+----------------
+Done recording movie at path: C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\build\night02\c-r3-effects.avi
+735 frames at 30 FPS (movie length: 00:00:24), recorded in 00:03:03 (13% of real-time speed).
+CPU time: 0.68 seconds (average: 0.93 ms/frame)
+GPU time: 0.43 seconds (average: 0.58 ms/frame)
+----------------

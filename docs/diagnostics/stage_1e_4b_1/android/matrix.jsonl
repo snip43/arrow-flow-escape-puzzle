@@ -1,0 +1,100 @@
+{"case": "campaign", "result": "PASS", "completed": ["perimeter_01"]}
+{"case": "phase-campaign", "result": "PASS"}
+{"case": "replace", "n": 0, "mode": "menu", "recording": false, "old": "18481", "new": "18669", "old_activity": "135124460", "replacement_activities": ["175492994"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 1, "mode": "classic", "recording": true, "old": "18669", "new": "19038", "old_activity": "175492994", "replacement_activities": ["237089966"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 2, "mode": "rush", "recording": false, "old": "19038", "new": "19448", "old_activity": "237089966", "replacement_activities": ["2845805"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 3, "mode": "menu-settings", "recording": true, "old": "19448", "new": "19871", "old_activity": "2845805", "replacement_activities": ["185624060"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 4, "mode": "classic-settings", "recording": false, "old": "19871", "new": "20288", "old_activity": "185624060", "replacement_activities": ["189559607"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 5, "mode": "rush-settings", "recording": true, "old": "20288", "new": "20770", "old_activity": "189559607", "replacement_activities": ["107276742"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 6, "mode": "classic-moving", "recording": false, "old": "20770", "new": "21200", "old_activity": "107276742", "replacement_activities": ["184338165"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 7, "mode": "rush-moving", "recording": true, "old": "21200", "new": "21677", "old_activity": "184338165", "replacement_activities": ["208838731"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 8, "mode": "menu", "recording": true, "old": "21677", "new": "22166", "old_activity": "208838731", "replacement_activities": ["177287051"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 9, "mode": "classic", "recording": false, "old": "22166", "new": "22545", "old_activity": "177287051", "replacement_activities": ["237295244"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 10, "mode": "rush", "recording": true, "old": "22545", "new": "23010", "old_activity": "237295244", "replacement_activities": ["13605020"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 11, "mode": "menu-settings", "recording": false, "old": "23010", "new": "23391", "old_activity": "13605020", "replacement_activities": ["106801930"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 12, "mode": "classic-settings", "recording": true, "old": "23391", "new": "23822", "old_activity": "106801930", "replacement_activities": ["164363467"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 13, "mode": "rush-settings", "recording": false, "old": "23822", "new": "24273", "old_activity": "164363467", "replacement_activities": ["88672738"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 14, "mode": "classic-moving", "recording": true, "old": "24273", "new": "24808", "old_activity": "88672738", "replacement_activities": ["252602563"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 15, "mode": "rush-moving", "recording": false, "old": "24808", "new": "25209", "old_activity": "252602563", "replacement_activities": ["125079468"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 16, "mode": "menu", "recording": false, "old": "25209", "new": "25469", "old_activity": "125079468", "replacement_activities": ["66848990"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 17, "mode": "classic", "recording": true, "old": "25469", "new": "25906", "old_activity": "66848990", "replacement_activities": ["83666627"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 18, "mode": "rush", "recording": false, "old": "25906", "new": "26332", "old_activity": "83666627", "replacement_activities": ["50243110"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 19, "mode": "menu-settings", "recording": true, "old": "26332", "new": "26712", "old_activity": "50243110", "replacement_activities": ["91295042"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 20, "mode": "classic-settings", "recording": false, "old": "26712", "new": "27141", "old_activity": "91295042", "replacement_activities": ["42365943"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 21, "mode": "rush-settings", "recording": true, "old": "27141", "new": "27580", "old_activity": "42365943", "replacement_activities": ["81214805"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 22, "mode": "classic-moving", "recording": false, "old": "27580", "new": "28006", "old_activity": "81214805", "replacement_activities": ["258878685"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 23, "mode": "rush-moving", "recording": true, "old": "28006", "new": "28496", "old_activity": "258878685", "replacement_activities": ["239910192"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 24, "mode": "menu", "recording": true, "old": "28496", "new": "28970", "old_activity": "239910192", "replacement_activities": ["131521214"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 25, "mode": "classic", "recording": false, "old": "28970", "new": "29290", "old_activity": "131521214", "replacement_activities": ["63079736"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 26, "mode": "rush", "recording": true, "old": "29290", "new": "29733", "old_activity": "63079736", "replacement_activities": ["221299292"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 27, "mode": "menu-settings", "recording": false, "old": "29733", "new": "30106", "old_activity": "221299292", "replacement_activities": ["186484775"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 28, "mode": "classic-settings", "recording": true, "old": "30106", "new": "30522", "old_activity": "186484775", "replacement_activities": ["204817588"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "replace", "n": 29, "mode": "rush-settings", "recording": false, "old": "30522", "new": "30951", "old_activity": "204817588", "replacement_activities": ["90098654"], "recovery": "project-phoenix", "profiles": {"rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"}, "result": "PASS"}
+{"case": "phase-replace", "result": "PASS"}
+{"case": "configuration-and-process-death", "old": "31143", "new": "31429", "original_night": "no", "result": "PASS"}
+{"case": "phase-configuration", "result": "PASS"}
+{"case": "cold", "n": 0, "mode": "classic", "pid": "31537", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "classic", "settings": true, "pid": "31537", "result": "PASS"}
+{"case": "cold", "n": 0, "mode": "rush", "pid": "31732", "result": "PASS"}
+{"case": "home", "n": 0, "k": 0, "mode": "rush", "settings": true, "pid": "31732", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "classic", "pid": "31956", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "classic", "settings": false, "pid": "31956", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "classic", "settings": true, "pid": "31956", "result": "PASS"}
+{"case": "cold", "n": 1, "mode": "rush", "pid": "32172", "result": "PASS"}
+{"case": "home", "n": 1, "k": 0, "mode": "rush", "settings": false, "pid": "32172", "result": "PASS"}
+{"case": "home", "n": 1, "k": 1, "mode": "rush", "settings": true, "pid": "32172", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "classic", "pid": "32475", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "classic", "settings": true, "pid": "32475", "result": "PASS"}
+{"case": "cold", "n": 2, "mode": "rush", "pid": "32697", "result": "PASS"}
+{"case": "home", "n": 2, "k": 0, "mode": "rush", "settings": true, "pid": "32697", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "classic", "pid": "862", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "classic", "settings": false, "pid": "862", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "classic", "settings": true, "pid": "862", "result": "PASS"}
+{"case": "cold", "n": 3, "mode": "rush", "pid": "1246", "result": "PASS"}
+{"case": "home", "n": 3, "k": 0, "mode": "rush", "settings": false, "pid": "1246", "result": "PASS"}
+{"case": "home", "n": 3, "k": 1, "mode": "rush", "settings": true, "pid": "1246", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "classic", "pid": "1575", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "classic", "settings": true, "pid": "1575", "result": "PASS"}
+{"case": "cold", "n": 4, "mode": "rush", "pid": "1821", "result": "PASS"}
+{"case": "home", "n": 4, "k": 0, "mode": "rush", "settings": true, "pid": "1821", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "classic", "pid": "2061", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "classic", "settings": false, "pid": "2061", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "classic", "settings": true, "pid": "2061", "result": "PASS"}
+{"case": "cold", "n": 5, "mode": "rush", "pid": "2295", "result": "PASS"}
+{"case": "home", "n": 5, "k": 0, "mode": "rush", "settings": false, "pid": "2295", "result": "PASS"}
+{"case": "home", "n": 5, "k": 1, "mode": "rush", "settings": true, "pid": "2295", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "classic", "pid": "2593", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "classic", "settings": true, "pid": "2593", "result": "PASS"}
+{"case": "cold", "n": 6, "mode": "rush", "pid": "2815", "result": "PASS"}
+{"case": "home", "n": 6, "k": 0, "mode": "rush", "settings": true, "pid": "2815", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "classic", "pid": "3088", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "classic", "settings": false, "pid": "3088", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "classic", "settings": true, "pid": "3088", "result": "PASS"}
+{"case": "cold", "n": 7, "mode": "rush", "pid": "3331", "result": "PASS"}
+{"case": "home", "n": 7, "k": 0, "mode": "rush", "settings": false, "pid": "3331", "result": "PASS"}
+{"case": "home", "n": 7, "k": 1, "mode": "rush", "settings": true, "pid": "3331", "result": "PASS"}
+{"case": "cold", "n": 8, "mode": "classic", "pid": "3609", "result": "PASS"}
+{"case": "home", "n": 8, "k": 0, "mode": "classic", "settings": true, "pid": "3609", "result": "PASS"}
+{"case": "cold", "n": 8, "mode": "rush", "pid": "3813", "result": "PASS"}
+{"case": "home", "n": 8, "k": 0, "mode": "rush", "settings": true, "pid": "3813", "result": "PASS"}
+{"case": "cold", "n": 9, "mode": "classic", "pid": "4062", "result": "PASS"}
+{"case": "home", "n": 9, "k": 0, "mode": "classic", "settings": false, "pid": "4062", "result": "PASS"}
+{"case": "home", "n": 9, "k": 1, "mode": "classic", "settings": true, "pid": "4062", "result": "PASS"}
+{"case": "cold", "n": 9, "mode": "rush", "pid": "4281", "result": "PASS"}
+{"case": "home", "n": 9, "k": 0, "mode": "rush", "settings": false, "pid": "4281", "result": "PASS"}
+{"case": "home", "n": 9, "k": 1, "mode": "rush", "settings": true, "pid": "4281", "result": "PASS"}
+{"case": "phase-stress", "result": "PASS"}
+{"case": "steady-classic-plain", "result": "PASS", "pid": "4548"}
+{"case": "steady-classic-capture", "result": "PASS", "pid": "4696"}
+{"case": "steady-rush-plain", "result": "PASS", "pid": "4936"}
+{"case": "steady-rush-capture", "result": "PASS", "pid": "5148"}
+{"case": "phase-recording", "result": "PASS"}
+{"case": "recreate-classic-plain", "result": "PASS", "pid": "5539", "after": "5830", "old_activity": "235897846"}
+{"case": "recreate-classic-capture", "result": "PASS", "pid": "5955", "after": "6273", "old_activity": "125836601"}
+{"case": "recreate-rush-plain", "result": "PASS", "pid": "6413", "after": "6630", "old_activity": "87071886"}
+{"case": "recreate-rush-capture", "result": "PASS", "pid": "6728", "after": "7095", "old_activity": "209494522"}
+{"case": "phase-original-recreation", "result": "PASS"}
+{"case": "replace", "n": "paid-hint", "mode": "paid", "recording": false, "old": "8194", "new": "8372", "old_activity": "227323992", "replacement_activities": ["155304310"], "recovery": "project-phoenix", "profiles": {"preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b", "preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186", "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7", "arrow_flow/save_a.json": "29793f79917e56ddaa728a16e5ed2ba46e1486c698c465d1c45b2d926d9431f1", "arrow_flow/save_b.json": "b677097438e42b1615a4ca784f69f23e60c4958e9146232a035374e4411b818a"}, "result": "PASS"}
+{"case": "replace", "n": "paid-continue", "mode": "paid", "recording": false, "old": "8942", "new": "9119", "old_activity": "15699664", "replacement_activities": ["267525644"], "recovery": "project-phoenix", "profiles": {"preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b", "preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186", "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7", "arrow_flow/save_a.json": "d16fba65faea4bd13c3c2dc39af869275498b9e65bba0b752c46a9504a7bfa77", "arrow_flow/save_b.json": "eae93f128afb278d9d45fc5a70e53ed09293bafeedb37fb8ac6cf59b1bc67543"}, "result": "PASS"}
+{"case": "legacy", "result": "PASS", "rush_progress": ["perimeter_01"]}
+{"case": "phase-legacy", "result": "PASS"}

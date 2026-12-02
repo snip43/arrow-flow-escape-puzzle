@@ -1,0 +1,40 @@
+{
+  "previous": "f6189c37658403b24237fc4e41869335c49ee8ef7f15fe6e94ef8615b0e73111",
+  "installed": "01dbce1ebd5a48f18b520f618658697aebbcd42e098f064342e6cae7fa8bada7",
+  "before": {
+    "arrow_flow/save_a.json": "ce6bc62dd86148a96552f9886446a2fe601643bd18bbad6b724d43dd2aec0366",
+    "arrow_flow/save_b.json": "98ff225266c1bff05bb6d2156abe190913bfd1c5271f4acb920a84f74913c6ce"
+  },
+  "after": {
+    "arrow_flow/save_a.json": "ce6bc62dd86148a96552f9886446a2fe601643bd18bbad6b724d43dd2aec0366",
+    "arrow_flow/save_b.json": "98ff225266c1bff05bb6d2156abe190913bfd1c5271f4acb920a84f74913c6ce"
+  },
+  "classic": {
+    "assist": {
+      "erased": [
+        "a01"
+      ],
+      "item": "eraser",
+      "mode": "classic",
+      "receipt": "1259b16cc2bf8904ffce10f176fe12daa10059a3a9eb2e1e71fb1bc74a3e87b0",
+      "reward": -1,
+      "target": "a01",
+      "timed": false
+    },
+    "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+    "errors": 0,
+    "hint": "",
+    "kind": "booster",
+    "level": 2,
+    "lives": 3,
+    "operation": "841569b26c099d069386f37360e43d09",
+    "origin": "menu",
+    "removed": [
+      "a00",
+      "a03",
+      "a01"
+    ],
+    "state": "active",
+    "used_hint": true
+  }
+}

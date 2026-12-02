@@ -1,0 +1,218 @@
+[
+  {
+    "image": "432x960-board-100.png",
+    "geometry": "player",
+    "baseline_pixels": 18971,
+    "current_pixels": 17454,
+    "intersection_over_union": 0.920035844183227,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-100.png",
+    "geometry": "patrol",
+    "baseline_pixels": 2410,
+    "current_pixels": 2301,
+    "intersection_over_union": 0.9547717842323652,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-21.png",
+    "geometry": "player",
+    "baseline_pixels": 13532,
+    "current_pixels": 12059,
+    "intersection_over_union": 0.8911469110257169,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-21.png",
+    "geometry": "patrol",
+    "baseline_pixels": 874,
+    "current_pixels": 781,
+    "intersection_over_union": 0.8935926773455377,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-35.png",
+    "geometry": "player",
+    "baseline_pixels": 16952,
+    "current_pixels": 15004,
+    "intersection_over_union": 0.8850873053327041,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-35.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1059,
+    "current_pixels": 1046,
+    "intersection_over_union": 0.987724268177526,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-50.png",
+    "geometry": "player",
+    "baseline_pixels": 19233,
+    "current_pixels": 16741,
+    "intersection_over_union": 0.8704310300005199,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-50.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1362,
+    "current_pixels": 1297,
+    "intersection_over_union": 0.9522760646108663,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-51.png",
+    "geometry": "player",
+    "baseline_pixels": 18094,
+    "current_pixels": 16111,
+    "intersection_over_union": 0.890405659334586,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-51.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1088,
+    "current_pixels": 965,
+    "intersection_over_union": 0.8869485294117647,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-75.png",
+    "geometry": "player",
+    "baseline_pixels": 19629,
+    "current_pixels": 17767,
+    "intersection_over_union": 0.9051403535585104,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "432x960-board-75.png",
+    "geometry": "patrol",
+    "baseline_pixels": 2432,
+    "current_pixels": 2156,
+    "intersection_over_union": 0.8865131578947368,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-100.png",
+    "geometry": "player",
+    "baseline_pixels": 22253,
+    "current_pixels": 19608,
+    "intersection_over_union": 0.8811396216240507,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-100.png",
+    "geometry": "patrol",
+    "baseline_pixels": 2992,
+    "current_pixels": 2517,
+    "intersection_over_union": 0.8412433155080213,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-21.png",
+    "geometry": "player",
+    "baseline_pixels": 21169,
+    "current_pixels": 19191,
+    "intersection_over_union": 0.906561481411498,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-21.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1411,
+    "current_pixels": 1336,
+    "intersection_over_union": 0.9468462083628633,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-35.png",
+    "geometry": "player",
+    "baseline_pixels": 21866,
+    "current_pixels": 18283,
+    "intersection_over_union": 0.8361382968992958,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-35.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1222,
+    "current_pixels": 1174,
+    "intersection_over_union": 0.9607201309328969,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-50.png",
+    "geometry": "player",
+    "baseline_pixels": 18990,
+    "current_pixels": 16490,
+    "intersection_over_union": 0.8683517640863613,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-50.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1332,
+    "current_pixels": 1266,
+    "intersection_over_union": 0.9504504504504504,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-51.png",
+    "geometry": "player",
+    "baseline_pixels": 20356,
+    "current_pixels": 18057,
+    "intersection_over_union": 0.8870603261937512,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-51.png",
+    "geometry": "patrol",
+    "baseline_pixels": 1207,
+    "current_pixels": 1190,
+    "intersection_over_union": 0.9859154929577465,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-75.png",
+    "geometry": "player",
+    "baseline_pixels": 20174,
+    "current_pixels": 17726,
+    "intersection_over_union": 0.8786556954495885,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  },
+  {
+    "image": "540x960-board-75.png",
+    "geometry": "patrol",
+    "baseline_pixels": 2694,
+    "current_pixels": 2152,
+    "intersection_over_union": 0.7988121752041574,
+    "baseline_within_two_pixels": 1.0,
+    "current_within_two_pixels": 1.0
+  }
+]

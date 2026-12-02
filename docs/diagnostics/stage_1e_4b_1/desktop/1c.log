@@ -1,0 +1,11 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+solver usec median=353.5 max=933
+Easy extra seeds { "accepted": 24, "tier metrics": 10 }
+Normal extra seeds { "tier metrics": 15, "accepted": 18 }
+Hard extra seeds { "accepted": 3, "tier metrics": 30 }
+WARNING: level ID outside 1..100
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+WARNING: level ID outside 1..100
+     at: push_warning (core/variant/variant_utility.cpp:1112)
+STAGE 1C: 1418 checks, 0 failures

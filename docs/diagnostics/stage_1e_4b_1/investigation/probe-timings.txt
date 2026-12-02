@@ -1,0 +1,19 @@
+12-02 02:56:53.715 15066 15094 D EGL_emulation: app_time_stats: avg=210.12ms min=9.35ms max=1427.67ms count=9
+12-02 02:56:58.013 15066 15114 I godot   : DRAW-PROBE 1074983
+12-02 02:56:59.033 15066 15114 I godot   : DRAW-PROBE 1013702
+12-02 02:56:59.257 15066 15114 I godot   : CLOCK-PROBE 857 paid=true delta=0.14803366666667 sim_us=79 write_us=148 label_us=64
+12-02 02:57:00.607 15066 15114 I godot   : DRAW-PROBE 1344046
+12-02 02:57:06.968 15066 15114 D EGL_emulation: app_time_stats: avg=6895.12ms min=395.23ms max=13395.01ms count=2
+12-02 02:57:06.999 15066 15114 I godot   : CLOCK-PROBE 872 paid=true delta=0.118633 sim_us=66 write_us=169 label_us=96
+12-02 02:57:14.471 15066 15114 I godot   : DRAW-PROBE 7465947
+12-02 02:57:15.060 15066 15114 D EGL_emulation: app_time_stats: avg=8090.44ms min=8090.44ms max=8090.44ms count=1
+12-02 02:57:15.083 15066 15114 I godot   : CLOCK-PROBE 888 paid=true delta=0.13685633333333 sim_us=115 write_us=174 label_us=92
+12-02 02:57:22.775 15066 15114 I godot   : DRAW-PROBE 7683795
+12-02 02:57:23.354 15066 15114 D EGL_emulation: app_time_stats: avg=8293.72ms min=8293.72ms max=8293.72ms count=1
+12-02 02:57:23.370 15066 15114 I godot   : CLOCK-PROBE 905 paid=true delta=0.138356 sim_us=137 write_us=132 label_us=48
+12-02 02:57:30.204 15066 15114 I godot   : DRAW-PROBE 6826409
+12-02 02:57:30.811 15066 15114 D EGL_emulation: app_time_stats: avg=7455.53ms min=7455.53ms max=7455.53ms count=1
+12-02 02:57:30.823 15066 15114 I godot   : CLOCK-PROBE 920 paid=true delta=0.12478766666667 sim_us=68 write_us=137 label_us=51
+12-02 02:57:37.969 15066 15114 I godot   : DRAW-PROBE 7091546
+12-02 02:57:38.549 15066 15114 D EGL_emulation: app_time_stats: avg=7737.44ms min=7737.44ms max=7737.44ms count=1
+12-02 02:57:38.615 15066 15114 I godot   : CLOCK-PROBE 938 paid=true delta=0.15 sim_us=54 write_us=109 label_us=50

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_rush_boosters.py", line 171, in <module>
+    result=upgrade(dev,args.apk,args.output) if args.phase=="upgrade" else exercise(dev,args.output,json.loads(args.contact_map.read_bytes()))
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_rush_boosters.py", line 96, in exercise
+    d.screen(d.patrol,"Cancelled Rush quote")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 55, in screen
+    classic.wait_for(lambda: predicate(self.game_pixels(1280)), label)
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 33, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Cancelled Rush quote
