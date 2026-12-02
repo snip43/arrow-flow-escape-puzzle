@@ -1,0 +1,257 @@
+{
+  "installed_sha256": "4650874e65bf6dd5c5498235e0ff4e44e0c6d3ae03bf1cabffb1096d022a42ce",
+  "effects": {
+    "reverse": {
+      "spent": 50,
+      "receipt": "276f2154189888dc687cff6279109defbb73dee5a4a9ab8ff415d062af369fdf",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          292420
+        ],
+        "pulse": 0,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": true,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 474
+      },
+      "stock": 0,
+      "tick_at_stop": 663,
+      "pid_before": "7342",
+      "pid_after": "7644",
+      "frames": [
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 4095,
+          "caption_error": 0.10767,
+          "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
+          "tick_before": 681,
+          "tick_after": 820,
+          "sha256": "3db9bc4a5f1de7fcb5322f053f4b0d3df26d2930afcb852fb0642124c5393195"
+        },
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 3,
+          "red_pixels": 4092,
+          "caption_error": 0.10767,
+          "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
+          "tick_before": 847,
+          "tick_after": 992,
+          "sha256": "f50b1de580523a24fb43bd2468585fc0e0c891c45407b6dccb9782222a8ac909"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "b36d9430c466c87267adbcc50338c775a0c990d7c52dae1919a529d290c7b092",
+        "arrow_flow/save_b.json": "6881c24a779abc7e83cf36966c6baf9a46f03f64dd38266ccb6cea6d6b290586"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "b36d9430c466c87267adbcc50338c775a0c990d7c52dae1919a529d290c7b092",
+        "arrow_flow/save_b.json": "6881c24a779abc7e83cf36966c6baf9a46f03f64dd38266ccb6cea6d6b290586"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": null,
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "6881c24a779abc7e83cf36966c6baf9a46f03f64dd38266ccb6cea6d6b290586"
+    },
+    "ghost": {
+      "spent": 125,
+      "receipt": "34847afffcc17d6937dad8451b0e709cc5310de9760fef3b4b42ba450a4d2f1d",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          821528
+        ],
+        "pulse": 0,
+        "remaining": [
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 1111
+      },
+      "stock": 0,
+      "tick_at_stop": 1430,
+      "pid_before": "7967",
+      "pid_after": "8409",
+      "frames": [
+        {
+          "arrows": [
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 4100,
+          "tick_before": 1504,
+          "tick_after": 1674,
+          "sha256": "7e54ee8d02e9ab9072e6061e1e689badc8728572cd9f42e238a4e73a3e1e63af"
+        },
+        {
+          "arrows": [
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 3974,
+          "tick_before": 1706,
+          "tick_after": 1839,
+          "sha256": "c1d9e219ae3acd67ed3a53e9ae294fbe9d14b4ed3989dfe9dfbe5916109c0c92"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "ff5842e09d39eaaf5c0cc9725dcfd9f2f312c980c6dc3b2e12ef6a4277d89641",
+        "arrow_flow/save_b.json": "43c88210d5eed8fd94d269476e2ce6b9550839a8c9f6e71e97e7cfb2787e474d"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "ff5842e09d39eaaf5c0cc9725dcfd9f2f312c980c6dc3b2e12ef6a4277d89641",
+        "arrow_flow/save_b.json": "43c88210d5eed8fd94d269476e2ce6b9550839a8c9f6e71e97e7cfb2787e474d"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": "A",
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "43c88210d5eed8fd94d269476e2ce6b9550839a8c9f6e71e97e7cfb2787e474d"
+    },
+    "pulse": {
+      "spent": 200,
+      "receipt": "8041c44706a267e4f4f089519b82de54dc61e6471e5f0a234611abdf806c47b2",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          415278
+        ],
+        "pulse": 1200,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 526
+      },
+      "stock": 0,
+      "tick_at_stop": 798,
+      "pid_before": "8802",
+      "pid_after": "9190",
+      "frames": [
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 0,
+          "caption_error": 0.00795,
+          "displayed_seconds": 7,
+          "remaining_ticks_min": 774,
+          "remaining_ticks_max": 912,
+          "tick_before": 814,
+          "tick_after": 952,
+          "sha256": "d3e20e5003190a7425221c7b291c3fef07ca93e1c908718be484c1eda5f60f2b"
+        },
+        {
+          "arrows": [
+            "A",
+            "B",
+            "C"
+          ],
+          "track_sides": 4,
+          "red_pixels": 0,
+          "caption_error": 0.0102,
+          "displayed_seconds": 6,
+          "remaining_ticks_min": 609,
+          "remaining_ticks_max": 752,
+          "tick_before": 974,
+          "tick_after": 1117,
+          "sha256": "d57c03ce03b82f88ca0da5af586270c49c8b7f6b41c04d142ed214a963d91414"
+        }
+      ],
+      "slots_before": {
+        "arrow_flow/save_a.json": "76d700c5a5bc451f98f3ac4d6e4e79892f099d22a0b3d9981c43ecd806bbf15a",
+        "arrow_flow/save_b.json": "26788c228a1c7a176f98f133b68a115e8dead652e74a60b98b86262086b17978"
+      },
+      "slots_after": {
+        "arrow_flow/save_a.json": "76d700c5a5bc451f98f3ac4d6e4e79892f099d22a0b3d9981c43ecd806bbf15a",
+        "arrow_flow/save_b.json": "26788c228a1c7a176f98f133b68a115e8dead652e74a60b98b86262086b17978"
+      },
+      "wallet": {
+        "coins": 0
+      },
+      "revision": 13,
+      "target": null,
+      "schema_version": 7,
+      "inventory_stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      },
+      "profile_sha256": "26788c228a1c7a176f98f133b68a115e8dead652e74a60b98b86262086b17978"
+    }
+  }
+}
