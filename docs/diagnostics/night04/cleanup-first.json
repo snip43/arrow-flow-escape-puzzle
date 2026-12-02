@@ -1,0 +1,2174 @@
+{
+  "roots": [
+    "build/migration/night04-comprehensive-r1-desktop/project",
+    "build/migration/night04-comprehensive-r2-desktop/project",
+    "build/night04/gate0-classic-source"
+  ],
+  "rule": "Identical SHA-256 against retained workspace file. Captures, logs, unique bytes, profiles and backup tar retained.",
+  "before": 38958743552,
+  "after": 38962860032,
+  "files": 360,
+  "logical_bytes": 4790855,
+  "removed": [
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\achievement.res",
+      "original": "audio\\achievement.res",
+      "sha256": "cbfe8be15bc1327cdeec53d674803afff49bd3e343305f6df344b50c97a8caf0",
+      "bytes": 15986
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\blocked.res",
+      "original": "audio\\blocked.res",
+      "sha256": "237372d6a9a36ad5bcdc000a1e16002affd90097f66a0c95caced6c70d4d9649",
+      "bytes": 8754
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\click.res",
+      "original": "audio\\click.res",
+      "sha256": "086eb29840c0097f76bbc300f8b64be9a67e8c7dabfbbfd2cc1d93a3c9099f6a",
+      "bytes": 4346
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\eraser.res",
+      "original": "audio\\eraser.res",
+      "sha256": "0910eeef6a2521c059209702bd571f64585a0170d3d445bb5bece6a07ab3d8ae",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\exit.res",
+      "original": "audio\\exit.res",
+      "sha256": "8c75c8bff8ad0dc2d3b206dd2424f1755f6dfefbd54e7062ec477ebb22483770",
+      "bytes": 10518
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\freeze.res",
+      "original": "audio\\freeze.res",
+      "sha256": "2b8f1e08c4d014bf7f021ffbff104e9a151ce6fda81ac9d3435ece41ff233d4a",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\ghost.res",
+      "original": "audio\\ghost.res",
+      "sha256": "24760cfadce76637797f7c7ea9aa0862a0067e367401ffeb7b3f9332bae2cdb6",
+      "bytes": 10870
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\hint.res",
+      "original": "audio\\hint.res",
+      "sha256": "5dd496c1d116198e04ed5f4d6d13d3b329d7ecaa1eebb8b9af977d0680aeb95c",
+      "bytes": 10870
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\LICENSE.txt",
+      "original": "audio\\LICENSE.txt",
+      "sha256": "6971e41e010043012e3640b4462bb951047031d2ec6aa73b03da03fb25b5966f",
+      "bytes": 734
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\music.res",
+      "original": "audio\\music.res",
+      "sha256": "250213501f0e82260c4782a2257eeabb2e45881b4cc927a14cab358b6053cb03",
+      "bytes": 705998
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\portal.res",
+      "original": "audio\\portal.res",
+      "sha256": "c2d952926102d1be358d298b45611948df6dc5e1622b1caa39b07b9bee2bf78e",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\pulse.res",
+      "original": "audio\\pulse.res",
+      "sha256": "d6dc0a773b7f18666719a8fa0f6c9b3f2ae361108349dc07f09fae0bf291df8a",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\reverse.res",
+      "original": "audio\\reverse.res",
+      "sha256": "36506e4b5224d8a15a47a42b5a432f542cdd620741a7240c56a8a6bc17c70308",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\reward.res",
+      "original": "audio\\reward.res",
+      "sha256": "f11796b50c415b6e9514c7d19de98500c5cf796f99021ff8f731eeb9ae8d60f6",
+      "bytes": 15370
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\shield.res",
+      "original": "audio\\shield.res",
+      "sha256": "6a0d2f4f3df78c6c7d99d278a5014ce518a4dedd6a8666e35388986b6ccee88a",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\slow.res",
+      "original": "audio\\slow.res",
+      "sha256": "e7330649be33a93ce4033de5a08cda92b4e17de85979dbbb72601a49ddc2f391",
+      "bytes": 10870
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\audio\\victory.res",
+      "original": "audio\\victory.res",
+      "sha256": "9bb319ed8f8820c17520ca18b13e7b8647b5a3e65a1de194aa437e7b6b440b22",
+      "bytes": 30802
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\arrow_motion.gd",
+      "original": "game\\arrow_motion.gd",
+      "sha256": "e5d48ff7332b01d57c86139cc4e37f6bc0fbc23b8ae5d3ba76c78241e506b6da",
+      "bytes": 1073
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\board_model.gd",
+      "original": "game\\board_model.gd",
+      "sha256": "bec051e610dec89328260427a0469596ff85ecd04c1fbd9879484a7f50a2398a",
+      "bytes": 1813
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\booster_inventory.gd",
+      "original": "game\\booster_inventory.gd",
+      "sha256": "f105324f1765cbd8a274ace1d8d34dd2376fad5ba281fdf4bf2660b3b4a1fbb5",
+      "bytes": 4126
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\campaign_session.gd",
+      "original": "game\\campaign_session.gd",
+      "sha256": "9eadb8146d14163972e2e23c946e8f470b66346d7226c227aa319b8aa53fedb6",
+      "bytes": 775
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\display_preferences.gd",
+      "original": "game\\display_preferences.gd",
+      "sha256": "094c98451fc534546e83018fad030ed2f82183a9d5ba719e793c09bef9129c7a",
+      "bytes": 402
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\economy.gd",
+      "original": "game\\economy.gd",
+      "sha256": "6cccdab3446a7b1b1d423af92c7ce540811524c9f5ee77ef11c1d659a077fea9",
+      "bytes": 252
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\level_generator.gd",
+      "original": "game\\level_generator.gd",
+      "sha256": "0b21dc2070aaf43687c980f087105680dcec9ec0cffd0e89f7ef2cb7ac42158b",
+      "bytes": 2268
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\level_metrics.gd",
+      "original": "game\\level_metrics.gd",
+      "sha256": "116204c2911da8bb71a124de24e5c8c57cc7524a8dd82684f54fd61378338c84",
+      "bytes": 2744
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\level_solver.gd",
+      "original": "game\\level_solver.gd",
+      "sha256": "165e798e95c020af35842398eaee5f78fb99b1b51cba98ef5e0052464f92bc9d",
+      "bytes": 1854
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\paid_checkpoint.gd",
+      "original": "game\\paid_checkpoint.gd",
+      "sha256": "5ab3b73f47e6e2bcae4f526d1e7469c5df7f9bdaa001bfa971c30436003915cc",
+      "bytes": 5879
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\perimeter_patrol.gd",
+      "original": "game\\perimeter_patrol.gd",
+      "sha256": "b1908f8df060d576da1d1766571bded1cce5af9f3443ba49b9f117ce164dc812",
+      "bytes": 4541
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\player_profile.gd",
+      "original": "game\\player_profile.gd",
+      "sha256": "27f1a7d3d06547fd936581726fecb5fb73485c329b3effb199030fd5421290c3",
+      "bytes": 776
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\profile_write_guard.gd",
+      "original": "game\\profile_write_guard.gd",
+      "sha256": "0f84e200f6bbeb07aa434989ca55ef603276e785c6f908f3fc72ff3241a76020",
+      "bytes": 3364
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_attempt.gd",
+      "original": "game\\rush_attempt.gd",
+      "sha256": "955df18e4b5d870d9648047aadc07adeb49822c3f368ebf5244316e7d767336e",
+      "bytes": 5772
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_boards.gd",
+      "original": "game\\rush_boards.gd",
+      "sha256": "787aeaa7d8464705409b40e500076af6b7758ae1e8270385edd0d263e6bd5bdc",
+      "bytes": 3728
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_clock.gd",
+      "original": "game\\rush_clock.gd",
+      "sha256": "b2a582d9ecd334c3ea3bab17a83b7f0ef68fa4f05b69ffdbbc7e489a48f790f6",
+      "bytes": 3158
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_effects.gd",
+      "original": "game\\rush_effects.gd",
+      "sha256": "63095faa86d0ba9453699190a25e309a4afc203dfc005c182e26cd35b1743b2d",
+      "bytes": 207
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_paid_state.gd",
+      "original": "game\\rush_paid_state.gd",
+      "sha256": "5cb90f122cc0f6d1af95d8ed95ee2b58cb6641a3c186d024bfd3b8ec8fea7905",
+      "bytes": 6659
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_progress.gd",
+      "original": "game\\rush_progress.gd",
+      "sha256": "525e542a5be2c3767770daf9b556332afbfc55557b3b4a3246f97ec7079db3e7",
+      "bytes": 2513
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\rush_shared.gd",
+      "original": "game\\rush_shared.gd",
+      "sha256": "3e3150ca1c4d29924fa964b0896d95b7dc961508c5b06d1758e7aebcc4758881",
+      "bytes": 3832
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\save_store.gd",
+      "original": "game\\save_store.gd",
+      "sha256": "d902e34786fa61bfcadf2b0939b1bf3274a915b5060c1e7920ac42e770e146b0",
+      "bytes": 24839
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\game\\tap_tracker.gd",
+      "original": "game\\tap_tracker.gd",
+      "sha256": "eafc4d59547b1b2b7f444d000cebd5d464596f4a7d4bdb62cffe8c7f555ae6a7",
+      "bytes": 1539
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\levels\\level_1.gd",
+      "original": "levels\\level_1.gd",
+      "sha256": "d1579082878e6ce1b7f4868d96f1bc6bcf682350a389f1b78a8525cb442eadfc",
+      "bytes": 695
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\levels\\level_catalog.gd",
+      "original": "levels\\level_catalog.gd",
+      "sha256": "659388d0ff32e81e11638f11bef6e3bb142d65a81ec117ec0499980811b50eab",
+      "bytes": 3797
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\levels\\data\\catalog.json",
+      "original": "levels\\data\\catalog.json",
+      "sha256": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+      "bytes": 180090
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\levels\\data\\rush.json",
+      "original": "levels\\data\\rush.json",
+      "sha256": "bee0af1f6a8b348b2370941141679b967f9242f179602a6ac2f482d6ba496ad6",
+      "bytes": 107256
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\scenes\\app.tscn",
+      "original": "scenes\\app.tscn",
+      "sha256": "0c24248efc4a51fcb01b9962aa6b9b51fc4b562769a215049411aa592f99c2f1",
+      "bytes": 5830
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\scenes\\back_confirmation.tscn",
+      "original": "scenes\\back_confirmation.tscn",
+      "sha256": "a5318d1056be8148755bc73913cfc29d714c81405733d6feb0d8d5521eab07a4",
+      "bytes": 939
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\scenes\\level_scroll.tscn",
+      "original": "scenes\\level_scroll.tscn",
+      "sha256": "8b57618ccc35ded92bf9aa8e1c88fc2b023032b7beaa2c6f5b4663794087acb6",
+      "bytes": 133
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\scenes\\rush_hub.tscn",
+      "original": "scenes\\rush_hub.tscn",
+      "sha256": "9537eb9694dc625f8f3c96f12f85fe0996fc37981ebf542f5de9a57a4e32e7ed",
+      "bytes": 1536
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\scenes\\rush_preview.tscn",
+      "original": "scenes\\rush_preview.tscn",
+      "sha256": "75a1ca8c5eb6807171fd98bdb9e94160b84ce5d7afe5e572eb78388b1116f0bb",
+      "bytes": 2465
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\scenes\\settings.tscn",
+      "original": "scenes\\settings.tscn",
+      "sha256": "081121e7c34ace5436c0854b8a7424b476b831bb0621b359401532cc855bd704",
+      "bytes": 1532
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_booster_shop.py",
+      "original": "tests\\android_booster_shop.py",
+      "sha256": "d995cf901fd71636605fae8e54e1f2dc666f905a852e8d31e8032c2af04e6908",
+      "bytes": 4816
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_classic_boosters.py",
+      "original": "tests\\android_classic_boosters.py",
+      "sha256": "f61154ffb7261d364f16ac85304307716d44046227b3602d8c983bc7411b3496",
+      "bytes": 10491
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_inventory_upgrade.py",
+      "original": "tests\\android_inventory_upgrade.py",
+      "sha256": "aa51f28198d9c9d192c454cf2154d683e937473f1d42e1ff7d841ea5df6368b7",
+      "bytes": 3795
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_night04_zoom.py",
+      "original": "tests\\android_night04_zoom.py",
+      "sha256": "c6822cb6767a2e51df8e33c1279c3dd9b3a1075c62162d55577c14b357aebb53",
+      "bytes": 2917
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_rush_catalog.py",
+      "original": "tests\\android_rush_catalog.py",
+      "sha256": "9510a13ed22e7485fd1869864dac350bee7d0a96ff977db4dc6fd37f58d25667",
+      "bytes": 3238
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_shared_rush.py",
+      "original": "tests\\android_shared_rush.py",
+      "sha256": "0e7da2170f049c409931e09677b803ec4ea974e8fa0a863e94c8c5ef36945cfd",
+      "bytes": 5020
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_stage_1e_3b_1.py",
+      "original": "tests\\android_stage_1e_3b_1.py",
+      "sha256": "9eb24fd1f92cac2ed4363c2dbb88c5b12333c4b68556c64dd3199b462092843d",
+      "bytes": 6796
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_stage_1f_1.py",
+      "original": "tests\\android_stage_1f_1.py",
+      "sha256": "8df3400c0ceeed76f7a124780b781d3d1ce77ab48827e43e7e6a45380f4cb546",
+      "bytes": 16759
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android_ui_regions.py",
+      "original": "tests\\android_ui_regions.py",
+      "sha256": "d5468d3ee49da9f350553fbde23c552411dacbf233d7652850c8e133ef715e94",
+      "bytes": 563
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\archive_android_qa_profile.py",
+      "original": "tests\\archive_android_qa_profile.py",
+      "sha256": "47f10b138b7dab092d6e6c19d15f9f8ba15264ccc22c101d9dfbb0effc3d82c9",
+      "bytes": 1811
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\audit_android_activity_gate.py",
+      "original": "tests\\audit_android_activity_gate.py",
+      "sha256": "dedc5bfbee167f8837cf1574bb5cd8b3ed629e3da1148a6b4646b84779d47ef3",
+      "bytes": 3291
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1b.gd",
+      "original": "tests\\capture_stage_1b.gd",
+      "sha256": "8d4d8094a3fa8f0b7bf82772b095c01cb1a27f86108c15dbe83b1468cf726e1a",
+      "bytes": 1160
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1c.gd",
+      "original": "tests\\capture_stage_1c.gd",
+      "sha256": "daffabd6fdd7cf6aae172466973df6b00125b9b7f32645c851a2bbc5968f7048",
+      "bytes": 973
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1d_1.gd",
+      "original": "tests\\capture_stage_1d_1.gd",
+      "sha256": "f1bf8b9c67b602e02b2000f969705e6a9b09ddef3be697d11b666b0fc104ee79",
+      "bytes": 1630
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1d_2.gd",
+      "original": "tests\\capture_stage_1d_2.gd",
+      "sha256": "e03718bac7acb455affeed74cb969758256e33a310bc6132b72fe96cea17666d",
+      "bytes": 2347
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1e_2a.gd",
+      "original": "tests\\capture_stage_1e_2a.gd",
+      "sha256": "1914ef79da12ed83f7a58b89b7a04f5a1c73238654c55439c66dcb20630cd0ba",
+      "bytes": 2386
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1e_2b.gd",
+      "original": "tests\\capture_stage_1e_2b.gd",
+      "sha256": "25f57975e9063c3096710f6032767bf29828bf589b368a94d2e9a9ac3022a380",
+      "bytes": 3443
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1e_3b_1.gd",
+      "original": "tests\\capture_stage_1e_3b_1.gd",
+      "sha256": "d96e79a003e80b6f4258daf7ca01fa40ebc392a1c67aeb222ca810e8396a05b3",
+      "bytes": 2853
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1e_3b_3a.gd",
+      "original": "tests\\capture_stage_1e_3b_3a.gd",
+      "sha256": "cf0464deecb5b097148191ae50b09114d6ed7d51f90ece1b0a87311493316ef1",
+      "bytes": 2709
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\capture_stage_1e_3b_3b.gd",
+      "original": "tests\\capture_stage_1e_3b_3b.gd",
+      "sha256": "6733ec145608592eaed22156ab6fa58b67d2d435da147ffbfe32d3e83ea8602c",
+      "bytes": 3007
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\classic_booster_boundaries.gd",
+      "original": "tests\\classic_booster_boundaries.gd",
+      "sha256": "2ca5d59e1b047d0869808891ebe4e1d1f44cfe158941725f200f11eb834e9978",
+      "bytes": 1603
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\classic_booster_process.gd",
+      "original": "tests\\classic_booster_process.gd",
+      "sha256": "073ac45d7cec30ef90d0f8159c006420aca8bd881aa894d73edb25529d9ceab0",
+      "bytes": 5330
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\classic_downgrade_reader.gd",
+      "original": "tests\\classic_downgrade_reader.gd",
+      "sha256": "1f094cffcecd6402e42f47bbb3a227e97543a7818f83df937eb84169f345d785",
+      "bytes": 1693
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\crash_stage_1e_2c.gd",
+      "original": "tests\\crash_stage_1e_2c.gd",
+      "sha256": "9d39ab533604622fc57661801d33e7b2281a239e2ee75270734124c91ac4b5da",
+      "bytes": 7825
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\inventory_downgrade_reader.gd",
+      "original": "tests\\inventory_downgrade_reader.gd",
+      "sha256": "acc20be549812fd4d02564265c095b51316a49ad67987d110f7bd75d040eea38",
+      "bytes": 1083
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\inventory_path_stress.gd",
+      "original": "tests\\inventory_path_stress.gd",
+      "sha256": "27a94e6db06014d4225ed55675fdbd9b0046bce2ac0dfb7904aa9b7d06ead9d0",
+      "bytes": 672
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\inventory_process.gd",
+      "original": "tests\\inventory_process.gd",
+      "sha256": "8c26131ffa18473ea6c6040174cfd47bbadcad06302fb1a7f5eaa8230cfe58e5",
+      "bytes": 2725
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\inventory_reap_recovery.gd",
+      "original": "tests\\inventory_reap_recovery.gd",
+      "sha256": "89e85489708e8241280961834eb0cf70fde7815e3e0a93f384068f9a9cc6c659",
+      "bytes": 1679
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\mix_stage_1e_3a.gd",
+      "original": "tests\\mix_stage_1e_3a.gd",
+      "sha256": "e36f0209f5f2a3593abe6444e401ab4e48496bd3886531dfd2de1eed09cbfc8a",
+      "bytes": 2248
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\night04_classic_controls.gd",
+      "original": "tests\\night04_classic_controls.gd",
+      "sha256": "efd8ad5bd0ec1a7497d00743e0d668cf145f8ef15d1e762c6aefa04b90111545",
+      "bytes": 1892
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\night04_presentation.gd",
+      "original": "tests\\night04_presentation.gd",
+      "sha256": "3bbf5d330b35be7e0368b87cd6ef75bfc0fd66cc64a358832901beef00dfd1fe",
+      "bytes": 2095
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\night04_strip.gd",
+      "original": "tests\\night04_strip.gd",
+      "sha256": "f24e1e17609d9b4fdd5d09986462caf54a4cd04d109d68efa76d1a99ea43d2c8",
+      "bytes": 1724
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\night04_zoom.gd",
+      "original": "tests\\night04_zoom.gd",
+      "sha256": "d9134ac7795e48c3d0cd400a27266b966a41d7f07b0b7b7ae44a0344d257ab7f",
+      "bytes": 2760
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\record_dual_patrol.gd",
+      "original": "tests\\record_dual_patrol.gd",
+      "sha256": "41c8a15a3c9cf27c864f73297440d2fce81bcef2d379ec1e79c4916cb83f1c91",
+      "bytes": 734
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\record_rush_boosters.gd",
+      "original": "tests\\record_rush_boosters.gd",
+      "sha256": "f349738b7637394569dd51902439a72bc9a8149c54e6140b7279c4e190732edd",
+      "bytes": 1570
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\record_rush_expansion.gd",
+      "original": "tests\\record_rush_expansion.gd",
+      "sha256": "348b3bf00b13c4da1e2f76fabc1b01b29cf84b1a630f96455ef861ba0a9f0ec8",
+      "bytes": 1181
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\record_rush_shared.gd",
+      "original": "tests\\record_rush_shared.gd",
+      "sha256": "ba6df9fbc346f0d4a4ec10d8365368af7cb0e88512236ca1a7fa636a169ba6fd",
+      "bytes": 1338
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_classic_booster_processes.py",
+      "original": "tests\\run_classic_booster_processes.py",
+      "sha256": "6fa803542a3477e421f824701374948114fa7f8fc768d0d7db18451471583c2c",
+      "bytes": 3590
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_classic_downgrade.ps1",
+      "original": "tests\\run_classic_downgrade.ps1",
+      "sha256": "d68c7b0be0ebf932176ea2c1b2ae9986e1e40efd188609a6d7962e68ae4733e1",
+      "bytes": 2137
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_inventory_downgrade.ps1",
+      "original": "tests\\run_inventory_downgrade.ps1",
+      "sha256": "0ea49ed7e38835f9cf0ae7cfaca49fa6f2068d71d11e52364dc767458c716ae1",
+      "bytes": 1923
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_inventory_processes.py",
+      "original": "tests\\run_inventory_processes.py",
+      "sha256": "97eaf2607842aee00589ea991a0c3e99605a064a28cbbd52a4d1c476972674e3",
+      "bytes": 3568
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_night04_desktop.ps1",
+      "original": "tests\\run_night04_desktop.ps1",
+      "sha256": "9bfcc2e3fd9d5c50754fa45fcd6644f485622f52f641f4dfe34571b3e1770df2",
+      "bytes": 2232
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_rush_downgrade.py",
+      "original": "tests\\run_rush_downgrade.py",
+      "sha256": "d6a7904dd89ac1d8106bae3d1e8c0c8addfb24082be2c69a6d4a5931f3bfea87",
+      "bytes": 3229
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_rush_paid_processes.py",
+      "original": "tests\\run_rush_paid_processes.py",
+      "sha256": "313bb4131fd8fceef48f278d92d2229ac5d07f4cc542d4ec556a1a0ca0fdfe3d",
+      "bytes": 3339
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_rush_publication.py",
+      "original": "tests\\run_rush_publication.py",
+      "sha256": "8fb875f3fe6b67244b0ee53b4a9929c12e0797e0709371cff5283f03c738ce80",
+      "bytes": 1607
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_stage_1e_1_relaunch.ps1",
+      "original": "tests\\run_stage_1e_1_relaunch.ps1",
+      "sha256": "12abc82c3321c6f52ab416f3b8ad478eb3c7435060b3913085a39b7b75e210e5",
+      "bytes": 1226
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_stage_1e_2c_crashes.ps1",
+      "original": "tests\\run_stage_1e_2c_crashes.ps1",
+      "sha256": "2d8eada0a7a01877845fdcf062fd030531d2cfc4d705bff6b6c18e602a5164c7",
+      "bytes": 4728
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\run_stage_1e_3b_2_desktop.ps1",
+      "original": "tests\\run_stage_1e_3b_2_desktop.ps1",
+      "sha256": "4cef9324629d563f773ea53e9af33d1cbeeb24f3c7da3edc1e8e4e8e092a3037",
+      "bytes": 3207
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_booster_boundaries.gd",
+      "original": "tests\\rush_booster_boundaries.gd",
+      "sha256": "0266062869b520356189b161ea4bbbca964a732c359b12b6ec483c3be1651a81",
+      "bytes": 3681
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_catalog_metrics.py",
+      "original": "tests\\rush_catalog_metrics.py",
+      "sha256": "5532b6effb13da29b7b3591cafa3049564312fa9da7c40eaf384a9d528e855f0",
+      "bytes": 3319
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_contact_map.gd",
+      "original": "tests\\rush_contact_map.gd",
+      "sha256": "b6ca3e38aa8f73f38f4a1b35e3b9218fadd7bfc48296dee91448c4b752817be2",
+      "bytes": 976
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_downgrade_reader.gd",
+      "original": "tests\\rush_downgrade_reader.gd",
+      "sha256": "5c027c5260fda97d3f49bf894318ee46183a80d2dcf3230e41528cd892ead06c",
+      "bytes": 1210
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_dual_checkpoint.gd",
+      "original": "tests\\rush_dual_checkpoint.gd",
+      "sha256": "c04756cee9640c8f62608962cdd6c9639fd938bd522bd67bfa7e1062debfae92",
+      "bytes": 1714
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_expansion_gate.gd",
+      "original": "tests\\rush_expansion_gate.gd",
+      "sha256": "f4601cf0a0017ae0de065c6fe4bd23ddec231515344ae33dd8f7e179e9322945",
+      "bytes": 6053
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_paid_process.gd",
+      "original": "tests\\rush_paid_process.gd",
+      "sha256": "ac8c7f20f5b60d77c3971a47fc8906db8284ee5295630814dece92a341887637",
+      "bytes": 5530
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_patrol_input.gd",
+      "original": "tests\\rush_patrol_input.gd",
+      "sha256": "dc602f75b3ff5256e82195c600856285f272ab843369b2576f580b105afd1f45",
+      "bytes": 2470
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_pilot_gate.gd",
+      "original": "tests\\rush_pilot_gate.gd",
+      "sha256": "bc31c3eb986059f2b9cf1cf68c2cf185640d275e7cced2fed04b7cec6c1738a8",
+      "bytes": 5504
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_publication.gd",
+      "original": "tests\\rush_publication.gd",
+      "sha256": "1a2b754b67913c487f404c1e491fdc8a89b3523f69df069aa11c33650959571d",
+      "bytes": 1366
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_restore_hud_reference.gd",
+      "original": "tests\\rush_restore_hud_reference.gd",
+      "sha256": "bad24fe86975032dd03458ba531698325096bfa14c7e4651f82ee06917a60b0e",
+      "bytes": 1260
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\rush_shared_gate.gd",
+      "original": "tests\\rush_shared_gate.gd",
+      "sha256": "110c71e8dea8fd52ad3ef4f9283c2cac3d84efd9f4a5d1be8152646fbccc2aef",
+      "bytes": 5758
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\save_fixture.gd",
+      "original": "tests\\save_fixture.gd",
+      "sha256": "e5ada40f2dee49563ff6468803f02e8ff84300670122eb3ea7a94b47aded1694",
+      "bytes": 1029
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\shop_process.gd",
+      "original": "tests\\shop_process.gd",
+      "sha256": "a86efced84e0a1a3564d94991985bb04ed5bc3b67c9309a6b59ca3cdd5a10505",
+      "bytes": 2110
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1a.gd",
+      "original": "tests\\stage_1a.gd",
+      "sha256": "8eef44620d6811367c1515656cdc22b2070a2a07274c5c2cefce1efddf86250f",
+      "bytes": 4930
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1b.gd",
+      "original": "tests\\stage_1b.gd",
+      "sha256": "c526afdbff99ebe14f419a772d9101366482f84f31805e09758de5fa79233605",
+      "bytes": 4217
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1c.gd",
+      "original": "tests\\stage_1c.gd",
+      "sha256": "912eb56c80403dd973d29d1aa03da88c3621a21efb0fb86ea71a9c5f3a9977ce",
+      "bytes": 6830
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1d_1.gd",
+      "original": "tests\\stage_1d_1.gd",
+      "sha256": "47ff6108f53eb60066b60fb04ec719d3c8c187b147a59545b96e2e3704907fe2",
+      "bytes": 8386
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_2c.gd",
+      "original": "tests\\stage_1e_2c.gd",
+      "sha256": "bf388e4f5019fe459e291e747dce2c30a59bd17d8b2198008de69475b90b7a9c",
+      "bytes": 8452
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_3a.gd",
+      "original": "tests\\stage_1e_3a.gd",
+      "sha256": "452db3e95168a9e2636173441a560ef54feb116eadf053fb72a08eaafea1a345",
+      "bytes": 7398
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_3b_1.gd",
+      "original": "tests\\stage_1e_3b_1.gd",
+      "sha256": "19fb0942328aeb8bd48d67b0ee3c1f6aba5d4057fae8ee2858f0ea1935fdc0d7",
+      "bytes": 10553
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_3b_2_fix2.gd",
+      "original": "tests\\stage_1e_3b_2_fix2.gd",
+      "sha256": "6c6cba3c9d17276b831a486e25c5b5c0f6390078e3a20c6b5676a129fc527c9b",
+      "bytes": 9913
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_3b_2.gd",
+      "original": "tests\\stage_1e_3b_2.gd",
+      "sha256": "86349ee658a3d9ffa9d9756fa96e6ef1f27aea31dbc1ca0a20fdf61eb1ecf1e4",
+      "bytes": 9199
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_3b_3a.gd",
+      "original": "tests\\stage_1e_3b_3a.gd",
+      "sha256": "05c0a686262ac9bdae5185c268812f6b8949cced8e8be0d8ca7b8c9223b4f48b",
+      "bytes": 2160
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_3b_3b.gd",
+      "original": "tests\\stage_1e_3b_3b.gd",
+      "sha256": "68700ab18955fb84b10e2379086d37ab92880440f03d3a0e48a2f3c2a89c7fab",
+      "bytes": 2791
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_4a_1.gd",
+      "original": "tests\\stage_1e_4a_1.gd",
+      "sha256": "8053d0758ec98d61ca2be4acfe865143d32d7276a98060a4ad3728a518ecd70b",
+      "bytes": 11353
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_4a_2.gd",
+      "original": "tests\\stage_1e_4a_2.gd",
+      "sha256": "91a6f5e93b81bb31ad75d067f50ef7cfed877ddf25c9109a2b8828532ba13fb0",
+      "bytes": 9845
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_4b_1.gd",
+      "original": "tests\\stage_1e_4b_1.gd",
+      "sha256": "0dc5bef8ad8829b11704c12b6ea39d3b751532a4498a18e9bf23f581301d13bc",
+      "bytes": 5209
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_4b_2.gd",
+      "original": "tests\\stage_1e_4b_2.gd",
+      "sha256": "1e6baeb697812936f905e7179381dc9215a7774201a8d495bd64a51278c781d8",
+      "bytes": 3843
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_4b_3.gd",
+      "original": "tests\\stage_1e_4b_3.gd",
+      "sha256": "ee19c0174468d43dc752a36a8e993ed5cb89023b1631e9bacecb0bcaaee9e7f5",
+      "bytes": 4741
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1e_4c_1.gd",
+      "original": "tests\\stage_1e_4c_1.gd",
+      "sha256": "86c5302e28ea6919b40682c8071d93a9a3fdc5effabc4902fd9ab53e88b3a773",
+      "bytes": 7435
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\stage_1f_1.gd",
+      "original": "tests\\stage_1f_1.gd",
+      "sha256": "76216878c79532a4a9971a6e6f5bb2803ae004748b770a878e586b30a469f48e",
+      "bytes": 755
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\test_android_rush_restore_frame.py",
+      "original": "tests\\test_android_rush_restore_frame.py",
+      "sha256": "be4e641ae25dba47598feed49e8028a71e3c5ea4f274b172024bcbf17b0c9f7d",
+      "bytes": 1873
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\validate_rush_catalog.gd",
+      "original": "tests\\validate_rush_catalog.gd",
+      "sha256": "e69908cb91d2c2f1a71dde3f529974c91d0aa10f3422a14d52356f2aee9b679d",
+      "bytes": 963
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android\\EdgeGestureTest.java",
+      "original": "tests\\android\\EdgeGestureTest.java",
+      "sha256": "62fc07789a914fd7040c70a89b3198f776cd115c1ecdab9abf3db2a0179ba22d",
+      "bytes": 434
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\android\\TwoPointerTest.java",
+      "original": "tests\\android\\TwoPointerTest.java",
+      "sha256": "642597274a18eb21aa6076206cf98a99ed906385ee8def08e06cddd12d942e32",
+      "bytes": 1247
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\fixtures\\rush_restore_hud_reference.png",
+      "original": "tests\\fixtures\\rush_restore_hud_reference.png",
+      "sha256": "c5b78af63fb1925650ec186a3de4a5e2bc6d15d122a9ab25a09983e209ade9ff",
+      "bytes": 67526
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\tests\\__pycache__\\android_stage_1f_1.cpython-311.pyc",
+      "original": "tests\\__pycache__\\android_stage_1f_1.cpython-311.pyc",
+      "sha256": "7e2d3c82ac5003d514fe92c08b20f5a466c010144a98388eb711dd819904a4b6",
+      "bytes": 34180
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\android_icon.svg",
+      "original": "ui\\android_icon.svg",
+      "sha256": "b140ca79eae50a9f1a2159fcd46b2464d5497cbec8d52dd3c526f12a435e73e9",
+      "bytes": 374
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\board.gd",
+      "original": "ui\\board.gd",
+      "sha256": "d0e87dec545011d4c548214ebf6e0a757dee624e2007b41e2a99658ba1279170",
+      "bytes": 6594
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\booster_shop.gd",
+      "original": "ui\\booster_shop.gd",
+      "sha256": "d29701ce82c6963d22ab6c4936ff33ce6597f9cb15d93123e6d89830bc84e4f6",
+      "bytes": 7165
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\booster_strip.gd",
+      "original": "ui\\booster_strip.gd",
+      "sha256": "2ee00cb77a3a6d5091291da729bcc4fd08a7a24f55f294a911e5ee5b1b71557b",
+      "bytes": 1931
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\classic_boosters.gd",
+      "original": "ui\\classic_boosters.gd",
+      "sha256": "29018ed65f2bdb7e85f96453ecac108dfbfbc0609f2b4cbd48ce294014fd26ff",
+      "bytes": 3576
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\coin_balance.gd",
+      "original": "ui\\coin_balance.gd",
+      "sha256": "c845803dcab8de27558bfc792c2800a18375a92be7397020de6bceba4b713343",
+      "bytes": 545
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\feedback.gd",
+      "original": "ui\\feedback.gd",
+      "sha256": "3bd8ad51c231407e3bc79ef28c7e46dc8a5c7badf749f58a66492a407dafeb31",
+      "bytes": 3452
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\flow_mark.gd",
+      "original": "ui\\flow_mark.gd",
+      "sha256": "130483ea09512314b05355a4a84e954fd6bfce49939fc8a82f162b44b46227a7",
+      "bytes": 620
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\flow_palette.gd",
+      "original": "ui\\flow_palette.gd",
+      "sha256": "4b5cec50880d947387df2b8338d80d991310f87a8a4d917167323104c16fae5a",
+      "bytes": 2504
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\gameplay_theme.tres",
+      "original": "ui\\gameplay_theme.tres",
+      "sha256": "544237df3dc5737265bd1ff3e57e8b95c0906a6ed9ddc968cd6e6dcea7419742",
+      "bytes": 4288
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\interface_language.gd",
+      "original": "ui\\interface_language.gd",
+      "sha256": "d8d2a1808590be43b7c08458feb48bd9852f1b4efd2de673f6480de527b18dd4",
+      "bytes": 11261
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\lives_hud.gd",
+      "original": "ui\\lives_hud.gd",
+      "sha256": "28dda434705200e803c5abc8c4fca657ed967f880b7c8990ea7171e3a83fbeec",
+      "bytes": 854
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\rush_board.gd",
+      "original": "ui\\rush_board.gd",
+      "sha256": "b2cbd147167d52bf2d9ed341cbfe99b0cd04aa4e690d2c7a74ff11a7318f14e4",
+      "bytes": 3489
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\rush_boosters.gd",
+      "original": "ui\\rush_boosters.gd",
+      "sha256": "6e507ea89ba3b82e89cdf35a0180e435b98ecd7a6f2dbd1ed9e7359f1f76c502",
+      "bytes": 1307
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\rush_hub.gd",
+      "original": "ui\\rush_hub.gd",
+      "sha256": "bceeb6ed091ddea6f2c73131619e1f2ae55454fefdf368ea11849c29247cd84c",
+      "bytes": 2038
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\rush_strokes.gd",
+      "original": "ui\\rush_strokes.gd",
+      "sha256": "021f058ddc7d2a6d8e444acb15fb4e802f0290808970f09a4eed05662d361ea3",
+      "bytes": 1394
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\rush_text.gd",
+      "original": "ui\\rush_text.gd",
+      "sha256": "d594bc8b079b44bb634b4f512d27c50a2b2287c733c7e47b333d102cd812063d",
+      "bytes": 5416
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\safe_layout.gd",
+      "original": "ui\\safe_layout.gd",
+      "sha256": "c9f74caefa62fd5cc393615537de4ddc269c7bd5720753a09c2f6e2f28b08c94",
+      "bytes": 1277
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\settings_panel.gd",
+      "original": "ui\\settings_panel.gd",
+      "sha256": "b8df8b8c5170123e414848d6a10f253655fc2f81aed3b9faf4cd2e3db7369822",
+      "bytes": 2437
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r1-desktop\\project\\ui\\sticker_collection.gd",
+      "original": "ui\\sticker_collection.gd",
+      "sha256": "4b0bb344dc364dece949d4e3f9db31f132283dfcd7d14573880ff09b0314724f",
+      "bytes": 4371
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\achievement.res",
+      "original": "audio\\achievement.res",
+      "sha256": "cbfe8be15bc1327cdeec53d674803afff49bd3e343305f6df344b50c97a8caf0",
+      "bytes": 15986
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\blocked.res",
+      "original": "audio\\blocked.res",
+      "sha256": "237372d6a9a36ad5bcdc000a1e16002affd90097f66a0c95caced6c70d4d9649",
+      "bytes": 8754
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\click.res",
+      "original": "audio\\click.res",
+      "sha256": "086eb29840c0097f76bbc300f8b64be9a67e8c7dabfbbfd2cc1d93a3c9099f6a",
+      "bytes": 4346
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\eraser.res",
+      "original": "audio\\eraser.res",
+      "sha256": "0910eeef6a2521c059209702bd571f64585a0170d3d445bb5bece6a07ab3d8ae",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\exit.res",
+      "original": "audio\\exit.res",
+      "sha256": "8c75c8bff8ad0dc2d3b206dd2424f1755f6dfefbd54e7062ec477ebb22483770",
+      "bytes": 10518
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\freeze.res",
+      "original": "audio\\freeze.res",
+      "sha256": "2b8f1e08c4d014bf7f021ffbff104e9a151ce6fda81ac9d3435ece41ff233d4a",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\ghost.res",
+      "original": "audio\\ghost.res",
+      "sha256": "24760cfadce76637797f7c7ea9aa0862a0067e367401ffeb7b3f9332bae2cdb6",
+      "bytes": 10870
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\hint.res",
+      "original": "audio\\hint.res",
+      "sha256": "5dd496c1d116198e04ed5f4d6d13d3b329d7ecaa1eebb8b9af977d0680aeb95c",
+      "bytes": 10870
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\LICENSE.txt",
+      "original": "audio\\LICENSE.txt",
+      "sha256": "6971e41e010043012e3640b4462bb951047031d2ec6aa73b03da03fb25b5966f",
+      "bytes": 734
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\music.res",
+      "original": "audio\\music.res",
+      "sha256": "250213501f0e82260c4782a2257eeabb2e45881b4cc927a14cab358b6053cb03",
+      "bytes": 705998
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\portal.res",
+      "original": "audio\\portal.res",
+      "sha256": "c2d952926102d1be358d298b45611948df6dc5e1622b1caa39b07b9bee2bf78e",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\pulse.res",
+      "original": "audio\\pulse.res",
+      "sha256": "d6dc0a773b7f18666719a8fa0f6c9b3f2ae361108349dc07f09fae0bf291df8a",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\reverse.res",
+      "original": "audio\\reverse.res",
+      "sha256": "36506e4b5224d8a15a47a42b5a432f542cdd620741a7240c56a8a6bc17c70308",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\reward.res",
+      "original": "audio\\reward.res",
+      "sha256": "f11796b50c415b6e9514c7d19de98500c5cf796f99021ff8f731eeb9ae8d60f6",
+      "bytes": 15370
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\shield.res",
+      "original": "audio\\shield.res",
+      "sha256": "6a0d2f4f3df78c6c7d99d278a5014ce518a4dedd6a8666e35388986b6ccee88a",
+      "bytes": 13430
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\slow.res",
+      "original": "audio\\slow.res",
+      "sha256": "e7330649be33a93ce4033de5a08cda92b4e17de85979dbbb72601a49ddc2f391",
+      "bytes": 10870
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\audio\\victory.res",
+      "original": "audio\\victory.res",
+      "sha256": "9bb319ed8f8820c17520ca18b13e7b8647b5a3e65a1de194aa437e7b6b440b22",
+      "bytes": 30802
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\arrow_motion.gd",
+      "original": "game\\arrow_motion.gd",
+      "sha256": "e5d48ff7332b01d57c86139cc4e37f6bc0fbc23b8ae5d3ba76c78241e506b6da",
+      "bytes": 1073
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\board_model.gd",
+      "original": "game\\board_model.gd",
+      "sha256": "bec051e610dec89328260427a0469596ff85ecd04c1fbd9879484a7f50a2398a",
+      "bytes": 1813
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\booster_inventory.gd",
+      "original": "game\\booster_inventory.gd",
+      "sha256": "f105324f1765cbd8a274ace1d8d34dd2376fad5ba281fdf4bf2660b3b4a1fbb5",
+      "bytes": 4126
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\campaign_session.gd",
+      "original": "game\\campaign_session.gd",
+      "sha256": "9eadb8146d14163972e2e23c946e8f470b66346d7226c227aa319b8aa53fedb6",
+      "bytes": 775
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\display_preferences.gd",
+      "original": "game\\display_preferences.gd",
+      "sha256": "094c98451fc534546e83018fad030ed2f82183a9d5ba719e793c09bef9129c7a",
+      "bytes": 402
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\economy.gd",
+      "original": "game\\economy.gd",
+      "sha256": "6cccdab3446a7b1b1d423af92c7ce540811524c9f5ee77ef11c1d659a077fea9",
+      "bytes": 252
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\level_generator.gd",
+      "original": "game\\level_generator.gd",
+      "sha256": "0b21dc2070aaf43687c980f087105680dcec9ec0cffd0e89f7ef2cb7ac42158b",
+      "bytes": 2268
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\level_metrics.gd",
+      "original": "game\\level_metrics.gd",
+      "sha256": "116204c2911da8bb71a124de24e5c8c57cc7524a8dd82684f54fd61378338c84",
+      "bytes": 2744
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\level_solver.gd",
+      "original": "game\\level_solver.gd",
+      "sha256": "165e798e95c020af35842398eaee5f78fb99b1b51cba98ef5e0052464f92bc9d",
+      "bytes": 1854
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\paid_checkpoint.gd",
+      "original": "game\\paid_checkpoint.gd",
+      "sha256": "5ab3b73f47e6e2bcae4f526d1e7469c5df7f9bdaa001bfa971c30436003915cc",
+      "bytes": 5879
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\perimeter_patrol.gd",
+      "original": "game\\perimeter_patrol.gd",
+      "sha256": "b1908f8df060d576da1d1766571bded1cce5af9f3443ba49b9f117ce164dc812",
+      "bytes": 4541
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\player_profile.gd",
+      "original": "game\\player_profile.gd",
+      "sha256": "27f1a7d3d06547fd936581726fecb5fb73485c329b3effb199030fd5421290c3",
+      "bytes": 776
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\profile_write_guard.gd",
+      "original": "game\\profile_write_guard.gd",
+      "sha256": "0f84e200f6bbeb07aa434989ca55ef603276e785c6f908f3fc72ff3241a76020",
+      "bytes": 3364
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_attempt.gd",
+      "original": "game\\rush_attempt.gd",
+      "sha256": "955df18e4b5d870d9648047aadc07adeb49822c3f368ebf5244316e7d767336e",
+      "bytes": 5772
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_boards.gd",
+      "original": "game\\rush_boards.gd",
+      "sha256": "787aeaa7d8464705409b40e500076af6b7758ae1e8270385edd0d263e6bd5bdc",
+      "bytes": 3728
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_clock.gd",
+      "original": "game\\rush_clock.gd",
+      "sha256": "b2a582d9ecd334c3ea3bab17a83b7f0ef68fa4f05b69ffdbbc7e489a48f790f6",
+      "bytes": 3158
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_effects.gd",
+      "original": "game\\rush_effects.gd",
+      "sha256": "63095faa86d0ba9453699190a25e309a4afc203dfc005c182e26cd35b1743b2d",
+      "bytes": 207
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_paid_state.gd",
+      "original": "game\\rush_paid_state.gd",
+      "sha256": "5cb90f122cc0f6d1af95d8ed95ee2b58cb6641a3c186d024bfd3b8ec8fea7905",
+      "bytes": 6659
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_progress.gd",
+      "original": "game\\rush_progress.gd",
+      "sha256": "525e542a5be2c3767770daf9b556332afbfc55557b3b4a3246f97ec7079db3e7",
+      "bytes": 2513
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\rush_shared.gd",
+      "original": "game\\rush_shared.gd",
+      "sha256": "3e3150ca1c4d29924fa964b0896d95b7dc961508c5b06d1758e7aebcc4758881",
+      "bytes": 3832
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\save_store.gd",
+      "original": "game\\save_store.gd",
+      "sha256": "d902e34786fa61bfcadf2b0939b1bf3274a915b5060c1e7920ac42e770e146b0",
+      "bytes": 24839
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\game\\tap_tracker.gd",
+      "original": "game\\tap_tracker.gd",
+      "sha256": "eafc4d59547b1b2b7f444d000cebd5d464596f4a7d4bdb62cffe8c7f555ae6a7",
+      "bytes": 1539
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\levels\\level_1.gd",
+      "original": "levels\\level_1.gd",
+      "sha256": "d1579082878e6ce1b7f4868d96f1bc6bcf682350a389f1b78a8525cb442eadfc",
+      "bytes": 695
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\levels\\level_catalog.gd",
+      "original": "levels\\level_catalog.gd",
+      "sha256": "659388d0ff32e81e11638f11bef6e3bb142d65a81ec117ec0499980811b50eab",
+      "bytes": 3797
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\levels\\data\\catalog.json",
+      "original": "levels\\data\\catalog.json",
+      "sha256": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+      "bytes": 180090
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\levels\\data\\rush.json",
+      "original": "levels\\data\\rush.json",
+      "sha256": "bee0af1f6a8b348b2370941141679b967f9242f179602a6ac2f482d6ba496ad6",
+      "bytes": 107256
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\scenes\\app.tscn",
+      "original": "scenes\\app.tscn",
+      "sha256": "0c24248efc4a51fcb01b9962aa6b9b51fc4b562769a215049411aa592f99c2f1",
+      "bytes": 5830
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\scenes\\back_confirmation.tscn",
+      "original": "scenes\\back_confirmation.tscn",
+      "sha256": "a5318d1056be8148755bc73913cfc29d714c81405733d6feb0d8d5521eab07a4",
+      "bytes": 939
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\scenes\\level_scroll.tscn",
+      "original": "scenes\\level_scroll.tscn",
+      "sha256": "8b57618ccc35ded92bf9aa8e1c88fc2b023032b7beaa2c6f5b4663794087acb6",
+      "bytes": 133
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\scenes\\rush_hub.tscn",
+      "original": "scenes\\rush_hub.tscn",
+      "sha256": "9537eb9694dc625f8f3c96f12f85fe0996fc37981ebf542f5de9a57a4e32e7ed",
+      "bytes": 1536
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\scenes\\rush_preview.tscn",
+      "original": "scenes\\rush_preview.tscn",
+      "sha256": "75a1ca8c5eb6807171fd98bdb9e94160b84ce5d7afe5e572eb78388b1116f0bb",
+      "bytes": 2465
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\scenes\\settings.tscn",
+      "original": "scenes\\settings.tscn",
+      "sha256": "081121e7c34ace5436c0854b8a7424b476b831bb0621b359401532cc855bd704",
+      "bytes": 1532
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_booster_shop.py",
+      "original": "tests\\android_booster_shop.py",
+      "sha256": "d995cf901fd71636605fae8e54e1f2dc666f905a852e8d31e8032c2af04e6908",
+      "bytes": 4816
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_classic_boosters.py",
+      "original": "tests\\android_classic_boosters.py",
+      "sha256": "f61154ffb7261d364f16ac85304307716d44046227b3602d8c983bc7411b3496",
+      "bytes": 10491
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_inventory_upgrade.py",
+      "original": "tests\\android_inventory_upgrade.py",
+      "sha256": "aa51f28198d9c9d192c454cf2154d683e937473f1d42e1ff7d841ea5df6368b7",
+      "bytes": 3795
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_night04_zoom.py",
+      "original": "tests\\android_night04_zoom.py",
+      "sha256": "c6822cb6767a2e51df8e33c1279c3dd9b3a1075c62162d55577c14b357aebb53",
+      "bytes": 2917
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_rush_catalog.py",
+      "original": "tests\\android_rush_catalog.py",
+      "sha256": "9510a13ed22e7485fd1869864dac350bee7d0a96ff977db4dc6fd37f58d25667",
+      "bytes": 3238
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_shared_rush.py",
+      "original": "tests\\android_shared_rush.py",
+      "sha256": "0e7da2170f049c409931e09677b803ec4ea974e8fa0a863e94c8c5ef36945cfd",
+      "bytes": 5020
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_stage_1e_3b_1.py",
+      "original": "tests\\android_stage_1e_3b_1.py",
+      "sha256": "9eb24fd1f92cac2ed4363c2dbb88c5b12333c4b68556c64dd3199b462092843d",
+      "bytes": 6796
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_stage_1f_1.py",
+      "original": "tests\\android_stage_1f_1.py",
+      "sha256": "8df3400c0ceeed76f7a124780b781d3d1ce77ab48827e43e7e6a45380f4cb546",
+      "bytes": 16759
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android_ui_regions.py",
+      "original": "tests\\android_ui_regions.py",
+      "sha256": "d5468d3ee49da9f350553fbde23c552411dacbf233d7652850c8e133ef715e94",
+      "bytes": 563
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\archive_android_qa_profile.py",
+      "original": "tests\\archive_android_qa_profile.py",
+      "sha256": "47f10b138b7dab092d6e6c19d15f9f8ba15264ccc22c101d9dfbb0effc3d82c9",
+      "bytes": 1811
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\audit_android_activity_gate.py",
+      "original": "tests\\audit_android_activity_gate.py",
+      "sha256": "dedc5bfbee167f8837cf1574bb5cd8b3ed629e3da1148a6b4646b84779d47ef3",
+      "bytes": 3291
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1b.gd",
+      "original": "tests\\capture_stage_1b.gd",
+      "sha256": "8d4d8094a3fa8f0b7bf82772b095c01cb1a27f86108c15dbe83b1468cf726e1a",
+      "bytes": 1160
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1c.gd",
+      "original": "tests\\capture_stage_1c.gd",
+      "sha256": "daffabd6fdd7cf6aae172466973df6b00125b9b7f32645c851a2bbc5968f7048",
+      "bytes": 973
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1d_1.gd",
+      "original": "tests\\capture_stage_1d_1.gd",
+      "sha256": "f1bf8b9c67b602e02b2000f969705e6a9b09ddef3be697d11b666b0fc104ee79",
+      "bytes": 1630
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1d_2.gd",
+      "original": "tests\\capture_stage_1d_2.gd",
+      "sha256": "e03718bac7acb455affeed74cb969758256e33a310bc6132b72fe96cea17666d",
+      "bytes": 2347
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1e_2a.gd",
+      "original": "tests\\capture_stage_1e_2a.gd",
+      "sha256": "1914ef79da12ed83f7a58b89b7a04f5a1c73238654c55439c66dcb20630cd0ba",
+      "bytes": 2386
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1e_2b.gd",
+      "original": "tests\\capture_stage_1e_2b.gd",
+      "sha256": "25f57975e9063c3096710f6032767bf29828bf589b368a94d2e9a9ac3022a380",
+      "bytes": 3443
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1e_3b_1.gd",
+      "original": "tests\\capture_stage_1e_3b_1.gd",
+      "sha256": "d96e79a003e80b6f4258daf7ca01fa40ebc392a1c67aeb222ca810e8396a05b3",
+      "bytes": 2853
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1e_3b_3a.gd",
+      "original": "tests\\capture_stage_1e_3b_3a.gd",
+      "sha256": "cf0464deecb5b097148191ae50b09114d6ed7d51f90ece1b0a87311493316ef1",
+      "bytes": 2709
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\capture_stage_1e_3b_3b.gd",
+      "original": "tests\\capture_stage_1e_3b_3b.gd",
+      "sha256": "6733ec145608592eaed22156ab6fa58b67d2d435da147ffbfe32d3e83ea8602c",
+      "bytes": 3007
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\classic_booster_boundaries.gd",
+      "original": "tests\\classic_booster_boundaries.gd",
+      "sha256": "2ca5d59e1b047d0869808891ebe4e1d1f44cfe158941725f200f11eb834e9978",
+      "bytes": 1603
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\classic_booster_process.gd",
+      "original": "tests\\classic_booster_process.gd",
+      "sha256": "073ac45d7cec30ef90d0f8159c006420aca8bd881aa894d73edb25529d9ceab0",
+      "bytes": 5330
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\classic_downgrade_reader.gd",
+      "original": "tests\\classic_downgrade_reader.gd",
+      "sha256": "1f094cffcecd6402e42f47bbb3a227e97543a7818f83df937eb84169f345d785",
+      "bytes": 1693
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\crash_stage_1e_2c.gd",
+      "original": "tests\\crash_stage_1e_2c.gd",
+      "sha256": "9d39ab533604622fc57661801d33e7b2281a239e2ee75270734124c91ac4b5da",
+      "bytes": 7825
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\inventory_downgrade_reader.gd",
+      "original": "tests\\inventory_downgrade_reader.gd",
+      "sha256": "acc20be549812fd4d02564265c095b51316a49ad67987d110f7bd75d040eea38",
+      "bytes": 1083
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\inventory_path_stress.gd",
+      "original": "tests\\inventory_path_stress.gd",
+      "sha256": "27a94e6db06014d4225ed55675fdbd9b0046bce2ac0dfb7904aa9b7d06ead9d0",
+      "bytes": 672
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\inventory_process.gd",
+      "original": "tests\\inventory_process.gd",
+      "sha256": "8c26131ffa18473ea6c6040174cfd47bbadcad06302fb1a7f5eaa8230cfe58e5",
+      "bytes": 2725
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\inventory_reap_recovery.gd",
+      "original": "tests\\inventory_reap_recovery.gd",
+      "sha256": "89e85489708e8241280961834eb0cf70fde7815e3e0a93f384068f9a9cc6c659",
+      "bytes": 1679
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\mix_stage_1e_3a.gd",
+      "original": "tests\\mix_stage_1e_3a.gd",
+      "sha256": "e36f0209f5f2a3593abe6444e401ab4e48496bd3886531dfd2de1eed09cbfc8a",
+      "bytes": 2248
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\night04_classic_controls.gd",
+      "original": "tests\\night04_classic_controls.gd",
+      "sha256": "efd8ad5bd0ec1a7497d00743e0d668cf145f8ef15d1e762c6aefa04b90111545",
+      "bytes": 1892
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\night04_presentation.gd",
+      "original": "tests\\night04_presentation.gd",
+      "sha256": "3bbf5d330b35be7e0368b87cd6ef75bfc0fd66cc64a358832901beef00dfd1fe",
+      "bytes": 2095
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\night04_strip.gd",
+      "original": "tests\\night04_strip.gd",
+      "sha256": "f24e1e17609d9b4fdd5d09986462caf54a4cd04d109d68efa76d1a99ea43d2c8",
+      "bytes": 1724
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\night04_zoom.gd",
+      "original": "tests\\night04_zoom.gd",
+      "sha256": "d9134ac7795e48c3d0cd400a27266b966a41d7f07b0b7b7ae44a0344d257ab7f",
+      "bytes": 2760
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\record_dual_patrol.gd",
+      "original": "tests\\record_dual_patrol.gd",
+      "sha256": "41c8a15a3c9cf27c864f73297440d2fce81bcef2d379ec1e79c4916cb83f1c91",
+      "bytes": 734
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\record_rush_boosters.gd",
+      "original": "tests\\record_rush_boosters.gd",
+      "sha256": "f349738b7637394569dd51902439a72bc9a8149c54e6140b7279c4e190732edd",
+      "bytes": 1570
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\record_rush_expansion.gd",
+      "original": "tests\\record_rush_expansion.gd",
+      "sha256": "348b3bf00b13c4da1e2f76fabc1b01b29cf84b1a630f96455ef861ba0a9f0ec8",
+      "bytes": 1181
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\record_rush_shared.gd",
+      "original": "tests\\record_rush_shared.gd",
+      "sha256": "ba6df9fbc346f0d4a4ec10d8365368af7cb0e88512236ca1a7fa636a169ba6fd",
+      "bytes": 1338
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_classic_booster_processes.py",
+      "original": "tests\\run_classic_booster_processes.py",
+      "sha256": "6fa803542a3477e421f824701374948114fa7f8fc768d0d7db18451471583c2c",
+      "bytes": 3590
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_classic_downgrade.ps1",
+      "original": "tests\\run_classic_downgrade.ps1",
+      "sha256": "d68c7b0be0ebf932176ea2c1b2ae9986e1e40efd188609a6d7962e68ae4733e1",
+      "bytes": 2137
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_inventory_downgrade.ps1",
+      "original": "tests\\run_inventory_downgrade.ps1",
+      "sha256": "0ea49ed7e38835f9cf0ae7cfaca49fa6f2068d71d11e52364dc767458c716ae1",
+      "bytes": 1923
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_inventory_processes.py",
+      "original": "tests\\run_inventory_processes.py",
+      "sha256": "97eaf2607842aee00589ea991a0c3e99605a064a28cbbd52a4d1c476972674e3",
+      "bytes": 3568
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_night04_desktop.ps1",
+      "original": "tests\\run_night04_desktop.ps1",
+      "sha256": "9bfcc2e3fd9d5c50754fa45fcd6644f485622f52f641f4dfe34571b3e1770df2",
+      "bytes": 2232
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_rush_downgrade.py",
+      "original": "tests\\run_rush_downgrade.py",
+      "sha256": "d6a7904dd89ac1d8106bae3d1e8c0c8addfb24082be2c69a6d4a5931f3bfea87",
+      "bytes": 3229
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_rush_paid_processes.py",
+      "original": "tests\\run_rush_paid_processes.py",
+      "sha256": "313bb4131fd8fceef48f278d92d2229ac5d07f4cc542d4ec556a1a0ca0fdfe3d",
+      "bytes": 3339
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_rush_publication.py",
+      "original": "tests\\run_rush_publication.py",
+      "sha256": "8fb875f3fe6b67244b0ee53b4a9929c12e0797e0709371cff5283f03c738ce80",
+      "bytes": 1607
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_stage_1e_1_relaunch.ps1",
+      "original": "tests\\run_stage_1e_1_relaunch.ps1",
+      "sha256": "12abc82c3321c6f52ab416f3b8ad478eb3c7435060b3913085a39b7b75e210e5",
+      "bytes": 1226
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_stage_1e_2c_crashes.ps1",
+      "original": "tests\\run_stage_1e_2c_crashes.ps1",
+      "sha256": "2d8eada0a7a01877845fdcf062fd030531d2cfc4d705bff6b6c18e602a5164c7",
+      "bytes": 4728
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\run_stage_1e_3b_2_desktop.ps1",
+      "original": "tests\\run_stage_1e_3b_2_desktop.ps1",
+      "sha256": "4cef9324629d563f773ea53e9af33d1cbeeb24f3c7da3edc1e8e4e8e092a3037",
+      "bytes": 3207
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_booster_boundaries.gd",
+      "original": "tests\\rush_booster_boundaries.gd",
+      "sha256": "0266062869b520356189b161ea4bbbca964a732c359b12b6ec483c3be1651a81",
+      "bytes": 3681
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_catalog_metrics.py",
+      "original": "tests\\rush_catalog_metrics.py",
+      "sha256": "5532b6effb13da29b7b3591cafa3049564312fa9da7c40eaf384a9d528e855f0",
+      "bytes": 3319
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_contact_map.gd",
+      "original": "tests\\rush_contact_map.gd",
+      "sha256": "b6ca3e38aa8f73f38f4a1b35e3b9218fadd7bfc48296dee91448c4b752817be2",
+      "bytes": 976
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_downgrade_reader.gd",
+      "original": "tests\\rush_downgrade_reader.gd",
+      "sha256": "5c027c5260fda97d3f49bf894318ee46183a80d2dcf3230e41528cd892ead06c",
+      "bytes": 1210
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_dual_checkpoint.gd",
+      "original": "tests\\rush_dual_checkpoint.gd",
+      "sha256": "c04756cee9640c8f62608962cdd6c9639fd938bd522bd67bfa7e1062debfae92",
+      "bytes": 1714
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_expansion_gate.gd",
+      "original": "tests\\rush_expansion_gate.gd",
+      "sha256": "f4601cf0a0017ae0de065c6fe4bd23ddec231515344ae33dd8f7e179e9322945",
+      "bytes": 6053
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_paid_process.gd",
+      "original": "tests\\rush_paid_process.gd",
+      "sha256": "ac8c7f20f5b60d77c3971a47fc8906db8284ee5295630814dece92a341887637",
+      "bytes": 5530
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_patrol_input.gd",
+      "original": "tests\\rush_patrol_input.gd",
+      "sha256": "dc602f75b3ff5256e82195c600856285f272ab843369b2576f580b105afd1f45",
+      "bytes": 2470
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_pilot_gate.gd",
+      "original": "tests\\rush_pilot_gate.gd",
+      "sha256": "bc31c3eb986059f2b9cf1cf68c2cf185640d275e7cced2fed04b7cec6c1738a8",
+      "bytes": 5504
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_publication.gd",
+      "original": "tests\\rush_publication.gd",
+      "sha256": "1a2b754b67913c487f404c1e491fdc8a89b3523f69df069aa11c33650959571d",
+      "bytes": 1366
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_restore_hud_reference.gd",
+      "original": "tests\\rush_restore_hud_reference.gd",
+      "sha256": "bad24fe86975032dd03458ba531698325096bfa14c7e4651f82ee06917a60b0e",
+      "bytes": 1260
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\rush_shared_gate.gd",
+      "original": "tests\\rush_shared_gate.gd",
+      "sha256": "110c71e8dea8fd52ad3ef4f9283c2cac3d84efd9f4a5d1be8152646fbccc2aef",
+      "bytes": 5758
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\save_fixture.gd",
+      "original": "tests\\save_fixture.gd",
+      "sha256": "e5ada40f2dee49563ff6468803f02e8ff84300670122eb3ea7a94b47aded1694",
+      "bytes": 1029
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\shop_process.gd",
+      "original": "tests\\shop_process.gd",
+      "sha256": "a86efced84e0a1a3564d94991985bb04ed5bc3b67c9309a6b59ca3cdd5a10505",
+      "bytes": 2110
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1a.gd",
+      "original": "tests\\stage_1a.gd",
+      "sha256": "8eef44620d6811367c1515656cdc22b2070a2a07274c5c2cefce1efddf86250f",
+      "bytes": 4930
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1b.gd",
+      "original": "tests\\stage_1b.gd",
+      "sha256": "c526afdbff99ebe14f419a772d9101366482f84f31805e09758de5fa79233605",
+      "bytes": 4217
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1c.gd",
+      "original": "tests\\stage_1c.gd",
+      "sha256": "912eb56c80403dd973d29d1aa03da88c3621a21efb0fb86ea71a9c5f3a9977ce",
+      "bytes": 6830
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1d_1.gd",
+      "original": "tests\\stage_1d_1.gd",
+      "sha256": "47ff6108f53eb60066b60fb04ec719d3c8c187b147a59545b96e2e3704907fe2",
+      "bytes": 8386
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1d_2.gd",
+      "original": "tests\\stage_1d_2.gd",
+      "sha256": "1ae8368b0644b586dcc23761b203e67c3abcc7174b427ae4d8e0154cecad2e4c",
+      "bytes": 10586
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_1.gd",
+      "original": "tests\\stage_1e_1.gd",
+      "sha256": "447190cab31f91eb68048b72e0d8061c2c984214916936a63a7765454e00b0a3",
+      "bytes": 10121
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_2a.gd",
+      "original": "tests\\stage_1e_2a.gd",
+      "sha256": "b32d75263faec7ff6a738a78927de137ee342862de1f64d9c2fcd8fc9a8bfd3a",
+      "bytes": 17936
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_2c.gd",
+      "original": "tests\\stage_1e_2c.gd",
+      "sha256": "bf388e4f5019fe459e291e747dce2c30a59bd17d8b2198008de69475b90b7a9c",
+      "bytes": 8452
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_3a.gd",
+      "original": "tests\\stage_1e_3a.gd",
+      "sha256": "452db3e95168a9e2636173441a560ef54feb116eadf053fb72a08eaafea1a345",
+      "bytes": 7398
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_3b_1.gd",
+      "original": "tests\\stage_1e_3b_1.gd",
+      "sha256": "19fb0942328aeb8bd48d67b0ee3c1f6aba5d4057fae8ee2858f0ea1935fdc0d7",
+      "bytes": 10553
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_3b_2_fix2.gd",
+      "original": "tests\\stage_1e_3b_2_fix2.gd",
+      "sha256": "6c6cba3c9d17276b831a486e25c5b5c0f6390078e3a20c6b5676a129fc527c9b",
+      "bytes": 9913
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_3b_2.gd",
+      "original": "tests\\stage_1e_3b_2.gd",
+      "sha256": "86349ee658a3d9ffa9d9756fa96e6ef1f27aea31dbc1ca0a20fdf61eb1ecf1e4",
+      "bytes": 9199
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_3b_3a.gd",
+      "original": "tests\\stage_1e_3b_3a.gd",
+      "sha256": "05c0a686262ac9bdae5185c268812f6b8949cced8e8be0d8ca7b8c9223b4f48b",
+      "bytes": 2160
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_3b_3b.gd",
+      "original": "tests\\stage_1e_3b_3b.gd",
+      "sha256": "68700ab18955fb84b10e2379086d37ab92880440f03d3a0e48a2f3c2a89c7fab",
+      "bytes": 2791
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_4a_1.gd",
+      "original": "tests\\stage_1e_4a_1.gd",
+      "sha256": "8053d0758ec98d61ca2be4acfe865143d32d7276a98060a4ad3728a518ecd70b",
+      "bytes": 11353
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_4a_2.gd",
+      "original": "tests\\stage_1e_4a_2.gd",
+      "sha256": "91a6f5e93b81bb31ad75d067f50ef7cfed877ddf25c9109a2b8828532ba13fb0",
+      "bytes": 9845
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_4b_1.gd",
+      "original": "tests\\stage_1e_4b_1.gd",
+      "sha256": "0dc5bef8ad8829b11704c12b6ea39d3b751532a4498a18e9bf23f581301d13bc",
+      "bytes": 5209
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_4b_2.gd",
+      "original": "tests\\stage_1e_4b_2.gd",
+      "sha256": "1e6baeb697812936f905e7179381dc9215a7774201a8d495bd64a51278c781d8",
+      "bytes": 3843
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_4b_3.gd",
+      "original": "tests\\stage_1e_4b_3.gd",
+      "sha256": "ee19c0174468d43dc752a36a8e993ed5cb89023b1631e9bacecb0bcaaee9e7f5",
+      "bytes": 4741
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1e_4c_1.gd",
+      "original": "tests\\stage_1e_4c_1.gd",
+      "sha256": "86c5302e28ea6919b40682c8071d93a9a3fdc5effabc4902fd9ab53e88b3a773",
+      "bytes": 7435
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\stage_1f_1.gd",
+      "original": "tests\\stage_1f_1.gd",
+      "sha256": "76216878c79532a4a9971a6e6f5bb2803ae004748b770a878e586b30a469f48e",
+      "bytes": 755
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\test_android_rush_restore_frame.py",
+      "original": "tests\\test_android_rush_restore_frame.py",
+      "sha256": "be4e641ae25dba47598feed49e8028a71e3c5ea4f274b172024bcbf17b0c9f7d",
+      "bytes": 1873
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\validate_rush_catalog.gd",
+      "original": "tests\\validate_rush_catalog.gd",
+      "sha256": "e69908cb91d2c2f1a71dde3f529974c91d0aa10f3422a14d52356f2aee9b679d",
+      "bytes": 963
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android\\EdgeGestureTest.java",
+      "original": "tests\\android\\EdgeGestureTest.java",
+      "sha256": "62fc07789a914fd7040c70a89b3198f776cd115c1ecdab9abf3db2a0179ba22d",
+      "bytes": 434
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\android\\TwoPointerTest.java",
+      "original": "tests\\android\\TwoPointerTest.java",
+      "sha256": "642597274a18eb21aa6076206cf98a99ed906385ee8def08e06cddd12d942e32",
+      "bytes": 1247
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\fixtures\\rush_restore_hud_reference.png",
+      "original": "tests\\fixtures\\rush_restore_hud_reference.png",
+      "sha256": "c5b78af63fb1925650ec186a3de4a5e2bc6d15d122a9ab25a09983e209ade9ff",
+      "bytes": 67526
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\tests\\__pycache__\\android_stage_1f_1.cpython-311.pyc",
+      "original": "tests\\__pycache__\\android_stage_1f_1.cpython-311.pyc",
+      "sha256": "7e2d3c82ac5003d514fe92c08b20f5a466c010144a98388eb711dd819904a4b6",
+      "bytes": 34180
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\android_icon.svg",
+      "original": "ui\\android_icon.svg",
+      "sha256": "b140ca79eae50a9f1a2159fcd46b2464d5497cbec8d52dd3c526f12a435e73e9",
+      "bytes": 374
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\board.gd",
+      "original": "ui\\board.gd",
+      "sha256": "d0e87dec545011d4c548214ebf6e0a757dee624e2007b41e2a99658ba1279170",
+      "bytes": 6594
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\booster_shop.gd",
+      "original": "ui\\booster_shop.gd",
+      "sha256": "d29701ce82c6963d22ab6c4936ff33ce6597f9cb15d93123e6d89830bc84e4f6",
+      "bytes": 7165
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\booster_strip.gd",
+      "original": "ui\\booster_strip.gd",
+      "sha256": "2ee00cb77a3a6d5091291da729bcc4fd08a7a24f55f294a911e5ee5b1b71557b",
+      "bytes": 1931
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\classic_boosters.gd",
+      "original": "ui\\classic_boosters.gd",
+      "sha256": "29018ed65f2bdb7e85f96453ecac108dfbfbc0609f2b4cbd48ce294014fd26ff",
+      "bytes": 3576
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\coin_balance.gd",
+      "original": "ui\\coin_balance.gd",
+      "sha256": "c845803dcab8de27558bfc792c2800a18375a92be7397020de6bceba4b713343",
+      "bytes": 545
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\feedback.gd",
+      "original": "ui\\feedback.gd",
+      "sha256": "3bd8ad51c231407e3bc79ef28c7e46dc8a5c7badf749f58a66492a407dafeb31",
+      "bytes": 3452
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\flow_mark.gd",
+      "original": "ui\\flow_mark.gd",
+      "sha256": "130483ea09512314b05355a4a84e954fd6bfce49939fc8a82f162b44b46227a7",
+      "bytes": 620
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\flow_palette.gd",
+      "original": "ui\\flow_palette.gd",
+      "sha256": "4b5cec50880d947387df2b8338d80d991310f87a8a4d917167323104c16fae5a",
+      "bytes": 2504
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\gameplay_theme.tres",
+      "original": "ui\\gameplay_theme.tres",
+      "sha256": "544237df3dc5737265bd1ff3e57e8b95c0906a6ed9ddc968cd6e6dcea7419742",
+      "bytes": 4288
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\interface_language.gd",
+      "original": "ui\\interface_language.gd",
+      "sha256": "d8d2a1808590be43b7c08458feb48bd9852f1b4efd2de673f6480de527b18dd4",
+      "bytes": 11261
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\lives_hud.gd",
+      "original": "ui\\lives_hud.gd",
+      "sha256": "28dda434705200e803c5abc8c4fca657ed967f880b7c8990ea7171e3a83fbeec",
+      "bytes": 854
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\rush_board.gd",
+      "original": "ui\\rush_board.gd",
+      "sha256": "b2cbd147167d52bf2d9ed341cbfe99b0cd04aa4e690d2c7a74ff11a7318f14e4",
+      "bytes": 3489
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\rush_boosters.gd",
+      "original": "ui\\rush_boosters.gd",
+      "sha256": "6e507ea89ba3b82e89cdf35a0180e435b98ecd7a6f2dbd1ed9e7359f1f76c502",
+      "bytes": 1307
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\rush_hub.gd",
+      "original": "ui\\rush_hub.gd",
+      "sha256": "bceeb6ed091ddea6f2c73131619e1f2ae55454fefdf368ea11849c29247cd84c",
+      "bytes": 2038
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\rush_strokes.gd",
+      "original": "ui\\rush_strokes.gd",
+      "sha256": "021f058ddc7d2a6d8e444acb15fb4e802f0290808970f09a4eed05662d361ea3",
+      "bytes": 1394
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\rush_text.gd",
+      "original": "ui\\rush_text.gd",
+      "sha256": "d594bc8b079b44bb634b4f512d27c50a2b2287c733c7e47b333d102cd812063d",
+      "bytes": 5416
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\safe_layout.gd",
+      "original": "ui\\safe_layout.gd",
+      "sha256": "c9f74caefa62fd5cc393615537de4ddc269c7bd5720753a09c2f6e2f28b08c94",
+      "bytes": 1277
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\settings_panel.gd",
+      "original": "ui\\settings_panel.gd",
+      "sha256": "b8df8b8c5170123e414848d6a10f253655fc2f81aed3b9faf4cd2e3db7369822",
+      "bytes": 2437
+    },
+    {
+      "path": "build\\migration\\night04-comprehensive-r2-desktop\\project\\ui\\sticker_collection.gd",
+      "original": "ui\\sticker_collection.gd",
+      "sha256": "4b0bb344dc364dece949d4e3f9db31f132283dfcd7d14573880ff09b0314724f",
+      "bytes": 4371
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\audio\\blocked.res",
+      "original": "audio\\blocked.res",
+      "sha256": "237372d6a9a36ad5bcdc000a1e16002affd90097f66a0c95caced6c70d4d9649",
+      "bytes": 8754
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\audio\\click.res",
+      "original": "audio\\click.res",
+      "sha256": "086eb29840c0097f76bbc300f8b64be9a67e8c7dabfbbfd2cc1d93a3c9099f6a",
+      "bytes": 4346
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\audio\\exit.res",
+      "original": "audio\\exit.res",
+      "sha256": "8c75c8bff8ad0dc2d3b206dd2424f1755f6dfefbd54e7062ec477ebb22483770",
+      "bytes": 10518
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\audio\\music.res",
+      "original": "audio\\music.res",
+      "sha256": "250213501f0e82260c4782a2257eeabb2e45881b4cc927a14cab358b6053cb03",
+      "bytes": 705998
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\audio\\reward.res",
+      "original": "audio\\reward.res",
+      "sha256": "f11796b50c415b6e9514c7d19de98500c5cf796f99021ff8f731eeb9ae8d60f6",
+      "bytes": 15370
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\audio\\victory.res",
+      "original": "audio\\victory.res",
+      "sha256": "9bb319ed8f8820c17520ca18b13e7b8647b5a3e65a1de194aa437e7b6b440b22",
+      "bytes": 30802
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\arrow_motion.gd",
+      "original": "game\\arrow_motion.gd",
+      "sha256": "e5d48ff7332b01d57c86139cc4e37f6bc0fbc23b8ae5d3ba76c78241e506b6da",
+      "bytes": 1073
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\campaign_session.gd",
+      "original": "game\\campaign_session.gd",
+      "sha256": "9eadb8146d14163972e2e23c946e8f470b66346d7226c227aa319b8aa53fedb6",
+      "bytes": 775
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\economy.gd",
+      "original": "game\\economy.gd",
+      "sha256": "6cccdab3446a7b1b1d423af92c7ce540811524c9f5ee77ef11c1d659a077fea9",
+      "bytes": 252
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\level_generator.gd",
+      "original": "game\\level_generator.gd",
+      "sha256": "0b21dc2070aaf43687c980f087105680dcec9ec0cffd0e89f7ef2cb7ac42158b",
+      "bytes": 2268
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\level_metrics.gd",
+      "original": "game\\level_metrics.gd",
+      "sha256": "116204c2911da8bb71a124de24e5c8c57cc7524a8dd82684f54fd61378338c84",
+      "bytes": 2744
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\paid_checkpoint.gd",
+      "original": "game\\paid_checkpoint.gd",
+      "sha256": "5ab3b73f47e6e2bcae4f526d1e7469c5df7f9bdaa001bfa971c30436003915cc",
+      "bytes": 5879
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\perimeter_patrol.gd",
+      "original": "game\\perimeter_patrol.gd",
+      "sha256": "b1908f8df060d576da1d1766571bded1cce5af9f3443ba49b9f117ce164dc812",
+      "bytes": 4541
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\player_profile.gd",
+      "original": "game\\player_profile.gd",
+      "sha256": "27f1a7d3d06547fd936581726fecb5fb73485c329b3effb199030fd5421290c3",
+      "bytes": 776
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\rush_attempt.gd",
+      "original": "game\\rush_attempt.gd",
+      "sha256": "955df18e4b5d870d9648047aadc07adeb49822c3f368ebf5244316e7d767336e",
+      "bytes": 5772
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\rush_boards.gd",
+      "original": "game\\rush_boards.gd",
+      "sha256": "787aeaa7d8464705409b40e500076af6b7758ae1e8270385edd0d263e6bd5bdc",
+      "bytes": 3728
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\rush_progress.gd",
+      "original": "game\\rush_progress.gd",
+      "sha256": "525e542a5be2c3767770daf9b556332afbfc55557b3b4a3246f97ec7079db3e7",
+      "bytes": 2513
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\save_store.gd",
+      "original": "game\\save_store.gd",
+      "sha256": "d902e34786fa61bfcadf2b0939b1bf3274a915b5060c1e7920ac42e770e146b0",
+      "bytes": 24839
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\game\\tap_tracker.gd",
+      "original": "game\\tap_tracker.gd",
+      "sha256": "eafc4d59547b1b2b7f444d000cebd5d464596f4a7d4bdb62cffe8c7f555ae6a7",
+      "bytes": 1539
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\levels\\level_catalog.gd",
+      "original": "levels\\level_catalog.gd",
+      "sha256": "659388d0ff32e81e11638f11bef6e3bb142d65a81ec117ec0499980811b50eab",
+      "bytes": 3797
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\levels\\data\\catalog.json",
+      "original": "levels\\data\\catalog.json",
+      "sha256": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+      "bytes": 180090
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\scenes\\rush_hub.tscn",
+      "original": "scenes\\rush_hub.tscn",
+      "sha256": "9537eb9694dc625f8f3c96f12f85fe0996fc37981ebf542f5de9a57a4e32e7ed",
+      "bytes": 1536
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\android_stage_1e_3b_1.py",
+      "original": "tests\\android_stage_1e_3b_1.py",
+      "sha256": "9eb24fd1f92cac2ed4363c2dbb88c5b12333c4b68556c64dd3199b462092843d",
+      "bytes": 6796
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\capture_stage_1d_1.gd",
+      "original": "tests\\capture_stage_1d_1.gd",
+      "sha256": "f1bf8b9c67b602e02b2000f969705e6a9b09ddef3be697d11b666b0fc104ee79",
+      "bytes": 1630
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\capture_stage_1d_2.gd",
+      "original": "tests\\capture_stage_1d_2.gd",
+      "sha256": "e03718bac7acb455affeed74cb969758256e33a310bc6132b72fe96cea17666d",
+      "bytes": 2347
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\capture_stage_1e_2a.gd",
+      "original": "tests\\capture_stage_1e_2a.gd",
+      "sha256": "1914ef79da12ed83f7a58b89b7a04f5a1c73238654c55439c66dcb20630cd0ba",
+      "bytes": 2386
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\capture_stage_1e_2b.gd",
+      "original": "tests\\capture_stage_1e_2b.gd",
+      "sha256": "25f57975e9063c3096710f6032767bf29828bf589b368a94d2e9a9ac3022a380",
+      "bytes": 3443
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\capture_stage_1e_3b_1.gd",
+      "original": "tests\\capture_stage_1e_3b_1.gd",
+      "sha256": "d96e79a003e80b6f4258daf7ca01fa40ebc392a1c67aeb222ca810e8396a05b3",
+      "bytes": 2853
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\crash_stage_1e_2c.gd",
+      "original": "tests\\crash_stage_1e_2c.gd",
+      "sha256": "9d39ab533604622fc57661801d33e7b2281a239e2ee75270734124c91ac4b5da",
+      "bytes": 7825
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\mix_stage_1e_3a.gd",
+      "original": "tests\\mix_stage_1e_3a.gd",
+      "sha256": "e36f0209f5f2a3593abe6444e401ab4e48496bd3886531dfd2de1eed09cbfc8a",
+      "bytes": 2248
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\run_stage_1e_1_relaunch.ps1",
+      "original": "tests\\run_stage_1e_1_relaunch.ps1",
+      "sha256": "12abc82c3321c6f52ab416f3b8ad478eb3c7435060b3913085a39b7b75e210e5",
+      "bytes": 1226
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\run_stage_1e_2c_crashes.ps1",
+      "original": "tests\\run_stage_1e_2c_crashes.ps1",
+      "sha256": "2d8eada0a7a01877845fdcf062fd030531d2cfc4d705bff6b6c18e602a5164c7",
+      "bytes": 4728
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\rush_publication.gd",
+      "original": "tests\\rush_publication.gd",
+      "sha256": "1a2b754b67913c487f404c1e491fdc8a89b3523f69df069aa11c33650959571d",
+      "bytes": 1366
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\save_fixture.gd",
+      "original": "tests\\save_fixture.gd",
+      "sha256": "e5ada40f2dee49563ff6468803f02e8ff84300670122eb3ea7a94b47aded1694",
+      "bytes": 1029
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1a.gd",
+      "original": "tests\\stage_1a.gd",
+      "sha256": "8eef44620d6811367c1515656cdc22b2070a2a07274c5c2cefce1efddf86250f",
+      "bytes": 4930
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1b.gd",
+      "original": "tests\\stage_1b.gd",
+      "sha256": "c526afdbff99ebe14f419a772d9101366482f84f31805e09758de5fa79233605",
+      "bytes": 4217
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1c.gd",
+      "original": "tests\\stage_1c.gd",
+      "sha256": "912eb56c80403dd973d29d1aa03da88c3621a21efb0fb86ea71a9c5f3a9977ce",
+      "bytes": 6830
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1d_1.gd",
+      "original": "tests\\stage_1d_1.gd",
+      "sha256": "47ff6108f53eb60066b60fb04ec719d3c8c187b147a59545b96e2e3704907fe2",
+      "bytes": 8386
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1e_2c.gd",
+      "original": "tests\\stage_1e_2c.gd",
+      "sha256": "bf388e4f5019fe459e291e747dce2c30a59bd17d8b2198008de69475b90b7a9c",
+      "bytes": 8452
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1e_3a.gd",
+      "original": "tests\\stage_1e_3a.gd",
+      "sha256": "452db3e95168a9e2636173441a560ef54feb116eadf053fb72a08eaafea1a345",
+      "bytes": 7398
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1e_3b_1.gd",
+      "original": "tests\\stage_1e_3b_1.gd",
+      "sha256": "19fb0942328aeb8bd48d67b0ee3c1f6aba5d4057fae8ee2858f0ea1935fdc0d7",
+      "bytes": 10553
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1e_3b_2_fix2.gd",
+      "original": "tests\\stage_1e_3b_2_fix2.gd",
+      "sha256": "6c6cba3c9d17276b831a486e25c5b5c0f6390078e3a20c6b5676a129fc527c9b",
+      "bytes": 9913
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1e_3b_2.gd",
+      "original": "tests\\stage_1e_3b_2.gd",
+      "sha256": "86349ee658a3d9ffa9d9756fa96e6ef1f27aea31dbc1ca0a20fdf61eb1ecf1e4",
+      "bytes": 9199
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\stage_1e_4a_2.gd",
+      "original": "tests\\stage_1e_4a_2.gd",
+      "sha256": "91a6f5e93b81bb31ad75d067f50ef7cfed877ddf25c9109a2b8828532ba13fb0",
+      "bytes": 9845
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\tests\\fixtures\\rush_restore_hud_reference.png",
+      "original": "tests\\fixtures\\rush_restore_hud_reference.png",
+      "sha256": "c5b78af63fb1925650ec186a3de4a5e2bc6d15d122a9ab25a09983e209ade9ff",
+      "bytes": 67526
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\ui\\flow_mark.gd",
+      "original": "ui\\flow_mark.gd",
+      "sha256": "130483ea09512314b05355a4a84e954fd6bfce49939fc8a82f162b44b46227a7",
+      "bytes": 620
+    },
+    {
+      "path": "build\\night04\\gate0-classic-source\\ui\\gameplay_theme.tres",
+      "original": "ui\\gameplay_theme.tres",
+      "sha256": "544237df3dc5737265bd1ff3e57e8b95c0906a6ed9ddc968cd6e6dcea7419742",
+      "bytes": 4288
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+continue before killed=11836 exit=-1 restored=3868,32200 checks=4+4
+continue prior killed=31856 exit=-1 restored=34424,26764 checks=22+22
+continue renamed killed=36624 exit=-1 restored=33460,24528 checks=22+22
+continue confirmed killed=12696 exit=-1 restored=10052,22408 checks=22+22
+continue applied killed=2804 exit=-1 restored=3988,1600 checks=22+22
+continue motion killed=16684 exit=-1 restored=456,38800 checks=22+22
+continue stable killed=35904 exit=-1 restored=35192,37228 checks=21+21
+continue win-before killed=10864 exit=-1 restored=34244,19556 checks=16+16
+continue win-after killed=11704 exit=-1 restored=36324,8108 checks=4+4
+continue back-before killed=8724 exit=-1 restored=35036,32660 checks=22+22
+continue back-after killed=37244 exit=-1 restored=3844,24720 checks=4+4
+continue restart-before killed=35728 exit=-1 restored=19144,6820 checks=22+22
+continue restart-after killed=31812 exit=-1 restored=6800,6496 checks=4+4

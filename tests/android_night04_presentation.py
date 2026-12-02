@@ -86,8 +86,26 @@ def run(args):
     d.assert_no_crash(before)
     d.assert_no_crash(d.pid())
     assert snapshot==d.latest() and configured==qa.profiles(d)
+    original_mode = d.shell("cmd","uimode","night").split()[-1]
+    assert original_mode in ("yes","no","auto","custom"),original_mode
+    d.press(120,80)
+    capture("before-system",light,settings)
+    d.press(360,670)
+    qa.WAIT(lambda:preferences(d)["values"]["appearance"]=="system","system theme persisted")
+    chosen = preferences(d)
+    try:
+        for mode,background in (("yes",dark),("no",light)):
+            d.shell("cmd","uimode","night",mode)
+            qa.WAIT(lambda:d.shell("cmd","uimode","night").endswith(mode),"Android configuration "+mode)
+            def themed_controls(im):
+                pressed = (0,75,60) if mode=="no" else (102,207,180)
+                return ink(im,(535,475,675,537),pressed)>2500 and ink(im,(535,557,675,620),pressed)>2500
+            capture("system-"+mode,background,themed_controls)
+            assert preferences(d)==chosen and snapshot==d.latest()
+    finally:
+        d.shell("cmd","uimode","night",original_mode)
     (out/"result.json").write_text(json.dumps(dict(installed_sha256=digest,pid_before=before,pid_after=d.pid(),
-        settings=record,slots_before=slots,configured= configured,slots_after=qa.profiles(d),frames=frames),indent=2))
+        settings=record,system_record=chosen,original_system_theme=original_mode,slots_before=slots,configured= configured,slots_after=qa.profiles(d),frames=frames),indent=2))
 
 
 if __name__=="__main__":

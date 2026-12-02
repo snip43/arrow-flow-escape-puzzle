@@ -18,6 +18,7 @@ parser.add_argument('--server-port', type=int, default=5037)
 parser.add_argument('--apk', required=True, type=Path)
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--recovery', choices=('project-phoenix', 'stock'), default='project-phoenix')
+parser.add_argument('--night04', action='store_true', help='Use the Night04 settings layout on a fresh QA profile.')
 parser.add_argument('--paid-back-confirmation', action='store_true', help='Exercise the FIX2 paid-leave dialog.')
 parser.add_argument('--diagnose', nargs='+', choices=('campaign','replace','configuration','stress','recording','original-recreation','legacy'),
                     help='Run selected phases for diagnosis only. This cannot produce an acceptance result.')
@@ -152,7 +153,7 @@ def rec(d,n,mode,record,paid=None):
     else:
         d.menu_ready()
         d.press(120,79)
-        d.screen(lambda p:q.primary(p,551,656) and q.primary(p,551,796),'Touch response')
+        d.screen(d.settings_switches,'Touch response')
     d.shell('input','keyevent','4')
     q.classic.wait_for(recovered,'System Back response')
     assert d.pid()==new and profile(d)==before
@@ -210,6 +211,8 @@ d=Target(args.adb, args.serial, args.server_port)
 assert d.shell('getprop','ro.boot.qemu.avd_name')=='ArrowFlow1F1'
 path=d.shell('pm','path',q.classic.PACKAGE).removeprefix('package:')
 assert d.shell('sha256sum',path).split()[0]==hashlib.sha256(q.APK.read_bytes()).hexdigest()
+if args.night04: d.configure_night04_matrix()
+
 def cycles():
     modes=['menu','classic','rush','menu-settings','classic-settings','rush-settings','classic-moving','rush-moving']
     for n in range(30):
@@ -219,7 +222,7 @@ def cycles():
         if mode.startswith('rush'):d.board_one()
         if mode=='menu-settings':
             d.press(120,79)
-            d.screen(lambda p:q.primary(p,551,656) and q.primary(p,551,796),'Origin Settings')
+            d.screen(d.settings_switches,'Origin Settings')
         elif mode.endswith('settings'):d.settings(mode.split('-')[0])
         rec(d,n,mode,(n//len(modes)+n)%2==1)
 def config():
@@ -233,7 +236,7 @@ def config():
         assert d.shell('cmd','uimode','night').endswith(cmd)
         q.classic.wait_for(lambda: ('night' in d.shell('am','get-config').splitlines()[0].split('-')) == (cmd == 'yes'), 'Applied Android configuration')
         d.menu_ready()
-        d.press(120,79);d.screen(lambda p:q.primary(p,551,656),'Settings after night mode')
+        d.press(120,79);d.screen(d.settings_switches,'Settings after night mode')
         d.shell('input','keyevent','4');q.classic.wait_for(lambda:is_menu(d),'Back after real configuration change')
     finally:
         d.shell('cmd','uimode','night',orig)

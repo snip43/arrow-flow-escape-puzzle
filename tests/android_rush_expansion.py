@@ -39,7 +39,7 @@ def wait_menu(d, out):
         d.menu_ready()
 
 
-def restored_frames(d, item, use, stopped):
+def restored_frames(d, item, use, stopped, night04=False):
     board = use["board"]
     assert board["board"] == "perimeter_01" and board["state"] == 0 and board["lives"] == 3
     assert board["reverse"] == (item == "reverse")
@@ -54,7 +54,7 @@ def restored_frames(d, item, use, stopped):
         end = qa.clock(d, use)
         assert stopped <= last_tick <= begin <= end
         last_tick = end
-        visible = inspect_frame(png, item)
+        visible = inspect_frame(png, item, night04=night04)
         if visible and begin > stopped:
             digest = hashlib.sha256(png).hexdigest()
             valid = not frames or (digest != frames[0][1]["sha256"] and begin > frames[0][1]["tick_after"])
@@ -84,7 +84,7 @@ def main(args):
     if args.exercise_only:
         assert qa.installed(d)==digest
         try:
-            exercise(d,out,{"installed_sha256":digest,"effects":{}})
+            exercise(d,out,{"installed_sha256":digest,"effects":{}},args.night04)
         except Exception:
             # Keep the original screen and system context even for failures
             # before the first paid action, without overwriting earlier runs.
@@ -111,7 +111,7 @@ def main(args):
     print("Paid v6 upgrade and three v7 cold restorations passed")
 
 
-def exercise(d,out,results):
+def exercise(d,out,results,night04=False):
     for item, price, y in (("reverse",50,557),("ghost",125,669),("pulse",200,780)):
         qa.archive(d, out/(item+"-previous-profile"))
         qa.seed(d, dict(schema_version=3,revision=10,campaign=dict(completed_count=1),wallet=dict(coins=price)))
@@ -161,7 +161,7 @@ def exercise(d,out,results):
         d.start_activity()
         qa.WAIT(lambda:d.pid().isdigit() and d.pid()!=old_pid and d.focused(),"Independent cold process")
         pid = d.pid()
-        frames = restored_frames(d, item, use, frozen_tick)
+        frames = restored_frames(d, item, use, frozen_tick,night04)
         after = d.latest()
         restored_slots = qa.profiles(d)
         assert d.focused() and d.pid() == pid and pid != old_pid and after == paid and restored_slots == slots
@@ -186,5 +186,6 @@ if __name__ == "__main__":
     parser.add_argument("--server-port",type=int,required=True)
     parser.add_argument("--apk",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--night04",action="store_true",help="Read active effects above the compact strip on the Night04 APK")
     parser.add_argument("--exercise-only",action="store_true")
     main(parser.parse_args())

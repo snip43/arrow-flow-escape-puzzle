@@ -1,0 +1,10 @@
+mDisplayFrame=Rect(0, 0 - 720, 1280)
+mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 physicalDisplayWidth=0 physicalDisplayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0} physicalPixelDisplaySizeRatio={0.0}}}}
+InsetsSource id=f3ea0001 type=navigationBars frame=[0,1232][720,1280] visible=false flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+InsetsSource id=6c550000 type=statusBars frame=[0,0][720,48] visible=false flags= insetsRoundedCornerFrame=false
+InsetsSourceControl: {f3ea0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 1184) mInsetsHint=Insets{left=0, top=0, right=0, bottom=48}}
+InsetsSourceControl: {6c550000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=48, right=0, bottom=0}}
+mSource=InsetsSource id=6c550000 type=statusBars frame=[0,0][720,48] visible=false flags= insetsRoundedCornerFrame=false
+mControl=InsetsSourceControl mId=6c550000 mType=statusBars mLeash=Surface(name=Surface(name=15d81ba StatusBar)/@0x1377861 - animation-leash of insets_animation)/@0xf0060ed mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=48, right=0, bottom=0} mSkipAnimationOnce=false
+mSource=InsetsSource id=f3ea0001 type=navigationBars frame=[0,1232][720,1280] visible=false flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+mControl=InsetsSourceControl mId=f3ea0001 mType=navigationBars mLeash=Surface(name=Surface(name=d89dbec NavigationBar0)/@0x883297 - animation-leash of insets_animation)/@0x54c69b3 mInitiallyVisible=true mSurfacePosition=Point(0, 1184) mInsetsHint=Insets{left=0, top=0, right=0, bottom=48} mSkipAnimationOnce=false

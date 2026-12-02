@@ -46,6 +46,8 @@ func _ready() -> void:
 	add_child(feedback)
 	display.folder = feedback.preferences.folder
 	display.restore()
+	if OS.get_name()=="Android":
+		DisplayServer.set_system_theme_change_callback(system_appearance_changed)
 	Language.install(display.values.language)
 	add_child(boosters)
 	boosters.hide()
@@ -137,6 +139,10 @@ func record_classic_win(source:Control,prepare_only:=false,spend_revision:=0) ->
 		album.prepare_win("classic",source.challenge_sequence,source.level_id,source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster,base_snapshot.has("checkpoint") or spend_revision>0,spend_revision)
 		return
 	album.finish("classic",source.challenge_sequence,true,session.completed_count(),source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster)
+
+func system_appearance_changed() -> void:
+	if is_node_ready() and display.values.appearance=="system":
+		update_appearance()
 
 func update_appearance() -> void:
 	palette = Palette.create(display.values.appearance)

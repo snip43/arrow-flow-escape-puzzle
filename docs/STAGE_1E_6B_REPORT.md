@@ -5,3 +5,5 @@
 Godot 4.3 подтвердил переключение, контраст светлой стрелки на поле не менее 4,5:1, отсутствие изменения кошелька и таймера Rush, восстановление выбора в новом экземпляре приложения. Проверка смены системного оформления на Android остаётся открытой.
 
 Светлая тема первого APK восстановилась после смены процесса Android. [Холодный запуск](screenshots/night04/android/presentation/light-menu-after-cold.png).
+
+На втором APK реальная смена Android UI mode отобразила обе палитры при выбранном системном оформлении. Тема и язык сохранены в ревизии 4, игровые слоты сохранены. [Тёмная](screenshots/night04/android-second/presentation/system-yes.png) · [Светлая](screenshots/night04/android-second/presentation/system-no.png).

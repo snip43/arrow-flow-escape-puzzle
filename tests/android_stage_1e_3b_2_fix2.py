@@ -197,12 +197,12 @@ def navigation(device, apk, output):
     shot('11b-rush-settings','open Settings on Rush board')
     device.home()
     device.start_activity()
-    device.screen(lambda p:q.primary(p,551,656) and q.primary(p,551,796),'Rush Settings after Home')
+    device.screen(device.settings_switches,'Rush Settings after Home')
     back()
     device.screen(device.patrol,'System Back from Rush Settings')
     shot('12-rush-resumed','Home, Return, Back from Rush Settings')
     device.press(360,1198)  # Settings on the real board.
-    device.screen(lambda p:q.primary(p,551,656),'Settings opened with screen button')
+    device.screen(device.settings_switches,'Settings opened with screen button')
     device.press(360,1198)
     device.screen(device.patrol,'On-screen Back to Rush')
     device.press(100,1198)
@@ -266,6 +266,7 @@ if __name__ == '__main__':
     parser.add_argument('--serial',required=True)
     parser.add_argument('--server-port',required=True,type=int)
     parser.add_argument('--apk',required=True,type=Path)
+    parser.add_argument('--night04',action='store_true')
     parser.add_argument('--previous')
     parser.add_argument('--output',required=True,type=Path)
     args=parser.parse_args()
@@ -275,6 +276,7 @@ if __name__ == '__main__':
         if args.case=='upgrade':
             result=upgrade(device,args.apk,args.previous,args.output)
         else:
+            if args.night04: device.configure_night04_matrix()
             result=navigation(device,args.apk,args.output)
         (args.output/'result.json').write_text(json.dumps(result,indent=2))
         print('PASS',args.case,flush=True)

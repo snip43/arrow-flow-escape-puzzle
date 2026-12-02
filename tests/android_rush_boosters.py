@@ -106,7 +106,7 @@ def exercise(d,out,contact):
     assert freeze["board"]["freeze"]==600
     snap("freeze")
     d.press(360,1197)
-    d.screen(lambda p:q.primary(p,551,656) and q.primary(p,551,796),"Rush Settings")
+    d.screen(d.settings_switches,"Rush Settings")
     held=clock(d,freeze)
     time.sleep(.7)
     assert clock(d,freeze)==held
@@ -170,10 +170,14 @@ if __name__=="__main__":
     for name in ("adb","serial"):p.add_argument("--"+name,required=True)
     p.add_argument("--server-port",type=int,required=True)
     p.add_argument("--apk",type=Path)
+    p.add_argument("--night04",action="store_true")
     p.add_argument("--contact-map",type=Path)
     p.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
     dev=q.Campaign(args.adb,args.serial,args.server_port)
+    if args.night04:
+        assert args.apk is not None and installed(dev)==hashlib.sha256(args.apk.read_bytes()).hexdigest()
+        dev.switch_rows=(420,504,590)
     result=upgrade(dev,args.apk,args.output) if args.phase=="upgrade" else exercise(dev,args.output,json.loads(args.contact_map.read_bytes()))
     (args.output/"result.json").write_text(json.dumps(result,indent=2)+"\n")

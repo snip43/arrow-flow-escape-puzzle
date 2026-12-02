@@ -28,18 +28,19 @@ class Device(base.Emulator):
 
 
 def settings_run(e):
+    rows = getattr(e,"switch_rows",ROWS)
     def capture(name):
         SHOTS.mkdir(parents=True, exist_ok=True)
         (SHOTS / (name + ".png")).write_bytes(e.frame())
 
     def switches():
         pixels = e.game_pixels()
-        return [pixels[(y * 720 + 551) * 4 + 1] > 125 for y in ROWS]
+        return [pixels[(y * 720 + 551) * 4 + 1] > 125 for y in rows]
 
     def saved():
         slots = e.shell("run-as", base.PACKAGE, "ls", "files/preferences").split()
         records = [json.loads(e.run("exec-out", "run-as", base.PACKAGE, "cat", "files/preferences/" + name))
-                   for name in slots if name.endswith(".json")]
+                   for name in slots if name in ("settings_0.json","settings_1.json")]
         return max(records, key=lambda record: record["revision"])
 
     e.shell("settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
@@ -55,7 +56,7 @@ def settings_run(e):
     e.tap(120, 79)
     base.wait_for(lambda: switches() == [False, True, True], "Default switches not visible")
     capture("02_settings")
-    for y in ROWS:
+    for y in rows:
         e.tap(605, y)
     base.wait_for(lambda: switches() == [True, False, False], "Toggles did not update")
     record = saved()
@@ -70,7 +71,7 @@ def settings_run(e):
     base.wait_for(lambda: switches() == [True, False, False], "Cold launch did not restore switches")
     base.require(saved() == record, "Cold launch wrote preferences")
     capture("03_reopened_after_restart")
-    for y in ROWS:
+    for y in rows:
         e.tap(605, y)
     e.shell("input", "keyevent", "4")
     time.sleep(1)

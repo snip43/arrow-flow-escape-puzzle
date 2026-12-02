@@ -35,7 +35,7 @@ def caption_error(actual, model):
     return best
 
 
-def inspect_frame(png, item):
+def inspect_frame(png, item, night04=False):
     with Image.open(BytesIO(png)) as source:
         if source.format != "PNG" or source.size != (720, 1280):
             return None
@@ -59,7 +59,15 @@ def inspect_frame(png, item):
     if item == "pulse" and red_pixels != 0 or item != "pulse" and red_pixels < 500:
         return None
     result = dict(arrows=arrows, track_sides=sides, red_pixels=red_pixels)
-    label = ink(image.crop((40, 1040, 680, 1135)))
+    if night04:
+        # The compact stock strip moved the timed caption above the playfield.
+        # An idle board after Ghost displays the left-aligned tutorial there.
+        label = ink(image.crop((32, 183, 688, 279)))
+        if item == "ghost":
+            instruction = ink(image.crop((32, 183, 70, 279)))
+            return result if instruction is not None and label is not None and label.width > 380 else None
+    else:
+        label = ink(image.crop((40, 1040, 680, 1135)))
     if item == "ghost":
         return result if label is None else None
     if label is None:

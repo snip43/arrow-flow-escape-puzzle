@@ -110,9 +110,30 @@ class Campaign(settings.Device):
         self.press(360,1048)
         classic.wait_for(lambda: self.has_arrow(1,"B"), "Classic Tutorial")
 
+    def settings_switches(self,p):
+        _,sfx,vibration = getattr(self,"switch_rows",settings.ROWS)
+        return primary(p,551,sfx) and primary(p,551,vibration)
+
+    def configure_night04_matrix(self):
+        # Retain the historical English heading and enabled-switch pixel checks.
+        # Configure a fresh synthetic profile through the actual Settings screen.
+        self.switch_rows = (420,504,590)
+        self.cold()
+        self.press(120,79)
+        self.ready(self.settings_switches,"Night04 settings rows")
+        self.press(360,758)
+        def english():
+            names = self.shell("run-as",classic.PACKAGE,"ls","files/preferences").split()
+            records = [json.loads(self.raw("exec-out","run-as",classic.PACKAGE,"cat","files/preferences/"+name))
+                       for name in names if name in ("display_0.json","display_1.json")]
+            return records and max(records,key=lambda row:row["revision"])["values"]=={"appearance":"dark","language":"en"}
+        classic.wait_for(english,"English baseline for historical heading probes")
+        self.shell("input","keyevent","4")
+        self.menu_ready()
+
     def settings(self, mode):
         self.press(215 if mode == "classic" else 360,1198)
-        self.screen(lambda p: primary(p,551,656) and primary(p,551,796), "Settings switches")
+        self.screen(self.settings_switches, "Settings switches")
 
     def frame_to(self, name):
         OUT.mkdir(parents=True,exist_ok=True)

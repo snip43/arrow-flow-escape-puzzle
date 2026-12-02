@@ -66,7 +66,7 @@ func layout(panel: Control, notice_expected: bool) -> void:
 func write_phase() -> void:
 	check(not DirAccess.dir_exists_absolute(store.directory),"unique unused profile")
 	mount()
-	check(app.session.completed_count()==0 and app.menu.get_node("Play").text=="Play · Level 1","clean launch")
+	check(app.session.completed_count()==0 and app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Play"),1]),"clean launch")
 	await layout(app.menu,false)
 	await snap("01-fresh")
 	await win_tutorial()
@@ -75,7 +75,7 @@ func write_phase() -> void:
 
 func read_phase() -> void:
 	mount()
-	check(app.session.completed_count()==1 and app.menu.get_node("Play").text=="Continue · Level 2","second process restored")
+	check(app.session.completed_count()==1 and app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Continue"),2]),"second process restored")
 	await snap("03-relaunch-continue")
 	app.open_selector()
 	check(app.cards[1].get_node("Content/Status").text=="Cleared" and not app.cards[2].disabled and app.cards[3].disabled,"restored unlocks")
