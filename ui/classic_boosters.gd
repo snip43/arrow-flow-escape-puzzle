@@ -3,6 +3,7 @@ extends ColorRect
 signal selected(item: String)
 signal buy_confirmed
 signal dismissed
+signal shop_requested
 
 const Inventory := preload("res://game/booster_inventory.gd")
 const NAMES := {"hint":"Лампочка","portal":"Портал","eraser":"Ластик"}
@@ -11,6 +12,7 @@ const DESCRIPTIONS := {"hint":"Подсветить свободную стре�
 var buttons := {}
 var message := Label.new()
 var cancel := Button.new()
+var shop_button := Button.new()
 var confirm := Button.new()
 var purchase := ""
 var layout := VBoxContainer.new()
@@ -50,11 +52,20 @@ func _ready() -> void:
 	cancel.custom_minimum_size.y=126
 	cancel.pressed.connect(dismissed.emit)
 	layout.add_child(cancel)
+	add_child(shop_button)
+	shop_button.text = preload("res://ui/rush_text.gd").label("shop")
+	shop_button.add_theme_font_size_override("font_size", 40)
+	shop_button.pressed.connect(shop_requested.emit)
 	resized.connect(resize_panel)
 	resize_panel()
 
 func resize_panel() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,layout,1080)
+	shop_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	shop_button.offset_right = layout.offset_right
+	shop_button.offset_left = shop_button.offset_right - 330
+	shop_button.offset_bottom = layout.offset_bottom
+	shop_button.offset_top = shop_button.offset_bottom - 136
 
 func refresh(stock: Dictionary, coins: int, free_arrow: bool, hint_available: bool, notice := "", unavailable := {}) -> void:
 	message.text=notice if notice!="" else "Монеты · %d" % coins
@@ -73,3 +84,4 @@ func refresh(stock: Dictionary, coins: int, free_arrow: bool, hint_available: bo
 			b.text="%s · %d" % [item_names[item],stock[item]]
 	cancel.text="Отмена" if purchase!="" else "Назад"
 	confirm.visible=purchase!=""
+	shop_button.visible=purchase.is_empty()

@@ -7,18 +7,18 @@ import time
 import uuid
 
 
-def run(engine, project, out):
+def run(engine, project, out, shop=False):
     if engine.name.lower().endswith("_console.exe"):
         raise ValueError("Pass the Godot executable itself. The Windows console launcher has a different PID.")
     out.mkdir(parents=True, exist_ok=False)
     results = []
-    for action in ("starter", "buy", "reward"):
+    for action in (("shop",) if shop else ("starter", "buy", "reward")):
         for boundary in ("before", "renamed", "confirmed"):
             case = out / (action + "-" + boundary)
             case.mkdir()
             profile = "af_test_" + uuid.uuid4().hex
             base = [str(engine), "--headless", "--path", str(project), "--script",
-                    "res://tests/inventory_process.gd", "--"]
+                    "res://tests/shop_process.gd" if shop else "res://tests/inventory_process.gd", "--"]
             def command(phase):
                 return base + [phase, profile, action, boundary, str(case)]
 
@@ -67,5 +67,6 @@ if __name__ == "__main__":
     parser.add_argument("engine", type=Path)
     parser.add_argument("project", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--shop", action="store_true")
     args = parser.parse_args()
-    run(args.engine.resolve(), args.project.resolve(), args.output.resolve())
+    run(args.engine.resolve(), args.project.resolve(), args.output.resolve(), args.shop)

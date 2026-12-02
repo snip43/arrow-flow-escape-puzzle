@@ -1,0 +1,6 @@
+ERROR: ordinary precommitted flight
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: shared initial unit only
+   at: push_error (core/variant/variant_utility.cpp:1092)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_process' in base 'Nil'.
+          at: exercise_shared (res://tests/stage_1e_4b_3.gd:60)

@@ -17,6 +17,7 @@ var rush: RushPreview
 var feedback := preload("res://ui/feedback.gd").new()
 var settings: Control
 var boosters := preload("res://ui/classic_boosters.gd").new()
+var shop := preload("res://ui/booster_shop.gd").new()
 var booster_token := {}
 var booster_generation := -1
 var session := Session.new()
@@ -42,6 +43,15 @@ func _ready() -> void:
 	boosters.selected.connect(select_booster)
 	boosters.buy_confirmed.connect(confirm_booster_purchase)
 	boosters.dismissed.connect(booster_back)
+	boosters.shop_requested.connect(open_shop)
+	add_child(shop)
+	shop.hide()
+	shop.store = store
+	shop.permitted = func(): return not suspended and not unfocused and not cancel_activation
+	shop.purchased.connect(rush_profile_changed)
+	shop.dismissed.connect(close_shop)
+	menu.get_node("Shop").text = preload("res://ui/rush_text.gd").label("shop")
+	menu.get_node("Shop").pressed.connect(open_shop)
 	settings = preload("res://scenes/settings.tscn").instantiate()
 	settings.hide()
 	add_child(settings)
@@ -99,7 +109,7 @@ func show_menu() -> void:
 	menu.get_node("Levels").text = "Replay levels" if count == Session.LAST else "Levels"
 
 func open_rush() -> void:
-	if screen != Screen.MENU or settings.visible or confirmation.visible or cancel_activation: return
+	if screen != Screen.MENU or shop.visible or settings.visible or confirmation.visible or cancel_activation: return
 	show_rush_hub(false)
 	feedback.cue("click")
 
@@ -138,6 +148,7 @@ func enter_rush_board(index: int) -> void:
 	rush.back_requested.connect(button_back)
 	rush.settings_requested.connect(open_settings)
 	add_child(rush)
+	rush.panel.shop_requested.connect(open_shop)
 	rush.freeze(suspended or unfocused)
 	feedback.cue("click")
 
@@ -146,8 +157,46 @@ func rush_profile_changed() -> void:
 	session.restore_profile(base_snapshot)
 	update_notice()
 
+func open_shop() -> void:
+	if shop.visible or settings.visible or confirmation.visible or suspended or unfocused or cancel_activation or dirty: return
+	match screen:
+		Screen.MENU:
+			$Layout.hide()
+		Screen.GAME:
+			if not panel_allowed() or boosters.purchase != "": return
+			boosters.hide()
+		Screen.RUSH:
+			if not rush.panel_allowed() or rush.panel.purchase != "": return
+			rush.freeze(true)
+			rush.hide()
+		_: return
+	move_child(shop, -1)
+	shop.store = store
+	shop.open()
+	if not shop.locked: rush_profile_changed()
+	feedback.cue("click")
+
+func close_shop() -> void:
+	match screen:
+		Screen.MENU:
+			$Layout.show()
+			menu.get_node("Shop").grab_focus()
+		Screen.GAME:
+			booster_token = store.Inventory.ticket(base_snapshot.revision)
+			boosters.show()
+			refresh_boosters()
+			boosters.shop_button.grab_focus()
+		Screen.RUSH:
+			rush.panel_base = store.last_snapshot.duplicate(true)
+			rush.panel_token = store.Inventory.ticket(rush.panel_base.revision)
+			rush.show()
+			rush.freeze(suspended or unfocused)
+			rush.refresh_panel()
+			rush.panel.shop_button.grab_focus()
+	feedback.cue("click")
+
 func open_settings() -> void:
-	if boosters.visible: return
+	if boosters.visible or shop.visible: return
 	if is_instance_valid(rush) and rush.panel.visible:return
 	if settings.visible or confirmation.visible or cancel_activation or (is_instance_valid(game) and game.purchase_pending): return
 	if screen == Screen.RUSH:
@@ -217,7 +266,7 @@ func play() -> void:
 		open_level(session.next_incomplete())
 
 func open_selector() -> void:
-	if screen == Screen.MENU and not settings.visible and not confirmation.visible and not cancel_activation:
+	if screen == Screen.MENU and not shop.visible and not settings.visible and not confirmation.visible and not cancel_activation:
 		show_selector()
 		feedback.cue("click")
 
@@ -306,7 +355,7 @@ func card_pressed(id: int) -> void:
 		open_level(id)
 
 func open_level(id: int) -> bool:
-	if settings.visible or confirmation.visible or screen not in [Screen.MENU,Screen.LEVELS] or cancel_activation or not session.can_play(id):
+	if shop.visible or settings.visible or confirmation.visible or screen not in [Screen.MENU,Screen.LEVELS] or cancel_activation or not session.can_play(id):
 		return false
 	var opened := enter_level(id)
 	if opened: feedback.cue("click")
@@ -602,6 +651,9 @@ func button_back() -> void:
 		request_back()
 
 func request_back() -> void:
+	if shop.visible:
+		shop.back()
+		return
 	if is_instance_valid(rush) and not rush.selection.is_empty():
 		rush.cancel_ghost()
 		return
@@ -679,6 +731,9 @@ func back_from_screen() -> void:
 	back(terminal)
 
 func back(to_levels := false) -> void:
+	if shop.visible:
+		shop.back()
+		return
 	if settings.visible:
 		cancel_activation = false
 		close_settings()
@@ -747,7 +802,8 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and is_instance_valid(game):
 		game.invalidate_purchase_input()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED] and is_node_ready():
-		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible)
+		if shop.visible and not shop.item.is_empty() and (suspended or unfocused): shop.cancel_quote()
+		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible or shop.visible)
 		if is_instance_valid(game) and game.assisted_animation:
 			if suspended or unfocused or settings.visible or confirmation.visible: game.animation.pause()
 			else: game.animation.play()

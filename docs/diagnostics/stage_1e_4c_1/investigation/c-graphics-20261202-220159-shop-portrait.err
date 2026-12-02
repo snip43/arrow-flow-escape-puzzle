@@ -1,0 +1,2 @@
+SCRIPT ERROR: Attempt to call function 'null::null (Callable)' on a null instance.
+          at: run (res://tests/stage_1e_4c_1.gd:49)

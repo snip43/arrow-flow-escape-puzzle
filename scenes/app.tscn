@@ -204,6 +204,14 @@ offset_bottom = 306
 theme_override_font_sizes/font_size = 42
 text = "Rush · 0/3"
 
+[node name="Shop" type="Button" parent="Layout/Menu"]
+anchor_left = 1
+anchor_right = 1
+offset_left = -360
+offset_top = 164
+offset_bottom = 306
+theme_override_font_sizes/font_size = 42
+
 [node name="BackConfirmation" parent="." instance=ExtResource("back_confirmation")]
 
 [node name="RushHub" parent="Layout" instance=ExtResource("rush_hub")]
