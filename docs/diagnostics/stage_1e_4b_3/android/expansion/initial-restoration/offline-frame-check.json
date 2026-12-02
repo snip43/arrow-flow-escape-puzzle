@@ -1,0 +1,45 @@
+{
+  "reverse": {
+    "arrows": [
+      "A",
+      "B",
+      "C"
+    ],
+    "track_sides": 4,
+    "red_pixels": 4099,
+    "caption_error": 0.10767,
+    "caption": "\u041e\u0431\u0440\u0430\u0442\u043d\u043e\u0435 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435"
+  },
+  "ghost": {
+    "arrows": [
+      "B",
+      "C"
+    ],
+    "track_sides": 4,
+    "red_pixels": 4198
+  },
+  "pulse": {
+    "arrows": [
+      "A",
+      "B",
+      "C"
+    ],
+    "track_sides": 4,
+    "red_pixels": 0,
+    "caption_error": 0.00825,
+    "displayed_seconds": 10
+  },
+  "timer_reference": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "rejected_splash_blob": "e028f49d0467cfa609eea2721270ff8a7033c279"
+}
