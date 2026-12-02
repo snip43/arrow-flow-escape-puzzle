@@ -3,12 +3,40 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import time
+from xml.etree import ElementTree
 
 import android_rush_boosters as qa
 from android_rush_restore_frame import inspect_frame
 
 PREVIOUS = "01dbce1ebd5a48f18b520f618658697aebbcd42e098f064342e6cae7fa8bada7"
+
+
+def wait_menu(d, out):
+    try:
+        d.menu_ready()
+    except RuntimeError:
+        (out / "menu-timeout.png").write_bytes(d.frame())
+        focus = [line.strip() for line in d.shell("dumpsys", "window").splitlines() if "mCurrentFocus=" in line]
+        (out / "menu-timeout-focus.txt").write_text("\n".join(focus), encoding="utf8")
+        # A cold emulator may present the Android System UI wait dialog.
+        # A crash or ANR in the game must still fail the acceptance run.
+        if any("Application Not Responding:" in line for line in focus):
+            if not all(re.search(r"Application Not Responding: (?:com\.android\.systemui|android)\}", line)
+                       for line in focus if "Application Not Responding:" in line):
+                raise
+            xml_path = "/data/local/tmp/arrow-flow-night04-dialog.xml"
+            d.shell("uiautomator", "dump", xml_path)
+            dialog = ElementTree.fromstring(d.shell("cat", xml_path))
+            button = dialog.find(".//*[@resource-id='android:id/aerr_wait']")
+            if button is None:
+                raise
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", button.attrib["bounds"]))
+            d.press((x1+x2)//2, (y1+y2)//2)
+        elif not d.pid().isdigit():
+            raise
+        d.menu_ready()
 
 
 def restored_frames(d, item, use, stopped):
@@ -55,7 +83,16 @@ def main(args):
     digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
     if args.exercise_only:
         assert qa.installed(d)==digest
-        exercise(d,out,{"installed_sha256":digest,"effects":{}})
+        try:
+            exercise(d,out,{"installed_sha256":digest,"effects":{}})
+        except Exception:
+            # Keep the original screen and system context even for failures
+            # before the first paid action, without overwriting earlier runs.
+            (out/"failure.png").write_bytes(d.frame())
+            focus = [line.strip() for line in d.shell("dumpsys","window").splitlines() if "mCurrentFocus=" in line]
+            (out/"failure.json").write_text(json.dumps(dict(installed_sha256=digest,pid=d.pid(),focus=focus),indent=2))
+            (out/"exit-info.txt").write_text(d.shell("dumpsys","activity","exit-info",qa.PKG),encoding="utf8")
+            raise
         return
     old = d.latest()
     record = old["inventory"]["rush_use"]
@@ -79,7 +116,7 @@ def exercise(d,out,results):
         qa.archive(d, out/(item+"-previous-profile"))
         qa.seed(d, dict(schema_version=3,revision=10,campaign=dict(completed_count=1),wallet=dict(coins=price)))
         d.start_activity()
-        d.menu_ready()
+        wait_menu(d, out)
         d.hub()
         d.press(360,1048)
         d.screen(d.patrol,"Rush board 1")
