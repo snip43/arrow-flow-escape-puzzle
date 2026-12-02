@@ -1,6 +1,7 @@
 extends ColorRect
 
 signal dismissed
+signal inventory_requested
 signal requested(key: String, enabled: bool)
 
 const LABELS := {"music":"Music", "sfx":"Sound effects", "vibration":"Vibration"}
@@ -26,6 +27,7 @@ func _ready() -> void:
 		switches[key] = toggle
 		toggle.toggled.connect(func(enabled: bool): requested.emit(key,enabled))
 	$Layout/Back.pressed.connect(dismissed.emit)
+	$Layout/Inventory.pressed.connect(inventory_requested.emit)
 	resized.connect(update_layout)
 	update_layout()
 
@@ -39,3 +41,18 @@ func refresh(values: Dictionary, message := "") -> void:
 		button.text = "On" if values[key] else "Off"
 		button.theme_type_variation = &"Primary" if values[key] else &"Button"
 	$Layout/Notice.text = message
+
+func show_inventory(text: String) -> void:
+	$Layout/Title.text = tr("Бустеры")
+	$Layout/Rows.hide()
+	$Layout/Notice.hide()
+	$Layout/Inventory.hide()
+	$Layout/Stock.text = text
+	$Layout/Stock.show()
+
+func show_options(allow_inventory: bool) -> void:
+	$Layout/Stock.hide()
+	$Layout/Title.text = tr("Settings")
+	$Layout/Rows.show()
+	$Layout/Notice.show()
+	$Layout/Inventory.visible = allow_inventory

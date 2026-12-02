@@ -2,7 +2,10 @@ extends RefCounted
 
 const Session := preload("res://game/campaign_session.gd")
 const Economy := preload("res://game/economy.gd")
-const VERSION := 3
+const VERSION := 4
+const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
+const Inventory := preload("res://game/booster_inventory.gd")
+const Guard := preload("res://game/profile_write_guard.gd")
 var checkpoints := preload("res://game/paid_checkpoint.gd").new()
 const MAX_REVISION := 2147483647
 const MAX_BYTES := 16384
@@ -82,8 +85,9 @@ func read_slot(path: String) -> Dictionary:
 		return {"state":"invalid"}
 	# Dispatch future migrations here, before decoding a version-specific payload.
 	if version > VERSION: return {"state":"future"}
-	if version == VERSION:
-		return decode_v3(row,content)
+	if version==VERSION and row.get("format")!=INVENTORY_FORMAT: return {"state":"future"}
+	if version==3 or version==VERSION:
+		return decode_profile(row,content)
 	var grammar := v1_record if version == 1 else v2_record
 	if grammar.search(content)==null or not exact_integers(content): return {"state":"invalid"}
 	if (version != 1 and version != 2) or not whole(row.get("revision"),1,MAX_REVISION) or not row.get("campaign") is Dictionary:
@@ -113,13 +117,17 @@ func ordered_fields(source: Dictionary, typed: Dictionary) -> Dictionary:
 			result[key] = typed[key]
 	return result
 
-func decode_v3(row: Dictionary, content: String) -> Dictionary:
+func decode_profile(row: Dictionary, content: String) -> Dictionary:
 	if not whole(row.get("revision"),1,MAX_REVISION) or not row.get("campaign") is Dictionary or not row.get("wallet") is Dictionary:
 		return {"state":"invalid"}
 	var count = row.campaign.get("completed_count")
 	var coins = row.wallet.get("coins")
 	if not whole(count,0,Session.LAST) or not whole(coins,0,Economy.LIMIT): return {"state":"invalid"}
 	var state := {"state":"valid","count":int(count),"coins":int(coins),"revision":int(row.revision)}
+	if row.schema_version==VERSION:
+		var inventory := Inventory.decode(row.get("inventory"))
+		if inventory.is_empty(): return {"state":"invalid"}
+		state.inventory = inventory
 	if row.has("checkpoint"):
 		if not row.checkpoint is Dictionary: return {"state":"invalid"}
 		var cp := checkpoints.decode(row.checkpoint,int(count))
@@ -130,7 +138,10 @@ func decode_v3(row: Dictionary, content: String) -> Dictionary:
 	return state
 
 static func document(snapshot: Dictionary) -> Dictionary:
-	var row := {"schema_version":VERSION,"revision":snapshot.revision,"campaign":{"completed_count":int(snapshot.count)},"wallet":{"coins":int(snapshot.coins)}}
+	var row := {"schema_version":VERSION if snapshot.has("inventory") else 3,"revision":snapshot.revision,"campaign":{"completed_count":int(snapshot.count)},"wallet":{"coins":int(snapshot.coins)}}
+	if snapshot.has("inventory"):
+		row.format = INVENTORY_FORMAT
+		row.inventory = snapshot.inventory
 	if snapshot.has("checkpoint"): row.checkpoint = snapshot.checkpoint
 	return row
 
@@ -140,18 +151,21 @@ func inspect() -> Dictionary:
 	var revision := 0
 	var coins := Economy.START
 	var checkpoint := {}
+	var inventory := {}
 	var blocked := ""
 	var invalid := []
+	var missing := []
 	var conflict := false
 	for i in SLOTS.size():
 		var slot := read_slot(directory.path_join(SLOTS[i]))
 		match slot.state:
+			"missing": missing.append(i)
 			"future": blocked = FUTURE
 			"io":
 				if blocked.is_empty(): blocked = IO_ERROR
 			"invalid": invalid.append(i)
 			"valid":
-				if slot.revision == revision and (slot.count != count or slot.coins != coins or slot.get("checkpoint",{}) != checkpoint):
+				if slot.revision == revision and (slot.count != count or slot.coins != coins or slot.get("checkpoint",{}) != checkpoint or slot.get("inventory",{}) != inventory):
 					conflict = true
 				var lower: bool = slot.count < count or (slot.count == count and slot.coins < coins)
 				if slot.revision > revision or (slot.revision == revision and lower):
@@ -160,14 +174,33 @@ func inspect() -> Dictionary:
 					count = slot.count
 					coins = slot.coins
 					checkpoint = slot.get("checkpoint",{})
+					inventory = slot.get("inventory",{})
 	var result := {"coins":coins,"active":active,"revision":revision,"count":count,"blocked":blocked,
 		"invalid":invalid,"conflict":conflict}
+	# Once inventory has been introduced, a fallback can predate a debit or
+	# the starter grant. Keep all evidence and refuse to overwrite that gap.
+	var expected_missing := false
+	var tracked := false
+	for i in SLOTS.size():
+		var path := directory.path_join(SLOTS[i])
+		if not FileAccess.file_exists(path+".expected"): continue
+		tracked = true
+		if i in missing:
+			# A crash before the first rename leaves its complete staged
+			# snapshot. After publication rename has consumed that same path.
+			var staged := read_slot(path+".tmp")
+			if staged.state!="valid" or not staged.has("inventory") or staged.revision!=revision+1:
+				expected_missing = true
+	if blocked.is_empty() and (expected_missing or ((not invalid.is_empty() or conflict) and (tracked or not inventory.is_empty()))):
+		result.blocked = "Inventory save damaged. Writes are paused."
 	if not checkpoint.is_empty(): result.checkpoint = checkpoint
+	if not inventory.is_empty(): result.inventory = inventory
 	return result
 
 static func stamp(state: Dictionary) -> Dictionary:
 	var result := {"revision":state.revision,"count":state.count,"coins":state.coins}
 	if state.has("checkpoint"): result.checkpoint = state.checkpoint.duplicate(true)
+	if state.has("inventory"): result.inventory = state.inventory.duplicate(true)
 	return result
 
 func restore() -> int:
@@ -175,6 +208,7 @@ func restore() -> int:
 		notice = IO_ERROR
 		spending_blocked = true
 		return 0
+	Guard.reap(directory)
 	var state := inspect()
 	last_snapshot = stamp(state)
 	needs_reload = false
@@ -197,10 +231,59 @@ func archive(slot: int) -> bool:
 	return FileAccess.get_sha256(dst)==digest
 
 func save(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint := {}) -> bool:
+	return save_profile(count,coins,expected_base,checkpoint,expected_base.get("inventory",{}),false)
+
+func ensure_inventory() -> bool:
+	if last_snapshot.is_empty(): restore()
+	if last_snapshot.has("inventory"): return verifies_snapshot()
+	return save_profile(last_snapshot.count,last_snapshot.coins,last_snapshot,last_snapshot.get("checkpoint",{}),Inventory.initial(),true)
+
+func verifies_snapshot() -> bool:
+	if spending_blocked or needs_reload: return false
+	var current := inspect()
+	if current.blocked!="" or current.conflict or not current.invalid.is_empty() or stamp(current)!=last_snapshot:
+		return freeze("Save changed. Reopen before spending.")
+	return true
+
+# Tickets bind the caller's intent to one profile revision. After a later
+# operation even an arbitrarily old replay cannot mint another item.
+func inventory_operation(action: String, item: String, token: Dictionary, sequence := 0) -> bool:
+	if needs_reload or spending_blocked or not Inventory.ITEMS.has(item): return false
+	var id := Inventory.receipt(token,action,item,sequence)
+	if id.is_empty(): return false
+	var base := last_snapshot
+	if base.is_empty(): return false
+	var bag: Dictionary = base.get("inventory",Inventory.initial()).duplicate(true)
+	if bag.receipt==id: return verifies_snapshot()
+	if token.base!=base.revision or bag.stock[item]>=Inventory.CAP: return false
+	var coins: int = base.coins
+	match action:
+		"buy":
+			var price: int = Inventory.ITEMS[item][0]
+			if price<0 or coins<price or sequence!=0: return false
+			coins -= price
+		"confirmed_reward":
+			if sequence!=bag.reward_sequence+1 or sequence>MAX_REVISION or coins>Economy.LIMIT-100: return false
+			bag.reward_sequence = sequence
+			coins += 100
+		_:
+			return false
+	bag.stock[item] += 1
+	bag.receipt = id
+	return save_profile(base.count,coins,base,base.get("checkpoint",{}),bag,true)
+
+func save_profile(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint: Dictionary, inventory: Dictionary, inventory_change: bool) -> bool:
 	if needs_reload: return false
 	notice = UNSAVED
 	if directory.is_empty() or not whole(count,0,Session.LAST) or not whole(coins,0,Economy.LIMIT): return false
 	if DirAccess.make_dir_recursive_absolute(directory)!=OK: return false
+	var token := Guard.take(directory)
+	if token.is_empty(): return false
+	var result := write_profile(count,coins,expected_base,checkpoint,inventory,inventory_change)
+	Guard.release(token)
+	return result
+
+func write_profile(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint: Dictionary, inventory: Dictionary, inventory_change: bool) -> bool:
 	var state := inspect()
 	spending_blocked = not state.blocked.is_empty() or state.revision >= MAX_REVISION or state.conflict or not state.invalid.is_empty()
 	if not state.blocked.is_empty():
@@ -214,7 +297,7 @@ func save(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint 
 	if count < state.count: return false
 	# Recheck at publication: a sibling may have become unreadable or
 	# conflicting since this process restored its base.
-	if coins < state.coins and (state.conflict or not state.invalid.is_empty()):
+	if (coins < state.coins or inventory_change) and (state.conflict or not state.invalid.is_empty()):
 		notice = CONFLICT if state.conflict else FALLBACK
 		return false
 	var target := 1 if state.active == 0 else 0
@@ -227,12 +310,23 @@ func save(count: Variant, coins: Variant, expected_base: Dictionary, checkpoint 
 	var file := FileAccess.open(tmp,FileAccess.WRITE)
 	if file == null: return false
 	var expected := {"state":"valid","count":int(count),"coins":int(coins),"revision":revision}
+	if not inventory.is_empty(): expected.inventory = inventory.duplicate(true)
 	if not checkpoint.is_empty(): expected.checkpoint = checkpoint.duplicate(true)
 	file.store_string(JSON.stringify(document(expected)))
 	file.flush()
 	var wrote := file.get_error()==OK
 	file.close()
 	if not wrote or read_slot(tmp)!=expected: return false
+	# Mark expected slot presence before the first v4 commit. A marker
+	# carries no grant, price or other business state.
+	if not inventory.is_empty():
+		for i in SLOTS.size():
+			var slot_path := directory.path_join(SLOTS[i])
+			if i!=target and not FileAccess.file_exists(slot_path): continue
+			if FileAccess.file_exists(slot_path+".expected"): continue
+			var marker := FileAccess.open(slot_path+".expected",FileAccess.WRITE)
+			if marker==null: return false
+			marker.close()
 	var renamed := publish(tmp,path)
 	# A transport/filesystem failure report alone cannot prove the debit failed.
 	var after := inspect()

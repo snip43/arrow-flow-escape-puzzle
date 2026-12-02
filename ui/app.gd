@@ -39,6 +39,7 @@ func _ready() -> void:
 	add_child(settings)
 	settings.requested.connect(change_option)
 	settings.dismissed.connect(close_settings)
+	settings.inventory_requested.connect(open_inventory)
 	menu.get_node("Settings").pressed.connect(open_settings)
 	get_tree().quit_on_go_back = false
 	confirmation.get_node("Choices/Stay").pressed.connect(cancel_back)
@@ -136,12 +137,17 @@ func open_settings() -> void:
 		$Layout.hide()
 	move_child(settings,-1)
 	settings.refresh(feedback.preferences.values)
+	settings.show_options(screen==Screen.MENU)
 	settings.show()
 	settings.get_node("Layout/Back").grab_focus()
 	feedback.cue("click")
 
 func close_settings() -> void:
 	if not settings.visible or cancel_activation: return
+	if settings.get_node("Layout/Stock").visible:
+		settings.show_options(screen==Screen.MENU)
+		settings.get_node("Layout/Inventory").grab_focus()
+		return
 	settings.hide()
 	if screen == Screen.RUSH:
 		rush.show()
@@ -156,6 +162,15 @@ func close_settings() -> void:
 		$Layout.show()
 		menu.get_node("Settings").grab_focus()
 	feedback.cue("click")
+
+func open_inventory() -> void:
+	if screen!=Screen.MENU or not settings.visible or cancel_activation or dirty: return
+	if not store.ensure_inventory():
+		settings.show_inventory(tr("Не удалось подтвердить сохранение инвентаря."))
+		return
+	base_snapshot = store.last_snapshot.duplicate(true)
+	var stock: Dictionary = base_snapshot.inventory.stock
+	settings.show_inventory(tr("Монеты: %d\n\nЛампочка: %d\nПортал: %d\nЛастик: %d\nЗаморозка: %d\nЗамедление: %d\nЩит: %d") % [base_snapshot.coins,stock.hint,stock.portal,stock.eraser,stock.freeze,stock.slow,stock.shield])
 
 func change_option(key: String, enabled: bool) -> void:
 	if not settings.visible: return
