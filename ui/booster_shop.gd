@@ -54,6 +54,9 @@ func _ready() -> void:
 	list.add_theme_constant_override("separation", 12)
 	add_section("shop_common", COMMON)
 	add_section("shop_rush", RUSH)
+	var video := label_for(Text.label("video_coins_pending"), 36)
+	video.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list.add_child(video)
 	layout.add_child(detail)
 	detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	detail.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -133,6 +136,7 @@ func refresh(message := "") -> void:
 		elif coins < Inventory.ITEMS[id][0]: reason = Text.label("shop_short")
 		counts[id].text = Text.label("shop_count") % count
 		if reason != "": counts[id].text += "   ·   " + reason
+		if count == 0: counts[id].text += "   ·   " + Text.label("video_item_pending")
 		cards[id].disabled = locked or not bag.has(id) or reason != ""
 	scroll.visible = item.is_empty()
 	detail.visible = not item.is_empty()
