@@ -1,6 +1,7 @@
 extends Control
 
 signal tapped(id: String)
+signal gesture_cancelled
 
 const Tap := preload("res://game/tap_tracker.gd")
 const Model := preload("res://game/board_model.gd")
@@ -17,8 +18,15 @@ var erasing := ""
 var opacity := 1.0
 var clip := Control.new()
 var ink := Node2D.new()
+var zoom_factor := 1.0
+var pan := Vector2.ZERO
+var contacts := {}
+var transforming := false
+var first_press := Vector2.ZERO
 
 func _ready() -> void:
+	clip_contents = true
+	resized.connect(clamp_view)
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip.clip_contents = true
 	add_child(clip)
@@ -30,10 +38,66 @@ var flashed := ""
 var feedback: Tween
 
 func spacing() -> float:
-	return minf(size.x / (model.size.x + 0.6), size.y / (model.size.y + 0.6))
+	return zoom_factor * minf(size.x / (model.size.x + 0.6), size.y / (model.size.y + 0.6))
 
 func center(cell: Vector2) -> Vector2:
-	return size * 0.5 + (Vector2(cell) + Vector2.ONE * 0.5 - Vector2(model.size) * 0.5) * spacing()
+	return size * 0.5 + pan + (cell + Vector2.ONE * 0.5 - Vector2(model.size) * 0.5) * spacing()
+
+func clamp_view() -> void:
+	var limit := size * (zoom_factor - 1.0) * 0.5
+	pan = pan.clamp(-limit, limit)
+	queue_redraw()
+
+func clear_contacts() -> void:
+	contacts.clear()
+	transforming = false
+	tap.clear()
+
+func reset_view() -> bool:
+	var changed := zoom_factor != 1.0
+	clear_contacts()
+	zoom_factor = 1.0
+	pan = Vector2.ZERO
+	queue_redraw()
+	return changed
+
+func track_view(event: InputEvent) -> bool:
+	if event.device == InputEvent.DEVICE_ID_EMULATION: return false
+	if event is InputEventScreenTouch:
+		if event.pressed and not event.canceled:
+			if not locked and Rect2(Vector2.ZERO,size).has_point(event.position):
+				contacts[event.index] = event.position
+				if contacts.size() == 1: first_press = event.position
+				if contacts.size() == 2:
+					transforming = true
+					tap.clear()
+					gesture_cancelled.emit()
+			return transforming
+		var handled := transforming
+		contacts.erase(event.index)
+		if contacts.is_empty(): transforming = false
+		return handled
+	if not event is InputEventScreenDrag or not contacts.has(event.index): return false
+	var previous: Vector2 = contacts[event.index]
+	contacts[event.index] = event.position
+	if contacts.size() == 2:
+		var ids := contacts.keys()
+		var other: Vector2 = contacts[ids[1] if ids[0] == event.index else ids[0]]
+		var separation := previous.distance_to(other)
+		if separation >= 2.0:
+			var before := (previous + other - size) * 0.5
+			var after: Vector2 = (event.position + other - size) * 0.5
+			var next_zoom := clampf(zoom_factor * event.position.distance_to(other) / separation, 1.0, 3.0)
+			pan = after - (before - pan) * (next_zoom / zoom_factor)
+			zoom_factor = next_zoom
+	elif contacts.size() == 1 and zoom_factor > 1.0:
+		if not transforming and first_press.distance_to(event.position) > minf(18.0, spacing()*SLOP):
+			transforming = true
+			tap.clear()
+			gesture_cancelled.emit()
+		if transforming: pan += event.position - previous
+	if transforming: clamp_view()
+	return transforming
 
 func hit(pos: Vector2) -> String:
 	var best := INF
@@ -58,16 +122,17 @@ func _input(event: InputEvent) -> void:
 		handle_pointer(make_input_local(event))
 
 func handle_pointer(event: InputEvent) -> void:
-	if model == null:
+	if model == null or not is_visible_in_tree():
 		return
+	if track_view(event): return
 	if tap.feed(event, spacing() * SLOP, not locked and Rect2(Vector2.ZERO, size).has_point(event.position)) and not locked:
 		var id := hit(event.position)
 		if id != "" and hit(tap.start) == id:
 			tapped.emit(id)
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and tap:
-		tap.clear()
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_VISIBILITY_CHANGED] and tap:
+		clear_contacts()
 
 func reset_visuals(reset_input := true) -> void:
 	if feedback:

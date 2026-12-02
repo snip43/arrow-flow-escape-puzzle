@@ -382,6 +382,11 @@ func enter_level(id: int) -> bool:
 	game.get_node("%Settings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt
 	game.connect_navigation(game.get_node("%Boosters"),open_boosters)
+	game.strip.selected.connect(func(item):
+		if not game.strip.is_visible_in_tree() or game.choosing_eraser: return
+		open_boosters()
+		if boosters.visible: select_booster(item)
+	)
 	game.eraser_selected.connect(erase_target)
 	game.clock_running=func(): return not suspended and not unfocused and game.is_visible_in_tree()
 	var back_button: Button = game.get_node("%Back")
@@ -645,6 +650,8 @@ func update_notice() -> void:
 			info.text = "Restart for free to try again." if resume.disabled else "Resume this board with %d life." % Economy.CONTINUE_LIVES
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
 		opener.disabled=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
+		game.strip.visible = not opener.disabled and not label.visible and not legacy
+		if game.strip.visible: game.strip.refresh(base_snapshot.get("inventory",{}).get("stock",{}))
 
 func button_back() -> void:
 	if not cancel_activation:
@@ -674,6 +681,8 @@ func request_back() -> void:
 	if settings.visible:
 		back()
 		return
+	if screen == Screen.GAME and is_instance_valid(game) and game.board.reset_view(): return
+	if is_instance_valid(rush) and rush.is_visible_in_tree() and rush.board.reset_view(): return
 	if is_instance_valid(game) and game.purchase_pending: return
 	if screen == Screen.MENU or (screen == Screen.GAME and base_snapshot.has("checkpoint")):
 		var exiting := screen == Screen.MENU

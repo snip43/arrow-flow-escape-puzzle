@@ -34,8 +34,17 @@ var external_pause := false
 var paid := false
 var recovery_failed := false
 var restore_paid := false
+var strip := preload("res://ui/booster_strip.gd").new()
+var coins := Label.new()
 
 func _ready() -> void:
+	strip.pages = 3
+	$Layout.add_child(strip)
+	strip.selected.connect(quick_item)
+	coins.position = Vector2(230,20)
+	coins.theme_type_variation = &"Caption"
+	coins.add_theme_font_size_override("font_size",36)
+	$Layout.add_child(coins)
 	panel.heading="Бустеры Rush"
 	panel.item_names={"freeze":"❄ Заморозка","slow":"🐌 Замедление","shield":"🛡 Щит"}
 	panel.descriptions={"freeze":"Остановить патрули на 5 секунд","slow":"Замедлить патрули вдвое на 15 секунд","shield":"Защитить один выход при столкновении"}
@@ -45,7 +54,10 @@ func _ready() -> void:
 	panel.buy_confirmed.connect(buy_item)
 	panel.dismissed.connect(panel_back)
 	panel.page_changed.connect(refresh_panel)
-	$Layout/Boosters.pressed.connect(open_panel)
+	$Layout/Boosters.pressed.connect(func():
+		if selection.is_empty(): open_panel()
+		elif allowed(): cancel_ghost()
+	)
 	board.attempt = attempt
 	board.model = attempt.model
 	board.tapped.connect(on_tap)
@@ -79,7 +91,7 @@ func start(index: int) -> void:
 	saved = false
 	cancel_ghost()
 	advice = ""
-	board.tap.clear()
+	board.reset_view()
 	attempt.reset(index)
 	refresh()
 
@@ -152,7 +164,7 @@ func freeze(value: bool) -> void:
 	value=value or panel.visible or recovery_failed
 	if value == attempt.paused: return
 	attempt.paused = value
-	board.tap.clear()
+	board.clear_contacts()
 	skip_resume_frame = not value
 
 func leave() -> void:
@@ -195,6 +207,12 @@ func refresh() -> void:
 	$Layout/Footer/Restart.text = "Replay" if saved else "Restart"
 	board.locked = attempt.state != attempt.State.ACTIVE
 	$Layout/Boosters.visible=store!=null and attempt.state==attempt.State.ACTIVE and not recovery_failed
+	strip.visible = $Layout/Boosters.visible and selection.is_empty()
+	coins.visible = store != null
+	if store != null:
+		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}))
+		coins.text = "%d Coins" % store.last_snapshot.get("coins",0)
+	$Layout/Boosters.text = Text.label("shop_cancel") if not selection.is_empty() else tr("Бустеры")
 	show_effects()
 	board.queue_redraw()
 
@@ -215,6 +233,16 @@ func show_effects() -> void:
 	if attempt.shield or attempt.shield_flight: marks.append("🛡  Выход защищён" if attempt.shield_flight else "🛡  Щит готов")
 	$Layout/ActiveEffects.text="   ·   ".join(marks)
 	$Layout/ActiveEffects.visible=not marks.is_empty() and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
+	$Layout/Instruction.visible = not $Layout/ActiveEffects.visible or not selection.is_empty()
+	if not selection.is_empty(): $Layout/ActiveEffects.hide()
+
+func quick_item(item:String) -> void:
+	if not strip.is_visible_in_tree() or not allowed() or not selection.is_empty(): return
+	open_panel()
+	if not panel.visible: return
+	panel.page = [2,0,1][strip.page]
+	refresh_panel()
+	select_item(item)
 
 func open_panel() -> void:
 	if store==null or not allowed() or attempt.state!=attempt.State.ACTIVE:return

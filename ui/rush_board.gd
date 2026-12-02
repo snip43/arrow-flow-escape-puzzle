@@ -2,11 +2,10 @@ extends "res://ui/board.gd"
 
 const Attempt := preload("res://game/rush_attempt.gd")
 var attempt: Attempt
-signal gesture_cancelled
 const RED := Color("#ff625f")
 
 func spacing() -> float:
-	return minf(size.x / (model.size.x + 2.1), size.y / (model.size.y + 2.1))
+	return zoom_factor * minf(size.x / (model.size.x + 2.1), size.y / (model.size.y + 2.1))
 
 func handle_pointer(event: InputEvent) -> void:
 	if not is_visible_in_tree() or attempt == null or attempt.paused: return
@@ -42,7 +41,7 @@ func _draw() -> void:
 	var track=attempt.patrol
 	scale_px=spacing()
 	origin_px=center(Vector2.ZERO)
-	var stationary_state:=[attempt.generation,size,model.ids().size(),attempt.moving,attempt.flash,attempt.hint_id]
+	var stationary_state:=[attempt.generation,size,origin_px,scale_px,model.ids().size(),attempt.moving,attempt.flash,attempt.hint_id]
 	if stationary_state!=static_key:
 		static_key=stationary_state
 		var batch:=Strokes.new()
@@ -63,7 +62,7 @@ func _draw() -> void:
 			var arrow_color:=Color("#ffd175") if attempt.hint_id==id else get_theme_color("mint","Flow")
 			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,RED if attempt.flash==id else arrow_color)
 		stationary.mesh=batch.mesh()
-	var dynamic_state:=[attempt.generation,size,attempt.moving,attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
+	var dynamic_state:=[attempt.generation,size,origin_px,scale_px,attempt.moving,attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
 	if dynamic_state!=moving_key:
 		moving_key=dynamic_state
 		var batch:=Strokes.new()

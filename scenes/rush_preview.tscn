@@ -69,10 +69,9 @@ text = "Бустеры"
 
 [node name="ActiveEffects" type="Label" parent="Layout"]
 anchor_right = 1
-anchor_top = 1
-anchor_bottom = 1
-offset_top = -307
-offset_bottom = -175
+offset_top = 228
+offset_bottom = 366
+autowrap_mode = 2
 vertical_alignment = 1
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 40

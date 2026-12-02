@@ -42,8 +42,10 @@ var total := 0
 var allow_next: Callable
 var generation := 0
 var animation: Tween
+var strip := preload("res://ui/booster_strip.gd").new()
 
 func _ready() -> void:
+	$Layout.add_child(strip)
 	board.tapped.connect(move)
 	connect_navigation(%Restart,restart_from_button)
 	connect_navigation(%Next,next_level)
@@ -112,6 +114,7 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	if animation:
 		animation.kill()
 	board.reset_visuals()
+	board.reset_view()
 	board.model = model
 	total = model.ids().size()
 	update_progress()
