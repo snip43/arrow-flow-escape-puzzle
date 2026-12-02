@@ -1,0 +1,40 @@
+{
+  "samples": 1029,
+  "sources": [
+    "build/night04/20261202-232105-export-resources.tsv",
+    "build/night04/20261203-000128-export-resources.tsv",
+    "build/night04/20261203-005459-export-resources.tsv",
+    "build/night04/desktop-final-resources.tsv",
+    "build/night04/android-000128/resources.tsv",
+    "build/night04/android-night04-candidate-20261203-005459/resources.tsv",
+    "build/day03/stand-20261202-231337-resources.tsv",
+    "build/day03/stand-20261202-232431-resources.tsv",
+    "build/day03/stand-20261203-000314-resources.tsv",
+    "build/day03/stand-20261203-005713-resources.tsv"
+  ],
+  "lowest_ram": {
+    "utc": "2026-12-02T20:38:55.7183931Z",
+    "ram_bytes": 532037632,
+    "disk_bytes": 39560671232,
+    "source": "build/day03/stand-20261202-232431-resources.tsv"
+  },
+  "lowest_disk": {
+    "utc": "2026-12-02T21:56:10.7772278Z",
+    "ram_bytes": 6730874880,
+    "disk_bytes": 36643491840,
+    "source": "build/night04/20261203-005459-export-resources.tsv"
+  },
+  "shutdown": {
+    "utc": "2026-12-02T22:32:08.2648842Z",
+    "emulators": 0,
+    "available_ram_bytes": 7356641280,
+    "available_disk_bytes": 37648973824
+  },
+  "airplane_before": "0",
+  "airplane_after": "0",
+  "cleanup": {
+    "files": 833,
+    "logical_bytes": 12058689,
+    "delta_bytes": 13651968
+  }
+}
