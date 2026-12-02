@@ -1,0 +1,45 @@
+{
+  "previous": "d141bbc5dca39cd2ca531f5ee23ef60daf95dc64b9a89eb68a89b2033113714f",
+  "apk": "8aa89124a88048f88a072438b11dc2177c03d0bf0312874314b03f77c694723b",
+  "base_revision": 10,
+  "result": {
+    "campaign": {
+      "completed_count": 17
+    },
+    "format": "arrow_flow_inventory_v4",
+    "inventory": {
+      "receipt": "",
+      "reward_sequence": 0,
+      "starter_claimed": true,
+      "stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      }
+    },
+    "revision": 11,
+    "schema_version": 4,
+    "wallet": {
+      "coins": 185
+    }
+  },
+  "hashes_before": {
+    "arrow_flow/save_a.json": "6e8269a57667143d523aa02f0c502b0d28177fe28bbd3e73801ca8be2c5cf9e2",
+    "arrow_flow/save_b.json": "ec8135061d3bbdcbcb26b3f7d87e6f946cc7dde01ce4384d2acbfa2d1972560b",
+    "rush/progress_1.json": "d9fe6b88eec553ef3c27a899fe056cc8135361ba98e60a1820f495d10d93e21e"
+  },
+  "hashes_after": {
+    "arrow_flow/save_a.json": "0a93bb1a4408510b2166ffc3112454220c00056d4a89723c1ae02f1db2b7444b",
+    "arrow_flow/save_b.json": "ec8135061d3bbdcbcb26b3f7d87e6f946cc7dde01ce4384d2acbfa2d1972560b",
+    "rush/progress_1.json": "d9fe6b88eec553ef3c27a899fe056cc8135361ba98e60a1820f495d10d93e21e"
+  },
+  "live_owner_refused": true,
+  "cold_recovery": true,
+  "reopen_byte_equal": true
+}

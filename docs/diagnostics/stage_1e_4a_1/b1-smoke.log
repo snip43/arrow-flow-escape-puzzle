@@ -1,0 +1,24 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ERROR: atomic starter and no coins
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: no duplicate starter
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: purchase
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: single debit and stock
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: duplicate callback byte-identical
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: isolated confirmed provider
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: one reward
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: reward callback replay
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: durable restore
+   at: push_error (core/variant/variant_utility.cpp:1092)
+ERROR: Parse JSON failed. Error at line 0: 
+   at: (core/io/json.cpp:576)
+SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'.
+          at: run (res://tests/stage_1e_4a_1.gd:44)

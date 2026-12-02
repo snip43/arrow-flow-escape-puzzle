@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\run_inventory_processes.py", line 71, in <module>
+    run(args.engine.resolve(), args.project.resolve(), args.output.resolve())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\run_inventory_processes.py", line 45, in run
+    contender = child("contend") if boundary != "confirmed" else None
+                ^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\run_inventory_processes.py", line 26, in child
+    proc = subprocess.run(command(phase), capture_output=True, timeout=60)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1205, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1581, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\fix1\\editor\\Godot_v4.3-stable_win64.exe', '--headless', '--path', 'C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\night02\\b1-r3', '--script', 'res://tests/inventory_process.gd', '--', 'contend', 'af_test_496bfa28d4d84e1b9df5b1c387c69fa0', 'starter', 'before', 'C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\night02\\b1-r3-proof\\starter-before']' timed out after 60 seconds

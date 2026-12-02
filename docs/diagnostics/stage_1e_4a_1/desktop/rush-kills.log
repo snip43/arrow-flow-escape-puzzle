@@ -1,0 +1,2 @@
+PASS before writer 29036 killed; two cold reads
+PASS after writer 27484 killed; two cold reads

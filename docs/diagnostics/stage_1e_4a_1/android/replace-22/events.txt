@@ -1,0 +1,7 @@
+12-02 00:22:09.451   803   803 I wm_on_destroy_called: [151780701,com.godot.game.GodotApp,performDestroy,205]
+12-02 00:22:09.532   803   803 I wm_on_create_called: [53788433,com.godot.game.GodotApp,performCreate,57]
+12-02 00:22:10.942  1432  1432 I wm_on_create_called: [173545567,com.godot.game.GodotApp,performCreate,417]
+12-02 00:22:09.571   595   628 I am_proc_start: [0,1399,10190,com.romiqolab.arrowflow:phoenix,next-top-activity,{com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}]
+12-02 00:22:09.603   595  2506 I am_proc_died: [0,803,com.romiqolab.arrowflow,0,2]
+12-02 00:22:09.972   595   628 I am_proc_start: [0,1432,10190,com.romiqolab.arrowflow,next-top-activity,{com.romiqolab.arrowflow/com.godot.game.GodotApp}]
+12-02 00:22:09.993   595  1883 I am_proc_died: [0,1399,com.romiqolab.arrowflow:phoenix,905,19]

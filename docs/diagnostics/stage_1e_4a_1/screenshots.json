@@ -1,0 +1,51 @@
+{
+  "after-qa-transactions.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "6f256723d3a04a5185f03196460ed9e51109dd88f360d055bc88094038feb919"
+  },
+  "android-inventory-reopened.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "c49b4f872d6fc3e3f0e1c3ae116dd725fb01861d283bfd7f3af917c6de6a61dc"
+  },
+  "android-inventory-starter.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "c49b4f872d6fc3e3f0e1c3ae116dd725fb01861d283bfd7f3af917c6de6a61dc"
+  },
+  "android-old-menu.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "62126f4d1c77c08d3ce2248db68b2fe1b6c9626d4bc100e16fc74dd16c781bb4"
+  },
+  "android-updated-menu.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "62126f4d1c77c08d3ce2248db68b2fe1b6c9626d4bc100e16fc74dd16c781bb4"
+  },
+  "android-writer-busy.png": {
+    "size": [
+      720,
+      1280
+    ],
+    "sha256": "0ba86d00e34d344e19ba1202e9f3e39c3d5e99c20f2e0044363b5d295cd591be"
+  },
+  "fresh-inventory.png": {
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "5a2ad28b4e8b9d3ca4a8ee6923f369cbbc9bfb77e2cbd4f0d8ee9d37cf3a4770"
+  }
+}

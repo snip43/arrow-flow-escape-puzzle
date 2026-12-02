@@ -1,0 +1,13 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+GUARD marker open 7 user://af_test_f501d26964c41cbce97ad82523f2328a/claim-3240-3dad3bdee474d3e7f189b4d91288f8d9/3240-3dad3bdee474d3e7f189b4d91288f8d9
+REFUSAL 0 user://af_test_f501d26964c41cbce97ad82523f2328a Progress in memory only. Save will retry. {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} files=[] dirs=[]
+GUARD marker open 7 user://af_test_3908aec19b1294e753ac8c2b6134689a/claim-3240-d734f480d073593efb51343fa638daf3/3240-d734f480d073593efb51343fa638daf3
+REFUSAL 1 user://af_test_3908aec19b1294e753ac8c2b6134689a Progress in memory only. Save will retry. {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} files=[] dirs=[]
+GUARD marker open 7 user://af_test_c79cd197a40616406348e93ec3ba66e2/claim-3240-5882590f5543aabf8332516b49ce9349/3240-5882590f5543aabf8332516b49ce9349
+REFUSAL 2 user://af_test_c79cd197a40616406348e93ec3ba66e2 Progress in memory only. Save will retry. {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} files=[] dirs=[]
+GUARD marker open 7 user://af_test_1b33d28eab2cf0c502df0cfe0f91140a/claim-3240-bff57b877e195eae1841473f8c34623d/3240-bff57b877e195eae1841473f8c34623d
+REFUSAL 3 user://af_test_1b33d28eab2cf0c502df0cfe0f91140a Progress in memory only. Save will retry. {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} files=[] dirs=[]
+GUARD marker open 7 user://af_test_be9581d1b2ba01135c2214661ba0b784/claim-3240-9ad15e0b2c0623b43d03acb721a9431e/3240-9ad15e0b2c0623b43d03acb721a9431e
+REFUSAL 4 user://af_test_be9581d1b2ba01135c2214661ba0b784 Progress in memory only. Save will retry. {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} {"active":-1,"blocked":"","coins":50,"conflict":false,"count":0,"invalid":[],"revision":0} files=[] dirs=[]
+SEED PROBE completed with 5 failures

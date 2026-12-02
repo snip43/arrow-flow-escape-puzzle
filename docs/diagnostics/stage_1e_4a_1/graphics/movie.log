@@ -1,0 +1,11 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 566.07 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3050 Laptop GPU
+
+Movie Maker mode enabled, recording movie at 30 FPS...
+Dual patrol recording: 59 checks, 0 failures
+----------------
+Done recording movie at path: C:/Users/rko43/Documents/ChatGPT/ARROW FLOW_ ESCAPE PUZZLE/build/night02/p4/dual-patrol.avi
+120 frames at 30 FPS (movie length: 00:00:04), recorded in 00:00:27 (14% of real-time speed).
+CPU time: 3.59 seconds (average: 29.92 ms/frame)
+GPU time: 2.42 seconds (average: 20.13 ms/frame)
+----------------
