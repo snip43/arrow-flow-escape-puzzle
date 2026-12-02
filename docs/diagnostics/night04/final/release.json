@@ -1,0 +1,9 @@
+{
+  "path": "build/night04/arrow-flow-night04-final.apk",
+  "tested_path": "build/night04/night04-candidate-20261203-005459.apk",
+  "sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "bytes": 54737302,
+  "runtime_revision": "962833a63bc04217880290a54b4fb11883f333a8",
+  "package": "com.romiqolab.arrowflow",
+  "evidence": "acceptance.json"
+}

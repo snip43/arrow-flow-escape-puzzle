@@ -1,0 +1,123 @@
+{
+  "apk": "build/night04/night04-candidate-20261203-005459.apk",
+  "sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "bytes": 54737302,
+  "completed": [
+    "archive-upgrade",
+    "upgrade",
+    "presentation",
+    "zoom",
+    "shared",
+    "expansion",
+    "original",
+    "performance",
+    "archive-navigation",
+    "navigation",
+    "archive-matrix",
+    "matrix",
+    "audit"
+  ],
+  "matrix": {
+    "apk_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+    "phases": [
+      "campaign",
+      "configuration",
+      "legacy",
+      "original-recreation",
+      "recording",
+      "replace",
+      "stress"
+    ],
+    "recreation": 30,
+    "recording": 15,
+    "modes": {
+      "menu": 4,
+      "classic": 4,
+      "rush": 4,
+      "menu-settings": 4,
+      "classic-settings": 4,
+      "rush-settings": 4,
+      "classic-moving": 3,
+      "rush-moving": 3
+    },
+    "paid": [
+      "paid-hint",
+      "paid-continue"
+    ],
+    "cold": 20,
+    "home": 30,
+    "screenshots_sha256": {
+      "10_android_main": "dce76812a0210f97c47f2874b647b5d3faeb6bb2465afed60614e687bf7e416e",
+      "11_android_hub": "7bd74a60d4f15ae3180fb37b1db0b29e5092d3d4e7e7db1a9ad79780a6da9309",
+      "12_android_levels_locked": "339c1393be4ea5de223804cf51f47cd2f327cf9d14717df2564d19f9bbcdd7f9",
+      "13_android_tutorial": "338c69401dce879b1784e04609731b498b34563fe78cf7f5691be637815b560c",
+      "14_android_patrol_hit": "00ebee02e9dc3e0740a4888e1454dab8df98a8cc923a014b69248b2fe748ea35",
+      "15_android_victory": "5197697a2b70f5cf3f52ff187fdc267c5be973776462cedbc473824918a67669",
+      "16_android_cold_unlock": "ba947c1ca1aab113d3dbab24dbd5746d4babad35203c4df3dc83cf619b596655",
+      "17_android_replay": "945ff0e2118d55b340edbbdc2b477c5f8a258beab24718327852982095d2e98a",
+      "18_android_classic": "9e3b1894d83c2e06fa30f491cd2b919ff07ba84bc1957b82de5d87dbcc0cad77"
+    }
+  },
+  "navigation_steps": 18,
+  "performance": {
+    "55-ordinary": {
+      "frames": 904,
+      "mean_ms": 17.708915929203542,
+      "fps": 56.468730440518556,
+      "min_ms": 11.59,
+      "max_ms": 44.65,
+      "seconds": 20.01599999999962,
+      "pid": "10009",
+      "tap_to_panel_observed_ms": 1171.0000000002765
+    },
+    "55-paid": {
+      "frames": 957,
+      "mean_ms": 14.819832810867293,
+      "fps": 67.47714449698151,
+      "min_ms": 10.96,
+      "max_ms": 25.91,
+      "seconds": 20.17200000000048,
+      "pid": "10009",
+      "first_tick": 3779,
+      "last_tick": 6186,
+      "ticks_per_second": 119.32381518936856,
+      "tap_to_panel_observed_ms": 375.0
+    },
+    "100-ordinary": {
+      "frames": 920,
+      "mean_ms": 16.221021739130435,
+      "fps": 61.648397744740784,
+      "min_ms": 11.67,
+      "max_ms": 28.62,
+      "seconds": 20.01599999999962,
+      "pid": "10367",
+      "tap_to_panel_observed_ms": 969.0000000009604
+    },
+    "100-paid": {
+      "frames": 945,
+      "mean_ms": 14.349333333333334,
+      "fps": 69.68964876417023,
+      "min_ms": 10.97,
+      "max_ms": 33.26,
+      "seconds": 20.110000000000582,
+      "pid": "10367",
+      "first_tick": 3806,
+      "last_tick": 6213,
+      "ticks_per_second": 119.69169567379066,
+      "tap_to_panel_observed_ms": 656.0000000008586
+    }
+  },
+  "delta_pixels": {
+    "pinch": 56551,
+    "pan": 63474,
+    "reset": 0
+  },
+  "historic_paid_win_pid": [
+    "3874",
+    "4377"
+  ],
+  "shop_pid": [
+    "4574",
+    "4929"
+  ]
+}

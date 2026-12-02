@@ -1,1 +1,2 @@
 levels/data/catalog.json text eol=lf
+docs/diagnostics/night04/final/** -text -whitespace
