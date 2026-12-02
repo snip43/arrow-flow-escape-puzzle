@@ -1,0 +1,97 @@
+{
+  "previous_sha256": "01dbce1ebd5a48f18b520f618658697aebbcd42e098f064342e6cae7fa8bada7",
+  "installed_sha256": "4650874e65bf6dd5c5498235e0ff4e44e0c6d3ae03bf1cabffb1096d022a42ce",
+  "v6_slots": {
+    "arrow_flow/save_a.json": "34c6139168543525d6ed37fe2692665a9450214bdb2a9fb95ca14188b77253a9",
+    "arrow_flow/save_b.json": "fbb71591081f269935085c696df98dc6ae9d9234fcee345e466014adc49503cc",
+    "rush/progress_0.json": "ae787e07a92f0eb909394ce3ffbe1efad3e0ecc165e4df0aff41ddd13fda4248"
+  },
+  "effects": {
+    "reverse": {
+      "spent": 50,
+      "receipt": "e37f8bcb67dc5136fcf2796b8f45c50c83aa91b9e1855fa5e859ff20cc56600c",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          195893
+        ],
+        "pulse": 0,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": true,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 335
+      },
+      "stock": 0,
+      "tick_at_stop": 476,
+      "pid_before": "5218",
+      "pid_after": "5465"
+    },
+    "ghost": {
+      "spent": 125,
+      "receipt": "03f20732a72a645ac4a3d9f8d6dc7b93f44cfc7f3a0120d1068599bb1f92b821",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          613889
+        ],
+        "pulse": 0,
+        "remaining": [
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 812
+      },
+      "stock": 0,
+      "tick_at_stop": 907,
+      "pid_before": "5640",
+      "pid_after": "5926"
+    },
+    "pulse": {
+      "spent": 200,
+      "receipt": "702125e5a0ca09904fb961eb9dadffc0c3b88e8c01290a3a340f5143f46f57be",
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 0,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 0,
+        "phases": [
+          332639
+        ],
+        "pulse": 1200,
+        "remaining": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reverse": false,
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 407
+      },
+      "stock": 0,
+      "tick_at_stop": 587,
+      "pid_before": "6091",
+      "pid_after": "6338"
+    }
+  }
+}
