@@ -1,0 +1,16 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 566.07 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3050 Laptop GPU
+
+PHASES board=1 arrow=A old=10 new=13 samples=96 cells_per_s=1.92131269170154
+PHASES board=1 arrow=B old=9 new=13 samples=96 cells_per_s=1.92131269170154
+PHASES board=1 arrow=C old=10 new=13 samples=96 cells_per_s=1.92131269170154
+PHASES board=2 arrow=A old=11 new=14 samples=96 cells_per_s=3.38196903755231
+PHASES board=2 arrow=B old=12 new=16 samples=96 cells_per_s=3.38196903755231
+PHASES board=2 arrow=C old=11 new=14 samples=96 cells_per_s=3.38196903755231
+PHASES board=2 arrow=D old=10 new=14 samples=96 cells_per_s=3.38196903755231
+PHASES board=3 arrow=A old=13 new=17 samples=96 cells_per_s=6.2111504600837
+PHASES board=3 arrow=B old=15 new=20 samples=96 cells_per_s=6.2111504600837
+PHASES board=3 arrow=C old=15 new=20 samples=96 cells_per_s=6.2111504600837
+PHASES board=3 arrow=D old=16 new=20 samples=96 cells_per_s=6.2111504600837
+PHASES board=3 arrow=E old=13 new=17 samples=96 cells_per_s=6.2111504600837
+STAGE 1E.3B.2 FIX2: 82 checks, 0 failures

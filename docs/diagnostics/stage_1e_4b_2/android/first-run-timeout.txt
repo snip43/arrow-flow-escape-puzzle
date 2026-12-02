@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "[project]\tests\android_rush_expansion.py", line 93, in <module>
+    main(parser.parse_args())
+  File "[project]\tests\android_rush_expansion.py", line 25, in main
+    d.screen(d.patrol, "Restored accepted paid Rush")
+  File "[project]\tests\android_stage_1e_3b_2.py", line 55, in screen
+    classic.wait_for(lambda: predicate(self.game_pixels(1280)), label)
+  File "[project]\tests\android_stage_1f_1.py", line 33, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Restored accepted paid Rush

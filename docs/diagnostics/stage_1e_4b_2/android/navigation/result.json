@@ -1,0 +1,131 @@
+{
+  "apk_sha256": "4650874e65bf6dd5c5498235e0ff4e44e0c6d3ae03bf1cabffb1096d022a42ce",
+  "navigation_mode": "2",
+  "double_back": {
+    "release_times_ns": [
+      2058178000000,
+      2058236000000
+    ],
+    "interval_ms": 58.0,
+    "callbacks": [
+      "12-02 16:37:28.193 28410 28410 D ArrowFlowBack: Committed Back uptimeMs=2058193",
+      "12-02 16:37:28.238 28410 28410 D ArrowFlowBack: Coalesced Back intervalMs=45"
+    ]
+  },
+  "system_ui_edges": {
+    "canceled": "Gesture [1796229454649 [16:37:34.649],alw=TRUE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]",
+    "committed": "Gesture [1796229460893 [16:37:40.893],alw=TRUE, mltf=FALSE, left=TRUE, defLeft=FALSE, backAlw=TRUE, disbld=FALSE, qsDisbld=false, blkdAct=FALSE, pip=FALSE, disp=Point(720, 1280), wl=60, il=0, wr=60, ir=0, excl=SkRegion()]"
+  },
+  "steps": [
+    {
+      "case": "01-menu",
+      "action": "cold launch",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "02-exit-dialog",
+      "action": "KEYCODE_BACK",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "03-exit-canceled",
+      "action": "tap Stay",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "04-classic-list-top",
+      "action": "tap Levels",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "05-classic-list-scrolled",
+      "action": "swipe from center of unlocked level 1, (112,384) to (112,157)",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "06-classic-list-return",
+      "action": "1 reverse swipes starting over locked cards",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "07-classic-board",
+      "action": "tap first card directly after scrolling",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "07b-classic-settings",
+      "action": "open Settings on Classic board",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "08-classic-settings-back",
+      "action": "Android input keyevent --doubletap KEYCODE_BACK",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "09-edge-canceled",
+      "action": "UiAutomator continuous left-edge swipe out and back",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "10-edge-back",
+      "action": "committed left-edge system gesture",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "11-rush-levels",
+      "action": "swipe starting on Rush Board 1",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "11b-rush-settings",
+      "action": "open Settings on Rush board",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "12-rush-resumed",
+      "action": "Home, Return, Back from Rush Settings",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "13-rush-defeat",
+      "action": "three confirmed logical blocks",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "14-classic-victory",
+      "action": "complete tutorial using its legal moves",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "15-classic-victory-back",
+      "action": "system Back from terminal board",
+      "pid": "28410",
+      "result": "PASS"
+    },
+    {
+      "case": "exit-confirmed",
+      "pid": "28410",
+      "after": "",
+      "launcher": true,
+      "process_starts": 0,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "apk_sha256": "01dbce1ebd5a48f18b520f618658697aebbcd42e098f064342e6cae7fa8bada7",
+  "slots": {
+    "arrow_flow/save_a.json": "34c6139168543525d6ed37fe2692665a9450214bdb2a9fb95ca14188b77253a9",
+    "arrow_flow/save_b.json": "fbb71591081f269935085c696df98dc6ae9d9234fcee345e466014adc49503cc",
+    "rush/progress_0.json": "ae787e07a92f0eb909394ce3ffbe1efad3e0ecc165e4df0aff41ddd13fda4248"
+  },
+  "receipt": "dc7abdf001e7aa01e8acdc08a00613866b06d33462b263f9e806b65934787ca7"
+}

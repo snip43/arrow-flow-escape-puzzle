@@ -1,0 +1,12 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.romiqolab.arrowflow
+    Historical Process Exit for uid=10190
+        ApplicationExitInfo #0:
+          timestamp=2026-12-02 13:57:59.043 pid=5043 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=159MB rss=243MB description=stop com.romiqolab.arrowflow due to from pid 5768 state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-02 13:56:15.592 pid=1830 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=120MB rss=104MB description=stop com.romiqolab.arrowflow due to from pid 4952 state=empty trace=null

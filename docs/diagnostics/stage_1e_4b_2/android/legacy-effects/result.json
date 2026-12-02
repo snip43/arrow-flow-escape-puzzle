@@ -1,0 +1,126 @@
+{
+  "phase": "PASS",
+  "freeze_pause_tick": 1722,
+  "slow_home_tick": 2374,
+  "matched_target": "A",
+  "before_shield": {
+    "board": "perimeter_55",
+    "freeze": 0,
+    "lives": 3,
+    "mode": "rush",
+    "phase_delay": 1820,
+    "phases": [
+      257233,
+      757233
+    ],
+    "remaining": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "AA"
+    ],
+    "shield": true,
+    "slow": 1180,
+    "state": 0,
+    "tick": 2614
+  },
+  "after_contact": {
+    "board": "perimeter_55",
+    "freeze": 0,
+    "lives": 3,
+    "mode": "rush",
+    "phase_delay": 3000,
+    "phases": [
+      793344,
+      293344
+    ],
+    "remaining": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "AA"
+    ],
+    "shield": false,
+    "slow": 0,
+    "state": 0,
+    "tick": 3976
+  },
+  "final": {
+    "campaign": {
+      "completed_count": 1
+    },
+    "format": "arrow_flow_rush_v6",
+    "inventory": {
+      "receipt": "a68404dbc45672b935435604c18b6516377a0db8f721caafdfe66f03326710b0",
+      "reward_sequence": 0,
+      "rush_use": {
+        "board": {},
+        "item": "shield",
+        "receipt": "a68404dbc45672b935435604c18b6516377a0db8f721caafdfe66f03326710b0"
+      },
+      "starter_claimed": true,
+      "stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      }
+    },
+    "revision": 19,
+    "schema_version": 6,
+    "wallet": {
+      "coins": 50
+    }
+  },
+  "rush_completed": 54
+}

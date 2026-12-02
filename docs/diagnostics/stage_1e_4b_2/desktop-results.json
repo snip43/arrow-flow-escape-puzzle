@@ -1,0 +1,28 @@
+{
+  "scope": "Final desktop evidence for Gate A. Android results are recorded separately in acceptance.json",
+  "forced_boundaries": {
+    "hint": 13,
+    "continue": 13,
+    "a-inventory-kills": 9,
+    "a-classic-kills": 20,
+    "a-last-hint-kills": 4,
+    "a-v6-kills": 24,
+    "a-expanded-kills": 33
+  },
+  "certificate_sha256": "c33bc5c7c404a8b1bb4fcd3f6810e574ca1b58f97c979c152cb3c9f15c20ac5f",
+  "boards": 100,
+  "baseline": "c28e84d3381151b11e41ea16f7317c5778d33b85",
+  "forced_run": "final-20261202-181017",
+  "historical_run": "day03-a-20261202-181017-desktop",
+  "physics_checks": 1562,
+  "certification_checks": 23330,
+  "apk_sha256": "4650874e65bf6dd5c5498235e0ff4e44e0c6d3ae03bf1cabffb1096d022a42ce",
+  "apk_bytes": 54572035,
+  "desktop_screenshots": 34,
+  "emulator_preflight": {
+    "available_ram_bytes": 2472030208,
+    "available_disk_bytes": 40850284544,
+    "emulator_processes": 2
+  },
+  "emulator_preflight_file": "prelaunch-20261202-182444.json"
+}

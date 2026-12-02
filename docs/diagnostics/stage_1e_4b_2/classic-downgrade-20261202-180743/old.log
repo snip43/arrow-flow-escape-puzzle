@@ -1,0 +1,3 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+{"after":{"save_a.json":"b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e","save_b.json":"943698cfa068f7b6a284783d5333a27fac3cf02753d1959cfd1d3f5572428c53"},"before":{"save_a.json":"b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e","save_b.json":"943698cfa068f7b6a284783d5333a27fac3cf02753d1959cfd1d3f5572428c53"},"notice":"Newer save format. Saving is paused.","ok":true,"phase":"old","pid":36828,"version":4}

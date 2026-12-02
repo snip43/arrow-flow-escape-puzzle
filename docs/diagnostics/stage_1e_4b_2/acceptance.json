@@ -1,0 +1,60 @@
+{
+  "apk": "gate-a-20261202-180517.apk",
+  "apk_bytes": 54572035,
+  "apk_sha256": "4650874e65bf6dd5c5498235e0ff4e44e0c6d3ae03bf1cabffb1096d022a42ce",
+  "certificate": "Signer #1 certificate SHA-256 digest: 5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "boards": 100,
+  "certificate_sha256": "c33bc5c7c404a8b1bb4fcd3f6810e574ca1b58f97c979c152cb3c9f15c20ac5f",
+  "forced_boundaries": {
+    "hint": 13,
+    "continue": 13,
+    "a-inventory-kills": 9,
+    "a-classic-kills": 20,
+    "a-last-hint-kills": 4,
+    "a-v6-kills": 24,
+    "a-expanded-kills": 33
+  },
+  "android": {
+    "apk_sha256": "4650874e65bf6dd5c5498235e0ff4e44e0c6d3ae03bf1cabffb1096d022a42ce",
+    "phases": [
+      "campaign",
+      "configuration",
+      "legacy",
+      "original-recreation",
+      "recording",
+      "replace",
+      "stress"
+    ],
+    "recreation": 30,
+    "recording": 15,
+    "modes": {
+      "menu": 4,
+      "classic": 4,
+      "rush": 4,
+      "menu-settings": 4,
+      "classic-settings": 4,
+      "rush-settings": 4,
+      "classic-moving": 3,
+      "rush-moving": 3
+    },
+    "paid": [
+      "paid-hint",
+      "paid-continue"
+    ],
+    "cold": 20,
+    "home": 30,
+    "screenshots_sha256": {
+      "10_android_main": "f37d9f9f125fc3761d89833ea62e6ea750f6e4cdb7d93c0cef545a865cea6b55",
+      "11_android_hub": "47aea51e5ecf0181b88916da4b36100f9f4ca17bf08d4eff5161a05dd71046be",
+      "12_android_levels_locked": "06331954a1860e3ae4e3f6a3b8a3fdd9e7bac79c3ba76a81a25da9d6fe0cc107",
+      "13_android_tutorial": "9002ea47a235ca8f378568dd89ac8c43adcb0eb064e58b017bc4535a47ea1f29",
+      "14_android_patrol_hit": "b1b76058b2542cab80a31ae1f9ba9a8a4f8020ca2cf71f24aa5f6470e0114ba4",
+      "15_android_victory": "d66598681249ff2fc1a9fb4e5b1eb8ac625cf8f04ec970800a6aee0b8893d78b",
+      "16_android_cold_unlock": "e3373406d11bd8da0ae0922d0b317ff7f05df14d682154e24542a5c07f621774",
+      "17_android_replay": "8aadf7bdd3b117460cd0fb8e9ed13e930e8b014e6f5314d9155f7c0b429ec06f",
+      "18_android_classic": "65222617bcb27dbae4a7054afce78bbd75ad0400c0a89500bcf786c9a5579a0c"
+    }
+  },
+  "navigation_steps": 18,
+  "physical": "PENDING"
+}

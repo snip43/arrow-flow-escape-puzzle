@@ -1,0 +1,31 @@
+{
+  "base": "c28e84d3381151b11e41ea16f7317c5778d33b85",
+  "files": {
+    "audio/LICENSE.txt": "d8719e5583a6349c64a54016d73665c8275cca01",
+    "audio/blocked.res": "5fd7837d03168a23ffa5f750ac20323900fd744a",
+    "audio/click.res": "cbde4a28277449f626ae2bf25fa8b3fdf769ea2b",
+    "audio/exit.res": "85aa9af5b72af915c895eecc58ea860cf9312efa",
+    "audio/music.res": "3bc9f027afe0f375ab6a1746a73e4399942eac01",
+    "audio/reward.res": "72a5d4d12243de1366eb373dc6b7fbbda7f1ee94",
+    "audio/victory.res": "fd4c7f0c25e0fdb569edab2afddfcc7cfd3ad0fd",
+    "game/board_model.gd": "25b1c33863cf4e50e48fe4a8110d2ec432ea33c6",
+    "game/economy.gd": "0a51b0367596c9d788321930fdf234e2aa6aca5e",
+    "game/level_solver.gd": "7a1301fefa65b44e8fcd12f950be9ad245125e1b",
+    "game/paid_checkpoint.gd": "d40cee5d6f90d822f29822901ff3f35116f79243",
+    "levels/data/catalog.json": "471ade85d6665288a6af925b37eae4c532d6d17e",
+    "levels/data/rush.json": "7f520688c06513aab7729e217098b949150f1309",
+    "levels/level_1.gd": "554b1c200aa008498ce90bdeff1232f89112ca37",
+    "levels/level_catalog.gd": "d50e70a248ffdd1b14aa1f6d3da45a44a2386953",
+    "scenes/app.tscn": "b24880042b30748546acdca75b56e444cd163a0a",
+    "scenes/back_confirmation.tscn": "1f9377a6c42f19081c5496396363c55532812a5f",
+    "scenes/game.tscn": "59db0a39e2908f8c1a1ec2bfff77ed138d617720",
+    "scenes/level_scroll.tscn": "841c1cfa269fc030c4b62cf494e19473b0bafa31",
+    "scenes/rush_hub.tscn": "47907f2dd650f8a165aa628fea5f2f4422a7b131",
+    "scenes/rush_preview.tscn": "9aebe16da64857bb81358e045f343e2a30c8bcc3",
+    "scenes/settings.tscn": "d2097cc7250044ad94ab6eec2ccf687a35210d76",
+    "tools/android/GodotApp.java": "2f2a1ca35126f017714cbe49b0c069d6413d4525",
+    "tools/export_android_debug.ps1": "be509d23c0582f95931046c54a7ef558abbb1da7",
+    "ui/classic_boosters.gd": "b6ffbfa356ac5cc1d4c76b0593e8f4d7059efb44",
+    "ui/game.gd": "ffbce936272a3dcaa46720e87adf99a629d882b7"
+  }
+}
