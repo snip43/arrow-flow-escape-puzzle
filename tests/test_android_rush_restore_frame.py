@@ -33,9 +33,12 @@ class RestoreFrameTests(unittest.TestCase):
         second = PROOF / "targeted-restoration"
         night = ROOT / "docs/screenshots/night04/android-second/expansion"
         metadata = ROOT / "docs/diagnostics/night04/second-candidate/expansion/results.json"
+        final = ROOT / "docs/screenshots/night04/android-final/expansion"
+        final_metadata = ROOT / "docs/diagnostics/night04/final/expansion/results.json"
         for images, ledger, night04 in ((first, first/"results.json", False),
                                        (second, second/"results.json", False),
-                                       (night, metadata, True)):
+                                       (night, metadata, True),
+                                       (final, final_metadata, True)):
             cases = json.loads(ledger.read_bytes())["effects"]
             for item in ITEMS:
                 case = cases[item]

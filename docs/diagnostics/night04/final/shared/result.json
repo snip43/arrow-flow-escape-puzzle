@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "effects": {
+    "hint": {
+      "target": "A",
+      "wallet": 150,
+      "stock": 0,
+      "receipt": "094bc74491b7957d6474a358d85142b39fac05a045ed51df80ecb52cfd126aec",
+      "pid_before": "6121",
+      "pid_after": "6322",
+      "tick": 245
+    },
+    "portal": {
+      "target": "A",
+      "wallet": 150,
+      "stock": 0,
+      "receipt": "c08fda3b210ee1985dd4898fe640542bd333a0e7185e5111f03f36c5e29f8035",
+      "pid_before": "6470",
+      "pid_after": "6699",
+      "tick": 352
+    },
+    "eraser": {
+      "target": "B",
+      "wallet": 150,
+      "stock": 0,
+      "receipt": "7b5fb4946d7abe499d5203f73cbb481022a3aabf3b820b75eda631143c38ea01",
+      "pid_before": "6847",
+      "pid_after": "7100",
+      "tick": 469
+    }
+  }
+}

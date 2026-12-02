@@ -1,0 +1,373 @@
+[
+  {
+    "label": "rush-stock",
+    "profile": {
+      "campaign": {
+        "completed_count": 1
+      },
+      "format": "arrow_flow_inventory_v4",
+      "inventory": {
+        "receipt": "",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 11,
+      "schema_version": 4,
+      "wallet": {
+        "coins": 275
+      }
+    }
+  },
+  {
+    "label": "rush-quote",
+    "profile": {
+      "campaign": {
+        "completed_count": 1
+      },
+      "format": "arrow_flow_inventory_v4",
+      "inventory": {
+        "receipt": "",
+        "reward_sequence": 0,
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 11,
+      "schema_version": 4,
+      "wallet": {
+        "coins": 275
+      }
+    }
+  },
+  {
+    "label": "freeze",
+    "profile": {
+      "campaign": {
+        "completed_count": 1
+      },
+      "format": "arrow_flow_rush_v6",
+      "inventory": {
+        "receipt": "d7f403e913a34f67d8898a74f4e2070677ab4738fcf097e97fa6866fa7c84dcf",
+        "reward_sequence": 0,
+        "rush_use": {
+          "board": {
+            "board": "perimeter_55",
+            "freeze": 600,
+            "lives": 3,
+            "mode": "rush",
+            "phase_delay": 0,
+            "phases": [
+              882928,
+              382928
+            ],
+            "remaining": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K",
+              "L",
+              "M",
+              "N",
+              "O",
+              "P",
+              "Q",
+              "R",
+              "S",
+              "T",
+              "U",
+              "V",
+              "W",
+              "X",
+              "Y",
+              "Z",
+              "AA"
+            ],
+            "shield": false,
+            "slow": 0,
+            "state": 0,
+            "tick": 1165
+          },
+          "item": "freeze",
+          "receipt": "d7f403e913a34f67d8898a74f4e2070677ab4738fcf097e97fa6866fa7c84dcf"
+        },
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 1,
+          "slow": 1
+        }
+      },
+      "revision": 15,
+      "schema_version": 6,
+      "wallet": {
+        "coins": 50
+      }
+    }
+  },
+  {
+    "label": "slow",
+    "profile": {
+      "campaign": {
+        "completed_count": 1
+      },
+      "format": "arrow_flow_rush_v6",
+      "inventory": {
+        "receipt": "a185248f8403f57dbbe18238dab4701f3780034db67b9c154a31e97f44c8822e",
+        "reward_sequence": 0,
+        "rush_use": {
+          "board": {
+            "board": "perimeter_55",
+            "freeze": 0,
+            "lives": 3,
+            "mode": "rush",
+            "phase_delay": 1200,
+            "phases": [
+              925983,
+              425983
+            ],
+            "remaining": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K",
+              "L",
+              "M",
+              "N",
+              "O",
+              "P",
+              "Q",
+              "R",
+              "S",
+              "T",
+              "U",
+              "V",
+              "W",
+              "X",
+              "Y",
+              "Z",
+              "AA"
+            ],
+            "shield": false,
+            "slow": 1800,
+            "state": 0,
+            "tick": 1827
+          },
+          "item": "slow",
+          "receipt": "a185248f8403f57dbbe18238dab4701f3780034db67b9c154a31e97f44c8822e"
+        },
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 1,
+          "slow": 0
+        }
+      },
+      "revision": 16,
+      "schema_version": 6,
+      "wallet": {
+        "coins": 50
+      }
+    }
+  },
+  {
+    "label": "shield-ready",
+    "profile": {
+      "campaign": {
+        "completed_count": 1
+      },
+      "format": "arrow_flow_rush_v6",
+      "inventory": {
+        "receipt": "6bb537bd786b93b370d48e13da93e3b336d32585f73e35978470fd89338277f3",
+        "reward_sequence": 0,
+        "rush_use": {
+          "board": {
+            "board": "perimeter_55",
+            "freeze": 0,
+            "lives": 3,
+            "mode": "rush",
+            "phase_delay": 1581,
+            "phases": [
+              58275,
+              558275
+            ],
+            "remaining": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K",
+              "L",
+              "M",
+              "N",
+              "O",
+              "P",
+              "Q",
+              "R",
+              "S",
+              "T",
+              "U",
+              "V",
+              "W",
+              "X",
+              "Y",
+              "Z",
+              "AA"
+            ],
+            "shield": true,
+            "slow": 1419,
+            "state": 0,
+            "tick": 2208
+          },
+          "item": "shield",
+          "receipt": "6bb537bd786b93b370d48e13da93e3b336d32585f73e35978470fd89338277f3"
+        },
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 17,
+      "schema_version": 6,
+      "wallet": {
+        "coins": 50
+      }
+    }
+  },
+  {
+    "label": "shield-restored",
+    "profile": {
+      "campaign": {
+        "completed_count": 1
+      },
+      "format": "arrow_flow_rush_v6",
+      "inventory": {
+        "receipt": "6bb537bd786b93b370d48e13da93e3b336d32585f73e35978470fd89338277f3",
+        "reward_sequence": 0,
+        "rush_use": {
+          "board": {
+            "board": "perimeter_55",
+            "freeze": 0,
+            "lives": 3,
+            "mode": "rush",
+            "phase_delay": 3000,
+            "phases": [
+              716956,
+              216956
+            ],
+            "remaining": [
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K",
+              "L",
+              "M",
+              "N",
+              "O",
+              "P",
+              "Q",
+              "R",
+              "S",
+              "T",
+              "U",
+              "V",
+              "W",
+              "X",
+              "Y",
+              "Z",
+              "AA"
+            ],
+            "shield": false,
+            "slow": 0,
+            "state": 0,
+            "tick": 3866
+          },
+          "item": "shield",
+          "receipt": "6bb537bd786b93b370d48e13da93e3b336d32585f73e35978470fd89338277f3"
+        },
+        "starter_claimed": true,
+        "stock": {
+          "eraser": 1,
+          "freeze": 0,
+          "ghost": 0,
+          "hint": 1,
+          "portal": 1,
+          "pulse": 0,
+          "reverse": 0,
+          "shield": 0,
+          "slow": 0
+        }
+      },
+      "revision": 18,
+      "schema_version": 6,
+      "wallet": {
+        "coins": 50
+      }
+    }
+  }
+]

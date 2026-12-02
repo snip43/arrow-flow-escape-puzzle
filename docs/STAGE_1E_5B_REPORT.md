@@ -1,4 +1,4 @@
-# Компактная панель бустеров · PENDING ANDROID QA
+# Компактная панель бустеров · проверено на Android Emulator · PENDING ASSETS для оригинальных иконок
 
 В Classic добавлен ряд из трёх общих бустеров. Rush показывает по три предмета на странице, рядом доступны переключатель страниц и общий баланс. Нажатие на предмет использует существующую транзакцию, выбор цели или подтверждение покупки. Пустой запас обозначен плюсом. Для выбора цели есть отмена. Полоса эффектов Rush занимает строку инструкции над полем.
 
@@ -8,3 +8,7 @@
 Выделенный Android API 34 использовал полный портретный кадр 720×1280 с плотностью 320 dpi. Обе системные панели скрыты, фактические отступы выреза равны нулю. [Данные WindowManager](diagnostics/night04/second-candidate/insets.txt).
 
 В обоих режимах добавлен доступ к настройкам в верхней строке. В текущей версии панель Rush прошла 135 настольных проверок, действия Classic — 13. [Протокол Rush](diagnostics/night04/current-desktop/20261203-003610-night04_strip.txt) · [Протокол Classic](diagnostics/night04/current-desktop/20261203-003610-night04_classic_controls.txt) · [Верхняя строка Classic](screenshots/night04/localization/360x640-ru-classic-victory.png).
+
+На третьей сборке оба верхних входа проверены реальными нажатиями Android. Системные панели скрыты в устойчивом игровом окне 720×1280 с нулевым отступом выреза. [Настройки из верхнего ряда Classic](screenshots/night04/android-final/zoom/header-settings.png) · [Отступы игрового окна](diagnostics/night04/final/game-insets.txt).
+
+Итоговая проверка Gate 2 выполнена на Android APK с SHA-256 `afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527`. [Матрица этого APK](diagnostics/night04/final/acceptance.json).
