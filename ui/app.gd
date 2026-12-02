@@ -94,6 +94,10 @@ func _ready() -> void:
 	collection.dismissed.connect(close_collection)
 	album.unlocked.connect(collection.announce)
 	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
+	var classic_cp:Dictionary = base_snapshot.get("checkpoint",{})
+	album.reconcile("classic",session.completed_count(),not classic_cp.is_empty() and classic_cp.state!="won",base_snapshot.revision if classic_cp.get("state")=="won" else 0)
+	var rush_cp:Dictionary = store.rush_board()
+	album.reconcile("rush",rush_progress.count,not rush_cp.is_empty() and rush_cp.state!=preload("res://game/rush_attempt.gd").State.WON)
 	album.unlocked.connect(func(_keys): feedback.queue_achievement())
 	menu.get_node("Collection").pressed.connect(open_collection)
 	update_appearance()
@@ -108,6 +112,10 @@ func _ready() -> void:
 		if cp.origin=="levels": screen = Screen.LEVELS
 		enter_level(cp.level)
 		game.restore_checkpoint(cp)
+		if cp.state=="won" and game.challenge_sequence>0:
+			# An existing paid terminal checkpoint proves this win. A retained
+			# journal already credited any recorded timing information above.
+			album.finish("classic",game.challenge_sequence,true,session.completed_count(),cp.errors==0,-1,-1,true)
 
 func update_margins() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,$Layout,1200)
@@ -122,9 +130,13 @@ func close_collection() -> void:
 	$Layout.show()
 	menu.get_node("Collection").grab_focus()
 
-func record_classic_win(source:Control,paid:bool) -> void:
+func record_classic_win(source:Control,prepare_only:=false,spend_revision:=0) -> void:
 	var seconds := -1.0 if source.challenge_started<0 else (Time.get_ticks_msec()-int(source.challenge_started))/1000.0
-	album.finish("classic",source.challenge_sequence,true,session.completed_count(),source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,paid or source.used_hint)
+	var used_booster:bool = spend_revision>0 or source.used_hint or not source.assistance.is_empty()
+	if prepare_only:
+		album.prepare_win("classic",source.challenge_sequence,source.level_id,source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster,base_snapshot.has("checkpoint") or spend_revision>0,spend_revision)
+		return
+	album.finish("classic",source.challenge_sequence,true,session.completed_count(),source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster)
 
 func update_appearance() -> void:
 	palette = Palette.create(display.values.appearance)
@@ -205,6 +217,8 @@ func enter_rush_board(index: int) -> void:
 	rush.restore_paid=not pending.is_empty()
 	rush.board_started.connect(func():
 		rush.challenge_sequence = album.begin("rush",rush.restore_paid and rush.attempt.generation==1))
+	rush.winning.connect(func():
+		album.prepare_win("rush",rush.challenge_sequence,rush.attempt.index+1,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid,rush.paid))
 	rush.outcome.connect(func(won):
 		album.finish("rush",rush.challenge_sequence,won,rush_progress.count,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid))
 	rush.profile_changed.connect(rush_profile_changed)
@@ -331,7 +345,7 @@ func gameplay_cue(key: String, source: Control) -> void:
 		if key=="blocked" and game.state==game.Attempt.FAILED:
 			album.finish("classic",game.challenge_sequence,false,0,false,-1,0,false)
 		if key=="victory" and game.state==game.Attempt.WON and not dirty:
-			record_classic_win(game,base_snapshot.has("checkpoint"))
+			record_classic_win(game)
 		feedback.cue(key,key=="victory" and game.assistance.get("reward",0)>0)
 
 func play() -> void:
@@ -481,6 +495,7 @@ func level_completed(id: int, source: Control) -> void:
 		return
 	if source.reward_ticket == source.generation: return
 	source.reward_ticket = source.generation
+	record_classic_win(source,true)
 	var perfect: bool = source.blocked_moves == 0 and not source.used_hint
 	var paid := base_snapshot.has("checkpoint")
 	var recipient := session
@@ -500,7 +515,7 @@ func level_completed(id: int, source: Control) -> void:
 	receipt.show()
 	if reward.is_empty():
 		receipt.text = "Already cleared"
-		if not dirty: record_classic_win(source,paid)
+		if not dirty: record_classic_win(source)
 		if not dirty: feedback.cue("victory")
 		return
 	receipt.text = "+%d Coins" % reward.base
@@ -509,12 +524,14 @@ func level_completed(id: int, source: Control) -> void:
 		dirty = true
 		retry_save()
 	if not dirty: feedback.cue("victory",reward.base + reward.bonus > 0)
-	if not dirty: record_classic_win(source,paid)
+	if not dirty: record_classic_win(source)
 
 func retry_save() -> void:
 	if dirty:
 		dirty = not store.save(session.completed_count(),session.coins,base_snapshot)
-		if not dirty: base_snapshot = store.last_snapshot.duplicate()
+		if not dirty:
+			base_snapshot = store.last_snapshot.duplicate()
+			album.reconcile("classic",session.completed_count(),base_snapshot.has("checkpoint"))
 	update_notice()
 
 func commit_profile(count: int, coins: int, checkpoint: Dictionary) -> bool:
@@ -663,6 +680,8 @@ func use_booster(item: String, target: String) -> void:
 	if target=="" or booster_token.is_empty() or game.state!=game.Attempt.ACTIVE or not purchase_allowed(booster_generation,game,0): return
 	var before: Dictionary=game.checkpoint("levels" if origin==Screen.LEVELS else "menu","booster",booster_token.nonce)
 	game.purchase_pending=true
+	if item in ["portal","eraser"] and game.model.ids().size()==1 and target in game.model.ids():
+		record_classic_win(game,true,base_snapshot.revision+1)
 	var ok := store.consume_classic(item,target,booster_token,before,base_snapshot)
 	game.purchase_pending=false
 	game.choosing_eraser=false
@@ -670,6 +689,7 @@ func use_booster(item: String, target: String) -> void:
 	if ok:
 		base_snapshot=store.last_snapshot.duplicate(true)
 		session.restore_profile(base_snapshot)
+		album.used("classic",game.challenge_sequence)
 		game.show_assisted_action(base_snapshot.checkpoint)
 		feedback.cue(item)
 	elif store.needs_reload: game.recovery_locked=true

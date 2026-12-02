@@ -4,6 +4,7 @@ const Guard = preload("res://game/profile_write_guard.gd")
 const MODES := ["classic","rush"]
 const THRESHOLDS := {"first":[1],"classic":[10,50,100],"rush":[10,50,100],
 	"clean":[1],"unassisted":[1],"best":[3,5,10],"fast":[1],"morning":[1],"day":[1],"night":[1],"daily_best":[1,3,7,14,30]}
+const VICTORY_FIELDS := ["_goal","_clean","_fast","_hour","_assisted","_paid","_spend_revision"]
 const CAP := 2147483647
 var profile_name := "arrow_flow"
 var last_error := ""
@@ -13,9 +14,21 @@ func defaults() -> Dictionary:
 	var row := {"day_index":0,"daily":0,"daily_best":0}
 	for key in THRESHOLDS: row[key] = 0
 	for mode in MODES:
-		for suffix in ["_sequence","_finished","_streak","_used"]:
+		for suffix in ["_sequence","_finished","_streak","_used"] + VICTORY_FIELDS:
 			row[mode+suffix] = 0
 	return row
+
+# Only the complete original album schema is eligible for migration.
+func normalize_record_values(stored:Dictionary) -> Dictionary:
+	var legacy := defaults()
+	for mode in MODES:
+		for field in VICTORY_FIELDS: legacy.erase(mode+field)
+	if stored.size()!=legacy.size(): return stored
+	for key in legacy:
+		if not stored.has(key): return stored
+	var upgraded := defaults()
+	upgraded.merge(stored,true)
+	return upgraded
 
 func slot(i:int) -> String:
 	return folder.path_join("stickers_%s_%d.json" % [profile_name,i])
@@ -84,6 +97,7 @@ func begin(mode:String,recovered:bool) -> int:
 		if row[mode+"_sequence"] < CAP:
 			row[mode+"_sequence"] += 1
 			row[mode+"_used"] = 0
+			row[mode+"_goal"] = 0
 	)
 	return int(values[mode+"_sequence"]) if ok and values[mode+"_sequence"]<CAP else 0
 
@@ -92,18 +106,51 @@ func used(mode:String,sequence:int) -> void:
 	transact(func(row):
 		if row[mode+"_sequence"] == sequence: row[mode+"_used"] = 1)
 
+# Write the observed victory before publishing campaign progress. A cold reader
+# credits it only after that level is durable and any paid move is terminal.
+func prepare_win(mode:String,sequence:int,level:int,clean:bool,seconds:float,hour:int,assisted:bool,paid:bool,spend_revision:=0) -> bool:
+	if mode not in MODES or sequence<=0 or level<1 or level>100: return false
+	return transact(func(row):
+		if row[mode+"_sequence"]!=sequence or row[mode+"_finished"]>=sequence: return
+		row[mode+"_goal"] = level
+		row[mode+"_clean"] = int(clean)
+		row[mode+"_fast"] = int(seconds>=0 and seconds<=30)
+		row[mode+"_hour"] = clampi(hour,0,23)
+		row[mode+"_assisted"] = int(assisted)
+		row[mode+"_paid"] = int(paid)
+		row[mode+"_spend_revision"] = spend_revision
+	)
+
+func reconcile(mode:String,count:int,paid_active:bool,terminal_revision:=0) -> void:
+	if mode not in MODES: return
+	restore()
+	var goal := int(values[mode+"_goal"])
+	if goal==0 or goal>count or (paid_active and values[mode+"_paid"]==1): return
+	if int(values[mode+"_spend_revision"])>0 and int(values[mode+"_spend_revision"])!=terminal_revision: return
+	var seq := int(values[mode+"_sequence"])
+	transact(func(row):
+		if row[mode+"_sequence"]!=seq or row[mode+"_goal"]!=goal or row[mode+"_finished"]>=seq: return
+		credit(row,mode,seq,count,row[mode+"_clean"]==1,row[mode+"_fast"]==1,row[mode+"_hour"],row[mode+"_assisted"]==1)
+	)
+
+func credit(row:Dictionary,mode:String,seq:int,count:int,clean:bool,fast:bool,hour:int,assisted:bool) -> void:
+	row[mode+"_goal"] = 0
+	row[mode+"_finished"] = seq
+	row[mode+"_streak"] = mini(10,row[mode+"_streak"]+1)
+	row.first = 1
+	row[mode] = maxi(row[mode],clampi(count,0,100))
+	row.best = maxi(row.best,row[mode+"_streak"])
+	if clean: row.clean = 1
+	if not assisted and row[mode+"_used"] == 0: row.unassisted = 1
+	if fast: row.fast = 1
+	if hour>=0: row["morning" if hour>=5 and hour<12 else ("day" if hour>=12 and hour<20 else "night")] = 1
+
 func finish(mode:String,sequence:int,won:bool,count:int,clean:bool,seconds:float,hour:int,assisted:bool) -> void:
 	if sequence<=0 or mode not in MODES: return
 	transact(func(row):
 		if row[mode+"_sequence"] != sequence or row[mode+"_finished"]>=sequence: return
-		if won: row[mode+"_finished"] = sequence
-		row[mode+"_streak"] = mini(10,row[mode+"_streak"]+1) if won else 0
-		if not won: return
-		row.first = 1
-		row[mode] = maxi(row[mode],clampi(count,0,100))
-		row.best = maxi(row.best,row[mode+"_streak"])
-		if clean: row.clean = 1
-		if not assisted and row[mode+"_used"] == 0: row.unassisted = 1
-		if seconds>=0 and seconds<=30: row.fast = 1
-		row["morning" if hour>=5 and hour<12 else ("day" if hour>=12 and hour<20 else "night")] = 1
+		if won: credit(row,mode,sequence,count,clean,seconds>=0 and seconds<=30,hour,assisted)
+		else:
+			row[mode+"_streak"] = 0
+			row[mode+"_goal"] = 0
 	)

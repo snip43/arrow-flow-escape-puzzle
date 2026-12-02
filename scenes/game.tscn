@@ -235,7 +235,7 @@ mouse_filter = 2
 
 [node name="Lives" type="Label" parent="Layout"]
 offset_top = 175
-offset_right = 286
+offset_right = 348
 offset_bottom = 245
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 36

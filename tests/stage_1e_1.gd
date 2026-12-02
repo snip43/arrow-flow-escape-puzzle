@@ -129,7 +129,7 @@ func finish(app: Control) -> void:
 func integration() -> void:
 	var s := Fixture.make_store()
 	var app := mount(s)
-	check(app.menu.get_node("Play").text=="Play · Level 1" and not s.inspect().revision,"first menu")
+	check(app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Play"),1]) and not s.inspect().revision,"first menu")
 	app.play()
 	app.game.move("A")
 	app.game.move("B")

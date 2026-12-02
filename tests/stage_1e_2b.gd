@@ -362,7 +362,7 @@ func layout_matrix() -> void:
 		g.animation.custom_step(4)
 		for life in [3,2,1,0]:
 			if life<3: click(position_of(blocker()))
-			check(hud.text=="Lives %d/3"%life and label_fits(hud,104) and pose()==geometry,"HUD and geometry "+str(life))
+			check(hud.text==(tr("Lives %d/%d") % [life,3]) and label_fits(hud,104) and pose()==geometry,"HUD and geometry "+str(life))
 		check(failed.get_global_rect()==board and failed.visible and not resume.disabled,"failed overlay covers board")
 		var panel: Control = failed.get_node("Panel")
 		var title: Label = panel.get_node("Title")

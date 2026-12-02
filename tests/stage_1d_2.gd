@@ -72,7 +72,7 @@ func native_touch_click(c: Control) -> void:
 
 func menu_routes() -> void:
 	check(app.screen==app.Screen.MENU and app.game==null and app.menu.visible,"startup menu")
-	check(app.menu.get_node("Play").text=="Play · Level 1" and app.session.completed_count()==0,"fresh campaign")
+	check(app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Play"),1]) and app.session.completed_count()==0,"fresh campaign")
 	check(not app.open_level(2) and not app.open_level(0) and not app.open_level(101),"guarded route")
 	await native_touch_click(app.menu.get_node("Levels"))
 	await settle()
@@ -140,7 +140,7 @@ func menu_routes() -> void:
 	click(app.game.get_node("%Next"))
 	check(app.game.level_id==2 and app.session.completed_count()==1,"next board")
 	app.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
-	check(app.screen==app.Screen.MENU and app.menu.get_node("Progress").text=="1 / 100 completed" and app.menu.get_node("Play").text=="Continue · Level 2","origin retained through next")
+	check(app.screen==app.Screen.MENU and app.menu.get_node("Progress").text==(tr("%d / 100 completed") % 1) and app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Continue"),2]),"origin retained through next")
 
 func labels_fit(panel: Control) -> bool:
 	var area := Rect2(Vector2.ZERO,Vector2(root.size)).grow(1)
@@ -222,7 +222,7 @@ func boundaries() -> void:
 		await settle()
 		click(app.selector.get_node("Back"))
 		await settle()
-	check(app.menu.get_node("Progress").text=="100 / 100 completed" and not app.menu.get_node("Play").visible,"finished menu")
+	check(app.menu.get_node("Progress").text==(tr("%d / 100 completed") % 100) and not app.menu.get_node("Play").visible,"finished menu")
 	click(app.menu.get_node("Levels"))
 	await settle()
 	check(status(100)=="Cleared" and not app.cards[100].disabled and not app.open_level(101),"all replayable, no 101")

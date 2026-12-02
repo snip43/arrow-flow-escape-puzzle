@@ -18,6 +18,9 @@ func defaults() -> Dictionary:
 func valid(key:String, value:Variant) -> bool:
 	return DEFAULT.has(key) and value is bool
 
+func normalize_record_values(stored: Dictionary) -> Dictionary:
+	return stored
+
 func read_record(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path): return {}
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -26,6 +29,7 @@ func read_record(path: String) -> Dictionary:
 	if parser.parse(file.get_as_text()) != OK: return {}
 	var row = parser.data
 	if not row is Dictionary or row.size()!=3 or row.get("version") != 1 or not row.get("values") is Dictionary: return {}
+	row["values"] = normalize_record_values(row["values"])
 	if row["values"].size() != defaults().size(): return {}
 	var rev = row.get("revision")
 	if not (rev is float or rev is int) or not is_finite(rev) or rev != floor(rev) or rev < 1 or rev > 2147483647: return {}

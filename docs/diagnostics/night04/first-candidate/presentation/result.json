@@ -1,0 +1,37 @@
+{
+  "installed_sha256": "1526883d285bde257fc0573596ecb02f0790d46ea31fb550c5e174e57ddd0ba6",
+  "pid_before": "11929",
+  "pid_after": "12243",
+  "settings": {
+    "revision": 3,
+    "values": {
+      "appearance": "light",
+      "language": "zh_CN"
+    },
+    "version": 1
+  },
+  "slots_before": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/stickers_arrow_flow_0.json": "ed8623b59065bb2b735c30bcd31d364d4e9c4503a1dcd9a2bff35c77636fe6f0"
+  },
+  "configured": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/display_0.json": "461925bb10735fae2a0dabb39ae4be98a53a1693bd6f69930fe1f8e5fc2fb888",
+    "preferences/display_1.json": "ed3d252ab65d26a501d5c8956909ed3b55623a33f438e4c5ef53fbac3a008cb7",
+    "preferences/stickers_arrow_flow_0.json": "ed8623b59065bb2b735c30bcd31d364d4e9c4503a1dcd9a2bff35c77636fe6f0"
+  },
+  "slots_after": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/display_0.json": "461925bb10735fae2a0dabb39ae4be98a53a1693bd6f69930fe1f8e5fc2fb888",
+    "preferences/display_1.json": "ed3d252ab65d26a501d5c8956909ed3b55623a33f438e4c5ef53fbac3a008cb7",
+    "preferences/stickers_arrow_flow_0.json": "ed8623b59065bb2b735c30bcd31d364d4e9c4503a1dcd9a2bff35c77636fe6f0"
+  },
+  "frames": {
+    "settings-light-ru": "aba0c77429a05275a9b6b4eb3807b4c1e3bbf1c785e5bbd52b47a637406b8dff",
+    "settings-light-en": "30378f93fbbafa6f5cb9a9e9259f6df5eb2bd90f9c3c0b5a887d77391078dcd7",
+    "settings-light-zh_CN": "8d1449d526674e6bf39329707f5ac00f9c072e998251f88807f98967c655465b",
+    "light-menu-after-cold": "985cec3c7c5e15535be487308f0d0840b1ec798504f9ec36a1dac7367ae9881c",
+    "sticker-album": "7ade5995a3bc71f29e26901c35699fa3bf05993898e10a11f5665ffc11c3d442",
+    "menu-after-back": "c0590cbc3bf215f3356c823543e399546ccd6edfdf39df4d0df966a86a086651"
+  }
+}

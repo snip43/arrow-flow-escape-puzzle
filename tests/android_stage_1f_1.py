@@ -1,4 +1,5 @@
 """Exercise the actual APK on a newly created, disposable ArrowFlow1F1 AVD."""
+from contextlib import contextmanager
 import argparse
 import json
 import os
@@ -175,9 +176,8 @@ class Emulator:
         self.shell("run-as", PACKAGE, "mv", path + ".tmp", path)
         self.launch()
 
-    def test_two_fingers(self):
-        # Use the public UI Automator gesture API, with a single tap at the
-        # same location as a positive control. The APK contains no test code.
+    @contextmanager
+    def two_contact_driver(self):
         sdk = Path(shutil.which(self.command[0]) or self.command[0]).resolve().parents[1]
         platform = sdk / "platforms/android-34"
         libs = [platform / "android.jar", platform / "uiautomator.jar", platform / "optional/android.test.base.jar"]
@@ -193,22 +193,26 @@ class Emulator:
             remote = "/data/local/tmp/arrowflow-qa-" + uuid.uuid4().hex + ".jar"
             self.run("push", str(jar), remote)
             try:
-                self.tap(360, 1048)
-                key = CATALOG[99]["solution"][0]
-                wait_for(lambda: self.has_arrow(100,key), "Expected dense field.")
-                original = self.game_pixels(1280)
-                x, y = self.arrow(100,key)
-                log = self.shell("uiautomator", "runtest", remote, "/system/framework/android.test.base.jar",
-                                 "/system/framework/android.test.runner.jar", "-c", "arrowflow.qa.TwoPointerTest",
-                                 "-e", "x", str(x), "-e", "y", str(y))
-                require("ARROW_FLOW_TWO_POINTERS_INJECTED" in log and "OK (1 test)" in log and
-                        "shortMsg=" not in log, log)
-                time.sleep(2)
-                require(self.game_pixels(1280) == original, "Two contacts changed the dense field.")
-                self.move(100,key)
-                print("PASS Android two fingers and single-tap control", flush=True)
+                yield remote
             finally:
                 self.shell("rm", remote)
+
+    def test_two_fingers(self):
+        with self.two_contact_driver() as remote:
+            self.tap(360, 1048)
+            key = CATALOG[99]["solution"][0]
+            wait_for(lambda: self.has_arrow(100,key), "Expected dense field.")
+            original = self.game_pixels(1280)
+            x, y = self.arrow(100,key)
+            log = self.shell("uiautomator", "runtest", remote, "/system/framework/android.test.base.jar",
+                             "/system/framework/android.test.runner.jar", "-c", "arrowflow.qa.TwoPointerTest",
+                             "-e", "x", str(x), "-e", "y", str(y))
+            require("ARROW_FLOW_TWO_POINTERS_INJECTED" in log and "OK (1 test)" in log and
+                    "shortMsg=" not in log, log)
+            time.sleep(2)
+            require(self.game_pixels(1280) == original, "Two contacts changed the dense field.")
+            self.move(100,key)
+            print("PASS Android two fingers and single-tap control", flush=True)
 
     def exercise(self):
         require(not self.shell("pm", "list", "packages", "-u", PACKAGE), "A fresh AVD is required.")

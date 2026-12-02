@@ -8,6 +8,7 @@ var publication_ticket := -1
 var saved := false
 signal board_started
 signal outcome(won:bool)
+signal winning
 var challenge_sequence := 0
 var advice := ""
 var logical_block := false
@@ -160,6 +161,7 @@ func publish_win(ticket: int, retry := false) -> void:
 	if attempt.state != attempt.State.WON or ticket != attempt.generation or saved: return
 	if ticket == publication_ticket and not retry: return
 	publication_ticket = ticket
+	winning.emit()
 	saved = progress.complete(attempt.index)
 	if saved: outcome.emit(true)
 	refresh()

@@ -168,7 +168,7 @@ func rewards() -> void:
 			var base := 5 if id==2 else (10 if id==21 else 15)
 			var expected := 50+base+(5 if perfect else 0)
 			check(app.session.coins==expected and store.inspect().coins==expected and store.inspect().count==id,"tier payout "+str(id))
-			check(app.game.get_node("Layout/Overlay/Reward").text.contains("Perfect")==perfect,"perfect receipt")
+			check(app.game.get_node("Layout/Overlay/Reward").text.contains(tr("   ·   Perfect +%d") % 5)==perfect,"perfect receipt")
 			check(app.game.get_node("%Hint").disabled and app.game.get_node("%Next").visible==(id<100),"victory gating")
 			clean()
 	setup(1,E.LIMIT-2)

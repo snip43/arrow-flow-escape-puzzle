@@ -1,0 +1,13 @@
+{
+  "previous": "4ad64528ee107905a62824aa9a790c552c4577b1b9c9694d9789c784190d6b71",
+  "installed": "1526883d285bde257fc0573596ecb02f0790d46ea31fb550c5e174e57ddd0ba6",
+  "slots": {
+    "arrow_flow/save_a.json": "772accb616282aaac441e268a1c10d6f93d4319e5916a3d5c5a34389180b9e8b",
+    "arrow_flow/save_b.json": "242d931fe52fc80d4e24b7c96128b3e9461ac769c02e81b885a799d94554f11d"
+  },
+  "after": {
+    "arrow_flow/save_a.json": "772accb616282aaac441e268a1c10d6f93d4319e5916a3d5c5a34389180b9e8b",
+    "arrow_flow/save_b.json": "242d931fe52fc80d4e24b7c96128b3e9461ac769c02e81b885a799d94554f11d",
+    "preferences/stickers_arrow_flow_0.json": "ed8623b59065bb2b735c30bcd31d364d4e9c4503a1dcd9a2bff35c77636fe6f0"
+  }
+}

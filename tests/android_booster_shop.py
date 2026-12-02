@@ -29,9 +29,17 @@ def run(args):
     assert "Success" in d.run("install", "-r", str(args.apk.resolve())) and qa.installed(d) == digest
     d.start_activity()
     d.screen(d.patrol, "Paid Rush after upgrade")
-    assert before == d.latest() and slots == qa.profiles(d)
+    upgraded_slots = qa.profiles(d)
+    assert before == d.latest() and all(upgraded_slots.get(path)==digest for path,digest in slots.items())
+    added = set(upgraded_slots)-set(slots)
+    if added:
+        # NIGHT 04 migrates the sticker album independently of the wallet.
+        assert added == {"preferences/stickers_arrow_flow_0.json"}
+        album = json.loads(d.raw("exec-out","run-as",qa.PKG,"cat","files/preferences/stickers_arrow_flow_0.json"))
+        assert album["version"] == album["revision"] == 1
+        assert album["values"]["classic"] == before["campaign"]["completed_count"] and album["values"]["daily"] == 1
     (out / "upgrade.png").write_bytes(d.frame())
-    (out / "upgrade.json").write_text(json.dumps(dict(previous=BASE, installed=digest, slots=slots), indent=2))
+    (out / "upgrade.json").write_text(json.dumps(dict(previous=BASE, installed=digest, slots=slots, after=upgraded_slots), indent=2))
 
     def shop():
         d.screen(lambda p: qa.q.color(p, 85, 200) == qa.BUTTON and qa.q.color(p, 85, 1207) == qa.BUTTON, "Shop list")
