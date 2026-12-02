@@ -5,6 +5,7 @@ const Motion := preload("res://game/arrow_motion.gd")
 const Patrol := preload("res://game/perimeter_patrol.gd")
 const Boards := preload("res://game/rush_boards.gd")
 const Effects := preload("res://game/rush_effects.gd")
+const Shared := preload("res://game/rush_shared.gd")
 const HZ := 120
 const EXIT_SPEED := 6.5
 enum State { ACTIVE, MOVING, WON, LOST, CLOSED }
@@ -34,6 +35,16 @@ var shield_flight := false
 var extended := false
 var pulse_ticks := 0
 var ghost_flight := false
+var shared := false
+var erased := []
+var hint_id := ""
+var hint_ticks := 0
+var hint_window := 0
+
+func clear_hint() -> void:
+	hint_id=""
+	hint_ticks=0
+	hint_window=0
 
 func phase_time() -> float:
 	return float(2*tick-phase_delay_halves)/(2*HZ)
@@ -48,10 +59,14 @@ func effects_compatible(item: String) -> bool:
 		"reverse": return freeze_ticks==0 and slow_ticks==0 and pulse_ticks==0
 		"ghost": return not shield
 		"shield": return not shield
+		"hint": return hint_ticks==0
+		"portal": return not shield
+		"eraser": return true
 	return false
 
 func activate(item: String) -> bool:
 	if not can_activate(item): return false
+	if item in ["freeze","slow","pulse","reverse"]: clear_hint()
 	match item:
 		"freeze": freeze_ticks=Effects.FREEZE_SECONDS*HZ
 		"slow": slow_ticks=Effects.SLOW_SECONDS*HZ
@@ -85,6 +100,9 @@ func reset(board_index: int) -> void:
 	extended=false
 	pulse_ticks=0
 	ghost_flight=false
+	shared=false
+	erased=[]
+	clear_hint()
 	lives = 3
 	tick = 0
 	remainder = 0
@@ -123,6 +141,7 @@ func penalty(id: String) -> void:
 	flash = id
 	flash_until = tick + 36
 	state = State.LOST if lives == 0 else State.ACTIVE
+	if state==State.LOST: clear_hint()
 	if state == State.LOST: defeat_flash_left = 0.3
 	feedback.emit("blocked")
 
@@ -154,6 +173,9 @@ func advance(delta: float) -> void:
 			rate=-1.0
 			phase_delay_halves+=4
 		tick += 1
+		if hint_ticks>0:
+			hint_ticks-=1
+			if hint_ticks==0: clear_hint()
 		if tick >= flash_until: flash = ""
 		if state != State.MOVING: continue
 		# Keep the original snake on its rail until its last stroke clears the track.
@@ -171,6 +193,7 @@ func advance(delta: float) -> void:
 				feedback.emit("shield")
 				if paused or generation!=epoch: break
 			if distance >= limit:
+				if moving==hint_id: clear_hint()
 				model.remove(moving)
 				moving = ""
 				motion = null

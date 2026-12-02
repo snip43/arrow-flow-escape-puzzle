@@ -13,6 +13,11 @@ def main(args):
     d = qa.q.Campaign(args.adb, args.serial, args.server_port)
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
+    digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
+    if args.exercise_only:
+        assert qa.installed(d)==digest
+        exercise(d,out,{"installed_sha256":digest,"effects":{}})
+        return
     old = d.latest()
     record = old["inventory"]["rush_use"]
     assert old["schema_version"] == 6 and record["board"]["shield"]
@@ -20,13 +25,17 @@ def main(args):
     previous_slots = qa.profiles(d)
     (out/"before-update.json").write_text(json.dumps({"apk_sha256":PREVIOUS,"slots":previous_slots,"receipt":record["receipt"]},indent=2),encoding="utf8")
     assert "Success" in d.run("install", "-r", str(args.apk.resolve()))
-    digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
     assert qa.installed(d) == digest and digest != PREVIOUS
     d.start_activity()
     d.screen(d.patrol, "Restored accepted paid Rush")
     assert d.latest() == old and qa.profiles(d) == previous_slots
     (out/"upgrade.png").write_bytes(d.frame())
     results = {"previous_sha256": PREVIOUS, "installed_sha256": digest, "v6_slots": previous_slots, "effects": {}}
+    exercise(d,out,results)
+    print("Paid v6 upgrade and three v7 cold restorations passed")
+
+
+def exercise(d,out,results):
     for item, price, y in (("reverse",50,557),("ghost",125,669),("pulse",200,780)):
         qa.archive(d, out/(item+"-previous-profile"))
         qa.seed(d, dict(schema_version=3,revision=10,campaign=dict(completed_count=1),wallet=dict(coins=price)))
@@ -81,7 +90,6 @@ def main(args):
         (out/"results.json").write_text(json.dumps(results,indent=2),encoding="utf8")
         d.assert_no_crash(old_pid)
         d.assert_no_crash(d.pid())
-    print("Paid v6 upgrade and three v7 cold restorations passed")
 
 
 if __name__ == "__main__":
@@ -91,4 +99,5 @@ if __name__ == "__main__":
     parser.add_argument("--server-port",type=int,required=True)
     parser.add_argument("--apk",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--exercise-only",action="store_true")
     main(parser.parse_args())

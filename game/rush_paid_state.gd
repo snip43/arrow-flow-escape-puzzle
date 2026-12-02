@@ -26,11 +26,18 @@ static func snapshot(a: Attempt) -> Dictionary:
 	if a.extended:
 		board.reverse=a.patrol.reversed
 		board.pulse=a.pulse_ticks
+	if a.shared:
+		board.erased=a.erased.duplicate(true)
+		board.hint_id=a.hint_id
+		board.hint_ticks=a.hint_ticks
+		board.hint_window=a.hint_window
 	return board
 
 static func restore(a: Attempt, value: Dictionary) -> bool:
 	var extended:=value.has("reverse")
-	if value.size()!=(13 if extended else 11) or value.get("mode")!="rush": return false
+	var shared:=value.has("erased")
+	if value.size()!=(17 if shared else (13 if extended else 11)) or value.get("mode")!="rush": return false
+	if shared and (not extended or not value.erased is Array or not value.get("hint_id") is String or not integer(value.get("hint_ticks"),0,a.Shared.HINT_TICKS) or not integer(value.get("hint_window"),0,TICK_LIMIT)): return false
 	if extended and (typeof(value.reverse)!=TYPE_BOOL or not integer(value.get("pulse"),0,a.Effects.PULSE_SECONDS*a.HZ)): return false
 	var index:=Boards.IDS.find(value.get("board"))
 	if index<0 or not integer(value.get("tick"),0,TICK_LIMIT): return false
@@ -44,13 +51,18 @@ static func restore(a: Attempt, value: Dictionary) -> bool:
 	var expected:=a.State.WON if value.remaining.is_empty() else (a.State.LOST if value.lives==0 else a.State.ACTIVE)
 	if int(value.state)!=expected or (expected==a.State.WON and value.lives==0): return false
 	a.reset(index)
-	var pending: Array=a.model.ids().filter(func(id):return id not in value.remaining)
-	while not pending.is_empty():
-		var size_before:=pending.size()
-		for id in pending.duplicate():
-			if a.model.remove(id): pending.erase(id)
-		if pending.size()==size_before: return false
-	if a.model.ids()!=value.remaining: return false
+	if shared and not a.Shared.replay_erasures(a,value.erased): return false
+	if not a.Shared.remove_free_to(a.model,value.remaining): return false
+	if shared:
+		a.shared=true
+		a.erased=value.erased.duplicate(true)
+		if value.hint_ticks>0:
+			var start:=tick+int(value.hint_ticks)-a.Shared.HINT_TICKS
+			if start<0 or expected!=a.State.ACTIVE or not a.model.can_exit(value.hint_id) or not integer(value.hint_window,start,start+a.Shared.HINT_TICKS-a.Shared.WINDOW_TICKS-1): return false
+			a.hint_id=value.hint_id
+			a.hint_ticks=int(value.hint_ticks)
+			a.hint_window=int(value.hint_window)
+		elif value.hint_id!="" or value.hint_window!=0: return false
 	a.tick=tick
 	a.phase_delay_halves=int(value.phase_delay)
 	if extended:
@@ -74,10 +86,32 @@ static func decode(value: Variant) -> Dictionary:
 	if not restore(a,value): return {}
 	return snapshot(a)
 
-static func projection(before: Dictionary, item: String, target := "") -> Dictionary:
+static func projection(before: Dictionary, item: String, target := "", receipt := "") -> Dictionary:
 	var a:=Attempt.new()
 	if not restore(a,before): return {}
-	if item=="ghost":
+	if item in a.Shared.ITEMS:
+		if not a.can_activate(item): return {}
+		a.extended=true
+		a.shared=true
+		if item=="eraser":
+			if receipt.length()!=64 or not receipt.is_valid_hex_number(false) or target not in a.model.ids(): return {}
+			var entry:=a.Shared.erasure(before.board,Boards.BOARDS[a.index].paths.keys(),a.model.ids(),target,receipt)
+			a.erased.append(entry)
+			a.model.erase(target)
+			if a.hint_id==target: a.clear_hint()
+			if a.model.ids().is_empty(): a.state=a.State.WON
+		else:
+			var plan:=a.Shared.plan(a,item)
+			if plan.is_empty() or plan.id!=target: return {}
+			if item=="hint":
+				a.hint_ticks=a.Shared.HINT_TICKS
+				a.hint_id=target
+				a.hint_window=a.tick+int(plan.wait)
+			else:
+				a.launch(target,a.generation)
+				while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
+				if a.lives!=before.lives or target in a.model.ids(): return {}
+	elif item=="ghost":
 		if not a.launch_ghost(target): return {}
 		while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
 	elif not target.is_empty() or not a.activate(item): return {}
@@ -98,6 +132,11 @@ static func idle(before: Dictionary, tick: int) -> Dictionary:
 	var frozen:=mini(steps,after.freeze)
 	var slow:=mini(steps-frozen,after.slow)
 	after.tick=tick
+	if after.has("hint_ticks"):
+		after.hint_ticks=maxi(0,after.hint_ticks-steps)
+		if after.hint_ticks==0:
+			after.hint_id=""
+			after.hint_window=0
 	after.freeze-=frozen
 	after.slow-=slow
 	after.phase_delay+=2*frozen+slow

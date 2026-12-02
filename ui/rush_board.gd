@@ -42,7 +42,7 @@ func _draw() -> void:
 	var track=attempt.patrol
 	scale_px=spacing()
 	origin_px=center(Vector2.ZERO)
-	var stationary_state:=[attempt.generation,size,model.ids().size(),attempt.moving,attempt.flash]
+	var stationary_state:=[attempt.generation,size,model.ids().size(),attempt.moving,attempt.flash,attempt.hint_id]
 	if stationary_state!=static_key:
 		static_key=stationary_state
 		var batch:=Strokes.new()
@@ -60,7 +60,8 @@ func _draw() -> void:
 			if id==attempt.moving:continue
 			var path:=PackedVector2Array(model.path_for(id))
 			var direction:Vector2=(path[-1]-path[-2]).normalized()
-			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,RED if attempt.flash==id else get_theme_color("mint","Flow"))
+			var arrow_color:=Color("#ffd175") if attempt.hint_id==id else get_theme_color("mint","Flow")
+			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,RED if attempt.flash==id else arrow_color)
 		stationary.mesh=batch.mesh()
 	var dynamic_state:=[attempt.generation,size,attempt.moving,attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
 	if dynamic_state!=moving_key:

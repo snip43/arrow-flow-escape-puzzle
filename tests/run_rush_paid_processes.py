@@ -7,14 +7,17 @@ import subprocess
 import time
 import uuid
 
-def run(engine,project,fixture,out,expanded=False):
+def run(engine,project,fixture,out,expanded=False,shared=False):
     assert not engine.name.lower().endswith("_console.exe")
     out.mkdir(parents=True,exist_ok=False)
     results=[]
-    for item in (("reverse","ghost","pulse") if expanded else ("freeze","slow","shield")):
+    items=("hint","portal","eraser") if shared else (("reverse","ghost","pulse") if expanded else ("freeze","slow","shield"))
+    for item in items:
         boundaries=("before","renamed","activated","torn-clock","clock","exit-before","exit-renamed","exit-presented")
-        if expanded:
+        if expanded or shared:
             boundaries+=("victory-before","victory-renamed","victory-presented")
+        if shared and item in ("portal","eraser"):
+            boundaries+=("terminal-before","terminal-renamed","terminal-presented")
         for boundary in boundaries:
             case=out/(item+"-"+boundary)
             case.mkdir()
@@ -55,6 +58,7 @@ def run(engine,project,fixture,out,expanded=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--expanded",action="store_true")
+    p.add_argument("--shared",action="store_true")
     for name in ("engine","project","fixture","out"):p.add_argument(name,type=Path)
     args=p.parse_args()
-    run(*(v.resolve() for v in (args.engine,args.project,args.fixture,args.out)),expanded=args.expanded)
+    run(*(v.resolve() for v in (args.engine,args.project,args.fixture,args.out)),expanded=args.expanded,shared=args.shared)

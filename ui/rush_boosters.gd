@@ -7,7 +7,7 @@ var switch_page := Button.new()
 signal page_changed
 
 func _ready() -> void:
-	for item in Effects.EXPANSION:
+	for item in Effects.EXPANSION+preload("res://game/rush_shared.gd").ITEMS:
 		item_names[item]=Text.label(item)
 		descriptions[item]=Text.label(item+"_help")
 	super._ready()
@@ -22,13 +22,14 @@ func _ready() -> void:
 	row.add_child(switch_page)
 	switch_page.pressed.connect(func():
 		if purchase.is_empty():
-			page=1-page
+			page=(page+1)%3
 			page_changed.emit())
 
 func refresh(stock: Dictionary, coins: int, free_arrow: bool, hint_available: bool, notice := "", unavailable := {}) -> void:
 	super.refresh(stock,coins,free_arrow,hint_available,notice,unavailable)
-	switch_page.text="1/2  ›" if page==0 else "‹  2/2"
+	switch_page.text="%d/3  ›" % (page+1)
 	switch_page.visible=purchase.is_empty()
 	var ids:=Effects.IDS if page==0 else Effects.EXPANSION
+	if page==2: ids=preload("res://game/rush_shared.gd").ITEMS
 	for item in buttons:
 		buttons[item].visible=purchase.is_empty() and item in ids

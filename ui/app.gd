@@ -602,7 +602,7 @@ func button_back() -> void:
 		request_back()
 
 func request_back() -> void:
-	if is_instance_valid(rush) and rush.choosing_ghost:
+	if is_instance_valid(rush) and not rush.selection.is_empty():
 		rush.cancel_ghost()
 		return
 	if is_instance_valid(rush) and rush.panel.visible:

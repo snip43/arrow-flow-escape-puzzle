@@ -1,6 +1,19 @@
 extends RefCounted
 
 const STRINGS := {
+	"hint":["Лампочка","Hint","提示"],
+	"portal":["Портал","Portal","传送门"],
+	"eraser":["Ластик","Eraser","橡皮擦"],
+	"hint_help":["Подсветить свободную стрелку на 5 секунд","Highlight an open arrow for 5 seconds","高亮可移出的箭头五秒"],
+	"portal_help":["Запустить стрелку с безопасным полным выходом","Launch an arrow with a verified safe exit","发射能够安全离场的箭头"],
+	"eraser_help":["Выберите стрелку, чтобы стереть её на месте","Choose an arrow to erase in place","选择要原地擦除的箭头"],
+	"no_window":["Безопасный выход пока не найден. Подождите.","No safe exit found yet. Wait a moment.","暂未找到安全出口，请稍候。"],
+	"hint_no_window":["Лампочка: подождите безопасного окна.","Hint: wait for a safe window.","提示：请等待安全时段。"],
+	"portal_shield":["Портал недоступен с активным щитом","Portal unavailable while Shield is armed","护盾启用时不可使用传送门"],
+	"finish_selection":["Выберите цель или отмените выбор, чтобы открыть бустеры","Choose a target or cancel to open boosters","请选择目标或取消后再打开道具"],
+	"safe_now":["Можно запускать","Safe to launch","现在可以发射"],
+	"hint_wait":["Безопасный момент через %.1f с","Safe window in %.1f s","%.1f 秒后可安全发射"],
+	"hint_late":["Окно прошло. Следите за патрулём.","Window passed. Watch the patrol.","安全时段已过，请留意巡逻箭头。"],
 	"reverse":["Реверс","Reverse","反转"],
 	"ghost":["Призрак","Ghost","幽灵"],
 	"pulse":["Импульс","Pulse","脉冲"],
