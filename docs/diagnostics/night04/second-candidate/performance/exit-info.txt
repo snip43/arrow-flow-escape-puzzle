@@ -1,0 +1,68 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-02 18:44:30.717
+  package: com.romiqolab.arrowflow
+    Historical Process Exit for uid=10190
+        ApplicationExitInfo #0:
+          timestamp=2026-12-02 21:11:53.330 pid=9587 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=168MB rss=250MB description=stop com.romiqolab.arrowflow due to from pid 9865 state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-02 21:10:48.581 pid=9361 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 9516 state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-02 21:10:36.503 pid=8968 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=168MB rss=251MB description=stop com.romiqolab.arrowflow due to from pid 9347 state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-02 21:10:02.701 pid=8472 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=168MB rss=250MB description=stop com.romiqolab.arrowflow due to from pid 8958 state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-02 21:09:24.241 pid=8167 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 8413 state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-02 21:09:12.639 pid=7918 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 8132 state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-02 21:08:52.793 pid=7648 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 7863 state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-12-02 21:08:44.406 pid=7341 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 7614 state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-12-02 21:08:25.009 pid=7061 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 7286 state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-12-02 21:08:13.716 pid=6808 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 7027 state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-12-02 21:07:54.287 pid=6632 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 6752 state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-12-02 21:07:45.858 pid=6373 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 6618 state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-12-02 21:07:30.708 pid=6224 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 6318 state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-12-02 21:07:24.537 pid=5990 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 6207 state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-12-02 21:07:08.132 pid=5841 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 5934 state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-12-02 21:07:01.602 pid=5635 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 5825 state=empty trace=null

@@ -360,7 +360,7 @@ def recreation(d):
                 (d.classic_board if mode=="classic" else d.board_one)()
                 prior=d.progress()
                 events=d.run("logcat","-b","events","-d","-s","wm_on_create_called:I")
-                creates=[line for line in events.splitlines() if "com.godot.game.GodotApp" in line and pid in line.split()[:5]]
+                creates=[line for line in events.splitlines() if "com.godot.game.GodotApp" in line and line.split()[2]==pid]
                 classic.require(creates,"Missing original Activity creation")
                 token=creates[-1].split("[")[-1].split(",")[0]
                 if capture:
@@ -368,13 +368,17 @@ def recreation(d):
                     d.shell("screenrecord","--size","360x640","--time-limit","3",dest)
                     video=d.raw("exec-out","cat",dest)
                     classic.require(video[4:8]==b"ftyp" and b"moov" in video,"Incomplete screen recording")
+                start=d.shell("date","+%m-%d\\ %H:%M:%S.%3N")
+                def instances(callback, process):
+                    lines=d.run("logcat","-b","events","-d","-T",start,"-s",callback+":I").splitlines()
+                    return {line.split("[",1)[1].split(",",1)[0] for line in lines
+                            if "com.godot.game.GodotApp" in line and line.split()[2]==process}
                 d.home()
+                classic.wait_for(lambda:token in instances("wm_on_stop_called",pid),"Original Activity completed onStop")
                 d.shell("am","start","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER",
                         "-f","0x10008000","-n",classic.ACTIVITY)
-                def destroyed():
-                    log=d.run("logcat","-b","events","-d","-s","wm_destroy_activity:I","wm_on_destroy_called:I")
-                    return any("com.godot.game.GodotApp" in line and token in line for line in log.splitlines())
-                classic.wait_for(destroyed,"No destruction of the original Activity")
+                classic.wait_for(lambda:token in instances("wm_on_destroy_called",pid),"No destruction of the original Activity")
+                classic.wait_for(lambda:bool(instances("wm_on_create_called",d.pid())-{token}),"No replacement onCreate")
                 d.screen(lambda p: primary(p,100,1048) and d.mark(p),"Game menu after recreation")
                 d.assert_no_crash(pid)
                 new_pid=d.pid()

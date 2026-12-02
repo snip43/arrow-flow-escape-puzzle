@@ -73,7 +73,9 @@ func exercise(board, id:int) -> void:
 			touch(board,0,at,false)
 			# The first accepted move locks the board during its presentation.
 			board.locked = true
+			if board is Rush: board.attempt.state = Attempt.State.MOVING
 		check(launches == [key,key],"rapid double tap starts one move while the board is locked")
+		if board is Rush: board.attempt.state = Attempt.State.ACTIVE
 		board.locked = false
 		tested = true
 		break

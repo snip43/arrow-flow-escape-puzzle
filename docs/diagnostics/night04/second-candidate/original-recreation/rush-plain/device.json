@@ -1,0 +1,12 @@
+{
+  "host_free_bytes": 38317756416,
+  "apk_sha256": "6d297a49eea6621b931b8971d8e39ed76463d226bd7107033f3b4a9e4f60d626",
+  "ro.product.model": "sdk_gphone64_x86_64",
+  "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.030/10921827:userdebug/dev-keys",
+  "ro.product.cpu.abi": "x86_64",
+  "ro.boot.qemu.avd_name": "ArrowFlow1F1",
+  "geometry": [
+    "Physical size: 720x1280",
+    "Physical density: 320"
+  ]
+}

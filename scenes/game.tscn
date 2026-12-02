@@ -305,3 +305,14 @@ offset_left = 176
 offset_right = 374
 theme_override_font_sizes/font_size = 36
 text = "Settings"
+
+[node name="HeaderSettings" type="Button" parent="Layout"]
+visible = false
+offset_left = 420
+offset_top = -12
+offset_right = 534
+offset_bottom = 64
+theme_override_font_sizes/font_size = 46
+flat = true
+text = "⚙"
+tooltip_text = "Settings"

@@ -7,6 +7,9 @@ func run() -> void:
 	if capture: DirAccess.make_dir_recursive_absolute(capture_directory())
 	open_board(19,500)
 	var r = app.rush
+	r.get_node("Layout/HeaderSettings").pressed.emit()
+	check(app.settings.visible,"Rush header opens settings")
+	app.close_settings()
 	for resolution in [Vector2i(360,640),Vector2i(432,960),Vector2i(540,960),Vector2i(720,1280),Vector2i(1080,2400)]:
 		root.size = resolution
 		await process_frame

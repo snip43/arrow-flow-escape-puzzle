@@ -22,6 +22,12 @@ def verify_migrated_win(d,out,starting):
     assert initial["values"]["rush_sequence"]==1 and initial["values"]["rush_finished"]==0
     snapshot=starting["inventory"]["rush_use"]["board"]
     assert snapshot["remaining"]==["A","C"] and snapshot["lives"]==3
+    d.switch_rows=(420,504,590)
+    d.press(400,65)
+    d.ready(d.settings_switches,"Rush header settings")
+    d.shell("input","keyevent","4")
+    d.screen(d.patrol,"Resumed inherited board after settings")
+    assert d.latest()==starting
     for arrow,x,y in (("A",360,560),("C",544,840)):
         for _ in range(3):
             d.screen(lambda p:qa.q.RED in p[850*qa.q.ROW:977*qa.q.ROW],"Patrol clear for "+arrow)

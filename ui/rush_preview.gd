@@ -70,6 +70,7 @@ func _ready() -> void:
 	$Layout/Footer/Back.pressed.connect(navigate.bind("back"))
 	$Layout/Footer/Restart.pressed.connect(navigate.bind("restart"))
 	$Layout/Footer/Settings.pressed.connect(navigate.bind("settings"))
+	$Layout/HeaderSettings.pressed.connect(navigate.bind("settings"))
 	$Layout/Next.pressed.connect(navigate.bind("next"))
 	resized.connect(layout_board)
 	layout_board()
@@ -220,6 +221,7 @@ func refresh() -> void:
 	if store != null:
 		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}),store.last_snapshot.get("revision",0))
 		coins.text = "%d Coins" % store.last_snapshot.get("coins",0)
+		coins.add_theme_font_size_override("font_size",28 if coins.text.length()>12 else 36)
 	$Layout/Boosters.text = Text.label("shop_cancel") if not selection.is_empty() else tr("Бустеры")
 	show_effects()
 	board.queue_redraw()

@@ -1,0 +1,30 @@
+{
+  "baseline_sha256": "4ad64528ee107905a62824aa9a790c552c4577b1b9c9694d9789c784190d6b71",
+  "candidate_sha256": "6d297a49eea6621b931b8971d8e39ed76463d226bd7107033f3b4a9e4f60d626",
+  "classic_levels": 100,
+  "rush_levels": 100,
+  "protected_entries": {
+    "lib/arm64-v8a/libc++_shared.so": "f8ccc2038a0774cde288d8e58390236ad2605aad6515dfa0d146647cf40ddbb0",
+    "lib/arm64-v8a/libgodot_android.so": "a426523b85ae0a8f404dbdb6f8080b551399447a7c36c89c6eaa0bd0bf025638",
+    "lib/x86_64/libc++_shared.so": "22b0fa946465327af7ad84a32787595d03d2667b53f2304ec72f0a80b34fc393",
+    "lib/x86_64/libgodot_android.so": "e22959e2b4ef7b4cb8a1da646a6586020ba64fe87ee20b5304128fd0e956e80d",
+    "classes.dex": "c33f5c8b869314661857cf380448c6587c50ccc69477f4915a3c2e6f77e30d93",
+    "classes2.dex": "e7e2e2be1e9fbf3426adac23697e46e17a92bf3e42419c08f36277c3c8f4a667",
+    "classes3.dex": "9b2158202782ce5becfca583017799a0aec27b12b2231836875438bbfd50c0e6",
+    "assets/levels/data/catalog.json": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+    "assets/levels/data/rush.json": "bee0af1f6a8b348b2370941141679b967f9242f179602a6ac2f482d6ba496ad6",
+    "assets/game/rush_boards.gdc": "6bd724c3a86f23f36a144126b73af82ca83c17f0c9192bc0ee941f8e13ffb565"
+  },
+  "audio": {
+    "audio/hint.res": "5dd496c1d116198e04ed5f4d6d13d3b329d7ecaa1eebb8b9af977d0680aeb95c",
+    "audio/portal.res": "c2d952926102d1be358d298b45611948df6dc5e1622b1caa39b07b9bee2bf78e",
+    "audio/eraser.res": "0910eeef6a2521c059209702bd571f64585a0170d3d445bb5bece6a07ab3d8ae",
+    "audio/freeze.res": "2b8f1e08c4d014bf7f021ffbff104e9a151ce6fda81ac9d3435ece41ff233d4a",
+    "audio/slow.res": "e7330649be33a93ce4033de5a08cda92b4e17de85979dbbb72601a49ddc2f391",
+    "audio/shield.res": "6a0d2f4f3df78c6c7d99d278a5014ce518a4dedd6a8666e35388986b6ccee88a",
+    "audio/reverse.res": "36506e4b5224d8a15a47a42b5a432f542cdd620741a7240c56a8a6bc17c70308",
+    "audio/ghost.res": "24760cfadce76637797f7c7ea9aa0862a0067e367401ffeb7b3f9332bae2cdb6",
+    "audio/pulse.res": "d6dc0a773b7f18666719a8fa0f6c9b3f2ae361108349dc07f09fae0bf291df8a",
+    "audio/achievement.res": "cbfe8be15bc1327cdeec53d674803afff49bd3e343305f6df344b50c97a8caf0"
+  }
+}

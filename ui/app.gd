@@ -481,6 +481,8 @@ func enter_level(id: int) -> bool:
 	Palette.apply(game,palette)
 	game.get_node("%Settings").show()
 	game.get_node("%Settings").pressed.connect(open_settings)
+	game.get_node("Layout/HeaderSettings").show()
+	game.get_node("Layout/HeaderSettings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt
 	game.connect_navigation(game.get_node("%Boosters"),open_boosters)
 	game.strip.selected.connect(func(item):

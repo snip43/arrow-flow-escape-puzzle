@@ -10,6 +10,9 @@ func run() -> void:
 	var g = app.game
 	var strip = g.strip
 	await settle()
+	g.get_node("Layout/HeaderSettings").pressed.emit()
+	check(app.settings.visible,"Classic header opens settings")
+	app.close_settings()
 	check(strip.is_visible_in_tree() and not strip.get_global_rect().intersects(g.board.get_global_rect()),"Classic controls clear the board")
 	await shot("classic-strip")
 	strip.slots[2].pressed.emit()

@@ -27,6 +27,12 @@ def run(args):
     before=d.latest()
     slots=qa.profiles(d)
     pid=d.pid()
+    d.switch_rows=(420,504,590)
+    d.press(350,46)
+    d.ready(d.settings_switches,"Classic header settings")
+    (out/"header-settings.png").write_bytes(d.frame())
+    d.shell("input","keyevent","4")
+    qa.WAIT(lambda:d.has_arrow(2,arrow),"Back from header settings")
     def frame(name):
         png=d.frame()
         (out/(name+".png")).write_bytes(png)
