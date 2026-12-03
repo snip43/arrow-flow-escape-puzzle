@@ -14,6 +14,9 @@ func mount() -> void:
 	view.add_child(app)
 
 func shot(id:String) -> void:
+	# Let a real notification finish before capturing the underlying screen.
+	if app.collection.toast.is_visible_in_tree() and id!="award":
+		await app.collection.timer.finished
 	await process_frame
 	await process_frame
 	RenderingServer.force_draw(false)

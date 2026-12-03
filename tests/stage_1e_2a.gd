@@ -374,7 +374,7 @@ func layouts() -> void:
 		root.size = dims
 		await process_frame
 		var wallet: Label = app.menu.get_node("Wallet")
-		check(label_fits(wallet,44) and not wallet.get_global_rect().intersects(app.menu.get_node("Title").get_global_rect()),"menu wallet fits")
+		check(label_fits(wallet,44) and not wallet.get_global_rect().intersects(app.menu.get_node("Brand").get_global_rect()),"menu wallet fits")
 		app.open_selector()
 		wallet = app.selector.get_node("Wallet")
 		var title: Label = app.selector.get_node("Title")
@@ -385,10 +385,10 @@ func layouts() -> void:
 		await process_frame
 		var g = app.game
 		var board: Rect2 = g.board.get_global_rect()
-		var hint: Rect2 = g.get_node("%Hint").get_global_rect()
+		var hint: Rect2 = g.strip.slots[0].get_global_rect()
 		var restart: Rect2 = g.get_node("%Restart").get_global_rect()
 		check(not hint.intersects(board) and not hint.intersects(restart) and root.get_visible_rect().encloses(hint) and (root.get_final_transform()*hint).size.y>=48,"hint physical bounds")
-		check(not g.get_node("Layout/Wallet").get_global_rect().intersects(g.get_node("Layout/Brand").get_global_rect()),"wallet avoids wordmark")
+		check(not g.get_node("Layout/Wallet").get_global_rect().intersects(g.get_node("Layout/GameLogo").get_global_rect()),"wallet avoids wordmark")
 		store.fault = "before"
 		buy()
 		var warning: Label = g.get_node("Layout/SaveNotice")
@@ -401,9 +401,9 @@ func layouts() -> void:
 		g.restart()
 		store.fault = "before"
 		finish()
-		var receipt: Label = g.get_node("Layout/Overlay/Reward")
+		var receipt: Label = g.result_view.reward
 		check(app.dirty and label_fits(warning) and g.board.get_global_rect()==board and label_fits(receipt),"unsaved victory and wallet fit")
-		check(not receipt.get_global_rect().intersects(g.complete.get_global_rect()) and not receipt.get_global_rect().intersects(g.get_node("%Next").get_global_rect()),"receipt clears title and Next")
+		check(not receipt.get_global_rect().intersects(g.result_view.heading.get_global_rect()) and not receipt.get_global_rect().intersects(g.result_view.buttons.next.get_global_rect()),"receipt clears title and Next")
 		clean()
 
 func run() -> void:

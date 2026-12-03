@@ -60,6 +60,7 @@ func _ready() -> void:
 	toast.add_theme_font_size_override("font_size",32)
 	award=Art.image(toast,"Award",null)
 	toast.hide()
+	theme_changed.connect(style_toast)
 	add_child(detail)
 	Art.place(detail,Rect2(.08,.24,.84,.52))
 	var content:=VBoxContainer.new()
@@ -92,6 +93,14 @@ func title(key:String) -> String:
 	var locale := TranslationServer.get_locale()
 	return TITLES[key][1 if locale.begins_with("en") else (2 if locale.begins_with("zh") else 0)]
 
+func style_toast() -> void:
+	var surface:=get_theme_color("surface","Flow") if has_theme_color("surface","Flow") else Color(Art.DARK.surface)
+	var accent:=get_theme_color("accent","Flow") if has_theme_color("accent","Flow") else Color(Art.DARK.accent)
+	var ink:=get_theme_color("paper","Flow") if has_theme_color("paper","Flow") else Color(Art.DARK.paper)
+	toast.add_theme_stylebox_override("normal",Art.box(surface,accent,30,true))
+	toast.add_theme_color_override("font_color",ink)
+	toast.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+
 func announce(keys:Array) -> void:
 	if not toast.is_inside_tree(): return
 	if timer: timer.kill()
@@ -105,7 +114,7 @@ func announce(keys:Array) -> void:
 	toast.offset_right=-100
 	toast.offset_top=30
 	toast.offset_bottom=132
-	toast.add_theme_stylebox_override("normal",Art.box(get_theme_color("surface","Flow"),get_theme_color("accent","Flow"),30,true))
+	style_toast()
 	Art.place(award,Rect2(.025,.05,.16,.9))
 	toast.get_parent().move_child(toast,-1)
 	toast.show()

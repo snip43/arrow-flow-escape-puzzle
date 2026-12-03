@@ -29,7 +29,7 @@ func settle() -> void:
 
 func mount() -> void:
 	if is_instance_valid(app): app.free()
-	app = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	app = load("res://scenes/app.tscn").instantiate()
 	app.store = store
 	root.add_child(app)
 

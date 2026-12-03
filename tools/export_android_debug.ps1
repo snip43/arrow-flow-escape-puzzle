@@ -17,6 +17,13 @@ function Require-File([string]$file) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing required file: $file" }
     (Resolve-Path -LiteralPath $file).Path
 }
+function Stage-ReadOnlyInput([string]$source,[string]$directory) {
+    # The portable editor reads these immutable binaries/archives. A hard link
+    # preserves its expected layout without allocating another copy on NTFS.
+    $dest = Join-Path $directory (Split-Path $source -Leaf)
+    try { New-Item -ItemType HardLink -Path $dest -Target $source -ErrorAction Stop | Out-Null }
+    catch { Copy-Item -LiteralPath $source -Destination $dest }
+}
 $engine = Require-File $Godot
 if ($engine -like '*_console.exe') { $engine = Require-File ($engine -replace '_console\.exe$','.exe') }
 $console = Require-File ($engine -replace '\.exe$','_console.exe')
@@ -48,10 +55,11 @@ try {
     $env:GRADLE_USER_HOME = [IO.Path]::GetFullPath($GradleHome)
     $templateDir = Join-Path $data 'export_templates/4.3.stable'
     New-Item -ItemType Directory -Path $stage,$templateDir | Out-Null
-    Copy-Item -LiteralPath $engine,$console -Destination $work
+    Stage-ReadOnlyInput $engine $work
+    Stage-ReadOnlyInput $console $work
     New-Item -ItemType File -Path (Join-Path $work '_sc_') | Out-Null
     foreach ($name in 'android_debug.apk','android_release.apk','android_source.zip') {
-        Copy-Item -LiteralPath (Join-Path $Templates $name) -Destination $templateDir
+        Stage-ReadOnlyInput (Resolve-Path -LiteralPath (Join-Path $Templates $name)).Path $templateDir
     }
     foreach ($name in 'audio','default_bus_layout.tres','game','levels','scenes','ui','project.godot','export_presets.cfg') {
         Copy-Item -LiteralPath (Join-Path $project $name) -Destination $stage -Recurse

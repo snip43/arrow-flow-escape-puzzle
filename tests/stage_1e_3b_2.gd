@@ -69,7 +69,7 @@ func layout_check(panel: Control) -> void:
 			check(child.size.y>=132 and child.size.x<=panel.size.x,"scroll target dimensions")
 			continue
 		if child.is_visible_in_tree():
-			check(root.get_visible_rect().encloses(child.get_global_rect()) and child.size.y>=132,"visible target "+child.name)
+			check(root.get_visible_rect().encloses(child.get_global_rect()) and child.size.y>=132,"visible target %s %s in %s" % [child.get_path(),child.get_global_rect(),root.get_visible_rect()])
 	if panel==app.rush:
 		var board = app.rush.board
 		for i in 121:
@@ -82,8 +82,10 @@ func check_portrait_flow() -> void:
 		await settle()
 		layout_check(app.menu)
 		app.open_rush()
+		await settle()
 		layout_check(app.rush_hub)
 		app.open_rush_levels()
+		await settle()
 		layout_check(app.rush_hub)
 		app.back()
 		app.back()
@@ -98,7 +100,7 @@ func run() -> void:
 	store=Fixture.make_store()
 	mount()
 	var total: int = app.rush_progress.IDS.size()
-	check(app.screen==app.Screen.MENU and app.menu.get_node("Rush").text=="Rush · 0/%d" % total,"menu entry")
+	check(app.screen==app.Screen.MENU and app.menu.get_node("Rush/Detail").text=="0 / %d" % total,"menu entry")
 	await check_portrait_flow()
 	await shot("01_main")
 	app.open_rush()
@@ -199,7 +201,7 @@ func run() -> void:
 	app.back()
 	check(app.screen==app.Screen.RUSH_HUB,"board Back to hub")
 	app.back()
-	check(app.menu.get_node("Rush").text=="Rush · %d/%d" % [total,total] and app.menu.get_node("Play").visible,"Classic remains available")
+	check(app.menu.get_node("Rush/Detail").text=="%d / %d" % [total,total] and app.menu.get_node("Play").visible,"Classic remains available")
 	check(bytes_in(store.directory)==classic_bytes and app.session.coins==96,"existing Classic unchanged")
 	app.play()
 	await shot("12_classic")

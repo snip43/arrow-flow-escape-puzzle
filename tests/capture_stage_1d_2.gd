@@ -23,7 +23,7 @@ func win() -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)
-	app = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	app = load("res://scenes/app.tscn").instantiate()
 	app.store = preload("res://tests/save_fixture.gd").make_store()
 	root.add_child(app)
 	for dims: Vector2i in [Vector2i(360,640), Vector2i(412,915)]:

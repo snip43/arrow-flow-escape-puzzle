@@ -1,0 +1,13 @@
+{
+  "levels": 100,
+  "fps": [
+    30,
+    60,
+    120
+  ],
+  "identical_launches_by_fps": true,
+  "solutions_sha256": "c33bc5c7c404a8b1bb4fcd3f6810e574ca1b58f97c979c152cb3c9f15c20ac5f",
+  "matches_previous_solution_bytes": true,
+  "moves": 2468,
+  "checks": 23330
+}

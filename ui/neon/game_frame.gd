@@ -42,22 +42,37 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 	var wallet:Label
 	if rush:
 		wallet=layout.get_node("RushWallet")
-		band(layout.get_node("Heading"),0,.31,108,194)
+		var footer:HBoxContainer=layout.get_node("Footer")
+		band(footer,0,.31,0,138)
+		footer.add_theme_constant_override("separation",5)
+		footer.get_node("Settings").hide()
+		for key in ["Back","Restart"]:
+			var nav:Button=footer.get_node(key)
+			nav.text=""
+			nav.tooltip_text=key
+			nav.icon=Neon.glyph("back" if key=="Back" else "restart")
+			nav.expand_icon=true
+			nav.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			nav.add_theme_constant_override("icon_max_width",52)
+		band(brand,.32,.57,0,90)
+		band(settings,.58,.705,0,138)
+		band(layout.get_node("Heading"),0,.29,145,214)
 		layout.get_node("Heading").add_theme_font_size_override("font_size",51)
-		band(layout.get_node("Info"),0,.67,194,255)
+		band(layout.get_node("Info"),0,.67,217,276)
 		layout.get_node("Info").add_theme_font_size_override("font_size",34)
-		band(layout.get_node("Lives"),.58,1,195,252)
+		band(layout.get_node("Lives"),.30,.63,148,209)
 		layout.get_node("Lives").horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 		layout.get_node("Lives").add_theme_font_size_override("font_size",32)
-		band(layout.get_node("Boosters"),.64,1,103,190)
-		band(layout.get_node("Instruction"),0,1,255,364)
-		band(layout.get_node("ActiveEffects"),0,1,255,364)
+		band(layout.get_node("Boosters"),.66,1,145,279)
+		band(layout.get_node("Instruction"),0,1,281,368)
+		band(layout.get_node("ActiveEffects"),0,1,281,368)
 	else:
 		layout.get_node("Mark").hide()
 		layout.get_node("Brand").hide()
 		wallet=layout.get_node("Wallet")
-		band(layout.get_node("Level"),0,.66,98,171)
-		layout.get_node("Level").add_theme_font_size_override("font_size",55)
+		band(layout.get_node("SaveNotice"),0,1,92,170)
+		band(layout.get_node("Level"),0,.66,92,166)
+		layout.get_node("Level").add_theme_font_size_override("font_size",50)
 		band(layout.get_node("Tier"),.65,1,100,172)
 		band(layout.get_node("Lives"),0,.38,174,238)
 		band(layout.get_node("Track"),.40,.67,200,218)

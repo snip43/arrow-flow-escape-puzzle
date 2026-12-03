@@ -72,7 +72,7 @@ func native_touch_click(c: Control) -> void:
 
 func menu_routes() -> void:
 	check(app.screen==app.Screen.MENU and app.game==null and app.menu.visible,"startup menu")
-	check(app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Play"),1]) and app.session.completed_count()==0,"fresh campaign")
+	check(app.menu.get_node("Play").text==tr("Continue") and app.session.completed_count()==0,"fresh campaign")
 	check(not app.open_level(2) and not app.open_level(0) and not app.open_level(101),"guarded route")
 	await native_touch_click(app.menu.get_node("Levels"))
 	await settle()
@@ -134,13 +134,13 @@ func menu_routes() -> void:
 	finish()
 	app.game.finish_move("G",app.game.generation)
 	check(wins==1 and app.session.completed_count()==1 and app.session.can_play(2),"one completion unlocks two")
-	click(app.game.get_node("%Restart"))
+	click(app.game.result_view.buttons.retry)
 	finish()
 	check(app.session.completed_count()==1,"replay unique")
-	click(app.game.get_node("%Next"))
+	click(app.game.result_view.buttons.next)
 	check(app.game.level_id==2 and app.session.completed_count()==1,"next board")
 	app.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
-	check(app.screen==app.Screen.MENU and app.menu.get_node("Progress").text==(tr("%d / 100 completed") % 1) and app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Continue"),2]),"origin retained through next")
+	check(app.screen==app.Screen.MENU and app.menu.get_node("Progress").text=="Classic   ·   1 / 100" and app.menu.get_node("Play").text==tr("Continue") and app.session.next_incomplete()==2,"origin retained through next")
 
 func labels_fit(panel: Control) -> bool:
 	var area := Rect2(Vector2.ZERO,Vector2(root.size)).grow(1)
@@ -192,7 +192,7 @@ func sizes() -> void:
 			app.game.animation.custom_step(5)
 		await settle()
 		check(app.game.complete.visible and pose.is_equal_approx(app.game.board.get_global_rect()),"victory geometry")
-		click(app.game.get_node("%Restart"))
+		click(app.game.result_view.buttons.retry)
 		await settle()
 		check(pose.is_equal_approx(app.game.board.get_global_rect()) and app.game.model.ids().size()==8,"restart geometry")
 		print("LAYOUT ",dims," play=",play.size*scale_factor," card=",card.size*scale_factor," back=",back_button.size*scale_factor)
@@ -214,21 +214,21 @@ func boundaries() -> void:
 		finish()
 		check(app.session.completed_count()==id and app.session.is_completed(id),"boundary recorded")
 		if id < 100:
-			click(app.game.get_node("%Next"))
+			click(app.game.result_view.buttons.next)
 			check(app.game.level_id==id+1 and app.session.can_play(id+1),"unlocked next")
 		else:
 			check(not app.game.get_node("%Next").visible and app.session.next_incomplete()==0,"campaign end")
-		click(app.game.get_node("%Back"))
+		app.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 		await settle()
 		click(app.selector.get_node("Back"))
 		await settle()
-	check(app.menu.get_node("Progress").text==(tr("%d / 100 completed") % 100) and not app.menu.get_node("Play").visible,"finished menu")
+	check(app.menu.get_node("Progress").text=="Classic   ·   100 / 100" and app.menu.get_node("Play").text==tr("Replay levels"),"finished menu")
 	click(app.menu.get_node("Levels"))
 	await settle()
 	check(status(100)=="Cleared" and not app.cards[100].disabled and not app.open_level(101),"all replayable, no 101")
 
 func run() -> void:
-	app = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	app = load("res://scenes/app.tscn").instantiate()
 	app.store = preload("res://tests/save_fixture.gd").make_store()
 	root.add_child(app)
 	await settle()

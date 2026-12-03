@@ -218,9 +218,6 @@ func open_rush() -> void:
 	show_rush_hub(false)
 	feedback.cue("click")
 
-func update_rush_entry() -> void:
-	menu.get_node("Rush").text = "Rush · %d/%d" % [rush_progress.count,rush_progress.IDS.size()]
-
 func show_rush_hub(levels: bool) -> void:
 	screen = Screen.RUSH_LEVELS if levels else Screen.RUSH_HUB
 	$Layout.show()
@@ -433,10 +430,12 @@ func campaign_tabs(host:Control,in_rush:bool) -> void:
 	var tabs:=HBoxContainer.new()
 	tabs.name="CampaignTabs"
 	host.add_child(tabs)
-	preload("res://ui/neon/game_frame.gd").band(tabs,0,1,278,394)
+	preload("res://ui/neon/game_frame.gd").band(tabs,0,1,275,409)
 	tabs.add_theme_constant_override("separation",12)
 	for mode in ["Classic","Rush"]:
 		var btn:=Button.new()
+		btn.name=mode+"Tab"
+		btn.custom_minimum_size.y=132
 		btn.text=mode
 		btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		btn.theme_type_variation=&"Primary" if (mode=="Rush")==in_rush else &"Button"
@@ -524,6 +523,7 @@ func enter_level(id: int) -> bool:
 	add_child(game)
 	Palette.apply(game,palette)
 	game.result_view.action.connect(terminal_action.bind(game))
+	game.result_view.buttons["continue"].button_down.connect(func(): game.continue_ticket=game.generation)
 	game.get_node("%Settings").show()
 	game.get_node("%Settings").pressed.connect(open_settings)
 	game.get_node("Layout/HeaderSettings").show()
@@ -794,11 +794,13 @@ func update_notice() -> void:
 		opener.visible=not failed and not game.complete.visible
 		opener.offset_top=-292 if legacy else -160
 		opener.offset_bottom=-170 if legacy else 0
-		label.offset_right=-266 if legacy else 0
+		label.offset_right=0
 		opener.text="Отмена" if game.choosing_eraser else "Бустеры"
 		if game.choosing_eraser:
 			label.text="Выберите стрелку для ластика"
 			label.show()
+		game.get_node("Layout/Level").visible=not label.visible
+		game.get_node("Layout/Tier").visible=not label.visible
 		var blocked: bool = game.purchase_pending or suspended or unfocused or dirty or store.spending_blocked
 		var resume: Button = game.get_node("%Continue")
 		resume.disabled = not failed or blocked or session.coins < Economy.CONTINUE_COST
@@ -813,6 +815,7 @@ func update_notice() -> void:
 		if failed or game.state==game.Attempt.WON:
 			var receipt:Label=game.get_node("Layout/Overlay/Reward")
 			var coins:=receipt.text if receipt.visible and "+" in receipt.text else "0 Coins"
+			game.result_view.notice.text=label.text
 			game.result_view.present(not failed,game.level_id,coins if not failed else "",game.level_id<100,true,not resume.disabled,game.get_node("Layout/Count").text)
 		else: game.result_view.hide()
 
@@ -834,9 +837,7 @@ func terminal_action(id:String,source:Control) -> void:
 			"retry": game.restart_from_button()
 			"continue":
 				var resume:Button=game.get_node("%Continue")
-				if not resume.disabled:
-					resume.button_down.emit()
-					resume.pressed.emit()
+				if not resume.disabled: game.request_continue()
 	else:
 		if id in ["next","retry"]: rush.navigate("next" if id=="next" else "restart")
 
@@ -953,10 +954,7 @@ func back(to_levels := false) -> void:
 		feedback.cue("click")
 		return
 	if screen == Screen.RUSH_HUB:
-		rush_hub.hide()
-		screen = Screen.MENU
-		update_rush_entry()
-		menu.show()
+		show_menu()
 		menu.get_node("Rush").grab_focus()
 		feedback.cue("click")
 		return

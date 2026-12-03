@@ -89,7 +89,8 @@ func rules() -> void:
 			click(at)
 			check(g.lives==life and g.blocked_moves==3-life and g.board.flashed!="" and contents()==left and pose()==geometry,"one coral refusal, same cells")
 		var failed_ticket: int = g.generation
-		click(at)
+		# Click the exposed artwork over the failed board, away from retry/home.
+		click(g.board.get_global_rect().position+Vector2(18,18))
 		g.move(blocker())
 		g.finish_move(blocker(),failed_ticket)
 		app.level_completed(level,g)
@@ -98,7 +99,7 @@ func rules() -> void:
 		pay()
 		check(g.generation==failed_ticket and g.blocked_moves==3 and g.board.exiting=="" and not g.board.is_processing_input(),"no fourth refusal or exit")
 		check(not g.complete.visible and not g.get_node("%Next").is_visible_in_tree() and not g.get_node("%Hint").is_visible_in_tree() and durable(level-1,0,1),"failed excludes victory, hint and payment")
-		click(g.get_node("%Restart").get_global_rect().get_center())
+		click(g.result_view.buttons.retry.get_global_rect().get_center())
 		check(contents()==initial and pose()==geometry and g.lives==3 and g.blocked_moves==0 and not g.used_hint,"free restart restores board and lives")
 		fail_board()
 		g.restart()
@@ -155,7 +156,7 @@ func input_edges() -> void:
 	check(g.lives==3 and g.used_hint and durable(99,170,2),"hint leaves lives intact")
 	fail_board()
 	check(g.board.hinted=="" and g.used_hint,"failed clears highlight only")
-	var button: Button = g.get_node("%Continue")
+	var button: Button = g.result_view.buttons["continue"]
 	var center := button.get_global_rect().get_center()
 	mouse(center,true)
 	g.restart()
@@ -205,7 +206,7 @@ func stale_ui() -> void:
 	block()
 	mouse(nav.get_global_rect().get_center(),false)
 	check(g.state==g.Attempt.FAILED and g.lives==0,"restart pressed in a previous state cannot release on failure")
-	var resume: Button = g.get_node("%Continue")
+	var resume: Button = g.result_view.buttons["continue"]
 	var center := resume.get_global_rect().get_center()
 	for mode in ["focus","pause"]:
 		mouse(center,true)
@@ -241,7 +242,7 @@ func prices() -> void:
 		partial_move()
 		fail_board()
 		var paths := contents()
-		var button: Button = g.get_node("%Continue")
+		var button: Button = g.result_view.buttons["continue"]
 		var valid: bool = balance>=75
 		check(button.disabled!=valid,"button follows affordability")
 		var old: int = g.generation
@@ -352,7 +353,7 @@ func layout_matrix() -> void:
 		var hud: Label = g.get_node("Layout/Lives")
 		var board: Rect2 = g.board.get_global_rect()
 		var failed: Control = g.get_node("Layout/Failed")
-		var resume: Button = g.get_node("%Continue")
+		var resume: Button = g.result_view.buttons["continue"]
 		var warning: Label = g.get_node("Layout/SaveNotice")
 		for name in ["Wallet","Level","Tier","Count","Track"]:
 			check(not hud.get_global_rect().intersects(g.get_node("Layout/"+name).get_global_rect()),"HUD clear of "+name)
@@ -364,19 +365,19 @@ func layout_matrix() -> void:
 			if life<3: click(position_of(blocker()))
 			check(hud.text==(tr("Lives %d/%d") % [life,3]) and label_fits(hud,104) and pose()==geometry,"HUD and geometry "+str(life))
 		check(failed.get_global_rect()==board and failed.visible and not resume.disabled,"failed overlay covers board")
-		var panel: Control = failed.get_node("Panel")
-		var title: Label = panel.get_node("Title")
-		var desc: Label = panel.get_node("Description")
-		check(label_fits(title) and label_fits(desc) and board.encloses(panel.get_global_rect()) and not title.get_global_rect().intersects(desc.get_global_rect()) and not desc.get_global_rect().intersects(resume.get_global_rect()),"failure text and button fit")
-		var controls := [resume,g.get_node("%Restart"),g.get_node("%Back")]
+		var panel: Control = g.result_view
+		var title: Label = g.result_view.heading
+		var desc: Label = g.result_view.detail
+		check(label_fits(title) and label_fits(desc) and root.get_visible_rect().encloses(panel.get_global_rect()) and panel.is_visible_in_tree() and not title.get_global_rect().intersects(desc.get_global_rect()) and not desc.get_global_rect().intersects(resume.get_global_rect()),"failure text and button fit")
+		var controls := [resume,g.result_view.buttons.retry,g.result_view.buttons.home]
 		for c in controls:
 			var rect: Rect2 = c.get_global_rect()
 			var pixels: Rect2 = root.get_final_transform()*rect
 			check(c.is_visible_in_tree() and root.get_visible_rect().encloses(rect) and minf(pixels.size.x,pixels.size.y)>=47.99,"reachable target "+c.name)
-		check(not board.intersects(controls[1].get_global_rect()) and not board.intersects(controls[2].get_global_rect()),"board not covering navigation")
+		check(not controls[1].get_global_rect().intersects(controls[2].get_global_rect()) and panel.mouse_filter==Control.MOUSE_FILTER_STOP,"terminal controls intercept board input")
 		store.fault = "before"
 		pay()
-		check(warning.visible and label_fits(warning) and not board.intersects(warning.get_global_rect()) and not controls[1].get_global_rect().intersects(warning.get_global_rect()) and pose()==geometry,"failed save warning in reserved footer")
+		check(g.result_view.notice.is_visible_in_tree() and not g.result_view.notice.text.is_empty() and label_fits(g.result_view.notice) and not controls[1].get_global_rect().intersects(g.result_view.notice.get_global_rect()) and pose()==geometry,"failed save warning in reserved footer")
 		store.fault = ""
 		pay()
 		check(not failed.visible and g.lives==1 and pose()==geometry,"continue geometry")

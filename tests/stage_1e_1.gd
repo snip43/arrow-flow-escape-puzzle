@@ -129,7 +129,7 @@ func finish(app: Control) -> void:
 func integration() -> void:
 	var s := Fixture.make_store()
 	var app := mount(s)
-	check(app.menu.get_node("Play").text==(tr("%s · Level %d") % [tr("Play"),1]) and not s.inspect().revision,"first menu")
+	check(app.menu.get_node("Play").text==tr("Continue") and app.session.next_incomplete()==1 and not s.inspect().revision,"first menu")
 	app.play()
 	app.game.move("A")
 	app.game.move("B")
@@ -185,7 +185,7 @@ func integration() -> void:
 		all_open = all_open and not button.disabled
 	check(all_open and not app.open_level(101) and app.session.completed_count()==100,"completed campaign restored")
 	app.back()
-	check(not app.menu.get_node("Play").visible and app.menu.get_node("Levels").text=="Replay levels","replay route")
+	check(app.menu.get_node("Play").visible and app.menu.get_node("Play").text==tr("Replay levels") and app.menu.get_node("Levels").is_visible_in_tree(),"replay route")
 	app.free()
 	check(Fixture.clean(s),"clean integration profile")
 

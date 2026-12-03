@@ -44,7 +44,7 @@ var coins := preload("res://ui/coin_balance.gd").new()
 
 func _ready() -> void:
 	add_child(result_view)
-	strip.pages = 3
+	strip.expanded = true
 	$Layout.add_child(strip)
 	strip.selected.connect(quick_item)
 	coins.name = "RushWallet"
@@ -216,7 +216,7 @@ func refresh() -> void:
 	$Layout/Instruction.text = message
 	$Layout/Next.visible = attempt.state == attempt.State.WON
 	$Layout/Next.text = "Retry save" if not saved else ("Levels" if attempt.index+1 == progress.IDS.size() else "Next board")
-	$Layout/Footer/Restart.text = "Replay" if saved else "Restart"
+	$Layout/Footer/Restart.tooltip_text = tr("Replay") if saved else tr("Restart")
 	board.locked = attempt.state != attempt.State.ACTIVE
 	$Layout/Boosters.visible=store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING] and not recovery_failed
 	$Layout/Boosters.disabled=attempt.state!=attempt.State.ACTIVE
@@ -231,6 +231,7 @@ func refresh() -> void:
 	show_effects()
 	if attempt.state in [attempt.State.WON,attempt.State.LOST]:
 		var won:bool=attempt.state==attempt.State.WON
+		result_view.notice.text=tr("Retry save") if won and not saved else ""
 		result_view.present(won,attempt.index+1,"0 Coins" if won else "",true,false,false,tr("%d / %d cleared") % [cleared,attempt.total])
 		if won and not saved: result_view.buttons.next.text=tr("Retry save")
 		elif won and attempt.index+1==progress.IDS.size(): result_view.buttons.next.text=tr("Levels")
@@ -261,7 +262,8 @@ func quick_item(item:String) -> void:
 	if not strip.is_visible_in_tree() or not allowed() or not selection.is_empty(): return
 	open_panel()
 	if not panel.visible: return
-	panel.page = [2,0,1][strip.page]
+	for group in strip.PAGES.size():
+		if item in strip.PAGES[group]: panel.page=[2,0,1][group]
 	refresh_panel()
 	select_item(item)
 
