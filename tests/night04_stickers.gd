@@ -7,7 +7,9 @@ func legacy_album() -> void:
 	var old := preload("res://game/sticker_album.gd").new(fixture.directory)
 	DirAccess.make_dir_recursive_absolute(fixture.directory)
 	var values := old.defaults()
+	for key in old.CLOCK_FIELDS: values.erase(key)
 	for mode in old.MODES:
+		values.erase(mode+"_replay_clear")
 		for field in old.VICTORY_FIELDS: values.erase(mode+field)
 	values.classic = 50
 	values.rush = 10
@@ -35,6 +37,8 @@ func run() -> void:
 	var tmp := Fixture.make_store()
 	var album := preload("res://game/sticker_album.gd").new(tmp.directory)
 	var date := {"year":2026,"month":9,"day":1}
+	var sample:={"wall":30000000,"mono":480,"scope":1}
+	album.clock_sample=func():return sample
 	var gains := []
 	album.unlocked.connect(func(keys): gains.append_array(keys))
 	check(album.visit(50,10,date,["classic","rush"]),"migrate actual progress")
@@ -49,6 +53,8 @@ func run() -> void:
 	check(revision == album.revision,"same day no write")
 	for d in range(2,31):
 		date.day = d
+		sample.wall+=1440
+		sample.mono+=1440
 		album.visit(50,10,date)
 	check(album.values.daily==30 and gains.count("daily_best_30")==1,"daily milestones")
 	date.day = 2

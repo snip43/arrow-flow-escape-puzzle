@@ -7,7 +7,7 @@ import time
 import uuid
 
 
-def run(engine, project, output):
+def run(engine, project, output, replay=False):
     if engine.name.lower().endswith("_console.exe"):
         raise ValueError("Use the game executable directly to retain the writer PID.")
     output.mkdir(parents=True, exist_ok=False)
@@ -19,7 +19,7 @@ def run(engine, project, output):
             profile = "af_test_" + uuid.uuid4().hex
             def command(phase):
                 return [engine, "--headless", "--path", project, "--script", "res://tests/sticker_process.gd",
-                        "--", phase, profile, mode, boundary, case]
+                        "--", phase, profile, mode, boundary, case] + (["replay"] if replay else [])
             with (case / "writer.log").open("wb") as log:
                 writer = subprocess.Popen(command("writer"), stdout=log, stderr=log)
                 try:
@@ -55,5 +55,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("engine", "project", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--replay",action="store_true")
     args = parser.parse_args()
-    run(args.engine.resolve(), args.project.resolve(), args.output.resolve())
+    run(args.engine.resolve(), args.project.resolve(), args.output.resolve(),args.replay)

@@ -104,8 +104,14 @@ func _ready() -> void:
 	if not classic_cp.is_empty(): recovered_modes.append("classic")
 	if not rush_cp.is_empty(): recovered_modes.append("rush")
 	album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system(),recovered_modes)
-	album.reconcile("classic",session.completed_count(),not classic_cp.is_empty() and classic_cp.state!="won",base_snapshot.revision if classic_cp.get("state")=="won" else 0)
+	album.reconcile("classic",session.completed_count(),not classic_cp.is_empty() and classic_cp.state!="won",base_snapshot.revision if classic_cp.get("state")=="won" else 0,base_snapshot.revision if classic_cp.is_empty() else 0,true)
 	album.reconcile("rush",rush_progress.count,not rush_cp.is_empty() and rush_cp.state!=preload("res://game/rush_attempt.gd").State.WON)
+	var calendar:=Timer.new()
+	calendar.wait_time=60
+	add_child(calendar)
+	calendar.timeout.connect(func():
+		if not suspended and not unfocused: album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system()))
+	calendar.start()
 	album.unlocked.connect(func(_keys): feedback.queue_achievement())
 	menu.get_node("Collection").pressed.connect(open_collection)
 	update_appearance()
@@ -145,7 +151,7 @@ func record_classic_win(source:Control,prepare_only:=false,spend_revision:=0) ->
 	var seconds := -1.0 if source.challenge_started<0 else (Time.get_ticks_msec()-int(source.challenge_started))/1000.0
 	var used_booster:bool = spend_revision>0 or source.used_hint or not source.assistance.is_empty()
 	if prepare_only:
-		album.prepare_win("classic",source.challenge_sequence,source.level_id,source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster,base_snapshot.has("checkpoint") or spend_revision>0,spend_revision)
+		album.prepare_win("classic",source.challenge_sequence,source.level_id,source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster,base_snapshot.has("checkpoint") or spend_revision>0,spend_revision,session.completed_count(),base_snapshot.revision+1 if base_snapshot.has("checkpoint") and spend_revision==0 else 0)
 		return
 	album.finish("classic",source.challenge_sequence,true,session.completed_count(),source.blocked_moves==0,seconds,Time.get_time_dict_from_system().hour,used_booster)
 
@@ -238,7 +244,7 @@ func enter_rush_board(index: int) -> void:
 	rush.board_started.connect(func():
 		rush.challenge_sequence = album.begin("rush",rush.restore_paid and rush.attempt.generation==1))
 	rush.winning.connect(func():
-		album.prepare_win("rush",rush.challenge_sequence,rush.attempt.index+1,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid,rush.paid))
+		album.prepare_win("rush",rush.challenge_sequence,rush.attempt.index+1,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid,rush.paid,0,rush_progress.count))
 	rush.outcome.connect(func(won):
 		album.finish("rush",rush.challenge_sequence,won,rush_progress.count,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid))
 	rush.profile_changed.connect(rush_profile_changed)

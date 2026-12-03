@@ -70,8 +70,11 @@ func write_values(next:Dictionary) -> bool:
 	file.flush()
 	var wrote := file.get_error() == OK
 	file.close()
-	if not wrote or read_record(tmp) != record or DirAccess.rename_absolute(tmp,path) != OK: return false
+	if not wrote or read_record(tmp) != record or not publish_slot(tmp,path): return false
 	values = next
 	active = target
 	revision += 1
 	return true
+
+func publish_slot(tmp:String,path:String) -> bool:
+	return DirAccess.rename_absolute(tmp,path)==OK
