@@ -1,0 +1,1778 @@
+[
+  {
+    "path": "docs/screenshots/stage_2a/432x960-dark.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "9f96362619bc0e30dffb098a32851d16471e3144389b36805e412cf5493de93e"
+  },
+  {
+    "path": "docs/screenshots/stage_2a/432x960-light.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "bee5445d0d3511b8d5b3bd8cc51fed231701c42f017945ef46d0b7fdfc173aaa"
+  },
+  {
+    "path": "docs/screenshots/stage_2a/540x960-dark.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "e0382b8a24018041f4b55040ee5a539ed24597d227bf23c739a0f9459b8c78cb"
+  },
+  {
+    "path": "docs/screenshots/stage_2a/540x960-light.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "b5ebe49cbe9ac5c89359e92cc3a2f1d8305cf2d0785a37f750831c1446005f49"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/1080x2400-dark-home.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "b9d2b78e0253377722e476b98b9c645727eb2fd68814c48a55f2c3999e2125d0"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/1080x2400-light-home.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "d2777cdc4c75de816946eac8a1f13b6ebcfbc4a28ae7de9601803a9903c0af69"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/360x640-dark-home.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "abd6653e2b99a4d433595a864f0f94d3cfb231fc1f79968a408c512dd2450cb5"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/360x640-light-home.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "13526389061a6f390b532533963020883c6da43468027488d3b4bf407975b36d"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/432x960-dark-home.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "143ffa3b0db02a0091a48f183f6fee2ee7fbe1b8494104bd3c716a39a0462177"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/432x960-light-home.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "6e5bc08560a316993bb17e0b1111c5e27cc8ddbad3e8782f451abb7d7b7a5ba6"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/540x960-dark-home.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "c7d69315fce7c06b7c9f2f659e60f05d329a8b8a705d7709732473fb9235f937"
+  },
+  {
+    "path": "docs/screenshots/stage_2b/540x960-light-home.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "db574b3409ceb32e3c7be004087d5ba67204f2559bf8dc719dd24a914ff70c9f"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-dark-classic-after.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "4bbb7a6989b610ae5cf89b89f583a26711b579c3cae2ea3442471e91bf40a1d7"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-dark-classic-before.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "1d7d4cf0f1ee7610aea5ea6d0c793552d6ab3265f209a50681b0756a4f261bd0"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-dark-classic-moving.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "3309aea95778dc508fb42e67e1539bc9b6b417c829f8fbc74f738066ea5fe9ab"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-dark-rush-after.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "9afab9fcb53a89645798e553737473dbe09042c80405cfbc6ccf007f94970cac"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-dark-rush-before.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "f4bfa153cc49d46edfd24582c6067e19ed99bd16d3ba7ccea6839f2cc6d2dcf8"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-dark-rush-moving.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "664d9b649ac8aa6b429140b71c57a159ead660749ff108a60dc41fb50c5281ca"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-light-classic-after.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "7db2db66912b136770b004666d1394d448626ac7ad5fa231cad49141e9c01935"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-light-classic-before.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "aff08fb7ccace1913845c6d37a46327f50d39bb8122198f3e8a4c4b46b89b18e"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-light-classic-moving.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "c6563c803d7935cc9b8d9654e840542c3e8bb9abc72b34242bb8813e3f3fde83"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-light-rush-after.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "f806cc0f8917ec15cbedbaed5b13e7edd297a1defe35d54e88d0115ced7fd8d6"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-light-rush-before.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "ba8c15aa7dd1cc57af7e052592ec8ad070e26ea17ed7462fc4c85260fbc2cd35"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/1080x2400-light-rush-moving.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "4824ac8c64e40e78a3918a30e6793e7a6c0ca118f411e7b021f1561c1ac89ced"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-dark-classic-after.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "b21c4115817d86e79e5a0b1c76b0dff2acd07af207ef609d4343fd543f3c770d"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-dark-classic-before.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "6b5ab95388cd1172f4e222713f1268cdbfef2963afc3d91734601b4dffb126bc"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-dark-classic-moving.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "46927d43236ab9cffa7535b35006beac8460a2f6cc53b8683c57ec148e35d40e"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-dark-rush-after.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "1e611e22158c9cd37e2013195a880b104c97c6efacff04f988d94515a996fc37"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-dark-rush-before.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "41a22e583144b6a694e5dd976565cc54818aaa895a8e1cd7cb7c79ff69d68a59"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-dark-rush-moving.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "9adec4954bf4c87158c1a2177ee1506e152daceae0e68233c0c8cb040e705981"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-light-classic-after.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "6389974446c5fc4986c20428257557ddd11e3c056b643c28351af6a236b20890"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-light-classic-before.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "ce814eb17ca2d20ddfb142be36ca260912633189c1add051425dc260ea3d0a24"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-light-classic-moving.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "668303086db2d4a87a642c5fa456a6d498003b69c4d879ee58752cdad460704b"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-light-rush-after.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "d11fc132d5bfa370a7a1c6c8cb8613c0807509131ffd5075bd6283706fcec291"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-light-rush-before.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "d3613e51af04f387e40352d4b4988d3a07aef81212af76de9011bc0d4ef8927a"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/360x640-light-rush-moving.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "a45449e3cb79a7da8ede195993a1ae33a91b6907c6d7271cd0de0be8e5c192e3"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-dark-classic-after.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "d2f6a2c718741a947550a7a4214be091b3719d636e0907bfa630f76c772b1299"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-dark-classic-before.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "c2b24e584e02a879cefc10a025e1d0391c48f18e4bbbd943dfc155ac5ff13a1b"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-dark-classic-moving.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "15e153d3d6fbaed686ea0631bbfda16a687939aa9d3a39251ca95f868e6c329e"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-dark-rush-after.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "613ea8bd10a1368c62288989107dad015bcf7680090bb13a346a4ab0bbdcabd7"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-dark-rush-before.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "489a02d817826894fa3baabeda2b9a97ff7a14307ec3d3458f8d35d3ac8ec122"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-dark-rush-moving.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "3611a8196e413c8601c1af83b8435c03d8559ffe6e9567780f87261a3b355470"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-light-classic-after.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "9da38acc939800179f59ebf65d337bcca8fa3c0dbb9ca0de37b237495d7a859f"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-light-classic-before.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "dd47fcdf9c3779a922050e08a63e46761789434c2ee9139c5a7630456d35a4e1"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-light-classic-moving.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "3bf335ef108449bff7ed70fe06c160c9440f3b29ab5d7f8b807117b6abe0290f"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-light-rush-after.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "64cfa9083a359c54de93695431fe71848e6ab9f96dcda042c612698bfee0e07c"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-light-rush-before.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "5df1fd2c216c29d5721cc98be5de6d41b708f364ab96b4dd942e751e8b3051a3"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/432x960-light-rush-moving.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "5b9b36a1301348c119dc44347c6cb32d6d0e23a829369aa4e2fc3dea185bfdb4"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-dark-classic-after.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "b1815299a5f3db566a8be86a891e1ae10dbecb7730b504f613d135dd78203b32"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-dark-classic-before.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "7a022690c09b2ed9d4071aede6d445399ee56220a33b79f0ad5b0b7f9cee94ed"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-dark-classic-moving.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "68078a2bdee61cfb4412ccc21b54ccf2baa06ea51ffa9c234c629c0a3d8ad809"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-dark-rush-after.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "f3d74458102e73d2d958f622f0c79e586de9929b397ec9ced1d006a027014a99"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-dark-rush-before.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "4ea78e1d34ce37069e51952852ac33f0ea9dbffc2bf7307843333d9b8c7e2e84"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-dark-rush-moving.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "ab08c13212c8ef1405f5403044cb540fd9ddd6982ba88b795e406c835cee3767"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-light-classic-after.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "79f689b34fc6b463a1fac0a027b5411157ad992eebf9d8e3f310da93fcf86b27"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-light-classic-before.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "2a166364eeee6ea05e3b2027cf933149830c05e904bb1faf10458e4ca64d2384"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-light-classic-moving.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "a3bc5eaa728d57c37d71cb3ad1646648a855c7daf7849c7f1408ecab2a553343"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-light-rush-after.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "f010112311e151a5a1f8a223e591f188c85db4024fa3bad55aabd2e5bd05e6b9"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-light-rush-before.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "58f1cf1a75e4d514073cb86d19f4697675d8647623ea9b7034aeb28e605afdbd"
+  },
+  {
+    "path": "docs/screenshots/stage_2c/540x960-light-rush-moving.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "dc4831cbecd6b018039702774584f10a068804c750582d1cd543eef9130e4491"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/1080x2400-dark-portal.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "f5a800316ffa098d308291129fd7bdc7c4d3581fd924f997790af0660820c550"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/1080x2400-dark-rush-items.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "380e1bd412b913026dff6373824fb74748ca9bfd9a02edcff1e53f11e1d911ae"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/1080x2400-dark-shop.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "8859a6e1fe281f3ca2480e4dd190f440c75530fdde787f716efb79c02bd7fa05"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/1080x2400-light-portal.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "5d74073332173044e383558ee48d3d7037e0826b64c63ba0fcfc6a040c800635"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/1080x2400-light-rush-items.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "ef2beb659ede84724f3624bcde3ba64e7d54b62fd144f340b5f00ff3cb49ca98"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/1080x2400-light-shop.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "69801474bcf11f59b0d7e4179987f03842b12aae6d4e23c275dc341b1fa36303"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/360x640-dark-portal.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "dd76b1a848712ad6f815e524703ea94fe21c99173b2898215b42f4a3c310978f"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/360x640-dark-rush-items.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "eca9386a39754531ba8d9d01b1a92bb0293694ab1540c04c50061c7a4f17adf0"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/360x640-dark-shop.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "e6d57b9d78007289fe08665c5d943e4591ab5ad23fa15608d1bfa70b596c17a8"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/360x640-light-portal.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "17733cd760b5519e6261bc7f0cfa967b2db964b59a71812f4b15e4502a9b93d8"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/360x640-light-rush-items.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "37758a61abe5e037b733f879411677bf948abc859897f52f67714fe3e0026e00"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/360x640-light-shop.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "b127af87a02696c4bf07a2a4dd79cf2706bff6f7692b995e510c1735db12debb"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/432x960-dark-portal.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "d94774456fd962ef5375e22d3586f37e126ff007bcb21398e8fcc0a281dce4e4"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/432x960-dark-rush-items.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "d77ef2566388fc51d01cd38000e20c1de0149cdfd919fcc3f929e7f4e1e7372a"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/432x960-dark-shop.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "40696ffec32be06ef05dc5c7fd5afaed8b959508f5d1b4f13a60888a22077b22"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/432x960-light-portal.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "b1414606084b6d2e9ae3e46f5155e2022ef8ae09591838b84bbe861ebcb9cda3"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/432x960-light-rush-items.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "0ffdeee2a73cb64edc7361976e3017c37303e1874439b1211995bc90eb4b24cd"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/432x960-light-shop.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "051f2bc9c0ad32d7cb8865e69d07795c8a6ae1ff6180cc718aa7cf204d78a20f"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/540x960-dark-portal.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "718b29f18a56dff58bb02a0a6f3cb8ef2c40999074c4ed91936b7066483cbdca"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/540x960-dark-rush-items.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "4d03b9d68a7ddb4bc4164e430f7b2569147ce3ff139c3dc4c008368995c74e18"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/540x960-dark-shop.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "9c0fe72a9f4cafc994f2fac5f2e914fc26b47c1ffaae568163202bdd04cba5de"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/540x960-light-portal.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "408e28c770816c7bd76849b95c6e6d185a65c7852e80eae8b8497add44627a5c"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/540x960-light-rush-items.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "7bfb828a2ef40280a3064ada3bdeec58c72a7bd007d741238e6a7ec06eefd1d3"
+  },
+  {
+    "path": "docs/screenshots/stage_2d/540x960-light-shop.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "b847440ece79c36a44e68c4106953bd615e744b0284a0784d9862e853aed59bb"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-dark-album.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "c7083576804fd4b6ca562b29f86e68f91d8d087a74a03ae67e34b26c668c15cd"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-dark-award.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "64334d2c222fd789593feca854046b91c20a709f35628f76267263e748fe9ddb"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-dark-daily.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "47048c58aa3bf9e4e2ba80fdc4400c29ab252482fe222ac0d4edf12bd81d2e83"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-dark-sticker-detail.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "909fe3831bc28e945565fcb9b94ec9bd27aaa2640b215cf17c405b12d0f92452"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-light-album.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "2990a7a298a4479dd8fb2a6809c964bf734ceb1875a873e09cd6c4cdef3383a8"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-light-award.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "54059fbf83f305eb5ab881871b7d475b568504ce1bda56c9b67bac4646fa7e1c"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-light-daily.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "dd3a4b36658bde085dd82953660160c1d767bdc254ed190c9e66ccceb8d5f129"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/1080x2400-light-sticker-detail.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "0ceca7e615da086b92bb59dd293dd0f8a815e79daf84cf0817e2b470f7056122"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-dark-album.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "6f2c8f1bd43178a33d8babcb6da7d6f5cc8abc1bff21a5025c13df8d0b29adac"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-dark-award.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "07d3b70e449e6f328c12366eb5f6e48320684d52c7e655dc75d772e2ebbf567a"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-dark-daily.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "7b6392e982c641e47d3bbd5bc39b89ada003b9a78cbe301f427f23d3bc35b607"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-dark-sticker-detail.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "045000d1bd84661b231a83e4f94659c9a345b0563e287d756356f057a2328581"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-light-album.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "ced92371dc958857fac3c34bbc13cae657f42dc985b9f5a93459c571bf2172d6"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-light-award.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "a8051b98a66f879e19a850da2f847dd51a5e4210199b83f2700d926c3b8e0406"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-light-daily.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "f40b5da8781fe9c091ed3b63d4ef26fc85b2020a852eca9a5964a602a13f51bf"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/360x640-light-sticker-detail.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "9e8a941d73fa54ce6d662d9b68d86c441ed472cf808492cb97b651cf99da16f9"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-dark-album.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "6f2877f8631f8a72b16a01426f16c90fcef8a573cdbed00357b469ae6281e8f6"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-dark-award.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "19657b2d37ecd0d2ec17ca971ebed9a2a57dcf7b5abd736c91e701272d6cae88"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-dark-daily.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "25dad9fff2adb45a3242631e8275637f30495bdb14428caf9961cf4962355cd9"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-dark-sticker-detail.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "dc493c4808d95e616afc3cf07ac4d979a7735fbcf55ad84b6b154a1548616083"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-light-album.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "10fe46ff188fdf426f6c87fa5f666285277361d78803fab0248726408e668d3c"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-light-award.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "403af41eebabb4ace38626f35846a8ce5cbd2f9b22af72628a5f50fd0916124e"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-light-daily.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "4ef31fcc184cde92de3de47fc311c328f4df1b402232c32116b6eeb9a65efdef"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/432x960-light-sticker-detail.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "e0f02371f444012de127c3062ccd51dedc8d68cbc8e3d49302f8060439435c1e"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-dark-album.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "fe1636e628785dae578ba48978f066e7a3f4ea1dace739862f99a793ffe9f8d6"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-dark-award.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "c3c9cafb86a9b7af8bffb9510e975ed08a19c27269ec1cefd991a9e1e24d03a4"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-dark-daily.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "12325d27dccdd3ccc6f852592220ebe20d40c37d835a6d148e9332911e59c38e"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-dark-sticker-detail.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "a49aeb25f57193ac3a468f6203c8db29c6d0c5ca5166b9127c1bb071bf68713b"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-light-album.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "eb72ee8161e587038e24aee31afb142c6b215ccde483d8e0de7ae288dac138a5"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-light-award.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "b88ecffbf78cb80a0f8840f06baf9324e22f7f9cc98fb6fb6f41208a87b0db0e"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-light-daily.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "40cc21b3a37b50cf5cf7641e09a2afd2a76152241d4f786525496aa307301455"
+  },
+  {
+    "path": "docs/screenshots/stage_2e/540x960-light-sticker-detail.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "6b7c8fab3e1315bcf35c4611a07ba55a4eed699356bb3a1cf6afdeb80ac42617"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-classic-defeat.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "abb8e27ef3aecc2f91c51c5e34a40b2c10b4276276a53b85da541216e96061d1"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-classic-levels.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "46caa8dfad89f9d14db481dce715b0217e0c5337f2a473a2231fae0187a544b8"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-classic-victory.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "7a50bf4059d9453bf6efc0cb73f74a69b0768c6f9d7436f6a4c77deccd01e371"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-rush-defeat.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "1566ff7bbfb9fc7f36469e444f68aecfcd3022c6382064f0e75fdedf903c1428"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-rush-hub.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "75432cbbb4561e5e4c9fc1c520443e29fa5d26b0cd277744bed43c12e7a43465"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-rush-levels.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "e22bc0a1ea421404401ed0ce1e484f8c3d56b04dd9626957f7b6c87c970bd391"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-rush-victory.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "4c449c284177a8203de8aaebf2b7ffc838d654c1758c60e2bb33b40f80837a09"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-dark-settings.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "6e2e7de745cf512f958da9d3715d44df7c5a0bb5b7aab028e23c188e4f7644d8"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-classic-defeat.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "062f42d7609d8a50f3dc0a24428720d714fee7d185d8c2c35935f2f9d0021bbc"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-classic-levels.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "f8a21c1369a261880a9788bf110a3f96a11b52e03c789e7094c4664609d060b0"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-classic-victory.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "51b7381e7427f6c0beece0b3da1babe0a8052a1914bb3d087cf3a6a994d20bb7"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-rush-defeat.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "d25b1b0ed276ebafb087ae0bc698ef71ad1b2e79d71f41cbb29b127680c87e57"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-rush-hub.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "0ded5987c3f98d0e0b395d8d3ae148ec800ec6808945e278c35c168657187fb6"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-rush-levels.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "0404b17d1a7ef719712c31be88e6ea949de6e1778bee2ea64c981c256c47d06d"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-rush-victory.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "a504d3ac917991ce28b507329d13f08b6a071161ae242c70fc31e64f2a9033fc"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/1080x2400-light-settings.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "d9fb7a005fb29c59852d7807b1be9d5c3d18e288cdfaa837376e36e0e061ef93"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-classic-defeat.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "df4ead3e74c852de1172bb40dc21e0208adf4c29d9a93c08fb525e374d9bc5d1"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-classic-levels.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "89b7bc2444039fc72ca426f8d68455b5f204b16c90369c8b9f6b0d22794b155b"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-classic-victory.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "4eff1548f389c1cb07de711fc828fcef9e631bffa3d6cedeaea33d027f4e00f8"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-rush-defeat.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "3ec86cd01883591380dd032c5a5a90d2b60ac3b8b2ff246be249e32660b772ff"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-rush-hub.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "e41a6e8618c2c2a2bf82afb3bcfa5453a9066a98d84ddeeeaec5b9d91c5e1c06"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-rush-levels.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "4ba67bee4b114d4d98c0d686d208915c213a7ddaccfc2f5b87e6708fa8b87446"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-rush-victory.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "f325652e1bb55d8a5e155d7be0dc17a69aa7b8c17e68744cf6f849c5c94a5541"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-dark-settings.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "d627a7a0594d00099e907c7a6215a70225a975487c21dee6dcebcd9f0d79cc12"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-classic-defeat.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "d6a3a26f8e018904c78a9f1920d50392f438c1d3deec409e53d366f5f9be63c5"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-classic-levels.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "d2ad59a371f115d8b44e40a6ef197314a8c63cfccc0cc41f132bdcabb32385fd"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-classic-victory.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "3b601f683d57591cdb8287906993c216a24d5f163184e7d3131d44108e07f8fe"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-rush-defeat.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "a0bd3bad0414a09a3fa039cbb3e463412d4a75c464eab352937d4b7e7f8c90ad"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-rush-hub.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "8bdf5a862144e8a5219bfdd3db303c9b0cc5530ba8c2f310fcb220ed8c1dac36"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-rush-levels.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "ec566549a1b5f9a32ee4174902d11629ae6ca8fa06e4406bef08f7296677f5fe"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-rush-victory.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "02103086490c1f8b18d0b0a03cd24a0237f702ac0b6c4d82e9330f1bfa62c044"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/360x640-light-settings.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "fe1c5c2c467eb93d8b2c6a602a8c3c924e18c39a41a9cc119a1f37decc4270d1"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-classic-defeat.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "6de20d700d3fde0efd2bf253c666ad0502cea073230711526549368c253fd19d"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-classic-levels.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "7fc03bc6068771223f7a74caa79f7e67b0b7e9c15fee0df806f9823a58aadd2a"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-classic-victory.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "5abefb539ba23d846e4bd545f1bf32e87eab4eab5da7e310cc87ff1600e32587"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-rush-defeat.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "3a991e7c7555e8159af7b20202ecea4f65b0e3da440034b8337bd52c3186bdf8"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-rush-hub.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "4684f1243b0ac72b6688812399e53bc8e246d7d0c8aebd6f620c51d222d1d050"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-rush-levels.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "8b5e97859c0572b4b8b2282f925da67e5c6347dde34c4a4326903ef14286d48e"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-rush-victory.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "b48804e0466c2a292d15d0a57a19f895c6bd1c3b8d0a4c85d3d7f6df5294b91f"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-dark-settings.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "77052d85a111d7e6d0fa87e9b6e6d9f1cd5e2b3a5958f98d4022284f7507648d"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-classic-defeat.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "f5433cd324baa9a50f40a4e40a903a1592f41599bf94309a5d47a56d3442bc4b"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-classic-levels.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "44630764fbc953762a413d967d935918944926df6eb0464d75511275e6fd453a"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-classic-victory.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "7ea3876cc78e4032efadc048d18de418153659395f28f8c37ea29d19757a3ea6"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-rush-defeat.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "e9421d54946c523eda4c8b41f117f6cf78938c8c4266086d7cbda519a730dc72"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-rush-hub.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "e54e1a7ffd33c3f6240888751c24b579a4c557923d3b47d91f6dde445c13d584"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-rush-levels.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "ac3c9a0d2133c0350f4f4774d5fad49a166e59eb7a1204e6674bc5a24e572a82"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-rush-victory.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "80e516025e04de24f78995b79352576fcbba533252943b59b1e8955068e1dc67"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/432x960-light-settings.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "e48fa7ace2312668d6ac4cc4dc4d4723097c8736eeba805e6e3d152236511aee"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-classic-defeat.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "f9dc1c2bb45f962b8c5a88f95e339293a1449b8a9acca4a074fa1d8575b99d39"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-classic-levels.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "a10ead04fae87be29a6dbb87df0aa2c861af7cc33bb92b4e55656c3cdd8b22f3"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-classic-victory.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "9e8e852b76deef11c70e8d5b7c94315677c571cffb2afef6dbda39910951bedc"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-rush-defeat.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "5e6b2dc46f7f13ebdbe79634db1388e2ff6b468a315a3773cb682346693ec770"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-rush-hub.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "0ae31000069dfe868a0464bc0b50cbcab572232440aab4dfa72fc738be5790a9"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-rush-levels.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "8c4841ff2117677799ddcfe1fdfbdb31d7e7df8af9cca83e9c30308950428999"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-rush-victory.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "1290819f7d8c469d731b9cc44799885946957c0a407d1a0c66804b682247ac9d"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-dark-settings.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "cc05aacb12da3069a445de1ef4980df0bbf5ce56438c235a60e3e0cfd0c5d9e2"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-classic-defeat.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "6c9b7a8a53b078f0a6b4792d5badff8cd331053ace90ace5826ff7f47949e944"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-classic-levels.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "e5d069ffef3fac8d8f6eeefe234be06478d6b67d5f585fd21a82b6b13c56e329"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-classic-victory.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "d5d15a4e56589ea3483333a237d5216243660747408b7328f514bb35f1e761b8"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-rush-defeat.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "816fda9dc39287a4e00f8312d868644ec5145e664d78ab98f079d21ffa2e8a6d"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-rush-hub.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "33907c90739e94af84f74aa674dec7cff46e9c482bab469566291f4073f00f6d"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-rush-levels.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "22cf7242034489ac8016fa472eb3ea6ac95e48449970d44c06626f9ad3d239f3"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-rush-victory.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "eb80b1a09e253e28a574bd57ccc8fbf46f7f96bbfcd9198530ef7294a366f33b"
+  },
+  {
+    "path": "docs/screenshots/stage_2f/540x960-light-settings.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "fd2726146775ec4679e82cce7b5860ff85c4affc541dc344b14d54bd17fdc6a1"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/1080x2400-dark-loading.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "5166247b9980d28fa6ae7337788d22fe1a637248420db6f0dedf9ef611c0e9b8"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/1080x2400-dark-ready.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "7646101cbc7fbc31ff5040e89ba15742b36d90223022a8f62bf2439d328599ed"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/1080x2400-light-loading.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "5166247b9980d28fa6ae7337788d22fe1a637248420db6f0dedf9ef611c0e9b8"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/1080x2400-light-ready.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "fe4f223ada830e22688f195930c19b25e5415e8c2c74fd7d6eb06c16055bef3e"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/360x640-dark-loading.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "06c9362abe08a366aadc56f4a918078b72c936c325a6175ce81e7b49e6a0c8f6"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/360x640-dark-ready.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "5d31b41bd819b90b08a5acaa42d088c280498892ceaa3fe7e79da5ba6d215e26"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/360x640-light-loading.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "06c9362abe08a366aadc56f4a918078b72c936c325a6175ce81e7b49e6a0c8f6"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/360x640-light-ready.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "0ece41e9f7f9c47058869d0d69e1327f5b0cb5dd6aee236b43da6af687331414"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/432x960-dark-loading.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "02e64546b577963622d14348e2d8a01ea831cfae18eb2418479b5ad319e4efa7"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/432x960-dark-ready.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "6bb14123dd6df19b14ad95bfba62d1f38d2a6eb10b468877fa5bad82b02cb4c2"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/432x960-light-loading.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "02e64546b577963622d14348e2d8a01ea831cfae18eb2418479b5ad319e4efa7"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/432x960-light-ready.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "252569a1fff9b9cd59c820d20a93cbfda0c288cd4f854fe1dfae868dea1ce9a0"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/540x960-dark-loading.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "07471935b37048076168234b692db8bdad3f1c2a2779ad325e6c378c5653bdbd"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/540x960-dark-ready.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "d9a27cd5f5d87ebf46b5ea0f8204abdcdb887b8915e5f8f1501d1c51d56cb59b"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/540x960-light-loading.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "07471935b37048076168234b692db8bdad3f1c2a2779ad325e6c378c5653bdbd"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/540x960-light-ready.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "dfa7c2ec22cc8b31ba3210eefa350645fce1538e30debc83d3a85830e8e1b833"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/540x960-loading.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "07471935b37048076168234b692db8bdad3f1c2a2779ad325e6c378c5653bdbd"
+  },
+  {
+    "path": "docs/screenshots/stage_2g/540x960-ready.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "e0382b8a24018041f4b55040ee5a539ed24597d227bf23c739a0f9459b8c78cb"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/1080x2400-dark-settings-en.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "2bc6ee7d349763b5eb30e31524e9be594aafa7ba61b42bcac46399f67565c0bf"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/1080x2400-dark-settings-ru.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "6e2e7de745cf512f958da9d3715d44df7c5a0bb5b7aab028e23c188e4f7644d8"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/1080x2400-dark-settings-zh_CN.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "74428d447d7f5f55b630840b77a5dc89b1aff16c26e741766ea90bcd97751fae"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/1080x2400-light-settings-en.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "dd2353d70dc3cb055fdb46bbd07b3955de745e6100f9af6dfe98b9d5afb9ae91"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/1080x2400-light-settings-ru.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "d9fb7a005fb29c59852d7807b1be9d5c3d18e288cdfaa837376e36e0e061ef93"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/1080x2400-light-settings-zh_CN.png",
+    "size": [
+      1080,
+      2400
+    ],
+    "sha256": "ea7c8e6c7ace2602229a26b38e558baaaea4ef60b1a6f8a5f308b06670a64cc8"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/360x640-dark-settings-en.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "0d7b219589b1218c876f958e9b17af2eef8eab9f52e4e505451623b3cc9b3a61"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/360x640-dark-settings-ru.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "d627a7a0594d00099e907c7a6215a70225a975487c21dee6dcebcd9f0d79cc12"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/360x640-dark-settings-zh_CN.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "bae5c8edd862189ec33b8f2902d3c71d67799d9229fd140c06b4f420077fb7b7"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/360x640-light-settings-en.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "8c615bc12acb17a6839633c8ab0ed662b243a9eb5826db99c3ac60e5475b19dd"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/360x640-light-settings-ru.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "fe1c5c2c467eb93d8b2c6a602a8c3c924e18c39a41a9cc119a1f37decc4270d1"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/360x640-light-settings-zh_CN.png",
+    "size": [
+      360,
+      640
+    ],
+    "sha256": "65295bd6fda957c49924973be420b5871673fda8ef28d64bb9a32c4755a43878"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/432x960-dark-settings-en.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "ae508ab3338a14ff07d87df4bbda6cd37a7af78ed4b0096cfc4d03f4e9f4cabe"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/432x960-dark-settings-ru.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "77052d85a111d7e6d0fa87e9b6e6d9f1cd5e2b3a5958f98d4022284f7507648d"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/432x960-dark-settings-zh_CN.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "0bfacda301ff225e62b89e264e1447a33a7669ec8c8ed08b0a775cd27045d2e4"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/432x960-light-settings-en.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "81207a0bcfc7754af4a0da40cea4e8f695575e4c7afda7ac27fb77147d765d38"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/432x960-light-settings-ru.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "e48fa7ace2312668d6ac4cc4dc4d4723097c8736eeba805e6e3d152236511aee"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/432x960-light-settings-zh_CN.png",
+    "size": [
+      432,
+      960
+    ],
+    "sha256": "4ebc003f2f3bb6e11640a903f4e06a5524821ac55303023d35c0b002a76e22a5"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/540x960-dark-settings-en.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "b5319814a4ea6d9c562af226f8ad9bffb6bfb0e4162aebb6ecabb07d8d8141fe"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/540x960-dark-settings-ru.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "cc05aacb12da3069a445de1ef4980df0bbf5ce56438c235a60e3e0cfd0c5d9e2"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/540x960-dark-settings-zh_CN.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "40ac65e9823e249fb717c6aa06c04eb2475f01918b2edc7275557ce25d24d2ba"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/540x960-light-settings-en.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "333f6f7d0c16495b254c3b855e3092059cdafd01b56ea9b399f5a4a8cf774a15"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/540x960-light-settings-ru.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "fd2726146775ec4679e82cce7b5860ff85c4affc541dc344b14d54bd17fdc6a1"
+  },
+  {
+    "path": "docs/screenshots/stage_2h/540x960-light-settings-zh_CN.png",
+    "size": [
+      540,
+      960
+    ],
+    "sha256": "afb207064f631dc17a29f89fce190ef96e74a42930190660e7bc387ca33ccd5b"
+  }
+]

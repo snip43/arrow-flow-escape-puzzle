@@ -1,0 +1,23 @@
+{
+  "scratch": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-eda7f65c8dcf467ea413c736bb649642",
+  "reason": "Export watchdog stopped at 15 GiB; no candidate APK existed",
+  "preserved": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\first-export-diagnostics",
+  "logical_bytes": 862538496.0,
+  "before": 15975800832,
+  "after": 16317177856,
+  "delta": 341377024,
+  "inputs": [
+    {
+      "input": "android_debug.apk",
+      "sha256": "DA99FD0AD85BDAEF4477FF3A24A388D7C0F137001B66B7C4939788F1E9473034"
+    },
+    {
+      "input": "android_release.apk",
+      "sha256": "649D776DE4040392C4EE19B5976E34ED7D12C9ADBE8FC7A1670C4C89F1EE8039"
+    },
+    {
+      "input": "android_source.zip",
+      "sha256": "492ED16BFCA85C03125BE370E29670E07B457085FCE6E06E9BBBCA5EDB0B556A"
+    }
+  ]
+}

@@ -5,7 +5,9 @@ param(
     [string]$Templates = (Join-Path $env:APPDATA 'Godot/export_templates/4.3.stable'),
     [string]$DebugKeystore = (Join-Path $env:USERPROFILE '.android/debug.keystore'),
     [string]$GradleHome,
-    [string]$GradleDistribution
+    [string]$GradleDistribution,
+    [ValidateRange(512,1536)][int]$GradleHeapMiB=1536,
+    [ValidateRange(1,2)][int]$GradleWorkers=2
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
@@ -42,7 +44,7 @@ foreach ($template in 'android_debug.apk','android_release.apk') { $null = Requi
 # A portable editor and runtime-only staging project keep the user's editor
 # settings, import cache, test scripts and acceptance screenshots out of the APK.
 $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
-$uniqueName = 'arrow-flow-export-' + [guid]::NewGuid().ToString('N')
+$uniqueName = 'af-export-' + [guid]::NewGuid().ToString('N').Substring(0,16)
 $work = Join-Path $tempRoot $uniqueName
 $stage = Join-Path $work 'project'
 $data = Join-Path $work 'editor_data'
@@ -69,6 +71,16 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $android = Join-Path $stage 'android/build'
     [IO.Compression.ZipFile]::ExtractToDirectory($sourceZip, $android)
+    # This command only builds the debug variant. The original release AAR is
+    # preserved in the verified template ZIP and is unused by assembleDebug.
+    $releaseAar = Join-Path $android 'libs/release/godot-lib.template_release.aar'
+    if (Test-Path -LiteralPath $releaseAar) { Remove-Item -LiteralPath $releaseAar }
+    $intermediates = Join-Path $android 'build'
+    [void][IO.Directory]::CreateDirectory($intermediates)
+    # Mark only the new empty output directory. Compression is optional and
+    # applies to generated intermediates, never to the installed templates.
+    & compact.exe /C /I $intermediates | Out-Null
+    & (Join-Path $PSScriptRoot 'android/prepare_debug_abis.ps1') -Android $android -Preset (Join-Path $stage 'export_presets.cfg')
     $manifestFile = Join-Path $android 'AndroidManifest.xml'
     [xml]$manifest = Get-Content -Raw -LiteralPath $manifestFile
     $null = $manifest.manifest.application.SetAttribute('enableOnBackInvokedCallback', 'http://schemas.android.com/apk/res/android', 'true')
@@ -88,7 +100,7 @@ try {
     if (!$scriptText.Contains($debugBlock)) { throw 'Unexpected template signing configuration' }
     [IO.File]::WriteAllText($scriptFile,$scriptText.Replace($debugBlock,$debugBlock + "`n            enableV1Signing = true`n            enableV2Signing = true`n            enableV3Signing = true"))
     $props = Join-Path $android 'gradle.properties'
-    [IO.File]::WriteAllText($props, [IO.File]::ReadAllText($props).Replace('-Xmx4536m','-Xmx1536m') + "`norg.gradle.workers.max=2`norg.gradle.daemon=false`n")
+    [IO.File]::WriteAllText($props, [IO.File]::ReadAllText($props).Replace('-Xmx4536m',("-Xmx{0}m" -f $GradleHeapMiB)) + "`norg.gradle.workers.max=$GradleWorkers`norg.gradle.daemon=false`n")
     $wrapper = Join-Path $android 'gradle/wrapper/gradle-wrapper.properties'
     $wrapperText = [IO.File]::ReadAllText($wrapper)
     $distributionHash = '38f66cd6eef217b4c35855bb11ea4e9fbc53594ccccb5fb82dfd317ef8c2c5a3'
@@ -171,7 +183,7 @@ try {
     $env:JAVA_HOME = $previousJava
     $env:GRADLE_USER_HOME = $previousGradle
     if ((Test-Path -LiteralPath $work) -and
-        [IO.Path]::GetFullPath($work) -eq [IO.Path]::Combine($tempRoot,$uniqueName) -and $uniqueName -match '^arrow-flow-export-[0-9a-f]{32}$') {
+        [IO.Path]::GetFullPath($work) -eq [IO.Path]::Combine($tempRoot,$uniqueName) -and $uniqueName -match '^af-export-[0-9a-f]{16}$') {
         Remove-Item -LiteralPath $work -Recurse -Force
     }
 }

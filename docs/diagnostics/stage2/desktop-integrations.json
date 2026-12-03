@@ -1,0 +1,242 @@
+{
+  "scope": "sequential suites and targeted reruns, on the revisions recorded in Stage 2I report",
+  "attempts": [
+    "validate_rush_catalog True 0 Validated 100 boards and rejected 12 malformed catalogs.",
+    "stage_1c True 0 STAGE 1C: 1418 checks, 0 failures",
+    "stage_1e_3b_3b True 0 CATALOG: 23330 checks, 0 failures",
+    "stage_1e_4c_1 True 0 Booster shop: 485 checks, 0 failures",
+    "rush_shared_gate True 0 Shared Rush tools: 1243 checks, 0 failures",
+    "rush_expansion_gate True 0 Rush expansion physics: 1562 checks, 0 failures",
+    "rush_pilot_gate True 0 Rush pilot: 214 checks, 0 failures",
+    "rush_booster_boundaries True 0 Rush booster boundaries: 57 checks, 0 failures",
+    "classic_booster_boundaries True 0 Classic boundaries: 24 checks, 0 failures",
+    "stage_1e_3b_3a True 0 CATALOG: 2345 checks, 0 failures",
+    "night04_zoom True 0 Night04 zoom: 95 checks, 0 failures",
+    "night04_strip True 0 Night04 strip: 135 checks, 0 failures",
+    "night04_stickers True 0 Night04 stickers: 55 checks, 0 failures",
+    "night04_locales True 0 Night04 locales: 785 checks, 0 failures",
+    "night04_presentation True 0 Night04 presentation: 23 checks, 0 failures",
+    "night04_classic_controls True 0 Night04 Classic controls: 13 checks, 0 failures",
+    "stage_1e_4a_1 True 0 Inventory foundation: 121 checks, 0 failures",
+    "stage_1e_4a_2 True 0 Classic inventory boosters: 144 checks, 0 failures",
+    "stage_1e_4b_1 True 0 Rush booster screens: 88 checks, 0 failures",
+    "stage_1e_4b_2 True 0 Rush expansion screens: 213 checks, 0 failures",
+    "stage_1e_4b_3 True 0 Shared Rush screens: 227 checks, 0 failures",
+    "inventory_path_stress True 0 SEED PROBE completed with 0 failures",
+    "inventory_reap_recovery True 0 Windows abandoned-owner recovery: 8 checks, 0 failures",
+    "stage_1a True 0 STAGE 1A: 34 checks, 0 failures",
+    "stage_1b True 0 STAGE 1B: 81 checks, 0 failures",
+    "stage_1d_1 True 0 STAGE 1D.1: 419 checks, 0 failures",
+    "stage_1d_2 False 1 ",
+    "stage_1e_1 True 0 STAGE 1E.1: 101 checks, 0 failures",
+    "stage_1e_2a False 1 ",
+    "stage_1e_2b False 1 ",
+    "stage_1e_2c True 0 STAGE 1E.2C: 106 checks, 0 failures",
+    "stage_1f_1 True 0 STAGE 1F.1: 5 safe area checks, 0 failures",
+    "stage_1e_3a True 0 STAGE 1E.3A: 55 checks, 0 failures",
+    "stage_1e_3b_1 True 0 STAGE 1E.3B.1: 1977 checks, 0 failures",
+    "stage_1e_3b_2 False 1 ",
+    "stage_1e_3b_2_fix2 True 0 STAGE 1E.3B.2 FIX2: 64 checks, 0 failures",
+    "stage2_clock True 0 STAGE2 CLOCK: 11 checks, 0 failures",
+    "stage_1d_2 True 0 STAGE 1D.2: 315 checks, 0 failures",
+    "stage_1e_2b True 0 STAGE 1E.2B: 613 checks, 0 failures",
+    "stage_1e_2a False 1 ",
+    "stage_1e_3b_2 False 1 ",
+    "night04_locales True 0 Night04 locales: 779 checks, 0 failures",
+    "night04_classic_controls True 0 Night04 Classic controls: 13 checks, 0 failures",
+    "stage_1e_2a True 0 STAGE 1E.2A: 2640 checks, 0 failures"
+  ],
+  "latest": {
+    "validate_rush_catalog": {
+      "passed": true,
+      "exit": 0,
+      "message": "Validated 100 boards and rejected 12 malformed catalogs."
+    },
+    "stage_1c": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1C: 1418 checks, 0 failures"
+    },
+    "stage_1e_3b_3b": {
+      "passed": true,
+      "exit": 0,
+      "message": "CATALOG: 23330 checks, 0 failures"
+    },
+    "stage_1e_4c_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "Booster shop: 485 checks, 0 failures"
+    },
+    "rush_shared_gate": {
+      "passed": true,
+      "exit": 0,
+      "message": "Shared Rush tools: 1243 checks, 0 failures"
+    },
+    "rush_expansion_gate": {
+      "passed": true,
+      "exit": 0,
+      "message": "Rush expansion physics: 1562 checks, 0 failures"
+    },
+    "rush_pilot_gate": {
+      "passed": true,
+      "exit": 0,
+      "message": "Rush pilot: 214 checks, 0 failures"
+    },
+    "rush_booster_boundaries": {
+      "passed": true,
+      "exit": 0,
+      "message": "Rush booster boundaries: 57 checks, 0 failures"
+    },
+    "classic_booster_boundaries": {
+      "passed": true,
+      "exit": 0,
+      "message": "Classic boundaries: 24 checks, 0 failures"
+    },
+    "stage_1e_3b_3a": {
+      "passed": true,
+      "exit": 0,
+      "message": "CATALOG: 2345 checks, 0 failures"
+    },
+    "night04_zoom": {
+      "passed": true,
+      "exit": 0,
+      "message": "Night04 zoom: 95 checks, 0 failures"
+    },
+    "night04_strip": {
+      "passed": true,
+      "exit": 0,
+      "message": "Night04 strip: 135 checks, 0 failures"
+    },
+    "night04_stickers": {
+      "passed": true,
+      "exit": 0,
+      "message": "Night04 stickers: 55 checks, 0 failures"
+    },
+    "night04_locales": {
+      "passed": true,
+      "exit": 0,
+      "message": "Night04 locales: 779 checks, 0 failures"
+    },
+    "night04_presentation": {
+      "passed": true,
+      "exit": 0,
+      "message": "Night04 presentation: 23 checks, 0 failures"
+    },
+    "night04_classic_controls": {
+      "passed": true,
+      "exit": 0,
+      "message": "Night04 Classic controls: 13 checks, 0 failures"
+    },
+    "stage_1e_4a_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "Inventory foundation: 121 checks, 0 failures"
+    },
+    "stage_1e_4a_2": {
+      "passed": true,
+      "exit": 0,
+      "message": "Classic inventory boosters: 144 checks, 0 failures"
+    },
+    "stage_1e_4b_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "Rush booster screens: 88 checks, 0 failures"
+    },
+    "stage_1e_4b_2": {
+      "passed": true,
+      "exit": 0,
+      "message": "Rush expansion screens: 213 checks, 0 failures"
+    },
+    "stage_1e_4b_3": {
+      "passed": true,
+      "exit": 0,
+      "message": "Shared Rush screens: 227 checks, 0 failures"
+    },
+    "inventory_path_stress": {
+      "passed": true,
+      "exit": 0,
+      "message": "SEED PROBE completed with 0 failures"
+    },
+    "inventory_reap_recovery": {
+      "passed": true,
+      "exit": 0,
+      "message": "Windows abandoned-owner recovery: 8 checks, 0 failures"
+    },
+    "stage_1a": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1A: 34 checks, 0 failures"
+    },
+    "stage_1b": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1B: 81 checks, 0 failures"
+    },
+    "stage_1d_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1D.1: 419 checks, 0 failures"
+    },
+    "stage_1d_2": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1D.2: 315 checks, 0 failures"
+    },
+    "stage_1e_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.1: 101 checks, 0 failures"
+    },
+    "stage_1e_2a": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.2A: 2640 checks, 0 failures"
+    },
+    "stage_1e_2b": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.2B: 613 checks, 0 failures"
+    },
+    "stage_1e_2c": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.2C: 106 checks, 0 failures"
+    },
+    "stage_1f_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1F.1: 5 safe area checks, 0 failures"
+    },
+    "stage_1e_3a": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.3A: 55 checks, 0 failures"
+    },
+    "stage_1e_3b_1": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.3B.1: 1977 checks, 0 failures"
+    },
+    "stage_1e_3b_2": {
+      "passed": false,
+      "exit": 1,
+      "message": ""
+    },
+    "stage_1e_3b_2_fix2": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.3B.2 FIX2: 64 checks, 0 failures"
+    },
+    "stage2_clock": {
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE2 CLOCK: 11 checks, 0 failures"
+    }
+  },
+  "remaining_failures": [
+    "ERROR: visible target @Button@69",
+    "ERROR: visible target @Button@70",
+    "ERROR: visible target @Button@69",
+    "ERROR: visible target @Button@70"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "deleted": [
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\merged_native_libs\\debug\\out\\lib\\armeabi-v7a\\libgodot_android.so",
+      "bytes": 71512764,
+      "sha256": "2B6D635BEC6A547D4F4F4028405E2F036AD065E565C3001A098173ED5D817AA7"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\stripped_native_libs\\debug\\out\\lib\\armeabi-v7a\\libgodot_android.so",
+      "bytes": 71512764,
+      "sha256": "2B6D635BEC6A547D4F4F4028405E2F036AD065E565C3001A098173ED5D817AA7"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\merged_native_libs\\debug\\out\\lib\\armeabi-v7a\\libc++_shared.so",
+      "bytes": 4359916,
+      "sha256": "52DF819DC40888FB2E736F4CB1E51329AFCD9AEC6DBCAB4FA6A1885A3B84E844"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\stripped_native_libs\\debug\\out\\lib\\armeabi-v7a\\libc++_shared.so",
+      "bytes": 4359916,
+      "sha256": "52DF819DC40888FB2E736F4CB1E51329AFCD9AEC6DBCAB4FA6A1885A3B84E844"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\merged_native_libs\\debug\\out\\lib\\x86\\libgodot_android.so",
+      "bytes": 81546292,
+      "sha256": "820FCDCE80E32D927793271C7FEA082FB136468610890BD8B1D1BF72DB37821E"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\stripped_native_libs\\debug\\out\\lib\\x86\\libgodot_android.so",
+      "bytes": 81546292,
+      "sha256": "820FCDCE80E32D927793271C7FEA082FB136468610890BD8B1D1BF72DB37821E"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\merged_native_libs\\debug\\out\\lib\\x86\\libc++_shared.so",
+      "bytes": 5645372,
+      "sha256": "6B57F851B2412A16B88F2CEAE8D2CE52C5DC0EA98819B58EDF63E1F8ABB8C1D0"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\stripped_native_libs\\debug\\out\\lib\\x86\\libc++_shared.so",
+      "bytes": 5645372,
+      "sha256": "6B57F851B2412A16B88F2CEAE8D2CE52C5DC0EA98819B58EDF63E1F8ABB8C1D0"
+    },
+    {
+      "path": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\build\\intermediates\\merged_jni_libs\\debug\\out\\godot-lib.template_debug.aar",
+      "bytes": 95163000,
+      "sha256": "F39F9AAF2AF6234838C6A17D50603969F017047C67F61CF69A596444FFF0FC63"
+    }
+  ],
+  "source": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\runtime\\export-temp\\arrow-flow-export-f4d5cb2eba584f4fa844274459c3b655\\project\\android\\build\\libs\\debug\\godot-lib.template_debug.aar",
+  "preserved_partial": "C:\\Users\\rko43\\Documents\\ChatGPT\\ARROW FLOW_ ESCAPE PUZZLE\\build\\stage2\\interrupted-package-014233.partial",
+  "partial_sha256": "AFC2830149C62BA3C843D51F80CB6C3B60F5E322057D0391DD1566A9D34353C4",
+  "before": 16084762624,
+  "after": 16506011648,
+  "delta": 421249024
+}
