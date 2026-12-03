@@ -18,6 +18,7 @@ var feedback := preload("res://ui/feedback.gd").new()
 const Palette := preload("res://ui/flow_palette.gd")
 const Language := preload("res://ui/interface_language.gd")
 var display := preload("res://game/display_preferences.gd").new()
+var last_campaign := preload("res://game/last_campaign.gd").new()
 var album := preload("res://game/sticker_album.gd").new()
 var collection := preload("res://ui/sticker_collection.gd").new()
 var palette:Theme
@@ -46,6 +47,8 @@ func _ready() -> void:
 	add_child(feedback)
 	display.folder = feedback.preferences.folder
 	display.restore()
+	last_campaign.folder = display.folder
+	last_campaign.restore()
 	if OS.get_name()=="Android":
 		DisplayServer.set_system_theme_change_callback(system_appearance_changed)
 	Language.install(display.values.language)
@@ -61,7 +64,7 @@ func _ready() -> void:
 	shop.permitted = func(): return not suspended and not unfocused and not cancel_activation
 	shop.purchased.connect(rush_profile_changed)
 	shop.dismissed.connect(close_shop)
-	menu.get_node("Shop").text = preload("res://ui/rush_text.gd").label("shop")
+	menu.get_node("Classic").pressed.connect(open_selector)
 	menu.get_node("Shop").pressed.connect(open_shop)
 	settings = preload("res://scenes/settings.tscn").instantiate()
 	settings.hide()
@@ -75,7 +78,7 @@ func _ready() -> void:
 	confirmation.get_node("Choices/Stay").pressed.connect(cancel_back)
 	confirmation.get_node("Choices/Leave").pressed.connect(confirm_back)
 	menu.get_node("Rush").pressed.connect(open_rush)
-	menu.get_node("Play").pressed.connect(play)
+	menu.get_node("Play").pressed.connect(continue_campaign)
 	menu.get_node("Levels").pressed.connect(open_selector)
 	selector.get_node("Back").pressed.connect(button_back)
 	resized.connect(update_margins)
@@ -181,15 +184,19 @@ func show_menu() -> void:
 	selector.hide()
 	menu.show()
 	rush_hub.hide()
-	update_rush_entry()
-	var count := session.completed_count()
-	menu.get_node("Progress").text = tr("%d / 100 completed") % count
-	menu.get_node("Track").value = count
-	menu.get_node("Play").visible = count < Session.LAST
-	var action := "Play" if count == 0 else "Continue"
-	menu.get_node("Play").text = tr("%s · Level %d") % [tr(action), session.next_incomplete()]
-	menu.get_node("Levels").theme_type_variation = &"Primary" if count == Session.LAST else &"Button"
-	menu.get_node("Levels").text = "Replay levels" if count == Session.LAST else "Levels"
+	menu.refresh(session.completed_count(),rush_progress.count,last_campaign.values.mode)
+	menu.get_node("Wallet").set_balance(session.coins)
+
+func continue_campaign() -> void:
+	if screen != Screen.MENU or shop.visible or settings.visible or confirmation.visible or cancel_activation: return
+	if last_campaign.values.mode=="rush":
+		open_rush()
+		if rush_progress.count < rush_progress.IDS.size(): rush_hub.play()
+		else: open_rush_levels()
+	elif session.completed_count() == Session.LAST:
+		open_selector()
+	else:
+		play()
 
 func open_rush() -> void:
 	if screen != Screen.MENU or shop.visible or settings.visible or confirmation.visible or cancel_activation: return
@@ -216,6 +223,7 @@ func enter_rush_board(index: int) -> void:
 	if screen not in [Screen.RUSH_HUB,Screen.RUSH_LEVELS] or cancel_activation or not rush_progress.unlocked(index): return
 	var pending:=store.rush_board()
 	if not pending.is_empty() and pending.board!=rush_progress.IDS[index]: return
+	last_campaign.write_option("mode","rush")
 	rush_origin = screen
 	screen = Screen.RUSH
 	$Layout.hide()
@@ -458,6 +466,7 @@ func open_level(id: int) -> bool:
 	return opened
 
 func enter_level(id: int) -> bool:
+	last_campaign.write_option("mode","classic")
 	origin = screen
 	screen = Screen.GAME
 	$Layout.hide()
