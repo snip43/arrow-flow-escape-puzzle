@@ -11,6 +11,8 @@ func _ready() -> void:
 	$Back.pressed.connect(func(): back_requested.emit())
 	$Play.pressed.connect(play)
 	$Levels.pressed.connect(func(): levels_requested.emit())
+
+func build_cards() -> void:
 	for i in preload("res://game/rush_boards.gd").BOARDS.size():
 		var card := Button.new()
 		card.name = "Board%d" % (i+1)
@@ -47,6 +49,8 @@ func refresh(show_levels: bool) -> void:
 		$Detail.text = tr("Rush catalog unavailable.")
 		$Play.hide()
 		$Levels.hide()
+	if not levels: return
+	if $Scroll/Cards.get_child_count()==0: build_cards()
 	for i in $Scroll/Cards.get_child_count():
 		var button: Button = $Scroll/Cards.get_child(i)
 		button.disabled = not progress.unlocked(i)

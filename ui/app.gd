@@ -121,6 +121,7 @@ func _ready() -> void:
 	menu.get_node("Collection").pressed.connect(open_collection)
 	update_appearance()
 	show_menu()
+	if DisplayServer.get_name() != "headless": add_child(preload("res://ui/neon/font_warmup.gd").new())
 	var pending_rush:=rush_cp
 	var pending_index:=rush_progress.IDS.find(pending_rush.get("board"))
 	if not pending_rush.is_empty() and not store.spending_blocked and rush_progress.unlocked(pending_index):

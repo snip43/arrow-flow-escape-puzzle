@@ -1,6 +1,15 @@
 extends Label
 
+var previous := -1
+var flash:Tween
+
 func set_balance(value: int) -> void:
+	if previous >= 0 and previous != value and is_visible_in_tree():
+		if flash: flash.kill()
+		self_modulate = Color(1,.82,.52)
+		flash = create_tween()
+		flash.tween_property(self,"self_modulate",Color.WHITE,.20)
+	previous=value
 	text = "%d Coins" % value
 	queue_redraw()
 

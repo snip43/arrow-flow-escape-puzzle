@@ -1,0 +1,4 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 566.07 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3050 Laptop GPU
+
+FONT_SAMPLES [{"catalog_us":17,"frame_us":19260,"language":"ru","theme_us":15,"total_us":19292},{"catalog_us":17038,"frame_us":54717,"language":"zh_CN","theme_us":13066,"total_us":84822},{"catalog_us":17301,"frame_us":18975,"language":"ru","theme_us":23,"total_us":36299},{"catalog_us":14963,"frame_us":23866,"language":"zh_CN","theme_us":22,"total_us":38851},{"catalog_us":20098,"frame_us":21117,"language":"ru","theme_us":28,"total_us":41244},{"catalog_us":14893,"frame_us":25695,"language":"zh_CN","theme_us":16,"total_us":40604},{"catalog_us":16196,"frame_us":30004,"language":"ru","theme_us":28,"total_us":46228}]

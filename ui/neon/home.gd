@@ -9,6 +9,7 @@ var current_mode:="classic"
 var mode_counts:={}
 var mode_buttons:={}
 var nav:={}
+var progress_tween:Tween
 
 func _ready() -> void:
 	background=Neon.image(self,"Backdrop",Neon.DARK_BG)
@@ -41,7 +42,7 @@ func _ready() -> void:
 	Neon.place(track,Rect2(.16,.421,.68,.011))
 	var play:=button("Play","Continue","Primary",52)
 	play.icon=Neon.glyph("play")
-	Neon.place(play,Rect2(.045,.448,.91,.083))
+	Neon.place(play,Rect2(.045,.448,.91,.087))
 	for data in [["Classic","Classic","classic",.02,.55],["Rush","Rush","rush",.505,.55],["Timed","Time attack","clock",.02,.677],["Opposite","In reverse","reverse",.505,.677]]:
 		var key:String=data[0]
 		var card:=button(key,"","RushCard" if key=="Rush" else "Button",42)
@@ -59,9 +60,9 @@ func _ready() -> void:
 	var video:=button("Video","+100 Coins · Video soon","Quiet",34)
 	video.icon=Neon.glyph("video")
 	video.disabled=true
-	Neon.place(video,Rect2(.03,.809,.94,.055))
+	Neon.place(video,Rect2(.03,.802,.94,.075))
 	var notice:=label("SaveNotice",27)
-	Neon.place(notice,Rect2(.01,.866,.98,.042))
+	Neon.place(notice,Rect2(.01,.878,.98,.026))
 	notice.hide()
 	var entries:=[["Home","Home","home"],["Levels","Levels","levels"],["Shop","Shop","shop"],["Collection","Sticker album","stickers"],["Settings","Settings","settings"]]
 	for index in entries.size():
@@ -99,6 +100,8 @@ func button(id:String,key:String,variant:String,font_size:int) -> Button:
 	node.theme_type_variation=variant
 	node.add_theme_font_size_override("font_size",font_size)
 	add_child(node)
+	node.button_down.connect(func(): node.self_modulate=Color(.87,.92,1))
+	node.button_up.connect(func(): node.create_tween().tween_property(node,"self_modulate",Color.WHITE,.10))
 	return node
 
 func refresh(classic:int,rush:int,mode:String) -> void:
@@ -107,7 +110,11 @@ func refresh(classic:int,rush:int,mode:String) -> void:
 	rush_count=rush
 	var count:=rush if mode=="rush" else classic
 	$Progress.text=("%s   ·   %d / 100" % ["Rush" if mode=="rush" else "Classic",count])
-	$Track.value=count
+	if progress_tween: progress_tween.kill()
+	if is_visible_in_tree() and $Track.value!=count:
+		progress_tween=create_tween()
+		progress_tween.tween_property($Track,"value",float(count),.16)
+	else: $Track.value=count
 	$Play.text=tr("Continue") if count<100 else tr("Replay levels")
 	mode_counts.Classic.text="%d / 100" % classic
 	mode_counts.Rush.text="%d / 100" % rush

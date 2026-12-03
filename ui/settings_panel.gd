@@ -73,7 +73,7 @@ func refresh(values: Dictionary, message := "") -> void:
 	$Layout/Notice.text = message
 
 func show_inventory(text: String) -> void:
-	$Layout/Title.text = tr("Бустеры")
+	$Layout/Title.text = "Бустеры"
 	$Layout/Rows.hide()
 	$Layout/Notice.hide()
 	$Layout/Inventory.hide()
@@ -82,7 +82,7 @@ func show_inventory(text: String) -> void:
 
 func show_options(allow_inventory: bool) -> void:
 	$Layout/Stock.hide()
-	$Layout/Title.text = tr("Settings")
+	$Layout/Title.text = "Settings"
 	$Layout/Rows.show()
 	$Layout/Notice.show()
 	$Layout/Inventory.visible = allow_inventory

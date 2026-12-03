@@ -98,5 +98,5 @@ static func install(locale:String) -> void:
 					catalog.add_message(source,BoosterText.label(key,lang))
 			TranslationServer.add_translation(catalog)
 			catalogs.append(catalog)
-	TranslationServer.set_locale(locale)
+	if TranslationServer.get_locale() != locale: TranslationServer.set_locale(locale)
 	ProjectSettings.set_setting("arrow_flow/language",locale)
