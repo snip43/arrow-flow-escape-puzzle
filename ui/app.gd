@@ -773,7 +773,9 @@ func update_notice() -> void:
 		panel.get_node("Wallet").show()
 		panel.get_node("SaveNotice").text = store.notice
 		panel.get_node("SaveNotice").visible = not store.notice.is_empty()
-	scroll.offset_top = 414 if store.notice.is_empty() else 485
+	var tabs_top:=275 if store.notice.is_empty() else 405
+	preload("res://ui/neon/game_frame.gd").band(selector.get_node("CampaignTabs"),0,1,tabs_top,tabs_top+134)
+	scroll.offset_top = tabs_top+139
 	if is_instance_valid(game):
 		var label: Label = game.get_node("Layout/SaveNotice")
 		label.text = store.notice

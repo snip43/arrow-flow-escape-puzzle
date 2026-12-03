@@ -176,7 +176,19 @@ try {
         if ($archive.Entries.FullName -match '^assets/(tests|docs|tools)/') { throw 'Development resources found in APK' }
     } finally { $archive.Dispose() }
     New-Item -ItemType Directory -Force -Path (Split-Path $output) | Out-Null
-    Copy-Item -LiteralPath $fresh -Destination $output -Force
+    # Publish atomically and keep previous hard-linked acceptance artifacts intact.
+    $pending = Join-Path (Split-Path $output) ($uniqueName + '.apk')
+    try {
+        if ([IO.Path]::GetPathRoot($fresh) -eq [IO.Path]::GetPathRoot($output)) {
+            [IO.File]::Move($fresh,$pending)
+        } else {
+            [IO.File]::Copy($fresh,$pending)
+        }
+        if ([IO.File]::Exists($output)) { [IO.File]::Replace($pending,$output,$null) }
+        else { [IO.File]::Move($pending,$output) }
+    } finally {
+        if ([IO.File]::Exists($pending)) { [IO.File]::Delete($pending) }
+    }
     $digest = (Get-FileHash -LiteralPath $output -Algorithm SHA256).Hash
     Write-Output "APK=$output bytes=$((Get-Item -LiteralPath $output).Length) SHA256=$digest"
 } finally {

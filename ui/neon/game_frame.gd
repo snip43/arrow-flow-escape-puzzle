@@ -70,7 +70,7 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 		layout.get_node("Mark").hide()
 		layout.get_node("Brand").hide()
 		wallet=layout.get_node("Wallet")
-		band(layout.get_node("SaveNotice"),0,1,92,170)
+		band(layout.get_node("SaveNotice"),0,1,100,173)
 		band(layout.get_node("Level"),0,.66,92,166)
 		layout.get_node("Level").add_theme_font_size_override("font_size",50)
 		band(layout.get_node("Tier"),.65,1,100,172)
