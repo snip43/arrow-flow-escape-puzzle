@@ -17,23 +17,15 @@ var close_button := Button.new()
 var toast := Label.new()
 var timer:Tween
 
-class Sticker extends Control:
-	var variant := 0
-	var collected := false
-	func _draw() -> void:
-		var middle := size*0.5
-		var count := 5+variant%4
-		var color := get_theme_color("gold" if collected else "muted","Flow")
-		var corners := PackedVector2Array()
-		for i in count*2:
-			var radius := minf(size.x,size.y)*(0.43 if i%2==0 else 0.32)
-			corners.append(middle+Vector2.UP.rotated(TAU*i/(2*count))*radius)
-		if collected:
-			draw_colored_polygon(corners,color)
-			draw_circle(middle,minf(size.x,size.y)*0.10,get_theme_color("bg","Flow"),true,-1,true)
-		else:
-			corners.append(corners[0])
-			draw_polyline(corners,color,3,true)
+const Art:=preload("res://ui/neon/neon.gd")
+const Shade:=preload("res://ui/neon/silhouette.gdshader")
+var counter:=Label.new()
+var progress:=ProgressBar.new()
+var award:TextureRect
+var detail:=PanelContainer.new()
+var detail_art:TextureRect
+var detail_text:=Label.new()
+var scroll:=preload("res://scenes/level_scroll.tscn").instantiate()
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -43,10 +35,19 @@ func _ready() -> void:
 	layout.add_child(heading)
 	heading.add_theme_font_size_override("font_size",65)
 	layout.add_child(streak)
-	var scroll := preload("res://scenes/level_scroll.tscn").instantiate()
+	layout.add_child(counter)
+	counter.add_theme_font_size_override("font_size",38)
+	layout.add_child(progress)
+	progress.show_percentage=false
+	progress.max_value=21
+	progress.custom_minimum_size.y=18
+	streak.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	streak.add_theme_font_size_override("font_size",32)
+	grid.add_theme_constant_override("h_separation",16)
+	grid.add_theme_constant_override("v_separation",16)
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	layout.add_child(scroll)
-	grid.columns = 2
+	grid.columns = 3
 	grid.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(grid)
 	layout.add_child(close_button)
@@ -57,7 +58,35 @@ func _ready() -> void:
 	toast.mouse_filter = MOUSE_FILTER_IGNORE
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast.add_theme_font_size_override("font_size",32)
+	award=Art.image(toast,"Award",null)
 	toast.hide()
+	add_child(detail)
+	Art.place(detail,Rect2(.08,.24,.84,.52))
+	var content:=VBoxContainer.new()
+	content.alignment=BoxContainer.ALIGNMENT_CENTER
+	detail.add_child(content)
+	detail_art=Art.image(content,"Art",null)
+	detail_art.custom_minimum_size.y=260
+	content.add_child(detail_text)
+	detail_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	detail_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var back:=Button.new()
+	back.text="Back"
+	back.custom_minimum_size.y=118
+	back.pressed.connect(close_detail)
+	content.add_child(back)
+	detail.hide()
+
+func close_detail() -> void:
+	detail.hide()
+	layout.show()
+
+func inspect_sticker(card:Button,key:String,threshold:int,value:int) -> void:
+	detail_art.texture=card.get_node("Art").texture
+	detail_art.material=card.get_node("Art").material
+	detail_text.text="%s\n%d / %d" % [title(key),mini(value,threshold),threshold]
+	layout.hide()
+	detail.show()
 
 func title(key:String) -> String:
 	var locale := TranslationServer.get_locale()
@@ -68,38 +97,68 @@ func announce(keys:Array) -> void:
 	if timer: timer.kill()
 	var id:String = keys[0]
 	var kind := id.left(id.rfind("_"))
-	toast.text = "★ %s" % title(kind)
+	toast.text = title(kind)
+	award.texture=load("res://ui/neon/assets/stickers/%s.png" % id)
 	if keys.size()>1: toast.text += "  +%d" % (keys.size()-1)
 	toast.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	toast.offset_top = 2
-	toast.offset_bottom = 40
+	toast.offset_left=100
+	toast.offset_right=-100
+	toast.offset_top=30
+	toast.offset_bottom=132
+	toast.add_theme_stylebox_override("normal",Art.box(get_theme_color("surface","Flow"),get_theme_color("accent","Flow"),30,true))
+	Art.place(award,Rect2(.025,.05,.16,.9))
 	toast.get_parent().move_child(toast,-1)
 	toast.show()
 	timer = create_tween()
-	timer.tween_interval(2.5)
+	toast.modulate.a=0
+	timer.tween_property(toast,"modulate:a",1.0,.14)
+	timer.tween_interval(2.15)
+	timer.tween_property(toast,"modulate:a",0.0,.18)
 	timer.tween_callback(toast.hide)
 
 func open(album:Album) -> void:
+	close_detail()
 	album.restore()
 	heading.text = tr("Sticker album")
 	streak.text = "Classic  %d     Rush  %d     ·     %s  %d" % [album.values.classic_streak,album.values.rush_streak,title("daily_best"),album.values.daily]
+	streak.text+="   ·   "+tr("Best streak")+"  "+str(album.values.best)
+	counter.text="%d / 21" % album.earned(album.values).size()
+	progress.value=album.earned(album.values).size()
+	scroll.scroll_vertical=0
 	if not album.last_error.is_empty(): streak.text = tr(album.last_error)
 	close_button.text = tr("Back")
 	for card in grid.get_children(): card.free()
 	for key in Album.THRESHOLDS:
 		for threshold in Album.THRESHOLDS[key]:
-			var card := HBoxContainer.new()
-			card.size_flags_horizontal = SIZE_EXPAND_FILL
-			card.custom_minimum_size.y = 146
+			var id:="%s_%d" % [key,threshold]
+			var card:=Button.new()
+			card.name=id
+			card.mouse_filter=MOUSE_FILTER_PASS
+			card.size_flags_horizontal=SIZE_EXPAND_FILL
+			card.custom_minimum_size.y=282
+			var unlocked:bool=album.values[key]>=threshold
+			card.add_theme_stylebox_override("normal",Art.box(get_theme_color("surface","Flow"),get_theme_color("accent" if unlocked else "track","Flow"),26,unlocked))
+			card.pressed.connect(inspect_sticker.bind(card,key,threshold,album.values[key]))
 			grid.add_child(card)
-			var badge := Sticker.new()
-			badge.variant = grid.get_child_count()-1
-			badge.collected = album.values[key]>=threshold
-			badge.custom_minimum_size.x = 78
-			card.add_child(badge)
-			var label := Label.new()
-			label.text = "%s\n%d / %d" % [title(key),mini(album.values[key],threshold),threshold]
-			label.add_theme_font_size_override("font_size",30)
+			var badge:=Art.image(card,"Art",load("res://ui/neon/assets/stickers/%s.png" % id))
+			Art.place(badge,Rect2(.04,.01,.92,.66))
+			if not unlocked:
+				var mat:=ShaderMaterial.new()
+				mat.shader=Shade
+				mat.set_shader_parameter("ink",get_theme_color("muted","Flow").darkened(.22))
+				badge.material=mat
+			var label:=Label.new()
+			label.text=title(key)
+			label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			label.add_theme_font_size_override("font_size",27)
 			card.add_child(label)
+			Art.place(label,Rect2(.02,.64,.96,.21))
+			var count:=Label.new()
+			count.text="%d / %d" % [mini(album.values[key],threshold),threshold]
+			count.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			count.add_theme_font_size_override("font_size",25)
+			card.add_child(count)
+			Art.place(count,Rect2(.04,.85,.92,.14))
 	show()
 	close_button.grab_focus()

@@ -3,6 +3,7 @@ extends RefCounted
 const BoosterText := preload("res://ui/rush_text.gd")
 # Stable source messages also serve as the English translation.
 const MESSAGES := {
+	"Best streak":["Лучшая серия","最佳连胜"],
 	"Home":["Главная","主页"], "Time attack":["На время","限时"], "In reverse":["Наоборот","反向"],
 	"Soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 Coins · Видео скоро","+100 金币 · 视频即将推出"],
 	"Hint not purchased. Please retry.":["Не удалось купить подсказку. Повторите попытку.","未能购买提示，请重试。"],

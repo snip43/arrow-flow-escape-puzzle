@@ -134,6 +134,9 @@ func open_collection() -> void:
 	collection.open(album)
 
 func close_collection() -> void:
+	if collection.detail.visible:
+		collection.close_detail()
+		return
 	collection.hide()
 	$Layout.show()
 	menu.get_node("Collection").grab_focus()
