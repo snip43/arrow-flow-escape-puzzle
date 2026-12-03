@@ -34,7 +34,7 @@ func run() -> void:
 		app.open_shop()
 		await settle()
 		for item in app.shop.cards:
-			var item_name = app.shop.cards[item].get_child(0).get_child(0).get_child(0)
+			var item_name = app.shop.titles[item]
 			check(item_name.tr(item_name.text)==Words.label(item,locale),"translated item "+item)
 		buttons_fit(app.shop,locale)
 		app.shop.cards.portal.pressed.emit()

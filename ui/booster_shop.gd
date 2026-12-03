@@ -8,10 +8,11 @@ const Text := preload("res://ui/rush_text.gd")
 const COMMON := ["hint", "portal", "eraser"]
 const RUSH := ["freeze", "slow", "shield", "reverse", "ghost", "pulse"]
 
+const Art:=preload("res://ui/neon/neon.gd")
 var store
 var permitted: Callable
 var layout := VBoxContainer.new()
-var wallet := Label.new()
+var wallet := preload("res://ui/coin_balance.gd").new()
 var notice := Label.new()
 var scroll := ScrollContainer.new()
 var list := VBoxContainer.new()
@@ -21,6 +22,8 @@ var confirm := Button.new()
 var back_button := Button.new()
 var cards := {}
 var counts := {}
+var detail_art:=TextureRect.new()
+var titles:={}
 var item := ""
 var ticket := {}
 var locked := false
@@ -41,6 +44,8 @@ func _ready() -> void:
 	header.add_child(title)
 	header.add_child(wallet)
 	wallet.add_theme_font_size_override("font_size", 44)
+	wallet.custom_minimum_size.x=310
+	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.add_theme_font_size_override("font_size", 34)
 	layout.add_child(notice)
@@ -54,15 +59,25 @@ func _ready() -> void:
 	list.add_theme_constant_override("separation", 12)
 	add_section("shop_common", COMMON)
 	add_section("shop_rush", RUSH)
-	var video := label_for(Text.label("video_coins_pending"), 36)
-	video.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var video:=Button.new()
+	video.text=Text.label("video_coins_pending")
+	video.icon=Art.glyph("video")
+	video.disabled=true
+	video.custom_minimum_size.y=108
+	video.add_theme_font_size_override("font_size",34)
 	list.add_child(video)
+	list.move_child(video,0)
 	layout.add_child(detail)
 	detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	detail.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail.add_theme_constant_override("separation", 30)
 	question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	question.add_theme_font_size_override("font_size", 50)
+	detail_art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	detail_art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	detail_art.custom_minimum_size.y=275
+	detail.add_child(detail_art)
+	question.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	detail.add_child(question)
 	confirm.custom_minimum_size.y = 144
 	confirm.theme_type_variation = &"Primary"
@@ -85,32 +100,44 @@ func label_for(caption: String, font_size: int) -> Label:
 
 func add_section(key: String, ids: Array) -> void:
 	list.add_child(label_for(Text.label(key), 40))
+	var grid:=GridContainer.new()
+	grid.columns=2
+	grid.add_theme_constant_override("h_separation",18)
+	grid.add_theme_constant_override("v_separation",18)
+	list.add_child(grid)
 	for id in ids:
-		var button := Button.new()
-		button.name = id
-		button.custom_minimum_size.y = 200
+		var button:=Button.new()
+		button.name=id
+		button.custom_minimum_size.y=356
+		button.size_flags_horizontal=SIZE_EXPAND_FILL
+		button.mouse_filter=MOUSE_FILTER_PASS
 		button.pressed.connect(quote.bind(id))
-		list.add_child(button)
-		cards[id] = button
-		var copy := VBoxContainer.new()
-		button.add_child(copy)
-		copy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		copy.offset_left = 26
-		copy.offset_right = -26
-		copy.alignment = BoxContainer.ALIGNMENT_CENTER
-		copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var row := HBoxContainer.new()
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		copy.add_child(row)
-		var name_label := label_for(Text.label(id), 48)
-		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(name_label)
-		row.add_child(label_for("%d Coins" % Inventory.ITEMS[id][0], 42))
-		var help := label_for(Text.label(id + "_help"), 32)
-		help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		copy.add_child(help)
-		counts[id] = label_for("", 32)
-		copy.add_child(counts[id])
+		grid.add_child(button)
+		cards[id]=button
+		var image:=Art.image(button,"Art",Art.booster(id))
+		Art.place(image,Rect2(.23,.025,.54,.39))
+		var title:=label_for(Text.label(id),39)
+		title.name="Title"
+		titles[id]=title
+		button.add_child(title)
+		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		Art.place(title,Rect2(.02,.41,.96,.14))
+		var help:=label_for(Text.label(id+"_help"),26)
+		help.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		help.max_lines_visible=2
+		help.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.add_child(help)
+		Art.place(help,Rect2(.04,.56,.92,.20))
+		counts[id]=label_for("",24)
+		button.add_child(counts[id])
+		Art.place(counts[id],Rect2(.05,.80,.56,.16))
+		var coin:=Art.image(button,"Coin",Art.glyph("coin"))
+		Art.place(coin,Rect2(.65,.80,.12,.16))
+		var price:=label_for(str(Inventory.ITEMS[id][0]),36)
+		price.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		button.add_child(price)
+		Art.place(price,Rect2(.77,.80,.18,.16))
 
 func open() -> void:
 	item = ""
@@ -126,7 +153,7 @@ func refresh(message := "") -> void:
 	var snapshot: Dictionary = store.last_snapshot
 	var bag: Dictionary = snapshot.get("inventory", {}).get("stock", {})
 	var coins: int = snapshot.get("coins", 0)
-	wallet.text = "%d Coins" % coins
+	wallet.set_balance(coins)
 	notice.text = message
 	notice.visible = not message.is_empty()
 	for id in cards:
@@ -135,14 +162,17 @@ func refresh(message := "") -> void:
 		if count >= Inventory.CAP: reason = Text.label("shop_limit")
 		elif coins < Inventory.ITEMS[id][0]: reason = Text.label("shop_short")
 		counts[id].text = Text.label("shop_count") % count
-		if reason != "": counts[id].text += "   ·   " + reason
-		if count == 0: counts[id].text += "   ·   " + Text.label("video_item_pending")
+		cards[id].tooltip_text = Text.label(id+"_help")+"  "+reason
+		if count == 0: cards[id].tooltip_text += "  "+Text.label("video_item_pending")
 		cards[id].disabled = locked or not bag.has(id) or reason != ""
 	scroll.visible = item.is_empty()
 	detail.visible = not item.is_empty()
 	back_button.text = Text.label("shop_back") if item.is_empty() else Text.label("shop_cancel")
 	if detail.visible:
+		detail_art.texture=Art.booster(item)
 		question.text = Text.label("shop_question") % [Text.label(item), Inventory.ITEMS[item][0], bag[item]]
+		question.text += "\n"+Text.label(item+"_help")
+		if bag[item]==0: question.text += "\n"+Text.label("video_item_pending")
 		confirm.text = Text.label("shop_confirm") % Inventory.ITEMS[item][0]
 		confirm.disabled = locked or cards[item].disabled
 
