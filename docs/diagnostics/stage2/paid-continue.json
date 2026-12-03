@@ -1,0 +1,707 @@
+[
+  {
+    "kind": "continue",
+    "boundary": "before",
+    "writer": 25688,
+    "kill": -1,
+    "read": {
+      "pid": 14548,
+      "exit": 0,
+      "checks": 4
+    },
+    "again": {
+      "pid": 9972,
+      "exit": 0,
+      "checks": 4
+    },
+    "warning": null,
+    "before": {
+      "coins": 240,
+      "count": 1,
+      "revision": 1
+    },
+    "after": {
+      "coins": 240,
+      "count": 1,
+      "revision": 1
+    },
+    "cleanup": {
+      "pid": 19652,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "prior",
+    "writer": 19788,
+    "kill": -1,
+    "read": {
+      "pid": 25268,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 29744,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "hint",
+        "level": 2,
+        "lives": 0,
+        "operation": "bea5985dabdcac4d187ed647e51482e5",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "failed",
+        "used_hint": true
+      },
+      "coins": 210,
+      "count": 1,
+      "revision": 5
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "hint",
+        "level": 2,
+        "lives": 0,
+        "operation": "bea5985dabdcac4d187ed647e51482e5",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "failed",
+        "used_hint": true
+      },
+      "coins": 210,
+      "count": 1,
+      "revision": 5
+    },
+    "cleanup": {
+      "pid": 24616,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "renamed",
+    "writer": 18408,
+    "kill": -1,
+    "read": {
+      "pid": 27064,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 35092,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "coins": 240,
+      "count": 1,
+      "revision": 1
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "93795e219305ea9df71b50344d55587a",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "cleanup": {
+      "pid": 2880,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "confirmed",
+    "writer": 31252,
+    "kill": -1,
+    "read": {
+      "pid": 14996,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 15128,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "coins": 240,
+      "count": 1,
+      "revision": 1
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "cc5fd76913fc549ba2b54e28e01be4ee",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "cleanup": {
+      "pid": 35492,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "applied",
+    "writer": 14388,
+    "kill": -1,
+    "read": {
+      "pid": 25940,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 33232,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "coins": 240,
+      "count": 1,
+      "revision": 1
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "b70706f192550aed65af53641be5b408",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "cleanup": {
+      "pid": 34208,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "motion",
+    "writer": 33320,
+    "kill": -1,
+    "read": {
+      "pid": 30764,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 11332,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "98bcbb6afeedc3cfec9f969e14eedbe7",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "98bcbb6afeedc3cfec9f969e14eedbe7",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "cleanup": {
+      "pid": 13928,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "stable",
+    "writer": 14508,
+    "kill": -1,
+    "read": {
+      "pid": 7320,
+      "exit": 0,
+      "checks": 21
+    },
+    "again": {
+      "pid": 31576,
+      "exit": 0,
+      "checks": 21
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "4aa47990a42813af70664200f6665e11",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "4aa47990a42813af70664200f6665e11",
+        "origin": "levels",
+        "removed": [
+          "a00",
+          "a03"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 3
+    },
+    "cleanup": {
+      "pid": 24660,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "win-before",
+    "writer": 7384,
+    "kill": -1,
+    "read": {
+      "pid": 11804,
+      "exit": 0,
+      "checks": 16
+    },
+    "again": {
+      "pid": 13408,
+      "exit": 0,
+      "checks": 16
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "7006831c3fd30b6cfbab261426daaa9a",
+        "origin": "levels",
+        "removed": [
+          "a00",
+          "a03",
+          "a04",
+          "a05",
+          "a07",
+          "a01",
+          "a06"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 8
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "7006831c3fd30b6cfbab261426daaa9a",
+        "origin": "levels",
+        "removed": [
+          "a00",
+          "a03",
+          "a04",
+          "a05",
+          "a07",
+          "a01",
+          "a06"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 8
+    },
+    "cleanup": {
+      "pid": 20324,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "win-after",
+    "writer": 34172,
+    "kill": -1,
+    "read": {
+      "pid": 24944,
+      "exit": 0,
+      "checks": 4
+    },
+    "again": {
+      "pid": 30316,
+      "exit": 0,
+      "checks": 4
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "d5fde573d8367b673527d6fedfc44fbb",
+        "origin": "levels",
+        "removed": [
+          "a00",
+          "a03",
+          "a04",
+          "a05",
+          "a07",
+          "a01",
+          "a06"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 8
+    },
+    "after": {
+      "coins": 170,
+      "count": 2,
+      "revision": 9
+    },
+    "cleanup": {
+      "pid": 7148,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "back-before",
+    "writer": 24724,
+    "kill": -1,
+    "read": {
+      "pid": 26892,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 3480,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "fb1a7531431f74d2fb047f1c4990a37b",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "fb1a7531431f74d2fb047f1c4990a37b",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "cleanup": {
+      "pid": 7692,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "back-after",
+    "writer": 9760,
+    "kill": -1,
+    "read": {
+      "pid": 33316,
+      "exit": 0,
+      "checks": 4
+    },
+    "again": {
+      "pid": 25788,
+      "exit": 0,
+      "checks": 4
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "ae4193b55f4842833e57dd3891f8efbe",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "after": {
+      "coins": 165,
+      "count": 1,
+      "revision": 3
+    },
+    "cleanup": {
+      "pid": 35064,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "restart-before",
+    "writer": 13432,
+    "kill": -1,
+    "read": {
+      "pid": 11140,
+      "exit": 0,
+      "checks": 22
+    },
+    "again": {
+      "pid": 35380,
+      "exit": 0,
+      "checks": 22
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "98091ec90e5ab945b073ff3b27dfa9a8",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "after": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "98091ec90e5ab945b073ff3b27dfa9a8",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "cleanup": {
+      "pid": 32992,
+      "exit": 0,
+      "checks": 1
+    }
+  },
+  {
+    "kind": "continue",
+    "boundary": "restart-after",
+    "writer": 3932,
+    "kill": -1,
+    "read": {
+      "pid": 6488,
+      "exit": 0,
+      "checks": 4
+    },
+    "again": {
+      "pid": 29900,
+      "exit": 0,
+      "checks": 4
+    },
+    "warning": null,
+    "before": {
+      "checkpoint": {
+        "catalog": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+        "errors": 3,
+        "hint": "",
+        "kind": "continue",
+        "level": 2,
+        "lives": 1,
+        "operation": "5112db9299325b4c246283f5df5d9202",
+        "origin": "levels",
+        "removed": [
+          "a00"
+        ],
+        "state": "active",
+        "used_hint": false
+      },
+      "coins": 165,
+      "count": 1,
+      "revision": 2
+    },
+    "after": {
+      "coins": 165,
+      "count": 1,
+      "revision": 3
+    },
+    "cleanup": {
+      "pid": 2696,
+      "exit": 0,
+      "checks": 1
+    }
+  }
+]

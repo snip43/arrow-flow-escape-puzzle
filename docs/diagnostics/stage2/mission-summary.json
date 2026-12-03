@@ -1,0 +1,22 @@
+{
+  "lowest_sampled_ram_bytes": 1522655232,
+  "lowest_sampled_disk_bytes": 15932997632,
+  "renderer_stop_disk_bytes": 15932997632,
+  "last": {
+    "utc": "2026-12-03T23:04:44.5258571Z",
+    "disk_bytes": 15995797504,
+    "ram_bytes": 2999480320,
+    "emulator_processes": 0,
+    "owned_test_processes": []
+  },
+  "last_ram_gib": 2.79,
+  "last_disk_gib": 14.9,
+  "minimum_ram_gib": 1.42,
+  "minimum_disk_gib": 14.84,
+  "cleanup_observed_delta_bytes": 1221447680,
+  "cleanup_verified_logical_bytes": 2258902085,
+  "paid_checkpoints_terminated": {
+    "hint": 13,
+    "continue": 13
+  }
+}

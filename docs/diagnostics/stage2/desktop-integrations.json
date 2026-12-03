@@ -44,7 +44,8 @@
     "stage_1e_3b_2 False 1 ",
     "night04_locales True 0 Night04 locales: 779 checks, 0 failures",
     "night04_classic_controls True 0 Night04 Classic controls: 13 checks, 0 failures",
-    "stage_1e_2a True 0 STAGE 1E.2A: 2640 checks, 0 failures"
+    "stage_1e_2a True 0 STAGE 1E.2A: 2640 checks, 0 failures",
+    "stage_1e_3b_2 True 0 STAGE 1E.3B.2: 3314 checks, 0 failures"
   ],
   "latest": {
     "validate_rush_catalog": {
@@ -218,9 +219,9 @@
       "message": "STAGE 1E.3B.1: 1977 checks, 0 failures"
     },
     "stage_1e_3b_2": {
-      "passed": false,
-      "exit": 1,
-      "message": ""
+      "passed": true,
+      "exit": 0,
+      "message": "STAGE 1E.3B.2: 3314 checks, 0 failures"
     },
     "stage_1e_3b_2_fix2": {
       "passed": true,
@@ -233,10 +234,11 @@
       "message": "STAGE2 CLOCK: 11 checks, 0 failures"
     }
   },
-  "remaining_failures": [
+  "previous_Rush_layout_failures": [
     "ERROR: visible target @Button@69",
     "ERROR: visible target @Button@70",
     "ERROR: visible target @Button@69",
     "ERROR: visible target @Button@70"
-  ]
+  ],
+  "remaining_failures": []
 }
