@@ -3,6 +3,8 @@ extends RefCounted
 const BoosterText := preload("res://ui/rush_text.gd")
 # Stable source messages also serve as the English translation.
 const MESSAGES := {
+	"Home":["Главная","主页"], "Time attack":["На время","限时"], "In reverse":["Наоборот","反向"],
+	"Soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 Coins · Видео скоро","+100 金币 · 视频即将推出"],
 	"Hint not purchased. Please retry.":["Не удалось купить подсказку. Повторите попытку.","未能购买提示，请重试。"],
 	"Continue not purchased. Please retry.":["Не удалось купить продолжение. Повторите попытку.","未能购买继续机会，请重试。"],
 	"Return to Levels. An unfinished board starts over on re-entry.":["Вернуться к уровням. Незавершённое поле начнётся заново.","返回关卡列表。再次进入时将重新开始未完成的关卡。"],
