@@ -1,0 +1,243 @@
+{
+  "baseline_sha": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+  "boosters": [
+    {
+      "id": "hint",
+      "name_ru": "Лампочка",
+      "price_reference_coins": 30,
+      "file": "assets/boosters/hint.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "portal",
+      "name_ru": "Портал",
+      "price_reference_coins": 50,
+      "file": "assets/boosters/portal.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "eraser",
+      "name_ru": "Ластик",
+      "price_reference_coins": 75,
+      "file": "assets/boosters/eraser.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "freeze",
+      "name_ru": "Заморозка",
+      "price_reference_coins": 50,
+      "file": "assets/boosters/freeze.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "slow",
+      "name_ru": "Замедление",
+      "price_reference_coins": 75,
+      "file": "assets/boosters/slow.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "shield",
+      "name_ru": "Щит",
+      "price_reference_coins": 100,
+      "file": "assets/boosters/shield.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "reverse",
+      "name_ru": "Реверс",
+      "price_reference_coins": 50,
+      "file": "assets/boosters/reverse.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "ghost",
+      "name_ru": "Призрак",
+      "price_reference_coins": 125,
+      "file": "assets/boosters/ghost.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    },
+    {
+      "id": "pulse",
+      "name_ru": "Импульс",
+      "price_reference_coins": 200,
+      "file": "assets/boosters/pulse.png",
+      "source": "references/04_shop.png; extracted raster, alpha-matted; review at actual UI size"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "first_1",
+      "name_ru_suggested": "Первая победа",
+      "condition_reference": "Первая победа в любом режиме",
+      "file": "assets/stickers/first_1.png",
+      "source": "source_svg/first_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "classic_10",
+      "name_ru_suggested": "Classic: 10",
+      "condition_reference": "Пройти 10 уровней Classic",
+      "file": "assets/stickers/classic_10.png",
+      "source": "source_svg/classic_10.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "classic_50",
+      "name_ru_suggested": "Classic: 50",
+      "condition_reference": "Пройти 50 уровней Classic",
+      "file": "assets/stickers/classic_50.png",
+      "source": "source_svg/classic_50.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "classic_100",
+      "name_ru_suggested": "Classic: 100",
+      "condition_reference": "Пройти 100 уровней Classic",
+      "file": "assets/stickers/classic_100.png",
+      "source": "source_svg/classic_100.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "rush_10",
+      "name_ru_suggested": "Rush: 10",
+      "condition_reference": "Пройти 10 уровней Rush",
+      "file": "assets/stickers/rush_10.png",
+      "source": "source_svg/rush_10.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "rush_50",
+      "name_ru_suggested": "Rush: 50",
+      "condition_reference": "Пройти 50 уровней Rush",
+      "file": "assets/stickers/rush_50.png",
+      "source": "source_svg/rush_50.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "rush_100",
+      "name_ru_suggested": "Rush: 100",
+      "condition_reference": "Пройти 100 уровней Rush",
+      "file": "assets/stickers/rush_100.png",
+      "source": "source_svg/rush_100.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "clean_1",
+      "name_ru_suggested": "Без ошибок",
+      "condition_reference": "Победа без потери жизни",
+      "file": "assets/stickers/clean_1.png",
+      "source": "source_svg/clean_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "unassisted_1",
+      "name_ru_suggested": "Самостоятельно",
+      "condition_reference": "Победа без помощи бустеров",
+      "file": "assets/stickers/unassisted_1.png",
+      "source": "source_svg/unassisted_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "best_3",
+      "name_ru_suggested": "Три подряд",
+      "condition_reference": "3 победы подряд в одном режиме",
+      "file": "assets/stickers/best_3.png",
+      "source": "source_svg/best_3.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "best_5",
+      "name_ru_suggested": "Пять подряд",
+      "condition_reference": "5 побед подряд в одном режиме",
+      "file": "assets/stickers/best_5.png",
+      "source": "source_svg/best_5.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "best_10",
+      "name_ru_suggested": "Десять подряд",
+      "condition_reference": "10 побед подряд в одном режиме",
+      "file": "assets/stickers/best_10.png",
+      "source": "source_svg/best_10.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "fast_1",
+      "name_ru_suggested": "Молниеносно",
+      "condition_reference": "Победа за 30 секунд или быстрее",
+      "file": "assets/stickers/fast_1.png",
+      "source": "source_svg/fast_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "morning_1",
+      "name_ru_suggested": "Ранняя пташка",
+      "condition_reference": "Победа с 05:00 до 11:59",
+      "file": "assets/stickers/morning_1.png",
+      "source": "source_svg/morning_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "day_1",
+      "name_ru_suggested": "Дневная победа",
+      "condition_reference": "Победа с 12:00 до 19:59",
+      "file": "assets/stickers/day_1.png",
+      "source": "source_svg/day_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "night_1",
+      "name_ru_suggested": "Ночная победа",
+      "condition_reference": "Победа с 20:00 до 04:59",
+      "file": "assets/stickers/night_1.png",
+      "source": "source_svg/night_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "daily_best_1",
+      "name_ru_suggested": "Дни: 1",
+      "condition_reference": "Серия ежедневных входов: 1",
+      "file": "assets/stickers/daily_best_1.png",
+      "source": "source_svg/daily_best_1.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "daily_best_3",
+      "name_ru_suggested": "Дни: 3",
+      "condition_reference": "Серия ежедневных входов: 3",
+      "file": "assets/stickers/daily_best_3.png",
+      "source": "source_svg/daily_best_3.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "daily_best_7",
+      "name_ru_suggested": "Дни: 7",
+      "condition_reference": "Серия ежедневных входов: 7",
+      "file": "assets/stickers/daily_best_7.png",
+      "source": "source_svg/daily_best_7.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "daily_best_14",
+      "name_ru_suggested": "Дни: 14",
+      "condition_reference": "Серия ежедневных входов: 14",
+      "file": "assets/stickers/daily_best_14.png",
+      "source": "source_svg/daily_best_14.svg",
+      "status": "new artwork; owner review pending"
+    },
+    {
+      "id": "daily_best_30",
+      "name_ru_suggested": "Дни: 30",
+      "condition_reference": "Серия ежедневных входов: 30",
+      "file": "assets/stickers/daily_best_30.png",
+      "source": "source_svg/daily_best_30.svg",
+      "status": "new artwork; owner review pending"
+    }
+  ],
+  "reference_status": {
+    "00-07": "visual direction approved/with adjustments, not functional specification",
+    "08-12": "concepts shown; owner review pending for final artwork"
+  },
+  "notes": "Do not import prices, fake numbers or extra features from references. Repository is authority."
+}

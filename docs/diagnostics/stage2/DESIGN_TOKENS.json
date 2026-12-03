@@ -1,0 +1,10 @@
+{
+  "style": "Neon Premium",
+  "base_viewport_reference": [540, 960],
+  "adapt_to": ["9:16", "9:20"],
+  "dark": {"background": "#040A1B", "surface": "#101D35", "raised": "#162542", "text": "#F3F8FF", "secondary_text": "#B5C5DB", "outline": "#285475", "cyan": "#22E6F5", "blue": "#3989FF", "magenta": "#EE58F5", "green": "#66F5AE", "gold": "#FFC64B", "danger": "#FF496D", "arrow": "#8DF8F6", "grid": "#254565"},
+  "light": {"background": "#F4F7FF", "surface": "#FFFFFF", "raised": "#E8EDFC", "text": "#102042", "secondary_text": "#42577D", "outline": "#879EC7", "cyan": "#007E9B", "blue": "#1458C5", "magenta": "#9F219F", "green": "#087647", "gold": "#A86600", "danger": "#C62248", "arrow": "#087C92", "grid": "#B9C7DC"},
+  "layout_reference_px": {"screen_margin": 20, "gap": 12, "card_radius": 20, "button_radius": 18, "min_touch_target": 48, "headline": 34, "body": 20, "caption": 16},
+  "animation_ms": {"press": 120, "transition": 200},
+  "notes": "Suggested tokens at reference canvas, not literal Android dp. Respect safe areas, minimum touch targets in dp, readable typography and contrast. Use existing licensed fonts and CJK fallback, no font files provided. Avoid excessive glow and costly shaders."
+}
