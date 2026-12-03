@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="GodotAppMainTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">#040A1B</item>
+        <item name="android:colorBackground">#040A1B</item>
+        <item name="android:statusBarColor">#040A1B</item>
+        <item name="android:navigationBarColor">#040A1B</item>
+    </style>
+    <style name="GodotAppSplashTheme" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#040A1B</item>
+        <item name="android:windowSplashScreenBackground">#040A1B</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/studio_launch</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/studio_launch</item>
+        <item name="postSplashScreenTheme">@style/GodotAppMainTheme</item>
+    </style>
+</resources>

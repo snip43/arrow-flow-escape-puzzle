@@ -3,8 +3,11 @@ config_version=5
 [application]
 config/version="0.1.0"
 config/name="ARROW FLOW: Escape Puzzle"
-config/icon="res://ui/android_icon.svg"
-run/main_scene="res://scenes/app.tscn"
+config/icon="res://ui/neon/assets/branding/app_icon_512.png"
+boot_splash/bg_color=Color(0.0157,0.0392,0.1059,1)
+boot_splash/image="res://ui/neon/assets/branding/studio_logo.png"
+boot_splash/fullsize=false
+run/main_scene="res://scenes/startup.tscn"
 
 [display]
 window/handheld/orientation=1
@@ -23,4 +26,4 @@ pointing/emulate_mouse_from_touch=true
 textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.062745, 0.113725, 0.152941, 1)
+environment/defaults/default_clear_color=Color(0.0157,0.0392,0.1059,1)

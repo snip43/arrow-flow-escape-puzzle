@@ -68,6 +68,12 @@ try {
     [IO.File]::WriteAllText((Join-Path $stage 'android/.build_version'), '4.3.stable')
     New-Item -ItemType File -Force (Join-Path $android '.gdignore') | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/GodotApp.java') -Destination (Join-Path $android 'src/com/godot/game/GodotApp.java') -Force
+    $drawable = Join-Path $android 'res/drawable'
+    $nodpi = Join-Path $android 'res/drawable-nodpi'
+    New-Item -ItemType Directory -Path $drawable,$nodpi -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/neon_themes.xml') -Destination (Join-Path $android 'res/values/themes.xml') -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/studio_launch.xml') -Destination (Join-Path $drawable 'studio_launch.xml')
+    Copy-Item -LiteralPath (Join-Path $stage 'ui/neon/assets/branding/studio_logo.png') -Destination (Join-Path $nodpi 'romiqo_studio.png')
     $scriptFile = Join-Path $android 'build.gradle'
     $scriptText = [IO.File]::ReadAllText($scriptFile).Replace("`r`n","`n")
     $debugBlock = "    signingConfigs {`n        debug {"
