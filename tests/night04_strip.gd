@@ -20,8 +20,8 @@ func run() -> void:
 			for i in 3:
 				var key:String = r.strip.PAGES[page][i]
 				var slot:Button = r.strip.slots[i]
-				check(slot.is_visible_in_tree() and r.Text.label(key) in slot.text,"visible "+key)
-				var width := slot.get_theme_font("font").get_string_size(slot.text,HORIZONTAL_ALIGNMENT_LEFT,-1,slot.get_theme_font_size("font_size")).x
+				check(slot.is_visible_in_tree() and r.Text.label(key) == slot.get_node("Title").text and slot.get_node("Art").texture != null,"visible "+key)
+				var width := slot.get_theme_font("font").get_string_size(slot.get_node("Title").text,HORIZONTAL_ALIGNMENT_LEFT,-1,slot.get_theme_font_size("font_size")).x
 				check(width < slot.size.x,"fits "+key)
 			if page == 0 and capture: await photograph("rush-strip")
 			r.strip.get_node("Page").pressed.emit()

@@ -39,13 +39,13 @@ var paid := false
 var recovery_failed := false
 var restore_paid := false
 var strip := preload("res://ui/booster_strip.gd").new()
-var coins := Label.new()
+var coins := preload("res://ui/coin_balance.gd").new()
 
 func _ready() -> void:
 	strip.pages = 3
 	$Layout.add_child(strip)
 	strip.selected.connect(quick_item)
-	coins.position = Vector2(230,20)
+	coins.name = "RushWallet"
 	coins.theme_type_variation = &"Caption"
 	coins.add_theme_font_size_override("font_size",36)
 	$Layout.add_child(coins)
@@ -74,6 +74,7 @@ func _ready() -> void:
 	$Layout/Next.pressed.connect(navigate.bind("next"))
 	resized.connect(layout_board)
 	layout_board()
+	preload("res://ui/neon/game_frame.gd").install($Layout,board,true)
 	start(initial_board)
 	if restore_paid and store!=null:
 		paid=true
@@ -200,7 +201,7 @@ func refresh() -> void:
 	var cleared: int = attempt.total - attempt.model.ids().size()
 	$Layout/Heading.text = "Rush"
 	$Layout/Info.text = tr("Board %d / %d    ·    %d / %d cleared") % [attempt.index+1,progress.IDS.size(),cleared,attempt.total]
-	$Layout/Lives.text = tr("%d / 3 lives") % attempt.lives
+	$Layout/Lives.set_lives(attempt.lives)
 	var message := "Wait for the red arrow to pass."
 	if attempt.index == 0:
 		message = "Tap the straight up arrow when the top lane is clear." if "A" in attempt.model.ids() else "Follow each tip. Check its path and time the tail."
@@ -215,12 +216,14 @@ func refresh() -> void:
 	$Layout/Next.text = "Retry save" if not saved else ("Levels" if attempt.index+1 == progress.IDS.size() else "Next board")
 	$Layout/Footer/Restart.text = "Replay" if saved else "Restart"
 	board.locked = attempt.state != attempt.State.ACTIVE
-	$Layout/Boosters.visible=store!=null and attempt.state==attempt.State.ACTIVE and not recovery_failed
-	strip.visible = $Layout/Boosters.visible and selection.is_empty()
+	$Layout/Boosters.visible=store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING] and not recovery_failed
+	$Layout/Boosters.disabled=attempt.state!=attempt.State.ACTIVE
+	strip.visible = store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
+	strip.set_interactive($Layout/Boosters.visible and not $Layout/Boosters.disabled and selection.is_empty() and not attempt.paused)
 	coins.visible = store != null
 	if store != null:
 		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}),store.last_snapshot.get("revision",0))
-		coins.text = "%d Coins" % store.last_snapshot.get("coins",0)
+		coins.set_balance(store.last_snapshot.get("coins",0))
 		coins.add_theme_font_size_override("font_size",28 if coins.text.length()>12 else 36)
 	$Layout/Boosters.text = Text.label("shop_cancel") if not selection.is_empty() else tr("Бустеры")
 	show_effects()

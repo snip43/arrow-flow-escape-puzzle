@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://ui/rush_preview.gd" id="preview"]
 [ext_resource type="Script" path="res://ui/rush_board.gd" id="board"]
+
+[ext_resource type="Script" path="res://ui/lives_hud.gd" id="lives"]
 
 [node name="RushPreview" type="Control"]
 anchor_right = 1
@@ -25,6 +27,7 @@ theme_type_variation = &"Caption"
 theme_override_font_sizes/font_size = 39
 
 [node name="Lives" type="Label" parent="Layout"]
+script = ExtResource("lives")
 anchor_left = 0.72
 anchor_right = 1
 offset_top = 126

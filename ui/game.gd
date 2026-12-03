@@ -60,6 +60,7 @@ func _ready() -> void:
 	%Continue.pressed.connect(request_continue)
 	resized.connect(update_safe_margins)
 	update_safe_margins()
+	preload("res://ui/neon/game_frame.gd").install($Layout,board,false)
 	restart()
 
 func connect_navigation(button: Button, action: Callable) -> void:

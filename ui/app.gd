@@ -771,7 +771,8 @@ func update_notice() -> void:
 			info.text = "Restart for free to try again." if resume.disabled else tr("Resume this board with %d life.") % Economy.CONTINUE_LIVES
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
 		opener.disabled=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
-		game.strip.visible = not opener.disabled and not label.visible and not legacy
+		game.strip.visible = game.state in [game.Attempt.ACTIVE,game.Attempt.EXITING] and not legacy
+		game.strip.set_interactive(not opener.disabled and not game.choosing_eraser and not label.visible)
 		if game.strip.visible: game.strip.refresh(base_snapshot.get("inventory",{}).get("stock",{}),base_snapshot.get("revision",0))
 
 func button_back() -> void:
