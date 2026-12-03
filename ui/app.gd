@@ -29,6 +29,7 @@ var booster_token := {}
 var booster_generation := -1
 var session := Session.new()
 var store := preload("res://game/save_store.gd").new()
+var terminal_home_pending:=false
 var dirty := false
 var suspended := false
 var unfocused := false
@@ -80,6 +81,10 @@ func _ready() -> void:
 	menu.get_node("Rush").pressed.connect(open_rush)
 	menu.get_node("Play").pressed.connect(continue_campaign)
 	menu.get_node("Levels").pressed.connect(open_selector)
+	campaign_tabs(selector,false)
+	campaign_tabs(rush_hub,true)
+	selector.get_node("Title").add_theme_font_size_override("font_size",64)
+	selector.get_node("Title").offset_bottom=273
 	selector.get_node("Back").pressed.connect(button_back)
 	resized.connect(update_margins)
 	update_margins()
@@ -255,6 +260,7 @@ func enter_rush_board(index: int) -> void:
 	rush.settings_requested.connect(open_settings)
 	add_child(rush)
 	Palette.apply(rush,palette)
+	rush.result_view.action.connect(terminal_action.bind(rush))
 	rush.panel.shop_requested.connect(open_shop)
 	rush.freeze(suspended or unfocused)
 	feedback.cue("click")
@@ -387,6 +393,7 @@ func show_selector() -> void:
 	screen = Screen.LEVELS
 	$Layout.show()
 	menu.hide()
+	rush_hub.hide()
 	selector.show()
 	retry_save()
 	if cards.is_empty():
@@ -420,6 +427,24 @@ func show_selector() -> void:
 func reveal(id: int) -> void:
 	if screen == Screen.LEVELS:
 		scroll.ensure_control_visible(cards[id])
+
+func campaign_tabs(host:Control,in_rush:bool) -> void:
+	var tabs:=HBoxContainer.new()
+	tabs.name="CampaignTabs"
+	host.add_child(tabs)
+	preload("res://ui/neon/game_frame.gd").band(tabs,0,1,278,394)
+	tabs.add_theme_constant_override("separation",12)
+	for mode in ["Classic","Rush"]:
+		var btn:=Button.new()
+		btn.text=mode
+		btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		btn.theme_type_variation=&"Primary" if (mode=="Rush")==in_rush else &"Button"
+		btn.pressed.connect(func():
+			if cancel_activation or suspended or unfocused: return
+			if mode=="Rush": show_rush_hub(true)
+			else: show_selector())
+		tabs.add_child(btn)
+	if in_rush: tabs.hide()
 
 func build_cards() -> void:
 	var groups := scroll.get_node("Groups")
@@ -497,6 +522,7 @@ func enter_level(id: int) -> bool:
 	game.allow_next = allow_next
 	add_child(game)
 	Palette.apply(game,palette)
+	game.result_view.action.connect(terminal_action.bind(game))
 	game.get_node("%Settings").show()
 	game.get_node("%Settings").pressed.connect(open_settings)
 	game.get_node("Layout/HeaderSettings").show()
@@ -746,7 +772,7 @@ func update_notice() -> void:
 		panel.get_node("Wallet").show()
 		panel.get_node("SaveNotice").text = store.notice
 		panel.get_node("SaveNotice").visible = not store.notice.is_empty()
-	scroll.offset_top = 336 if store.notice.is_empty() else 408
+	scroll.offset_top = 414 if store.notice.is_empty() else 485
 	if is_instance_valid(game):
 		var label: Label = game.get_node("Layout/SaveNotice")
 		label.text = store.notice
@@ -783,6 +809,35 @@ func update_notice() -> void:
 		game.strip.visible = game.state in [game.Attempt.ACTIVE,game.Attempt.EXITING] and not legacy
 		game.strip.set_interactive(not opener.disabled and not game.choosing_eraser and not label.visible)
 		if game.strip.visible: game.strip.refresh(base_snapshot.get("inventory",{}).get("stock",{}),base_snapshot.get("revision",0))
+		if failed or game.state==game.Attempt.WON:
+			var receipt:Label=game.get_node("Layout/Overlay/Reward")
+			var coins:=receipt.text if receipt.visible and "+" in receipt.text else "0 Coins"
+			game.result_view.present(not failed,game.level_id,coins if not failed else "",game.level_id<100,true,not resume.disabled,game.get_node("Layout/Count").text)
+		else: game.result_view.hide()
+
+func terminal_action(id:String,source:Control) -> void:
+	if suspended or unfocused or cancel_activation or confirmation.visible or not source.is_visible_in_tree(): return
+	if source!=game and source!=rush: return
+	if not source.result_view.is_visible_in_tree(): return
+	if id=="home":
+		if source==game and base_snapshot.has("checkpoint"):
+			game.board.reset_view()
+			terminal_home_pending=true
+			request_back()
+		else:
+			back()
+			if not is_instance_valid(game) and not is_instance_valid(rush): show_menu()
+	elif source==game:
+		match id:
+			"next": game.next_level()
+			"retry": game.restart_from_button()
+			"continue":
+				var resume:Button=game.get_node("%Continue")
+				if not resume.disabled:
+					resume.button_down.emit()
+					resume.pressed.emit()
+	else:
+		if id in ["next","retry"]: rush.navigate("next" if id=="next" else "restart")
 
 func button_back() -> void:
 	if not cancel_activation:
@@ -839,6 +894,7 @@ func request_back() -> void:
 	back_from_screen()
 
 func cancel_back() -> void:
+	terminal_home_pending=false
 	if not confirmation.visible or cancel_activation: return
 	restore_after_confirmation()
 	feedback.cue("click")
@@ -865,7 +921,11 @@ func confirm_back() -> void:
 		get_tree().quit()
 	else:
 		restore_after_confirmation()
-		back_from_screen()
+		if terminal_home_pending:
+			terminal_home_pending=false
+			back()
+			if not is_instance_valid(game): show_menu()
+		else: back_from_screen()
 
 func back_from_screen() -> void:
 	var terminal := false

@@ -3,6 +3,9 @@ extends RefCounted
 const BoosterText := preload("res://ui/rush_text.gd")
 # Stable source messages also serve as the English translation.
 const MESSAGES := {
+	"Level cleared!":["Уровень пройден!","关卡完成！"], "Out of lives":["Жизни закончились","生命耗尽"],
+	"Next level":["Следующий уровень","下一关"], "Level":["Уровень","关卡"], "Main menu":["Главное меню","主菜单"],
+	"Continue with video · soon":["Продолжить за видео · скоро","观看视频继续 · 即将推出"], "Version":["Версия","版本"],
 	"Best streak":["Лучшая серия","最佳连胜"],
 	"Home":["Главная","主页"], "Time attack":["На время","限时"], "In reverse":["Наоборот","反向"],
 	"Soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 Coins · Видео скоро","+100 金币 · 视频即将推出"],

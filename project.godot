@@ -1,6 +1,7 @@
 config_version=5
 
 [application]
+config/version="0.1.0"
 config/name="ARROW FLOW: Escape Puzzle"
 config/icon="res://ui/android_icon.svg"
 run/main_scene="res://scenes/app.tscn"

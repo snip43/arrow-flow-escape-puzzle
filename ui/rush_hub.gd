@@ -15,7 +15,9 @@ func _ready() -> void:
 		var card := Button.new()
 		card.name = "Board%d" % (i+1)
 		card.mouse_filter = Control.MOUSE_FILTER_PASS
-		card.custom_minimum_size.y = 170
+		card.custom_minimum_size.y = 163
+		card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		card.add_theme_font_size_override("font_size",34)
 		$Scroll/Cards.add_child(card)
 		card.pressed.connect(select.bind(i))
 
@@ -29,6 +31,11 @@ func refresh(show_levels: bool) -> void:
 	levels = show_levels
 	var total: int = progress.IDS.size()
 	$Title.text = "Rush levels" if levels else "Rush"
+	$Title.offset_top=140 if levels else 228
+	$Title.offset_bottom=245 if levels else 400
+	$Title.add_theme_font_size_override("font_size",67)
+	$Detail.visible=not levels
+	if has_node("CampaignTabs"): $CampaignTabs.visible=levels
 	$Progress.text = tr("%d / %d completed") % [progress.count,total]
 	$Detail.text = "Choose an unlocked board." if levels else "Clear each board between patrol passes.\nPaid attempts resume after a restart."
 	if progress.count == total and not levels: $Detail.text = "Rush complete. Replay any board."
@@ -43,5 +50,5 @@ func refresh(show_levels: bool) -> void:
 	for i in $Scroll/Cards.get_child_count():
 		var button: Button = $Scroll/Cards.get_child(i)
 		button.disabled = not progress.unlocked(i)
-		button.text = tr("Board %d     ·     %s") % [i+1, tr("Cleared") if i < progress.count else (tr("Open") if not button.disabled else tr("Locked"))]
+		button.text = "%02d\n%s" % [i+1, tr("Cleared") if i < progress.count else (tr("Open") if not button.disabled else tr("Locked"))]
 		button.theme_type_variation = &"Primary" if i == progress.count else &"Button"

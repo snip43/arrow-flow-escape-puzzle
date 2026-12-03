@@ -38,9 +38,12 @@ theme_type_variation = &"Caption"
 [node name="Scroll" parent="." instance=ExtResource("level_scroll")]
 anchor_right = 1
 anchor_bottom = 1
-offset_top = 645
+offset_top = 425
 
-[node name="Cards" type="VBoxContainer" parent="Scroll"]
+[node name="Cards" type="GridContainer" parent="Scroll"]
+columns = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
 size_flags_horizontal = 3
 theme_override_constants/separation = 24
 

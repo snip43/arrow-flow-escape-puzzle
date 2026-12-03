@@ -198,9 +198,10 @@ func draw_arrows() -> void:
 		for i in range(path.size()-1):
 			var point := center(path[i])
 			var end := center(path[i+1])
-			if i == path.size()-2:
-				end -= axis * minf(s * 0.13, point.distance_to(end))
 			ink.draw_line(point, end, color, stroke, true)
 			ink.draw_circle(point, stroke * 0.5, color, true, -1, true)
-		var base := head - axis * s * 0.21
-		ink.draw_colored_polygon(PackedVector2Array([head + axis*s*0.22, base+side*s*0.215, base-side*s*0.215]), color)
+		var geometry:=preload("res://game/perimeter_patrol.gd")
+		var base:=head-axis*s*geometry.FIN
+		for sign_value in [-1.0,1.0]:
+			ink.draw_line(base+side*s*geometry.WING*sign_value,head,color,stroke,true)
+		ink.draw_circle(head,stroke*.5,color,true,-1,true)

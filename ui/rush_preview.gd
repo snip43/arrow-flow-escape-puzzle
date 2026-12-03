@@ -38,10 +38,12 @@ var external_pause := false
 var paid := false
 var recovery_failed := false
 var restore_paid := false
+var result_view:=preload("res://ui/neon/result.gd").new()
 var strip := preload("res://ui/booster_strip.gd").new()
 var coins := preload("res://ui/coin_balance.gd").new()
 
 func _ready() -> void:
+	add_child(result_view)
 	strip.pages = 3
 	$Layout.add_child(strip)
 	strip.selected.connect(quick_item)
@@ -227,6 +229,12 @@ func refresh() -> void:
 		coins.add_theme_font_size_override("font_size",28 if coins.text.length()>12 else 36)
 	$Layout/Boosters.text = Text.label("shop_cancel") if not selection.is_empty() else tr("Бустеры")
 	show_effects()
+	if attempt.state in [attempt.State.WON,attempt.State.LOST]:
+		var won:bool=attempt.state==attempt.State.WON
+		result_view.present(won,attempt.index+1,"0 Coins" if won else "",true,false,false,tr("%d / %d cleared") % [cleared,attempt.total])
+		if won and not saved: result_view.buttons.next.text=tr("Retry save")
+		elif won and attempt.index+1==progress.IDS.size(): result_view.buttons.next.text=tr("Levels")
+	else: result_view.hide()
 	board.queue_redraw()
 
 func show_effects() -> void:

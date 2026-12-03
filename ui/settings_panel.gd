@@ -11,10 +11,28 @@ var display_buttons := {}
 @onready var layout: Control = $Layout
 
 func _ready() -> void:
+	var art:=preload("res://ui/neon/neon.gd")
+	$Layout/Mark.hide()
+	var logo:=art.image(layout,"Logo",art.LOGO)
+	art.place(logo,Rect2(.25,.02,.5,.105))
+	$Layout/Title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	$Layout/Title.add_theme_font_size_override("font_size",72)
+	$Layout/Title.anchor_top=.14
+	$Layout/Title.anchor_bottom=.14
+	var version:=Label.new()
+	version.name="Version"
+	layout.add_child(version)
+	version.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	version.text="v"+str(ProjectSettings.get_setting("application/config/version"))
+	version.add_theme_font_size_override("font_size",32)
+	art.place(version,Rect2(.08,.735,.84,.055))
 	for key in LABELS:
 		var row := HBoxContainer.new()
-		row.custom_minimum_size.y = 114
-		$Layout/Rows.add_child(row)
+		row.custom_minimum_size.y = 122
+		var tile:=PanelContainer.new()
+		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		$Layout/Rows.add_child(tile)
+		tile.add_child(row)
 		var label := Label.new()
 		label.text = LABELS[key]
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
