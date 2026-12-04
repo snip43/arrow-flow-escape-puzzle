@@ -9,6 +9,7 @@ SURFACE = bytes.fromhex("101d35")
 
 class NeonTarget(q.Campaign):
     game_background = bytes.fromhex("040a1b")
+    background_point = (10, 300)  # Outside the decorative corner and all foreground controls.
     classic_ink = ("8df8f6", "ffc64b")
     switch_rows = (420, 510, 610)
     control_points = {
@@ -79,7 +80,8 @@ class NeonTarget(q.Campaign):
 
     @staticmethod
     def board_limits(pixels):
-        scan=[y for y in range(180,1060) if q.color(pixels,55,y)==SURFACE]
+        face = bytes.fromhex("ffffff") if q.color(pixels,10,300)==bytes.fromhex("f4f7ff") else SURFACE
+        scan=[y for y in range(180,1060) if q.color(pixels,55,y)==face]
         if not scan:
             raise RuntimeError("Classic board frame is missing")
         return min(scan),max(scan)
@@ -119,4 +121,10 @@ class NeonTarget(q.Campaign):
         except RuntimeError:
             return False
         pixels=self.game_pixels(1280)
-        return any(q.color(pixels,x+dx,y+dy) == MINT for dx in (-3,0,3) for dy in (-3,0,3))
+        ink = bytes.fromhex("087c92") if q.color(pixels,10,300)==bytes.fromhex("f4f7ff") else MINT
+        return any(q.color(pixels,x+dx,y+dy) == ink for dx in (-3,0,3) for dy in (-3,0,3))
+
+    def move(self, level, arrow_id):
+        q.classic.wait_for(lambda: self.has_arrow(level, arrow_id), "Visible Classic arrow "+arrow_id)
+        self.tap(*self.arrow(level, arrow_id))
+        q.classic.wait_for(lambda: not self.has_arrow(level, arrow_id), "Classic arrow did not leave "+arrow_id)

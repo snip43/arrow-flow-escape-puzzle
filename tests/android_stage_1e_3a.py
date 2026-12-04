@@ -79,12 +79,20 @@ def settings_run(e):
     time.sleep(1)
     e.tap_control("continue_menu", 360, 1048)
     e.move(1, "B")
-    before = e.game_pixels()
+    def attempt_pixels():
+        pixels=e.game_pixels()
+        if hasattr(e,"control_points"):
+            # Closing Settings focuses the header gear. Compare every other
+            # header pixel and the complete playfield counter and arrow area.
+            return (b"".join(pixels[(y*720+126)*4:(y+1)*720*4] for y in range(125))+
+                    pixels[125*720*4:])
+        return pixels
+    before = attempt_pixels()
     capture("04_gameplay_access")
     e.tap_control("board_settings", 215, 1197)
     base.wait_for(lambda: switches() == [False, True, True], "Settings from game")
     e.tap_control("settings_back", 360, 1197)
-    base.wait_for(lambda: e.game_pixels() == before, "Returning lost partial board")
+    base.wait_for(lambda: attempt_pixels() == before, "Returning lost partial board")
     e.shell("input", "keyevent", "4")
     time.sleep(1)
     print("PASS Android menu, toggles, background, cold restart and partial attempt", flush=True)

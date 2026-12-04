@@ -70,7 +70,9 @@ class Emulator:
         for _ in range(45):
             raw = self.raw("exec-out", "screencap")
             offset = len(raw) - 720 * 1280 * 4
-            if offset in (12, 16) and raw[offset:offset + 3] == getattr(self, "game_background", bytes.fromhex("101d27")):
+            x, y = getattr(self, "background_point", (0, 0))
+            sample = offset + (720*y+x)*4
+            if offset in (12, 16) and raw[sample:sample + 3] == getattr(self, "game_background", bytes.fromhex("101d27")):
                 break
             time.sleep(1)
         else:

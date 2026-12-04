@@ -53,7 +53,7 @@ def analyze(clip, out, digest, game_pid):
     # The PNG samples use the original PTS above. A regular output timebase
     # prevents rawvideo rounding duplicate timestamps while decoding VFR input.
     decoder = subprocess.Popen(["ffmpeg","-v","error","-threads","1","-i",str(clip),
-                                "-vf","settb=1/30,setpts=N","-r","30","-fps_mode","passthrough",
+                                "-vf","settb=1/30,setpts=N","-enc_time_base","1:30","-fps_mode","passthrough",
                                 "-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
     stride = 360*640*3
     assert len(pts)>5

@@ -15,10 +15,12 @@
 
 После просмотра нативной заставки выпущена сборка из `eb430d01db43150bae0a1c64203358be6c653ba8`. В ней системная маска Android и изображение загрузки Godot учитывают ширину логотипа. Новый APK занимает 60 404 642 байта, SHA-256 `c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0`. [Двоичный аудит](diagnostics/stage2/completion/launch-fix/package.json).
 
+Последняя сборка для приёмки — `894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28`, 60 402 741 байт, исходники `8d003e85d1f970870ee036e4e1bbf0f840efbc0d`. В неё вошла подготовка исходного знака студии под нативную маску Android. По выбору владельца аппаратные доказательства относятся к `302ff6c6…`, новая сборка проверяется на выделенном эмуляторе. [Двоичный аудит](diagnostics/stage2/completion/release/package.json) · [Обновление поверх Night 04](diagnostics/stage2/completion/release/avd-upgrade.json).
+
 Установка наиболее свежей сборки поверх существующей игры, из корня проекта в PowerShell
 
 ```powershell
-& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r ".\build\stage2\completion\launch-fix\arrow-flow-neon-2i-final.apk"
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r ".\build\stage2\completion\release\arrow-flow-neon-2i-final.apk"
 ```
 
 ## Архив предыдущего прогона от d40e737

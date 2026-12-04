@@ -1,0 +1,5 @@
+{"case": "configuration-and-process-death", "old": "5469", "new": "5711", "original_night": "no", "result": "PASS"}
+{"case": "phase-configuration", "result": "PASS"}
+{"case": "campaign", "result": "PASS", "completed": ["perimeter_01"]}
+{"case": "phase-campaign", "result": "PASS"}
+{"case": "phase-legacy", "result": "FAIL", "error": "Game frame did not appear. Inspect the AVD for system dialogs."}

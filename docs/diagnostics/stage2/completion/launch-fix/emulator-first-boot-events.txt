@@ -1,0 +1,9 @@
+--------- beginning of events
+12-04 08:49:54.638   517  1642 I am_anr  : [0,719,com.android.systemui,550026765,executing service com.android.systemui/.SystemUIService]
+12-04 08:50:31.787   517  1642 I am_anr  : [0,1377,com.google.android.as,818527813,executing service com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService]
+12-04 08:50:32.472   517  1642 I am_anr  : [0,1404,com.google.android.googlequicksearchbox:interactor,953925189,executing service com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService]
+12-04 08:50:33.011   517  1642 I am_anr  : [0,1455,com.google.android.apps.messaging:rcs,952876613,executing service com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService]
+12-04 08:50:33.609   517  1642 I am_anr  : [0,1199,com.google.android.gms.persistent,-1597325755,Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }]
+12-04 08:50:40.303   517  2920 I am_anr  : [0,2660,com.google.android.as,818527813,Timed out while trying to bind]
+12-04 08:50:46.167   517  3153 I am_anr  : [0,3112,com.google.android.as,818527813,Timed out while trying to bind]
+12-04 08:50:55.354   517  3395 I am_anr  : [0,3259,com.google.android.as,818527813,Timed out while trying to bind]

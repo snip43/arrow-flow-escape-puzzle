@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import traceback
 
 from PIL import Image, ImageChops, ImageStat
 from android_classic_boosters import seed
@@ -37,7 +38,12 @@ def run(args):
     from android_neon_launch import run as capture_launch
     launch_args=argparse.Namespace(**vars(args))
     launch_args.output=out/"cold-start"
-    capture_launch(launch_args)
+    launch_error=None
+    try:
+        capture_launch(launch_args)
+    except (AssertionError,RuntimeError) as exc:
+        launch_error=exc
+        (out/"cold-start-error.txt").write_text(traceback.format_exc())
     d.start_activity()
     captured={}
     root=Path("docs/screenshots")
@@ -49,6 +55,10 @@ def run(args):
         path=root/folder/("360x640-"+theme+"-"+(ref or key)+".png")
         small=lambda im: im.convert("RGB").resize((72,128),Image.Resampling.BOX)
         reference=small(Image.open(path))
+        if key=="rush-levels":
+            reference=reference.crop((0,0,72,30))
+            completed=len(d.progress())
+            assert completed in (0,1)
         error=float("inf")
         end=time.monotonic()+30
         while time.monotonic()<end:
@@ -58,7 +68,23 @@ def run(args):
             raw=d.frame()
             im=Image.open(BytesIO(raw))
             assert im.size==(720,1280)
-            diff=ImageStat.Stat(ImageChops.difference(reference,small(im))).rms
+            actual=small(im)
+            if key=="rush-levels":
+                # Reference fixtures have different unlock counts. Compare the
+                # heading, and require actual card fills for every sampled row.
+                actual=actual.crop((0,0,72,30))
+                palette=((18,59,82),(34,230,245),(22,37,66)) if theme=="dark" else ((217,236,240),(0,126,155),(232,237,252))
+                rgb=im.convert("RGB")
+                for idx in range(16):
+                    point=((25,107,201,282)[idx%4]*2,(180+59*(idx//4))*2)
+                    state=0 if idx<completed else 1 if idx==completed else 2
+                    if rgb.getpixel(point)!=palette[state]:
+                        break
+                else:
+                    idx=16
+                if idx!=16:
+                    continue
+            diff=ImageStat.Stat(ImageChops.difference(reference,actual)).rms
             error=max(diff)
             if error<=30:
                 file=out/(theme+"-"+key+".png")
@@ -137,11 +163,8 @@ def run(args):
         capture("classic-defeat","stage_2f")
         cold()
         d.press(230,1190); time.sleep(.35); d.press(104,430)
-        if theme=="dark":
-            wait_for(lambda:d.has_arrow(1,"B"),"Classic tutorial ready")
-            winning_points=[d.arrow(1,key) for key in CATALOG[0]["solution"]]
-        for point in winning_points:
-            d.press(*point);time.sleep(.75)
+        for key in CATALOG[0]["solution"]:
+            d.move(1,key)
         capture("classic-victory","stage_2f")
         cold()
         d.press(510,760); capture("rush-hub","stage_2f")
@@ -157,6 +180,8 @@ def run(args):
         capture("rush-defeat","stage_2f")
         cold()
     print(len(captured),"original Android screens",flush=True)
+    if launch_error:
+        raise RuntimeError("Gallery captured; review cold-start-error.txt") from launch_error
 
 
 if __name__=="__main__":

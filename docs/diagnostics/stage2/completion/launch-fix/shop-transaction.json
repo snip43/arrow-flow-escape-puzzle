@@ -1,0 +1,57 @@
+{
+  "apk": "c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0",
+  "before": {
+    "campaign": {
+      "completed_count": 2
+    },
+    "format": "arrow_flow_inventory_v4",
+    "inventory": {
+      "receipt": "",
+      "reward_sequence": 0,
+      "starter_claimed": true,
+      "stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 1,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      }
+    },
+    "revision": 11,
+    "schema_version": 4,
+    "wallet": {
+      "coins": 500
+    }
+  },
+  "after": {
+    "campaign": {
+      "completed_count": 2
+    },
+    "format": "arrow_flow_inventory_v4",
+    "inventory": {
+      "receipt": "6a248b4757d9a6c08140f96e8dcd8ef8bbda522cc71765a0578033b9a24b7e31",
+      "reward_sequence": 0,
+      "starter_claimed": true,
+      "stock": {
+        "eraser": 1,
+        "freeze": 0,
+        "ghost": 0,
+        "hint": 1,
+        "portal": 2,
+        "pulse": 0,
+        "reverse": 0,
+        "shield": 0,
+        "slow": 0
+      }
+    },
+    "revision": 12,
+    "schema_version": 4,
+    "wallet": {
+      "coins": 450
+    }
+  }
+}

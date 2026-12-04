@@ -1,0 +1,9 @@
+90 frames checked
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_gallery.py", line 195, in <module>
+    run(parser.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_gallery.py", line 171, in run
+    capture("classic-victory","stage_2f")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_gallery.py", line 97, in capture
+    raise RuntimeError(f"Expected {key} in {theme}, last RMS {error:.1f}")
+RuntimeError: Expected classic-victory in dark, last RMS 65.2

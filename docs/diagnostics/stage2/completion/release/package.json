@@ -1,0 +1,153 @@
+{
+  "previous_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "candidate_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "signing_certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "verified_schemes": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "validated_resource_remaps": 118,
+  "identical_entries": [
+    "lib/arm64-v8a/libc++_shared.so",
+    "lib/arm64-v8a/libgodot_android.so",
+    "lib/x86_64/libc++_shared.so",
+    "lib/x86_64/libgodot_android.so",
+    "assets/levels/data/catalog.json",
+    "assets/levels/data/rush.json",
+    "assets/audio/achievement.res",
+    "assets/audio/blocked.res",
+    "assets/audio/click.res",
+    "assets/audio/eraser.res",
+    "assets/audio/exit.res",
+    "assets/audio/freeze.res",
+    "assets/audio/ghost.res",
+    "assets/audio/hint.res",
+    "assets/audio/music.res",
+    "assets/audio/portal.res",
+    "assets/audio/pulse.res",
+    "assets/audio/reverse.res",
+    "assets/audio/reward.res",
+    "assets/audio/shield.res",
+    "assets/audio/slow.res",
+    "assets/audio/victory.res"
+  ],
+  "dex_byte_identical": {
+    "classes.dex": true,
+    "classes2.dex": false,
+    "classes3.dex": true
+  },
+  "original_art_remaps": {
+    "ui/neon/assets/backgrounds/dark.png": {
+      ".godot/imported/dark.png-5bda25904b69dd160d8e7eb621e52c6a.ctex": "1afeade11860b9afc21db89f52deddd477a469bf8a6f47de56492fd3fdc8b74a"
+    },
+    "ui/neon/assets/backgrounds/light.png": {
+      ".godot/imported/light.png-a45d12c9c7b6a9c81c9b5ecbe8df623b.ctex": "52f88d2964a463d1d54a5e116b44792d06d79d14daf8dff045ac74543f8ce7f6"
+    },
+    "ui/neon/assets/boosters/eraser.png": {
+      ".godot/imported/eraser.png-566acc5905e3acd087121220b7777576.ctex": "db9b3413ec081962a5f87e5edc2adf1d840786b6ed09628752981e14de35a319"
+    },
+    "ui/neon/assets/boosters/freeze.png": {
+      ".godot/imported/freeze.png-38b1f484f3552f1d42c140e7ccf79157.ctex": "386aa2fa70ab219386dba5f4e3e93b6e37b81e24608ea3dd6cb53aa701529184"
+    },
+    "ui/neon/assets/boosters/ghost.png": {
+      ".godot/imported/ghost.png-1f7c26eb554e9bb992cb05292b7dba11.ctex": "3b8e278d70615a921d373291a563bed6b481a2e8ea4e73e74c3d39b4fd824846"
+    },
+    "ui/neon/assets/boosters/hint.png": {
+      ".godot/imported/hint.png-3a070cae687edea129bfea97cc9774f8.ctex": "57f646beb116bf2d7d1ed36ab6eae2ff8e6f30bfc727a0e7058286b2f1c4527b"
+    },
+    "ui/neon/assets/boosters/portal.png": {
+      ".godot/imported/portal.png-19418e7b9c333df22587b13acce028a4.ctex": "9a8b037cae1ccc69360be7d5e848491c9b373760666d3c39863c621209e46058"
+    },
+    "ui/neon/assets/boosters/pulse.png": {
+      ".godot/imported/pulse.png-18f892aa8cf4f60c766297ed0448699b.ctex": "a6af1519e070083fe8b5e851c1090d4dbadffdfc8884159156537fff990e1bb8"
+    },
+    "ui/neon/assets/boosters/reverse.png": {
+      ".godot/imported/reverse.png-c3ee009cabc04c4c45c2b206b6a15057.ctex": "ff62a4c28798b3cc30877d272b5a1c0985ffac9fe530f67720d233fd34b2fd1b"
+    },
+    "ui/neon/assets/boosters/shield.png": {
+      ".godot/imported/shield.png-8204050c8a2d99f709717e04fcc2088e.ctex": "cbecf98a6b47ed14bcab9f764860fbc2f1a473e365b52492e28ac42d7cdc7e15"
+    },
+    "ui/neon/assets/boosters/slow.png": {
+      ".godot/imported/slow.png-848be4957d1ed68895323eccb2254cdc.ctex": "dd5d1d5721d7c47c4f2f8d53f4e1789878b66c4f38e059c83651a1bc37019a91"
+    },
+    "ui/neon/assets/branding/app_icon_1024.png": {
+      ".godot/imported/app_icon_1024.png-bd04da6676e29edc8fa3572415dd0d60.ctex": "e3b10d0d3bf0e10d3eebe4ca478b85f9c1319b4574b634074499d15e2ca6cf2c"
+    },
+    "ui/neon/assets/branding/app_icon_512.png": {
+      ".godot/imported/app_icon_512.png-6f65bf0ca13d985ce69115055faf76a2.ctex": "5400912d56914f17733c2d55640eaf243b6e3dca45eead1d46f0dadb77b15f49"
+    },
+    "ui/neon/assets/branding/logo.png": {
+      ".godot/imported/logo.png-86da97fa046a2ddf34dec721565aa01f.ctex": "6509c989341ac9698e97f129dcac2ab7cbfa356bfe521f919424086128225f07"
+    },
+    "ui/neon/assets/branding/splash_art_no_progress.png": {
+      ".godot/imported/splash_art_no_progress.png-740ed047adf34b8244c544d26a1779b1.ctex": "e8b378939ce5e6f2a7742c7d00656254a1ce48f2ffc8b3655acd16a7f4d888d2"
+    },
+    "ui/neon/assets/branding/studio_logo.png": {
+      ".godot/imported/studio_logo.png-1f56db0cfcb58178707d7db0bff871d7.ctex": "47704cb116992b7feb061877754ed40be5c4552c5bba4b96285857da9f778660"
+    },
+    "ui/neon/assets/stickers/best_10.png": {
+      ".godot/imported/best_10.png-fec9761028a5a6e7f410bc238c5adf06.ctex": "3a34387dc81f892758a7565d54ad0fb78958da531536917d5b6a062b926270f6"
+    },
+    "ui/neon/assets/stickers/best_3.png": {
+      ".godot/imported/best_3.png-33dd71a36ac82ac2f1a88eba033b5c26.ctex": "dbe5d9a9d9cd36848e84f89b19936b622c12678591be07852feb73d4f3c0e34f"
+    },
+    "ui/neon/assets/stickers/best_5.png": {
+      ".godot/imported/best_5.png-e246fcc4662ecfe7e176381b0d414848.ctex": "709b4168f37948b5a1d87349ad054a8acf0822cd4457615301a07ba53bfa46f4"
+    },
+    "ui/neon/assets/stickers/classic_10.png": {
+      ".godot/imported/classic_10.png-37ae328e63a2444df2ea7745f0a788bc.ctex": "a6885885192a62be423d23b8152c9a83ff8aa6bc6d40f26bd8ce31b5f40ec8cc"
+    },
+    "ui/neon/assets/stickers/classic_100.png": {
+      ".godot/imported/classic_100.png-d272c83ffe93f5bce58607999ef978da.ctex": "c0634b53ea02f8ac1415b64c86ff0ab4ce39f954f92957d96fcd6a00bd0fce79"
+    },
+    "ui/neon/assets/stickers/classic_50.png": {
+      ".godot/imported/classic_50.png-a460c8cc85af1258f2875e159f64ae71.ctex": "591dc42bda30d986d6d16e97add9581e0019966a8dea080bad058b5459fce531"
+    },
+    "ui/neon/assets/stickers/clean_1.png": {
+      ".godot/imported/clean_1.png-ab83ca581c8a82137d6067d3d81c2a09.ctex": "6a4908d34e95860737593cedb680c5a117abc482b17e2a91abb47dd1746767ba"
+    },
+    "ui/neon/assets/stickers/daily_best_1.png": {
+      ".godot/imported/daily_best_1.png-0040b4930ab75e333c3afbabf2b2dee3.ctex": "ba169e5319773f2c3def885a9ccc24ffe75ae7b91ab474e82800d3d8a8bfa796"
+    },
+    "ui/neon/assets/stickers/daily_best_14.png": {
+      ".godot/imported/daily_best_14.png-4207874cc22a2c2d45607f309c56f161.ctex": "55d06fcdc80a5a09c07627aba45ced0900385bb00c40bffb83f353bc077a38ca"
+    },
+    "ui/neon/assets/stickers/daily_best_3.png": {
+      ".godot/imported/daily_best_3.png-c2f21b78c67c8f4470f73a17d0c4bcf4.ctex": "7a6f2d9b845097b1936fea1d08e26c4a88e742de6ecc16a6324900ac988d0be0"
+    },
+    "ui/neon/assets/stickers/daily_best_30.png": {
+      ".godot/imported/daily_best_30.png-87843a5339965e31efd1120c28b0bef5.ctex": "ceaf21a324374e7bb01bfb875cc3b9051a53be5cc1aa5b5e75d99602133d4c23"
+    },
+    "ui/neon/assets/stickers/daily_best_7.png": {
+      ".godot/imported/daily_best_7.png-ae06170429991f1e01108c1fc26ed811.ctex": "d2de85e6552b2174881ef70f112399d0aac060da7568d22f56fabcf55b4138b2"
+    },
+    "ui/neon/assets/stickers/day_1.png": {
+      ".godot/imported/day_1.png-9804263b5dd75f103231359478e85e25.ctex": "ccfb4abd3d01f83ef040793204fdc295086504304f2c9124dc704ddef79ba793"
+    },
+    "ui/neon/assets/stickers/fast_1.png": {
+      ".godot/imported/fast_1.png-9f83a0bd3cbf557d1042e40a505f374b.ctex": "469f00e33f95ff222632b487fb14e354848fa509dd4b7102ef81e86cf41098f3"
+    },
+    "ui/neon/assets/stickers/first_1.png": {
+      ".godot/imported/first_1.png-750132c9cd0c17684cf7761fb2e2fa89.ctex": "aaf7be05a72b7b2deee9be62631edf5866913aabc05725438ad04497301d672e"
+    },
+    "ui/neon/assets/stickers/morning_1.png": {
+      ".godot/imported/morning_1.png-0cc005a0cf02de96e861e5b73541026e.ctex": "774317c7493f688a67b147eee07fee1d6663fb78f71b3067401fd7febf3444a4"
+    },
+    "ui/neon/assets/stickers/night_1.png": {
+      ".godot/imported/night_1.png-d91894203d0e4596f21b4d3084640f55.ctex": "1a20dce1c3f89662b52c1aad311036b03a7bb668d4b7d81b978d78c3a057426c"
+    },
+    "ui/neon/assets/stickers/rush_10.png": {
+      ".godot/imported/rush_10.png-6ad403ca908ab3131c375bd75839cd26.ctex": "0be2b616419804ae693ded1d1cc2de0b7c78679905c599730600af1701ea4940"
+    },
+    "ui/neon/assets/stickers/rush_100.png": {
+      ".godot/imported/rush_100.png-da9b87a48007440635a99adee6bca166.ctex": "af9cdedd1ca7bd74ad073f87f350c2c0cf6b9918d42c4479627d871ec2c5697f"
+    },
+    "ui/neon/assets/stickers/rush_50.png": {
+      ".godot/imported/rush_50.png-c4849a4ca9619186485618308f4ea9b3.ctex": "1c40c8470ee490d2a0e0ffdf129b49e33cea4878586337a93ef271399b8e86ad"
+    },
+    "ui/neon/assets/stickers/unassisted_1.png": {
+      ".godot/imported/unassisted_1.png-aaec8948c6346f6da744af4b4c53fc68.ctex": "c9d9a62c01924a579e8c95744c148710d646feae27e76a5042b91dd5a0b0b693"
+    }
+  }
+}

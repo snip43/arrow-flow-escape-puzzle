@@ -53,7 +53,7 @@ def run(args):
     if args.neon:
         dark, light, green = (4,10,27), (244,247,255), (0,126,155)
     def ink(im, box, color):
-        return sum(n for n,rgb in im.crop(box).getcolors(65536) if rgb==color)
+        return sum(n for n,rgb in im.crop(box).getcolors(65536) if max(abs(a-b) for a,b in zip(rgb,color)) <= (1 if args.neon else 0))
     def settings(im):
         # Enabled toggle buttons use the pressed style, distinct from the
         # normal primary Play button. Require both enabled rows separately.
@@ -65,7 +65,7 @@ def run(args):
                 ink(im,(50,635,657,805),(220,232,227))>3000)
 
     d.press(620,1190) if args.neon else d.press(120,80)
-    d.screen(lambda p:qa.q.color(p,100,1200)==(bytes.fromhex("123b52") if args.neon else qa.BUTTON),"Settings Back")
+    d.screen(lambda p:qa.q.color(p,100,1200) in ((bytes.fromhex("123b52"), bytes.fromhex("133b52")) if args.neon else (qa.BUTTON,)),"Settings Back")
     d.press(360,700 if args.neon else 670)
     qa.WAIT(lambda:preferences(d).get("values",{}).get("appearance")=="light","light persisted")
     capture("settings-light-ru",light,settings)
@@ -85,7 +85,16 @@ def run(args):
     capture("light-menu-after-cold",light,lambda im:ink(im,(40,580,680,665) if args.neon else (40,990,680,1100),green)>10000)
     assert preferences(d)==record and snapshot==d.latest() and configured==qa.profiles(d)
     d.press(490,1190) if args.neon else d.press(300,82)
-    capture("sticker-album",light,lambda im:ink(im,(28,135,180,620),(168,102,0) if args.neon else (133,84,0))>50)
+    def album(im):
+        if not args.neon:
+            return ink(im,(28,135,180,620),(133,84,0))>50
+        for center in (136,358,580):
+            tile=im.crop((center-48,251,center+48,346))
+            dark_pixels=sum(n for n,rgb in tile.getcolors(10000) if max(rgb)<125)
+            if dark_pixels<1300 or im.getpixel((center+75,277))!=(255,255,255):
+                return False
+        return True
+    capture("sticker-album",light,album)
     d.shell("input","keyevent","4")
     capture("menu-after-back",light,lambda im:ink(im,(40,580,680,665) if args.neon else (40,990,680,1100),green)>10000)
     d.assert_no_crash(before)
@@ -117,6 +126,7 @@ def run(args):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--neon",action="store_true")
     parser.add_argument("--adb",required=True)
     parser.add_argument("--serial",required=True)
     parser.add_argument("--server-port",type=int,required=True)

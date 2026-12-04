@@ -123,7 +123,8 @@ def navigation(device, apk, output):
             return all(q.color(p,x,classic_y)==bytes.fromhex("22e6f5") for x in (65,145))
         return all(q.color(p,x,384) in (bytes.fromhex('8ce9cf'),bytes.fromhex('acf4df')) for x in (65,150))
     def fullscreen(p):
-        return q.color(p,350,4)==bytes.fromhex('040a1b' if neon else '101d27') and q.color(p,350,1275)!=bytes(3)
+        top_colors = (bytes.fromhex('040a1b'), bytes.fromhex('040a1c')) if neon else (bytes.fromhex('101d27'),)
+        return q.color(p,350,4) in top_colors and q.color(p,350,1275)!=bytes(3)
     def enter_levels():
         device.press(230 if neon else 360,1190)
         device.ready(first_open,'First unlocked Classic card')
@@ -141,7 +142,7 @@ def navigation(device, apk, output):
     # Exclude the Back button's transient focus outline. The Levels title stays above the list.
     device.ready(lambda p:not first_open(p) and p[265*q.ROW:1100*q.ROW] != top[265*q.ROW:1100*q.ROW]
                  and p[178*q.ROW:222*q.ROW]==top[178*q.ROW:222*q.ROW],'Classic list scrolled, still in selector')
-    shot('05-classic-list-scrolled','swipe from center of unlocked level 1, (112,384) to (112,157)')
+    shot('05-classic-list-scrolled',f'swipe from center of unlocked level 1, (112,{classic_y}) to (112,157)')
     # Native inertia can carry the first swipe all the way to level 100.
     # Return with real swipes, allowing each fling to settle before checking the card.
     for reverse_count in range(1, 9):

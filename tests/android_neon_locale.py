@@ -18,6 +18,39 @@ def title(image):
     return image.convert("L").resize((360, 640), Image.Resampling.BOX).crop((80, 100, 280, 138))
 
 
+def analyze_switch(clip,out,digest,reference):
+    probe=subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries",
+                                  "frame=best_effort_timestamp_time","-of","json",str(clip)])
+    pts=[float(f["best_effort_timestamp_time"]) for f in json.loads(probe)["frames"]]
+    decoder=subprocess.Popen(["ffmpeg","-loglevel","error","-threads","1","-i",str(clip),"-vf",
+                             "settb=1/30,setpts=N","-enc_time_base","1:30","-fps_mode","passthrough","-f","rawvideo",
+                             "-pix_fmt","rgb24","-"], stdout=subprocess.PIPE)
+    trace=[]
+    for timestamp in pts:
+        raw=decoder.stdout.read(360*640*3)
+        im=Image.frombytes("RGB",(360,640),raw)
+        roi=im.crop((297,382,318,403))
+        count=sum(n for n,c in roi.getcolors(500) if min(c)>125 and max(c)-min(c)<55)
+        current=title(im)
+        distances=sorted((ImageStat.Stat(ImageChops.difference(current,ref)).mean[0],locale)
+                         for locale,ref in reference.items())
+        samples=[im.getpixel(xy) for xy in ((260,388),(280,394),(305,388))]
+        # The Neon pressed style is teal, distinct from the hover face.
+        pressed=all(12<=red<=29 and 108<=green<=128 and 124<=blue<=144
+                    for red,green,blue in samples)
+        trace.append(dict(t=timestamp,touch_pixels=count,pressed=pressed,locale=distances[0][1]))
+    assert not decoder.stdout.read(1) and decoder.wait(timeout=20)==0
+    dots=[i for i,r in enumerate(trace) if r["touch_pixels"]>18]
+    method="Android touch indicator" if dots else "visible Godot button press on three blank parts of the button"
+    dot=dots[0] if dots else next(i for i,r in enumerate(trace) if r["pressed"])
+    assert dot>0 and not trace[0]["pressed"]
+    changed=next(i for i,r in enumerate(trace) if r["locale"]=="zh_CN")
+    assert trace[0]["locale"]=="en" and dot<=changed and all(r["locale"]=="zh_CN" for r in trace[changed:])
+    report=dict(apk=digest,origin=method,device_pts_difference_ms=round(1000*(pts[changed]-pts[dot]),2),
+                first_touch_frame=dot,first_chinese_frame=changed,frames=trace)
+    (out/"device-timing.json").write_text(json.dumps(report,indent=2)+"\n")
+
+
 def run(args):
     d = NeonTarget(args.adb, args.serial, args.server_port)
     digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
@@ -81,29 +114,7 @@ def run(args):
         clip.write_bytes(d.raw("exec-out","cat",remote))
         assert clip.read_bytes()[4:8]==b"ftyp"
         d.shell("rm",remote)
-        probe=subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_entries",
-                                      "frame=best_effort_timestamp_time","-of","json",str(clip)])
-        pts=[float(f["best_effort_timestamp_time"]) for f in json.loads(probe)["frames"]]
-        decoder=subprocess.Popen(["ffmpeg","-loglevel","error","-threads","1","-i",str(clip),"-vf",
-                                 "settb=1/30,setpts=N","-r","30","-fps_mode","passthrough","-f","rawvideo",
-                                 "-pix_fmt","rgb24","-"], stdout=subprocess.PIPE)
-        trace=[]
-        for timestamp in pts:
-            raw=decoder.stdout.read(360*640*3)
-            im=Image.frombytes("RGB",(360,640),raw)
-            roi=im.crop((297,382,318,403))
-            count=sum(n for n,c in roi.getcolors(500) if min(c)>125 and max(c)-min(c)<55)
-            current=title(im)
-            distances=sorted((ImageStat.Stat(ImageChops.difference(current,ref)).mean[0],locale)
-                             for locale,ref in reference.items())
-            trace.append(dict(t=timestamp,touch_pixels=count,locale=distances[0][1]))
-        assert not decoder.stdout.read(1) and decoder.wait(timeout=20)==0
-        dot=next(i for i,r in enumerate(trace) if r["touch_pixels"]>18)
-        changed=next(i for i,r in enumerate(trace) if r["locale"]=="zh_CN")
-        assert trace[0]["locale"]=="en" and dot<=changed and all(r["locale"]=="zh_CN" for r in trace[changed:])
-        report=dict(apk=digest,device_pts_difference_ms=round(1000*(pts[changed]-pts[dot]),2),
-                    first_touch_frame=dot,first_chinese_frame=changed,frames=trace)
-        (out/"device-timing.json").write_text(json.dumps(report,indent=2)+"\n")
+        analyze_switch(clip,out,digest,reference)
 
     runs = []
     for number in (1, 2):

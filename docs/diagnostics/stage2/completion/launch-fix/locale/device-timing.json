@@ -1,0 +1,339 @@
+{
+  "apk": "c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0",
+  "origin": "visible Godot button press on three blank parts of the button",
+  "device_pts_difference_ms": 300.55,
+  "first_touch_frame": 25,
+  "first_chinese_frame": 30,
+  "frames": [
+    {
+      "t": 0.0,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.028433,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.046556,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.098144,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.118467,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.164544,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.223422,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.242622,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.302611,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.325489,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.377744,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.3929,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.451067,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.479556,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.513889,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.546622,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.594744,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.6354,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.663722,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.703511,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.7506,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.797933,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.814911,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.878344,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.924044,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 1.000522,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 1.015144,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 1.067244,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 1.097222,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 1.129167,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 1.301067,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.326556,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.413544,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.460156,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.538467,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.602811,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.627667,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.665678,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.696511,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.729678,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.742644,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.791922,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.826022,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.863411,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.876056,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.928744,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.943067,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.996156,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.027733,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.043889,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.094678,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.145289,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.161733,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.249222,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.297389,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    }
+  ]
+}

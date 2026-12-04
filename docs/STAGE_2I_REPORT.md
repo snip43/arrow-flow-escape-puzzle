@@ -1,8 +1,26 @@
 # Stage 2I · интеграционная приёмка
 
-## Текущий APK после проверки заставки
+## Текущая сборка для эмулятора
+
+Файл `build/stage2/completion/release/arrow-flow-neon-2i-final.apk`, **60 402 741 байт**, **SHA-256 `894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28`**. Исходный коммит `8d003e85d1f970870ee036e4e1bbf0f840efbc0d`. При экспорте исходное изображение студии вписывается в непрозрачный квадрат. В подписанном Android-ресурсе 576×576 видимая надпись занимает координаты (151, 261)–(443, 316). Проверены подпись, соответствие 144 исходных файлов и прямое обновление с Night 04 на Android 14 с сохранением десяти файлов. [Упакованный логотип](diagnostics/stage2/completion/release/studio-raster.json) · [Сверка исходников](diagnostics/stage2/completion/release/build.json) · [Аудит APK](diagnostics/stage2/completion/release/package.json) · [Обновление](diagnostics/stage2/completion/release/avd-upgrade.json).
+
+В Android screenrecord финального APK все буквы RomiQo Lab видны на системной заставке и на кадре инициализации Godot. Следом появились фирменная загрузка и рабочее меню. Просмотрены все **122** кадра первого успешного холодного запуска этого APK. Ни на одном доля почти белых пикселей не достигла 90%. [Запись и PTS](diagnostics/stage2/completion/release/cold-launch/) · [Системный экран](screenshots/stage_2i_completion/avd-final/android-system-splash.png) · [Заставка Godot](screenshots/stage_2i_completion/avd-final/godot-boot.png) · [Игровая загрузка](screenshots/stage_2i_completion/avd-final/game-loading.png).
+
+На итоговом APK переход с английского на китайский занял **219,89 мс** от первого кадра нажатого элемента до первого кадра китайского интерфейса. Дополнительно выполнены два переключения с проверкой PNG и записи языка в настройках. [Исходная запись и замеры](diagnostics/stage2/completion/release/locale/).
+
+В первом полном прогоне на этой сборке прошли смена системной конфигурации с завершением фонового процесса и сценарий кампании Rush. Исторический тест Classic ожидал однотонный левый верхний угол меню, который теперь занимает графика. При съёмке галереи два из восьми тестовых нажатий пришлись на анимацию предыдущего хода. Сохранены исходные кадры и результаты обоих прерванных тестов. [Первичные попытки](diagnostics/stage2/completion/release/first-attempts/).
+
+## Предыдущий APK с первым исправлением заставки
 
 Установочный файл `build/stage2/completion/launch-fix/arrow-flow-neon-2i-final.apk` собран из `eb430d01db43150bae0a1c64203358be6c653ba8`. Размер **60 404 642 байта**, SHA-256 **`c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0`**. С предыдущим кандидатом сверены все 372 записи ZIP. Три DEX и нативные библиотеки совпали. Повторный экспорт Godot также изменил представление некоторых скомпилированных сцен и скриптов. Для 143 исходных файлов проверено совпадение экспортного дерева с Git. [Аудит подписи, ресурсов и каталогов](diagnostics/stage2/completion/launch-fix/package.json) · [Исходники и различия APK](diagnostics/stage2/completion/launch-fix/build.json).
+
+Для APK `c28e263b…` владелец выбрал дальнейшую проверку только на эмуляторе. На телефоне LMR-LX9 испытан APK `302ff6c6…`. Его оригинальные PNG и замеры китайского языка приведены ниже. При обновлении Night 04 непосредственно до `c28e263b…` на выделенном Android 14 сохранились все десять файлов тестового профиля. [Установка и хеши](diagnostics/stage2/completion/launch-fix/avd-upgrade.json).
+
+На `c28e263b…` завершились 30 замен Activity, 20 холодных запусков и 30 Home/Return. Полная попытка матрицы остановилась при проверке входа в настройки после системной смены темы. В диагностическом кадре осталось меню. На повторной записи из 118 кадров Godot уже показывал надпись студии целиком, системная маска Android ещё обрезала её. Полноэкранных белых кадров не было. Исход записи и первичные неудачные результаты сохранены. [Матрица и исход](diagnostics/stage2/completion/launch-fix/activity/) · [Кадр после смены темы](diagnostics/stage2/completion/launch-fix/configuration-initial/frame.png) · [Видео и два изображения заставки](diagnostics/stage2/completion/launch-fix/native-crop/).
+
+Сверены 26 игровых PNG этого APK, включая победу и поражение в обоих режимах в тёмной теме. В магазине два нажатия на подтверждение дали один портал за 50 Coins. Повторный холодный запуск сохранил результат. На SwiftShader четыре серии длительностью от 20 с показали 23,20–25,67 FPS на уровнях 55 и 100. Для сравнения, в историческом прогоне Night 04 на программном драйвере было 60,05–67,75 FPS. Это измерения разных сеансов эмулятора. [PNG](screenshots/stage_2i_completion/avd-c28e263b/) · [Покупка](diagnostics/stage2/completion/launch-fix/shop-transaction.json) · [EGL](diagnostics/stage2/completion/launch-fix/performance/) · [Мультитач](diagnostics/stage2/completion/launch-fix/zoom/result.json).
+
+При переключении EN → 简体中文 на Android 14 от первого кадра с нажатой кнопкой до первого китайского заголовка прошло **300,55 мс** по PTS одного видео. Заливку кнопки сравнивали в трёх точках вне текста. Первоначальный алгоритм ожидал системный указатель касания. Для ввода через ADB он не появился. Повторный разбор выполнен на том же видео. [Видеозапись](diagnostics/stage2/completion/launch-fix/locale/device-switch.mp4) · [Временная шкала](diagnostics/stage2/completion/launch-fix/locale/device-timing.json).
 
 ## Продолжение от 4 декабря 2026 года
 

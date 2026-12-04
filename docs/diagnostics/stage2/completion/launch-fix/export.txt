@@ -1,0 +1,5 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+Validated 100 boards and rejected 12 malformed catalogs.
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+APK=C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\build\stage2\runtime\build\android\arrow-flow-debug.apk bytes=60404642 SHA256=C28E263B628653C5B0E6264F2FE1772B4512CB4398B44B003455BAF4CF8E2BB0

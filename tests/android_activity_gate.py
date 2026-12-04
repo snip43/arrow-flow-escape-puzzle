@@ -237,6 +237,11 @@ def config():
         assert d.shell('cmd','uimode','night').endswith(cmd)
         q.classic.wait_for(lambda: ('night' in d.shell('am','get-config').splitlines()[0].split('-')) == (cmd == 'yes'), 'Applied Android configuration')
         d.menu_ready()
+        if args.neon:
+            # Android can still show the previous window snapshot while the
+            # configuration transaction is replacing the surface.
+            d.ready(d.mark,'Stable menu surface after configuration')
+            (q.LOG/'configuration-before-input.png').write_bytes(d.frame())
         d.press(*menu_settings_point);d.screen(d.settings_switches,'Settings after night mode')
         d.shell('input','keyevent','4');q.classic.wait_for(lambda:is_menu(d),'Back after real configuration change')
     finally:
@@ -277,7 +282,7 @@ with contextlib.ExitStack() as stack:
     try:
         phases = args.diagnose or cases
         if args.neon and not args.diagnose:
-            phases = ('replace','stress','configuration','recording','original-recreation','campaign','legacy')
+            phases = ('configuration','campaign','legacy','replace','stress','recording','original-recreation')
         for name in phases:
             run=cases[name]
             try:

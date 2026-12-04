@@ -1,0 +1,4 @@
+0:
+          timestamp=2026-12-04 08:52:26.205 pid=5131 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=147MB rss=227MB description=null state=empty trace=null

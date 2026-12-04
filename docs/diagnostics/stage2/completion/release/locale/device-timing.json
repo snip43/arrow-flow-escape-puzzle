@@ -1,0 +1,423 @@
+{
+  "apk": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "origin": "visible Godot button press on three blank parts of the button",
+  "device_pts_difference_ms": 219.89,
+  "first_touch_frame": 25,
+  "first_chinese_frame": 30,
+  "frames": [
+    {
+      "t": 0.0,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.016822,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.035122,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.0717,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.122544,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.160978,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.172111,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.226078,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.234978,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.274433,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.305811,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.3191,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.371167,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.401122,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.421389,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.459378,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.469489,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.519756,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.543122,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.579767,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.608267,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.640367,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.669889,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.726933,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.735889,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "en"
+    },
+    {
+      "t": 0.796789,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 0.832411,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 0.855222,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 0.870733,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 0.900711,
+      "touch_pixels": 0,
+      "pressed": true,
+      "locale": "en"
+    },
+    {
+      "t": 1.016678,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.049667,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.071611,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.103589,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.122911,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.161422,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.196933,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.223633,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.2668,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.300689,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.319933,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.378156,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.389778,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.442189,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.476667,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.521267,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.5404,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.569089,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.602778,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.623833,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.660144,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.6904,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.717633,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.739489,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.775744,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.784422,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.821944,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.858656,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.889833,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.917467,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.939689,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.970578,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 1.988967,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.020011,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.037856,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.089011,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.103822,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.153444,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    },
+    {
+      "t": 2.170778,
+      "touch_pixels": 0,
+      "pressed": false,
+      "locale": "zh_CN"
+    }
+  ]
+}

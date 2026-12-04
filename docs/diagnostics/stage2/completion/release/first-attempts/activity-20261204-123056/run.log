@@ -1,0 +1,22 @@
+BEGIN configuration
+{'case': 'configuration-and-process-death', 'old': '5469', 'new': '5711', 'original_night': 'no', 'result': 'PASS'}
+{'case': 'phase-configuration', 'result': 'PASS'}
+BEGIN campaign
+{'case': 'campaign', 'result': 'PASS', 'completed': ['perimeter_01']}
+{'case': 'phase-campaign', 'result': 'PASS'}
+BEGIN legacy
+{'case': 'phase-legacy', 'result': 'FAIL', 'error': 'Game frame did not appear. Inspect the AVD for system dialogs.'}
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 290, in <module>
+    run()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 271, in <lambda>
+    'legacy': lambda: q.classic_regression(d),
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 456, in classic_regression
+    settings.settings_run(d)
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3a.py", line 49, in settings_run
+    first_pid = e.launch()
+                ^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 77, in launch
+    raise RuntimeError("Game frame did not appear. Inspect the AVD for system dialogs.")
+RuntimeError: Game frame did not appear. Inspect the AVD for system dialogs.

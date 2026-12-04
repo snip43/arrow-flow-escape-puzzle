@@ -1,0 +1,59 @@
+{
+  "apk": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "frames": {
+    "dark-home.png": {
+      "sha256": "ff1d55929fac34c182f550978febfe7c9e2b0f430cee00a970478ddf7f01f209",
+      "desktop_reference": "docs\\screenshots\\stage_2b\\360x640-dark-home.png",
+      "rms": 2.39,
+      "pid": "7733"
+    },
+    "dark-settings.png": {
+      "sha256": "ba327d9ff33f073795c790754dd830403e44b57aa4b452b3de87901a45376397",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-settings.png",
+      "rms": 4.12,
+      "pid": "7049"
+    },
+    "dark-album.png": {
+      "sha256": "8a23e02859f8c2d806d89fe2057ff47355b72e00c1079803ea50d8260e8bd8f5",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\renderer-album\\360x640-dark-album.png",
+      "rms": 6.94,
+      "pid": "7049"
+    },
+    "dark-sticker-detail.png": {
+      "sha256": "36d54c23f0067a60aa24455918da62bea520bdafde17f0592894772cd23996b4",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\renderer-album\\360x640-dark-sticker-detail.png",
+      "rms": 4.35,
+      "pid": "7049"
+    },
+    "dark-shop.png": {
+      "sha256": "af751507189227f3de0c974bee7e7c9644d52a759871c8f8f4f55e8713e2d3f7",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-dark-shop-ru.png",
+      "rms": 7.61,
+      "pid": "7049"
+    },
+    "dark-portal.png": {
+      "sha256": "b3d31c7bc53d6bf865e0f93043f7b914517e3bd0ea42cc4aa72179e9061a831d",
+      "desktop_reference": "docs\\screenshots\\stage_2d\\360x640-dark-portal.png",
+      "rms": 11.91,
+      "pid": "7049"
+    },
+    "dark-classic-levels.png": {
+      "sha256": "154465832ce062695570714e0007ebfdaa87e84c0a2fe568c3bccc9fee9e37bf",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-classic-levels.png",
+      "rms": 3.52,
+      "pid": "7507"
+    },
+    "dark-classic.png": {
+      "sha256": "fdfd16fb82d693d35d1dab176e77c4ce45df4510bee81403e4e609f8e08f2d23",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-dark-classic-settings.png",
+      "rms": 4.72,
+      "pid": "7507"
+    },
+    "dark-classic-defeat.png": {
+      "sha256": "1571bb08a89db99dbc72b399540f1b527985a65a8f5de442fb711685dafd7999",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-classic-defeat.png",
+      "rms": 3.17,
+      "pid": "7507"
+    }
+  }
+}

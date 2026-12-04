@@ -1,0 +1,1551 @@
+{
+  "apk_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "game_pid": "5055",
+  "frames": [
+    {
+      "index": 0,
+      "t": 0.0,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.622
+    },
+    {
+      "index": 1,
+      "t": 0.671089,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.627
+    },
+    {
+      "index": 2,
+      "t": 0.728444,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.627
+    },
+    {
+      "index": 3,
+      "t": 0.776411,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.624
+    },
+    {
+      "index": 4,
+      "t": 0.8284,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.623
+    },
+    {
+      "index": 5,
+      "t": 0.839511,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.634
+    },
+    {
+      "index": 6,
+      "t": 0.8605,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.659
+    },
+    {
+      "index": 7,
+      "t": 0.8772,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.622
+    },
+    {
+      "index": 8,
+      "t": 0.891233,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 9,
+      "t": 0.922578,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 10,
+      "t": 0.940033,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 11,
+      "t": 0.959533,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 12,
+      "t": 1.005811,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 13,
+      "t": 1.044411,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 14,
+      "t": 1.058144,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.619
+    },
+    {
+      "index": 15,
+      "t": 1.170478,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        153,
+        73,
+        245,
+        85
+      ],
+      "mark_rms": null,
+      "loading_distance": 69.474
+    },
+    {
+      "index": 16,
+      "t": 1.193133,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        118,
+        66,
+        251,
+        91
+      ],
+      "mark_rms": null,
+      "loading_distance": 53.161
+    },
+    {
+      "index": 17,
+      "t": 1.234833,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        256,
+        92
+      ],
+      "mark_rms": 31.30474029130225,
+      "loading_distance": 42.628
+    },
+    {
+      "index": 18,
+      "t": 1.258611,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.40734201729323,
+      "loading_distance": 42.149
+    },
+    {
+      "index": 19,
+      "t": 1.2977,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.53620969235436,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 20,
+      "t": 1.315978,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.95969213474071,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 21,
+      "t": 1.358656,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 22,
+      "t": 1.376478,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 23,
+      "t": 1.399189,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 24,
+      "t": 3.469367,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 25,
+      "t": 3.535322,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 26,
+      "t": 3.607956,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 27,
+      "t": 3.619867,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 28,
+      "t": 3.7039,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 29,
+      "t": 3.736133,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 30,
+      "t": 4.003978,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 31,
+      "t": 4.070433,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 32,
+      "t": 4.202256,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 33,
+      "t": 4.250811,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.088
+    },
+    {
+      "index": 34,
+      "t": 4.289667,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.133
+    },
+    {
+      "index": 35,
+      "t": 4.323689,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 26.964676724367997,
+      "loading_distance": 42.132
+    },
+    {
+      "index": 36,
+      "t": 4.361867,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 29.607230061176356,
+      "loading_distance": 42.17
+    },
+    {
+      "index": 37,
+      "t": 4.373733,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 29.612993968268487,
+      "loading_distance": 42.148
+    },
+    {
+      "index": 38,
+      "t": 4.403667,
+      "white_fraction": 0.0,
+      "mark": "android-system-splash",
+      "bounds": [
+        112,
+        65,
+        257,
+        92
+      ],
+      "mark_rms": 36.60298168146765,
+      "loading_distance": 42.209
+    },
+    {
+      "index": 39,
+      "t": 4.419444,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        148,
+        72,
+        257,
+        86
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.487
+    },
+    {
+      "index": 40,
+      "t": 4.484011,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.865
+    },
+    {
+      "index": 41,
+      "t": 4.518656,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.865
+    },
+    {
+      "index": 42,
+      "t": 4.552222,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.866
+    },
+    {
+      "index": 43,
+      "t": 4.606944,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.442
+    },
+    {
+      "index": 44,
+      "t": 4.651322,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.44
+    },
+    {
+      "index": 45,
+      "t": 4.670567,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 46,
+      "t": 4.686233,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 47,
+      "t": 4.751844,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 48,
+      "t": 4.887122,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 49,
+      "t": 4.939111,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 50,
+      "t": 4.969333,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 51,
+      "t": 4.988178,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 52,
+      "t": 5.001044,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 53,
+      "t": 5.018811,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 54,
+      "t": 5.079622,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 55,
+      "t": 5.169011,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 56,
+      "t": 5.286833,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 57,
+      "t": 6.1877,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 58,
+      "t": 6.332933,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 52.339
+    },
+    {
+      "index": 59,
+      "t": 6.424956,
+      "white_fraction": 0.0,
+      "mark": "godot-boot",
+      "bounds": [
+        40,
+        50,
+        338,
+        106
+      ],
+      "mark_rms": 14.466871101835538,
+      "loading_distance": 41.47
+    },
+    {
+      "index": 60,
+      "t": 12.4863,
+      "white_fraction": 0.003,
+      "mark": null,
+      "bounds": [
+        21,
+        0,
+        334,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 2.257
+    },
+    {
+      "index": 61,
+      "t": 13.349133,
+      "white_fraction": 0.003,
+      "mark": null,
+      "bounds": [
+        21,
+        0,
+        334,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 2.306
+    },
+    {
+      "index": 62,
+      "t": 16.432611,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.688
+    },
+    {
+      "index": 63,
+      "t": 16.591478,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.691
+    },
+    {
+      "index": 64,
+      "t": 16.616411,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 65,
+      "t": 16.733133,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 66,
+      "t": 16.798744,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 67,
+      "t": 16.854078,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 68,
+      "t": 16.967422,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 69,
+      "t": 17.0599,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 70,
+      "t": 17.110544,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 71,
+      "t": 17.118989,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 72,
+      "t": 17.174944,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 73,
+      "t": 17.203867,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 74,
+      "t": 17.236689,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 75,
+      "t": 17.251211,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 76,
+      "t": 17.328433,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 77,
+      "t": 17.3617,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 78,
+      "t": 17.389622,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 79,
+      "t": 17.453522,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 80,
+      "t": 17.467367,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 81,
+      "t": 17.516833,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 82,
+      "t": 17.581933,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 83,
+      "t": 17.607611,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 84,
+      "t": 17.692356,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 85,
+      "t": 17.744289,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 86,
+      "t": 17.786033,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 87,
+      "t": 17.895567,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 88,
+      "t": 17.902433,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 89,
+      "t": 17.957344,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 90,
+      "t": 18.111256,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 91,
+      "t": 18.149322,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 92,
+      "t": 18.214489,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 93,
+      "t": 18.274711,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 94,
+      "t": 18.324789,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 95,
+      "t": 18.411311,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 96,
+      "t": 18.501067,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 97,
+      "t": 18.574167,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 98,
+      "t": 18.606856,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 99,
+      "t": 18.637033,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 100,
+      "t": 18.668311,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 101,
+      "t": 18.700433,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 102,
+      "t": 18.748033,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 103,
+      "t": 18.796367,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 104,
+      "t": 18.840944,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 105,
+      "t": 18.873578,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 106,
+      "t": 18.905556,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 107,
+      "t": 18.939411,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 108,
+      "t": 18.972967,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 109,
+      "t": 18.985689,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 110,
+      "t": 19.052044,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 111,
+      "t": 19.069078,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 112,
+      "t": 19.178444,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 113,
+      "t": 19.204567,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 114,
+      "t": 19.254911,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 115,
+      "t": 19.316211,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 116,
+      "t": 19.336189,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 117,
+      "t": 19.409733,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 118,
+      "t": 19.456967,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 119,
+      "t": 19.505444,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 120,
+      "t": 19.550156,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    },
+    {
+      "index": 121,
+      "t": 19.6166,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.692
+    }
+  ],
+  "studio_frames": {
+    "android-system-splash": 18,
+    "godot-boot": 59
+  },
+  "loading_frame": 60,
+  "white_frames": [],
+  "mp4_sha256": "f1129f939830b25056d0e9e1edb80e8454572354c41b50c2813c6b6756e28a77"
+}

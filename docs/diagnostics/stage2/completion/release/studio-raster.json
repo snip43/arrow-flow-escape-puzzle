@@ -1,0 +1,17 @@
+{
+  "apk_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "entry": "res/drawable-nodpi-v4/romiqo_studio.png",
+  "dimensions": [
+    576,
+    576
+  ],
+  "raster_sha256": "05992df1fbd8ca28432363ae992fc119414553a21951a0fe3fc5ad569c40ed0d",
+  "visible_bounds": [
+    151,
+    261,
+    443,
+    316
+  ],
+  "opaque": true,
+  "wordmark_rms": 17.603
+}
