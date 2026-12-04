@@ -1,0 +1,9 @@
+{
+  "measured_utc": "2026-12-04T16:02:53.1749653Z",
+  "free_disk_bytes": 15998832640,
+  "disk_floor_bytes": 16106127360,
+  "free_ram_bytes": 3756576768,
+  "active_emulator_processes": 0,
+  "stopped_test": "items-20261204-190013",
+  "restored_original_files": 10
+}

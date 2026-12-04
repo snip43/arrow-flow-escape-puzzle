@@ -1,0 +1,4 @@
+--------- beginning of events
+12-04 15:56:33.002   545  5433 I am_anr  : [0,4640,com.google.android.youtube,819707461,Broadcast of Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.google.android.youtube/com.google.android.libraries.notifications.entrypoints.restart.RestartReceiver (has extras) }]
+12-04 15:57:22.719   545  5827 I am_anr  : [0,3398,com.android.chrome,-1597260091,executing service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService]
+12-04 15:57:42.504   545  5827 I am_anr  : [0,2819,com.google.android.gms.persistent,-1597325755,executing service com.google.android.gms/.auth.setup.devicesignals.LockScreenService]

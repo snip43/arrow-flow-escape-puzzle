@@ -1,0 +1,99 @@
+{
+  "status": "BLOCKED / PENDING ANDROID QA",
+  "apk_sha256": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2",
+  "regular_required": 30,
+  "stress_required": 60,
+  "confirmed_regular": 0,
+  "confirmed_stress": 0,
+  "tests": [
+    {
+      "phase": "activity",
+      "directory": "activity-20261204-183006",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": "Cold restoration after background death"
+    },
+    {
+      "phase": "stress-60",
+      "directory": "stress-60-20261204-183143",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": "Visible neon menu and artwork"
+    },
+    {
+      "phase": "navigation",
+      "directory": "navigation-20261204-183305",
+      "exit_code": 0,
+      "completed_replacements": 0,
+      "reason": null
+    },
+    {
+      "phase": "paid",
+      "directory": "paid-20261204-184257",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": null
+    },
+    {
+      "phase": "items",
+      "directory": "items-20261204-184427",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": null
+    },
+    {
+      "phase": "paid-upgrade",
+      "directory": "paid-upgrade-20261204-184529",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": null
+    },
+    {
+      "phase": "duplicate",
+      "directory": "duplicate-20261204-185511",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": null
+    },
+    {
+      "phase": "activity",
+      "directory": "activity-20261204-185622",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": "Visible neon menu and artwork"
+    },
+    {
+      "phase": "stress-60",
+      "directory": "stress-60-20261204-185746",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": "Visible neon menu and artwork"
+    },
+    {
+      "phase": "paid",
+      "directory": "paid-20261204-185902",
+      "exit_code": 1,
+      "completed_replacements": 0,
+      "reason": null
+    },
+    {
+      "phase": "items",
+      "directory": "items-20261204-190013",
+      "exit_code": null,
+      "outcome": "Stopped for disk guard"
+    }
+  ],
+  "observed_journals": {
+    "gpu-system-events.txt.gz": {
+      "systemui_anr": 1,
+      "arrowflow_anr": 0,
+      "arrowflow_crash": 0
+    },
+    "system-events.txt.gz": {
+      "systemui_anr": 1,
+      "arrowflow_anr": 0,
+      "arrowflow_crash": 0
+    }
+  },
+  "owner_visual": "PENDING OWNER QA"
+}

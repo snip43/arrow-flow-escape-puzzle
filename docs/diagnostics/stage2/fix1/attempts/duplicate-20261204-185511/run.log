@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_fix1_duplicate_activity.py", line 58, in <module>
+    run(parser.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_fix1_duplicate_activity.py", line 19, in run
+    pid = d.cold()
+          ^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 61, in cold
+    self.menu_ready()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_target.py", line 34, in menu_ready
+    q.classic.wait_for(lambda: self.focused() and self.mark(self.game_pixels(1280)), "Visible neon menu and artwork")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 34, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Visible neon menu and artwork

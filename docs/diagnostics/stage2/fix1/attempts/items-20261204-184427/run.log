@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_item_actions.py", line 155, in <module>
+    run(p.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_item_actions.py", line 51, in run
+    d.menu_ready()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_target.py", line 34, in menu_ready
+    q.classic.wait_for(lambda: self.focused() and self.mark(self.game_pixels(1280)), "Visible neon menu and artwork")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 34, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Visible neon menu and artwork

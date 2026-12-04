@@ -1,0 +1,4 @@
+--------- beginning of events
+12-04 15:58:01.030   545  5827 I am_anr  : [0,3367,com.google.android.gms,-1597325755,executing service com.google.android.gms/.wallet.service.PaymentService]
+12-04 15:58:05.242   545  5827 I am_anr  : [0,4595,com.google.android.tts,617332293,executing service com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService]
+12-04 15:58:26.000   545  6329 I am_anr  : [0,6107,com.google.android.gms.persistent,-1597325755,executing service com.google.android.gms/com.google.android.location.fused.FusedLocationService]

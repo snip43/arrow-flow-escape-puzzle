@@ -1,0 +1,104 @@
+[
+  {
+    "case": "01-menu",
+    "action": "cold launch",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "02-exit-dialog",
+    "action": "KEYCODE_BACK",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "03-exit-canceled",
+    "action": "tap Stay",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "04-classic-list-top",
+    "action": "tap Levels",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "05-classic-list-scrolled",
+    "action": "swipe from center of unlocked level 1, (112,434) to (112,157)",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "06-classic-list-return",
+    "action": "4 reverse swipes starting over locked cards",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "07-classic-board",
+    "action": "tap first card directly after scrolling",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "07b-classic-settings",
+    "action": "open Settings on Classic board",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "08-classic-settings-back",
+    "action": "Android input keyevent --doubletap KEYCODE_BACK",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "09-edge-canceled",
+    "action": "UiAutomator continuous left-edge swipe out and back",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "10-edge-back",
+    "action": "committed left-edge system gesture",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "11-rush-levels",
+    "action": "swipe starting on Rush Board 1",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "11b-rush-settings",
+    "action": "open Settings on Rush board",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "12-rush-resumed",
+    "action": "Home, Return, Back from Rush Settings",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "13-rush-defeat",
+    "action": "three confirmed logical blocks",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "14-classic-victory",
+    "action": "complete tutorial using its legal moves",
+    "pid": "6015",
+    "result": "PASS"
+  },
+  {
+    "case": "15-classic-victory-back",
+    "action": "system Back from terminal board",
+    "pid": "6015",
+    "result": "PASS"
+  }
+]

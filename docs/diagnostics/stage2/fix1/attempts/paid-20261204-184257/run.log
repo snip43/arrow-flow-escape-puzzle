@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid.py", line 130, in <module>
+    run(p.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid.py", line 106, in run
+    raise RuntimeError("Missing live paid field and HUD for "+item)
+RuntimeError: Missing live paid field and HUD for hint

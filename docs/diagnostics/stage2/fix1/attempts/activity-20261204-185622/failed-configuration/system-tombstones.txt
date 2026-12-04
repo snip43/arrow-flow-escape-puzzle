@@ -1,0 +1,674 @@
+Drop box contents: 908 entries
+Max entries: 1000
+Low priority rate limit period: 2000 ms
+Low priority tags: {data_app_wtf, keymaster, system_server_wtf, system_app_strictmode, system_app_wtf, system_server_strictmode, data_app_strictmode, netstats}
+Searching for: SYSTEM_TOMBSTONE
+
+========================================
+2026-12-02 13:52:08 SYSTEM_TOMBSTONE (compressed text, 8721 bytes)
+isPrevious: true
+Build: google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.030/10921827:userdebug/dev-keys
+Hardware: goldfish_x86_64
+Revision: 0
+Bootloader: unknown
+Radio: 1.0.0.0
+Kernel: Linux version 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 (build-user@build-host) (Android (9796371, based on r487747) clang version 17.0.0 (https://android.googlesource.com/toolchain/llvm-project d9f89f4d16663d5012e5c09495f3b30ece3d2362), LLD 17.0.0) #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023
+
+Dropped-Count: 0
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.030/10921827:userdebug/dev-keys'
+Revision: '0'
+ABI: 'x86_64'
+Timestamp: 2026-12-02 10:40:44.400232000+0000
+Process uptime: 0s
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4271, name: bt_stack_manage  >>> com.google.android.bluetooth <<<
+uid: 1002
+signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+    rax 0000000000000000  rbx 00007a5201b61eb8  rcx 00007a5517297610  rdx 0000000000000006
+    r8  0000000000000001  r9  0000000000000001  r10 00007a5201b61ec0  r11 0000000000000203
+    r12 00007a52e6df68b0  r13 00007a52e6df74b0  r14 0000000000000f60  r15 00000000000010af
+    rdi 0000000000000f60  rsi 00000000000010af
+    rbp 0000000000000001  rsp 00007a5201b61eb0  rip 00007a5517297610
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517297610  <unknown>
+
+No memory maps found
+--------- tail end of log main
+12-02 10:40:23.150  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of shim::Dumpsys
+12-02 10:40:23.153  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of shim::Dumpsys
+12-02 10:40:23.153  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started shim::Dumpsys
+12-02 10:40:23.155  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.158  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Vendor Specific Event Manager
+12-02 10:40:23.160  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.161  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Controller
+12-02 10:40:23.161  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.162  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Sysprops Module
+12-02 10:40:23.162  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Sysprops Module
+12-02 10:40:23.162  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Sysprops Module
+12-02 10:40:23.163  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Controller
+12-02 10:40:23.815  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:107 Start: LE_READ_RESOLVING_LIST_SIZE not supported, defaulting to 0
+12-02 10:40:23.815  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:115 Start: LE_READ_MAXIMUM_DATA_LENGTH not supported, defaulting to 0
+12-02 10:40:23.815  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:135 Start: LE_READ_SUGGESTED_DEFAULT_DATA_LENGTH not supported, defaulting to 27 (0x1B)
+12-02 10:40:23.816  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:164 Start: LE_READ_PERIODIC_ADVERTISER_LIST_SIZE not supported, defaulting to 0
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Controller
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Vendor Specific Event Manager
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Vendor Specific Event Manager
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.102  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of AclSchedulerModule
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of AclSchedulerModule
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started AclSchedulerModule
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Acl Manager
+12-02 10:40:24.104  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Acl Manager
+12-02 10:40:24.124  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Acl Manager
+12-02 10:40:24.125  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.125  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Le Advertising Manager
+12-02 10:40:24.125  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Le Advertising Manager
+12-02 10:40:24.126  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_advertising_manager.cc:177 get_tx_path_loss_compensation: Tx path loss compensation: 0
+12-02 10:40:24.128  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Le Advertising Manager
+12-02 10:40:24.129  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.203  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/msft.cc:305 MsftExtensionManager: MsftExtensionManager()
+12-02 10:40:24.271  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Microsoft Extension Manager
+12-02 10:40:24.271  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Microsoft Extension Manager
+12-02 10:40:24.272  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/msft.cc:51 start: MsftExtensionManager start()
+12-02 10:40:24.272  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/msft.cc:63 start: MSFT extension is not supported.
+12-02 10:40:24.272  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Microsoft Extension Manager
+12-02 10:40:24.272  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.273  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Le Scanning Manager
+12-02 10:40:24.273  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Le Scanning Manager
+12-02 10:40:24.507  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_scanning_manager.cc:304 get_rx_path_loss_compensation: Rx path loss compensation: 0
+12-02 10:40:24.508  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Le Scanning Manager
+12-02 10:40:24.508  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.509  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Distance Measurement Manager
+12-02 10:40:24.509  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Distance Measurement Manager
+12-02 10:40:25.207  3936  4271 I bluetooth: packages/modules/Bluetooth/system/gd/stack_manager.cc:52 StartUp: init_status == 1
+12-02 10:40:25.208  3936  4271 F bluetooth: assertion 'init_status == std::future_status::ready' failed - Can't start stack, last instance: starting Distance Measurement Manager
+12-02 10:40:25.433  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Distance Measurement Manager
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3936, name: droid.bluetooth  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 0000000000000000  rcx 00007a5517293b98  rdx 0000000000000000
+    r8  0000000000000000  r9  86738d12ffffffff  r10 0000000000000000  r11 0000000000000246
+    r12 00007a55194b47f8  r13 0000000000000000  r14 0000000000000000  r15 00007a5386dffaf0
+    rdi 00007a5386dffaf0  rsi 0000000000000089
+    rbp 0000000000000089  rsp 00007ffcce8292e8  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3941, name: Signal Catcher  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a525142bc0c  rcx 00007a55172eeefa  rdx 0000000000000000
+    r8  0000000000000000  r9  0000000000000000  r10 0000000000000008  r11 0000000000000246
+    r12 0000000080000000  r13 00007a525142bbb0  r14 00007a525142bc78  r15 ffffff007fffffff
+    rdi 00007a525142bbb0  rsi 0000000000000000
+    rbp 0000000000000f60  rsp 00007a525142bba8  rip 00007a55172eeefa
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172eeefa  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3943, name: perfetto_hprof_  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a5276def990  rcx 00007a55172ee1f7  rdx 0000000000000001
+    r8  4449000000008001  r9  0000000000000001  r10 0000000000000010  r11 0000000000000206
+    r12 00007a525132ec50  r13 00007a525132ec20  r14 00007a53f6e18760  r15 00007a525132ec1f
+    rdi 0000000000000039  rsi 00007a525132ec1f
+    rbp 0000000000000f60  rsp 00007a525132ec08  rip 00007a55172ee1f7
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ee1f7  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3944, name: Jit thread pool  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a5416df1338  rcx 00007a5517293b98  rdx 0000000000000006
+    r8  0000000000000000  r9  6845cbec00000000  r10 0000000000000000  r11 0000000000000246
+    r12 00007a5416df1350  r13 0000000000000001  r14 00007a53f6df92c0  r15 00007a5416df1348
+    rdi 00007a5416df1348  rsi 0000000000000080
+    rbp 0000000000000006  rsp 00007a5251231bc8  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3945, name: HeapTaskDaemon  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a5386df6d20  rcx 00007a5517293b98  rdx 0000000000000006
+    r8  0000000000000000  r9  00007a5300000000  r10 0000000000000000  r11 0000000000000246
+    r12 431bde82d7b634db  r13 0000000000000001  r14 00007a53f6df07b0  r15 00007a5386df6d30
+    rdi 00007a5386df6d30  rsi 0000000000000080
+    rbp 0000000000000006  rsp 00007a520777f928  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3946, name: ReferenceQueueD  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a52c6e22e80  rcx 00007a5517293b98  rdx 0000000000000001
+    r8  0000000000000000  r9  0000000000000000  r10 0000000000000000  r11 0000000000000246
+    r12 0000000000000000  r13 0000000000000001  r14 00007a53f6e16b90  r15 00007a52c6e22e90
+    rdi 00007a52c6e22e90  rsi 0000000000000080
+    rbp 0000000000000001  rsp 00007a5207676898  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3947, name: FinalizerDaemon  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a52c6e20990  rcx 00007a5517293b98  rdx 0000000000000001
+    r8  0000000000000000  r9  0000000000000000  r10 0000000000000000  r11 0000000000000246
+    r12 0000000000000000  r13 0000000000000001  r14 00007a53f6e1a330  r15 00007a52c6e209a0
+    rdi 00007a52c6e209a0  rsi 0000000000000080
+    rbp 0000000000000001  rsp 00007a520756d808  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3949, name: FinalizerWatchd  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a52c6e2cd80  rcx 00007a5517293b98  rdx 0000000000000003
+    r8  0000000000000000  r9  0000000000000000  r10 0000000000000000  r11 0000000000000246
+    r12 0000000000000000  r13 0000000000000001  r14 00007a53f6e21270  r15 00007a52c6e2cd90
+    rdi 00007a52c6e2cd90  rsi 0000000000000080
+    rbp 0000000000000003  rsp 00007a52074648b8  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3951, name: binder:3936_1  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5266ded5a0  rcx 00007a55172ee517  rdx 00007a520725db80
+    r8  00007a520725d388  r9  00007a525e576a80  r10 0000000000000002  r11 0000000000000206
+    r12 0000000000000000  r13 0000000000000000  r14 00007a5266ded6c0  r15 00007a5266ded648
+    rdi 000000000000003b  rsi 00000000c0306201
+    rbp 000000000000000c  rsp 00007a520725da78  rip 00007a55172ee517
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ee517  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3961, name: binder:3936_2  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5266de8950  rcx 00007a55172ee517  rdx 00007a5207160b80
+    r8  122f000000080007  r9  0000000000000007  r10 000000000002db58  r11 0000000000000206
+    r12 0000000000000000  r13 0000000000000000  r14 00007a5266de8a70  r15 00007a5266de89f8
+    rdi 000000000000003b  rsi 00000000c0306201
+    rbp 0000000000000000  rsp 00007a5207160a78  rip 00007a55172ee517
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ee517  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 3986, name: binder:3936_3  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5266dec0d0  rcx 00007a55172ee517  rdx 00007a5207063b80
+    r8  64d1000000080007  r9  0000000000000007  r10 000000000002dd02  r11 0000000000000206
+    r12 0000000000000000  r13 0000000000000000  r14 00007a5266dec1f0  r15 00007a5266dec178
+    rdi 000000000000003b  rsi 00000000c0306201
+    rbp 0000000000000000  rsp 00007a5207063a78  rip 00007a55172ee517
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ee517  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4027, name: Profile Saver  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a5416e2a1d8  rcx 00007a5517293b98  rdx 0000000000000000
+    r8  0000000000000000  r9  0000000000000000  r10 0000000000000000  r11 0000000000000246
+    r12 000000618abfce44  r13 0000000000000001  r14 00007a53f6df5b20  r15 00007a5416e2a1e8
+    rdi 00007a5416e2a1e8  rsi 0000000000000080
+    rbp 0000000000000000  rsp 00007a5206f66b88  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4225, name: ackgroundThread  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5336dfc060  rcx 00007a55172ef4da  rdx 0000000000000010
+    r8  0000000000000000  r9  0000000000000008  r10 00000000ffffffff  r11 0000000000000246
+    r12 00007a5336dfbf90  r13 00007a5336dfbfa8  r14 0000000000000000  r15 00000000ffffffff
+    rdi 0000000000000043  rsi 00007a5204f3e740
+    rbp 00000000ffffffff  rsp 00007a5204f3e6c8  rip 00007a55172ef4da
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ef4da  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4260, name: AdapterState  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5336dfc3c0  rcx 00007a55172ef4da  rdx 0000000000000010
+    r8  0000000000000000  r9  0000000000000008  r10 00000000ffffffff  r11 0000000000000246
+    r12 00007a5336dfc2f0  r13 00007a5336dfc308  r14 0000000000000000  r15 00000000ffffffff
+    rdi 0000000000000046  rsi 00007a5201e7d740
+    rbp 00000000ffffffff  rsp 00007a5201e7d6c8  rip 00007a55172ef4da
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ef4da  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4270, name: android.bg  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5336dfefa0  rcx 00007a55172ef4da  rdx 0000000000000010
+    r8  0000000000000000  r9  0000000000000008  r10 00000000014996cd  r11 0000000000000246
+    r12 00007a5336dfeed0  r13 00007a5336dfeee8  r14 0000000000000000  r15 00000000014996cd
+    rdi 0000000000000048  rsi 00007a5201c6b740
+    rbp 00000000014996cd  rsp 00007a5201c6b6c8  rip 00007a55172ef4da
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ef4da  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4272, name: bt_main_thread  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 0000000000000002  rcx 00007a5517293b98  rdx 0000000000000002
+    r8  0000000000000000  r9  00007a53ffffffff  r10 0000000000000000  r11 0000000000000246
+    r12 00007a5201a65ff0  r13 0000000000000000  r14 0000000000000000  r15 00007a5201a65a38
+    rdi 00007a5201a65a38  rsi 0000000000000089
+    rbp 0000000000000089  rsp 00007a5201a658c8  rip 00007a5517293b98
+
+1 total frames
+backtrace:
+      #00 pc 00007a5517293b98  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4273, name: POSIX timer 0  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a53c6e17490  rcx 00007a55172eeefa  rdx 0000000000000000
+    r8  00007a5517253e68  r9  0000000000000000  r10 0000000000000008  r11 0000000000000246
+    r12 0000000000000f60  r13 00007a5201968cf0  r14 00007a5201968c08  r15 00007a5201968c10
+    rdi 00007a5201968c08  rsi 00007a5201968c10
+    rbp 00000000000010af  rsp 00007a5201968bf8  rip 00007a55172eeefa
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172eeefa  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4274, name: POSIX timer 1  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a53c6e17590  rcx 00007a55172eeefa  rdx 0000000000000000
+    r8  00007a5517253e68  r9  0000000000000000  r10 0000000000000008  r11 0000000000000246
+    r12 0000000000000f60  r13 00007a520186bcf0  r14 00007a520186bc08  r15 00007a520186bc10
+    rdi 00007a520186bc08  rsi 00007a520186bc10
+    rbp 00000000000010af  rsp 00007a520186bbf8  rip 00007a55172eeefa
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172eeefa  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4277, name: alarm_default_c  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a53c6e273d0  rcx 00007a55172ef4da  rdx 0000000000000040
+    r8  0000000000000000  r9  0000000000000008  r10 00000000ffffffff  r11 0000000000000246
+    r12 00007a53e6e0ac40  r13 00007a520176ecf0  r14 00007a520176e6d0  r15 00007a53c6e27bd0
+    rdi 000000000000004b  rsi 00007a520176e6d0
+    rbp 0000000000000000  rsp 00007a520176e6a8  rip 00007a55172ef4da
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ef4da  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4280, name: alarm_dispatche  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffe00  rbx 00007a5276df08d0  rcx 00007a55172ee1f7  rdx 0000000000000008
+    r8  3cd7000000010001  r9  0000000000000008  r10 00000000ffffffff  r11 0000000000000217
+    r12 00007a53c6e1c2d0  r13 00007a53c6e1c550  r14 00007a52016716d0  r15 00007a53c6e1bb50
+    rdi 000000000000004a  rsi 00007a5201671398
+    rbp 0000000000000000  rsp 00007a5201671378  rip 00007a55172ee1f7
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ee1f7  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4281, name: bt_stack_manage  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5366df9930  rcx 00007a55172ef4da  rdx 0000000000000040
+    r8  0000000000000000  r9  0000000000000008  r10 00000000ffffffff  r11 0000000000000246
+    r12 00007a5201574920  r13 0000000000000001  r14 00007a5366df9968  r15 0000000000000001
+    rdi 0000000000000055  rsi 00007a5201574920
+    rbp 00000000ffffffff  rsp 00007a52015748f8  rip 00007a55172ef4da
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ef4da  <unknown>
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: com.google.android.bluetooth
+pid: 3936, tid: 4282, name: bt_stack_manage  >>> com.google.android.bluetooth <<<
+uid: 1002
+    rax fffffffffffffffc  rbx 00007a5366df9770  rcx 00007a55172ef4da  rdx 0000000000000040
+    r8  0000000000000000  r9  0000000000000008  r10 00000000ffffffff  r11 0000000000000246
+    r12 00007a5201477920  r13 0000000000000001  r14 00007a5366df97a8  r15 0000000000000001
+    rdi 0000000000000057  rsi 00007a5201477920
+    rbp 00000000ffffffff  rsp 00007a52014778f8  rip 00007a55172ef4da
+
+1 total frames
+backtrace:
+      #00 pc 00007a55172ef4da  <unknown>
+
+open files:
+    fd 0: /dev/null (unowned)
+    fd 1: /dev/null (unowned)
+    fd 2: /dev/null (unowned)
+    fd 3: socket:[75268] (unowned)
+    fd 4: /dev/pmsg0 (unowned)
+    fd 5: /sys/kernel/tracing/trace_marker (unowned)
+    fd 6: /data/misc/bluetooth/devices_for_metrics (unowned)
+    fd 7: /apex/com.android.art/javalib/core-oj.jar (unowned)
+    fd 8: /apex/com.android.art/javalib/core-libart.jar (unowned)
+    fd 9: /apex/com.android.art/javalib/okhttp.jar (unowned)
+    fd 10: /apex/com.android.art/javalib/bouncycastle.jar (unowned)
+    fd 11: /apex/com.android.art/javalib/apache-xml.jar (unowned)
+    fd 12: /system/framework/framework.jar (unowned)
+    fd 13: /system/framework/framework-graphics.jar (unowned)
+    fd 14: /system/framework/ext.jar (unowned)
+    fd 15: /system/framework/telephony-common.jar (unowned)
+    fd 16: /system/framework/voip-common.jar (unowned)
+    fd 17: /system/framework/ims-common.jar (unowned)
+    fd 18: /apex/com.android.i18n/javalib/core-icu4j.jar (unowned)
+    fd 19: /apex/com.android.adservices/javalib/framework-adservices.jar (unowned)
+    fd 20: /apex/com.android.adservices/javalib/framework-sdksandbox.jar (unowned)
+    fd 21: /apex/com.android.appsearch/javalib/framework-appsearch.jar (unowned)
+    fd 22: /apex/com.android.btservices/javalib/framework-bluetooth.jar (unowned)
+    fd 23: /apex/com.android.configinfrastructure/javalib/framework-configinfrastructure.jar (unowned)
+    fd 24: /dev/null (unowned)
+    fd 25: /dev/null (unowned)
+    fd 26: /apex/com.android.conscrypt/javalib/conscrypt.jar (unowned)
+    fd 27: /apex/com.android.devicelock/javalib/framework-devicelock.jar (unowned)
+    fd 28: /apex/com.android.healthfitness/javalib/framework-healthfitness.jar (unowned)
+    fd 29: /apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar (unowned)
+    fd 30: /apex/com.android.media/javalib/updatable-media.jar (unowned)
+    fd 31: /apex/com.android.mediaprovider/javalib/framework-mediaprovider.jar (unowned)
+    fd 32: /apex/com.android.ondevicepersonalization/javalib/framework-ondevicepersonalization.jar (unowned)
+    fd 33: /apex/com.android.os.statsd/javalib/framework-statsd.jar (unowned)
+    fd 34: /apex/com.android.permission/javalib/framework-permission.jar (unowned)
+    fd 35: /apex/com.android.permission/javalib/framework-permission-s.jar (unowned)
+    fd 36: /apex/com.android.scheduling/javalib/framework-scheduling.jar (unowned)
+    fd 37: /apex/com.android.sdkext/javalib/framework-sdkextensions.jar (unowned)
+    fd 38: /apex/com.android.tethering/javalib/framework-connectivity.jar (unowned)
+    fd 39: /apex/com.android.tethering/javalib/framework-connectivity-t.jar (unowned)
+    fd 40: /apex/com.android.tethering/javalib/framework-tethering.jar (unowned)
+    fd 41: /apex/com.android.uwb/javalib/framework-uwb.jar (unowned)
+    fd 42: /apex/com.android.virt/javalib/framework-virtualization.jar (unowned)
+    fd 43: /apex/com.android.wifi/javalib/framework-wifi.jar (unowned)
+    fd 44: /dev/null (unowned)
+    fd 45: /dev/urandom (unowned)
+    fd 46: /system/framework/framework-res.apk (unowned)
+    fd 47: /vendor/overlay/framework-res__auto_generated_rro_vendor.apk (unowned)
+    fd 48: /product/overlay/GoogleConfigOverlay.apk (unowned)
+    fd 49: /product/overlay/GoogleWebViewOverlay.apk (unowned)
+    fd 50: /product/overlay/LargeScreenConfigOverlay.apk (unowned)
+    fd 51: /product/overlay/PixelConfigOverlayCommon.apk (unowned)
+    fd 52: /product/overlay/framework-res__auto_generated_rro_product.apk (unowned)
+    fd 53: /dev/null (unowned)
+    fd 54: /dev/null (unowned)
+    fd 55: /dev/null (unowned)
+    fd 56: /dev/null (unowned)
+    fd 57: pipe:[75271] (unowned)
+    fd 58: pipe:[75271] (unowned)
+    fd 59: /dev/binderfs/binder (unowned)
+    fd 60: anon_inode:[eventfd] (unowned)
+    fd 61: anon_inode:[eventpoll] (unowned)
+    fd 62: socket:[75370] (unowned)
+    fd 63: /dev/ashmem1a16f5ae-ef5c-4d89-9f00-aee2aa23941c (unowned)
+    fd 64: /apex/com.android.btservices/app/BluetoothGoogle@340815010/BluetoothGoogle.apk (unowned)
+    fd 65: /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk (unowned)
+    fd 66: anon_inode:[eventfd] (unowned)
+    fd 67: anon_inode:[eventpoll] (unowned)
+    fd 68: /dev/ashmem1a16f5ae-ef5c-4d89-9f00-aee2aa23941c (unowned)
+    fd 69: anon_inode:[eventfd] (unowned)
+    fd 70: anon_inode:[eventpoll] (unowned)
+    fd 71: anon_inode:[eventfd] (unowned)
+    fd 72: anon_inode:[eventpoll] (unowned)
+    fd 73: /dev/ashmem1a16f5ae-ef5c-4d89-9f00-aee2aa23941c (unowned)
+    fd 74: anon_inode:[eventfd] (unowned)
+    fd 75: anon_inode:[eventpoll] (unowned)
+    fd 76: anon_inode:[eventfd] (unowned)
+    fd 77: anon_inode:[eventfd] (unowned)
+    fd 78: anon_inode:[eventfd] (unowned)
+    fd 79: anon_inode:[eventfd] (unowned)
+    fd 80: anon_inode:[eventfd] (unowned)
+    fd 81: anon_inode:[eventpoll] (unowned)
+    fd 82: anon_inode:[eventfd] (unowned)
+    fd 83: anon_inode:[eventfd] (unowned)
+    fd 84: anon_inode:[eventfd] (unowned)
+    fd 85: anon_inode:[eventpoll] (unowned)
+    fd 86: anon_inode:[eventfd] (unowned)
+    fd 87: anon_inode:[eventpoll] (unowned)
+    fd 88: anon_inode:[eventfd] (unowned)
+    fd 89: anon_inode:[eventfd] (unowned)
+    fd 90: anon_inode:[eventfd] (unowned)
+    fd 91: anon_inode:[timerfd] (unowned)
+    fd 92: anon_inode:[eventfd] (unowned)
+    fd 93: anon_inode:[eventfd] (unowned)
+    fd 94: anon_inode:[timerfd] (unowned)
+    fd 95: anon_inode:[eventfd] (unowned)
+    fd 96: anon_inode:[eventfd] (unowned)
+    fd 97: anon_inode:[eventfd] (unowned)
+    fd 98: anon_inode:[timerfd] (unowned)
+    fd 99: anon_inode:[eventfd] (unowned)
+    fd 100: anon_inode:[eventfd] (unowned)
+    fd 101: anon_inode:[eventfd] (unowned)
+    fd 102: anon_inode:[eventfd] (unowned)
+    fd 103: anon_inode:[eventfd] (unowned)
+    fd 104: anon_inode:[eventfd] (unowned)
+    fd 105: anon_inode:[eventfd] (unowned)
+    fd 106: anon_inode:[eventfd] (unowned)
+    fd 107: anon_inode:[eventfd] (unowned)
+    fd 108: anon_inode:[eventfd] (unowned)
+    fd 109: anon_inode:[eventfd] (unowned)
+    fd 110: anon_inode:[eventfd] (unowned)
+    fd 111: anon_inode:[timerfd] (unowned)
+    fd 112: anon_inode:[eventfd] (unowned)
+    fd 113: anon_inode:[eventfd] (unowned)
+    fd 114: anon_inode:[eventfd] (unowned)
+    fd 115: anon_inode:[eventfd] (unowned)
+    fd 116: anon_inode:[eventfd] (unowned)
+    fd 117: anon_inode:[eventfd] (unowned)
+    fd 118: anon_inode:[eventfd] (unowned)
+    fd 119: anon_inode:[eventfd] (unowned)
+    fd 120: anon_inode:[eventfd] (unowned)
+    fd 121: anon_inode:[eventfd] (unowned)
+--------- log main
+12-02 10:39:46.462  3936  3936 I droid.bluetooth: Using CollectorTypeCC GC.
+12-02 10:39:46.503  3936  3936 W droid.bluetooth: Unexpected CPU variant for x86: x86_64.
+12-02 10:39:46.503  3936  3936 W droid.bluetooth: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-02 10:39:46.565  3936  3936 E droid.bluetooth: Not starting debugger since process cannot load the jdwp agent.
+12-02 10:39:50.676  3936  3936 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 1002; state: ENABLED
+12-02 10:39:50.839  3936  3936 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 1002; state: ENABLED
+12-02 10:39:53.424  3936  3936 D nativeloader: Configuring clns-shared-6 for other apk /apex/com.android.btservices/app/BluetoothGoogle@340815010/BluetoothGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/apex/com.android.btservices/app/BluetoothGoogle@340815010/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.bluetooth:/apex/com.android.btservices/app/BluetoothGoogle@340815010:/system/lib64:/system_ext/lib64
+12-02 10:39:53.907  3936  3936 D nativeloader: InitApexLibraries:
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_appsearch: libicing.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_art: libartservice.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_btservices: libbluetooth_jni.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_extservices: libtflite_support_classifiers_native.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libcronet.114.0.5735.84.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libservice-connectivity.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-02 10:39:53.907  3936  3936 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-02 10:39:56.101  3936  3936 V GraphicsEnvironment: Currently set values for:
+12-02 10:39:56.117  3936  3936 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-02 10:39:56.117  3936  3936 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-02 10:39:56.120  3936  3936 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.bluetooth: false
+12-02 10:39:56.120  3936  3936 V GraphicsEnvironment: com.google.android.bluetooth is not listed in per-application setting
+12-02 10:39:56.121  3936  3936 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-02 10:40:07.260  3936  3945 I droid.bluetooth: Background concurrent copying GC freed 3038(233KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 1993KB/3986KB, paused 622.098ms,198us total 818.040ms
+12-02 10:40:08.122  3936  3936 I bt_stack_config: packages/modules/Bluetooth/system/main/stack_config.cc:199 get_pts_broadcast_audio_config_options: Config isn't ready, use default option
+12-02 10:40:08.537  3936  3936 I droid.bluetooth: [1202/104008.507651:INFO:btif_config_cache.cc(67)] BtifConfigCache, capacity: 10000
+12-02 10:40:12.805  3936  3936 D DataMigration: Legacy migration skiped: already completed
+12-02 10:40:12.848  3936  3936 I BluetoothAvrcpControllerJni: classInitNative: succeeds
+12-02 10:40:12.922  3936  3936 D CompatibilityChangeReporter: Compat change id reported: 263076149; UID 1002; state: ENABLED
+12-02 10:40:13.643  3936  3936 I BluetoothHidHostServiceJni: classInitNative: succeeds
+12-02 10:40:13.973  3936  3936 I BluetoothPanServiceJni: classInitNative(L108): succeeds
+12-02 10:40:14.400  3936  3936 I AdapterServiceConfig: init: profile=A2dpService, enabled=true
+12-02 10:40:14.400  3936  3936 I AdapterServiceConfig: init: profile=A2dpSinkService, enabled=false
+12-02 10:40:14.406  3936  3936 I AdapterServiceConfig: init: profile=AvrcpTargetService, enabled=true
+12-02 10:40:14.409  3936  3936 I AdapterServiceConfig: init: profile=AvrcpControllerService, enabled=false
+12-02 10:40:14.412  3936  3936 I AdapterServiceConfig: init: profile=BassClientService, enabled=false
+12-02 10:40:14.432  3936  3936 I AdapterServiceConfig: init: profile=BatteryService, enabled=false
+12-02 10:40:14.433  3936  3936 I AdapterServiceConfig: init: profile=CsipSetCoordinatorService, enabled=false
+12-02 10:40:14.435  3936  3936 I AdapterServiceConfig: init: profile=HapClientService, enabled=false
+12-02 10:40:14.436  3936  3936 I AdapterServiceConfig: init: profile=HeadsetService, enabled=true
+12-02 10:40:14.553  3936  3936 I AdapterServiceConfig: init: profile=HeadsetClientService, enabled=false
+12-02 10:40:14.564  3936  3936 I AdapterServiceConfig: init: profile=HearingAidService, enabled=true
+12-02 10:40:14.572  3936  3936 I AdapterServiceConfig: init: profile=HidDeviceService, enabled=true
+12-02 10:40:14.709  3936  3936 I AdapterServiceConfig: init: profile=HidHostService, enabled=true
+12-02 10:40:14.714  3936  3936 I AdapterServiceConfig: init: profile=GattService, enabled=true
+12-02 10:40:14.734  3936  3936 I AdapterServiceConfig: init: profile=LeAudioService, enabled=false
+12-02 10:40:14.750  3936  3936 I AdapterServiceConfig: init: profile=TbsService, enabled=false
+12-02 10:40:14.752  3936  3936 I AdapterServiceConfig: init: profile=BluetoothMapService, enabled=true
+12-02 10:40:14.753  3936  3936 I AdapterServiceConfig: init: profile=MapClientService, enabled=false
+12-02 10:40:14.753  3936  3936 I AdapterServiceConfig: init: profile=McpService, enabled=true
+12-02 10:40:14.772  3936  3936 I AdapterServiceConfig: init: profile=BluetoothOppService, enabled=true
+12-02 10:40:14.772  3936  3936 I AdapterServiceConfig: init: profile=PanService, enabled=true
+12-02 10:40:14.783  3936  3936 I AdapterServiceConfig: init: profile=BluetoothPbapService, enabled=true
+12-02 10:40:14.803  3936  3936 I AdapterServiceConfig: init: profile=PbapClientService, enabled=false
+12-02 10:40:15.053  3936  3936 I AdapterServiceConfig: init: profile=SapService, enabled=false
+12-02 10:40:15.074  3936  3936 I AdapterServiceConfig: init: profile=VolumeControlService, enabled=false
+12-02 10:40:15.490  3936  3936 I BluetoothMetricsLogger: setCounterMetricsAlarm()
+12-02 10:40:15.725  3936  3936 D BluetoothAdapterService: onCreate()
+12-02 10:40:20.440  3936  3936 D AdapterState: make() - Creating AdapterState
+12-02 10:40:20.672  3936  3936 D BluetoothKeystoreService: new BluetoothKeystoreService isCommonCriteriaMode: false
+12-02 10:40:20.673  3936  3936 D BluetoothKeystoreService: start
+12-02 10:40:20.676  3936  3936 I droid.bluetooth: [1202/104020.674847:INFO:com_android_bluetooth_btservice_BluetoothKeystore.cpp(97)] classInitNative: succeeds
+12-02 10:40:20.676  3936  3936 D BluetoothKeystoreService: setBluetoothKeystoreService(): set to: com.android.bluetooth.btservice.bluetoothkeystore.BluetoothKeystoreService@71a8200
+12-02 10:40:20.713  3936  3936 D BluetoothKeystoreService: loadConfigData
+12-02 10:40:20.887  3936  4260 I AdapterState: OFF : entered 
+12-02 10:40:20.888  3936  4260 D AdapterProperties: Setting state to OFF
+12-02 10:40:21.163  3936  3936 D BluetoothKeystoreService: getCompareResult: 0
+12-02 10:40:21.389  3936  3936 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 1002; state: ENABLED
+12-02 10:40:21.393  3936  3936 I bt_btif : packages/modules/Bluetooth/system/btif/src/bluetooth.cc:386 init: init: start restricted = 0 ; common criteria mode = 0, config compare result = 0
+12-02 10:40:21.395  3936  3936 I bt      : bt_common::init_flags: Flags loaded: asha_packet_drop_frequency_threshold=60asha_phy_update_retry_limit=5always_send_services_if_gatt_disc_done=truealways_use_private_gatt_for_debugging=falseasynchronously_start_l2cap_coc=truebtaa_hci=truebta_dm_clear_conn_id_on_client_close=truebtm_dm_flush_discovery_queue_on_search_cancel=falseclassic_discovery_only=falseclear_hidd_interrupt_cid_on_disconnect=truedelay_hidh_cleanup_until_hidh_ready_start=truedevice_iot_config_logging=falsedynamic_avrcp_version_enhancement=truefinite_att_timeout=truegatt_robust_caching_client=truegatt_robust_caching_server=falsegd_core=falsegd_hal_snoop_logger_socket=truegd_hal_snoop_logger_filtering=truegd_l2cap=falsegd_link_policy=falsegd_remote_name_request=falsegd_rust=falsehci_adapter=0hfp_dynamic_version=trueirk_rotation=falseleaudio_targeted_announcement_reconnection_mode=truepass_phy_update_callback=truepbap_pse_dynamic_version_upgrade=falseperiodic_advertising_adi=trueprivate_gatt=truequeue_l2cap_coc_while_encrypting=trueread_encryption_key_size=trueredact_log=truerust_event_loop=truesco_codec_select_lc3=falsesco_codec_timeout_clear=falsesdp_serialization=truesdp_skip_rnr_if_known=truebluetooth_quality_report_callback=trueset_min_encryption=truesubrating=truetrigger_advertising_callbacks_on_first_resume_after_pause=trueuse_unified_connection_manager=falsesdp_return_classic_services_when_le_discovery_fails=truedefault_log_level=4logging_explicit_tag_settings={}
+12-02 10:40:21.396  3936  4271 I droid.bluetooth: [1202/104021.396330:INFO:message_loop_thread.cc(184)] Run: message loop starting for thread bt_stack_manager_thread
+12-02 10:40:21.397  3936  4271 I bt_stack_manager: packages/modules/Bluetooth/system/btif/src/stack_manager.cc:277 event_init_stack: is initializing the stack
+12-02 10:40:21.398  3936  4272 I droid.bluetooth: [1202/104021.398337:INFO:message_loop_thread.cc(184)] Run: message loop starting for thread bt_main_thread
+12-02 10:40:21.522  3936  4271 I device_iot_config: packages/modules/Bluetooth/system/device/src/device_iot_config_int.cc:68 device_iot_config_module_init: 
+12-02 10:40:21.523  3936  4271 E droid.bluetooth: [1202/104021.523011:ERROR:config.cc(106)] config_new: unable to open file '/data/misc/bluedroid/bt_remote_dev_info.conf': No such file or directory
+12-02 10:40:21.523  3936  4271 W device_iot_config: packages/modules/Bluetooth/system/device/src/device_iot_config_int.cc:83 device_iot_config_module_init: Unable to load config file: /data/misc/bluedroid/bt_remote_dev_info.conf; using backup.
+12-02 10:40:21.523  3936  4271 E droid.bluetooth: [1202/104021.523759:ERROR:config.cc(106)] config_new: unable to open file '/data/misc/bluedroid/bt_remote_dev_info.bak': No such file or directory
+12-02 10:40:21.524  3936  4271 E device_iot_config: packages/modules/Bluetooth/system/device/src/device_iot_config_int.cc:89 device_iot_config_module_init: Unable to load bak file; creating empty config.
+12-02 10:40:21.524  3936  4271 I device_iot_config: packages/modules/Bluetooth/system/device/src/device_iot_config_int.cc:130 device_iot_config_module_init: Devices loaded 0
+12-02 10:40:21.547  3936  4277 I bt_osi_thread: packages/modules/Bluetooth/system/osi/src/thread.cc:210 run_thread: run_thread: thread id 4277, thread name alarm_default_ca started
+12-02 10:40:21.590  3936  4280 I bt_osi_thread: packages/modules/Bluetooth/system/osi/src/thread.cc:210 run_thread: run_thread: thread id 4280, thread name alarm_dispatcher started
+12-02 10:40:21.591  3936  4271 I bt_core_module: packages/modules/Bluetooth/system/btcore/src/module.cc:86 module_start_up: module_start_up Starting module "gd_shim_module"
+12-02 10:40:21.591  3936  4271 I bt_gd_shim: packages/modules/Bluetooth/system/main/shim/stack.cc:81 StartEverything: StartEverything Starting Gd stack
+12-02 10:40:21.591  3936  4271 I bt_gd_shim: packages/modules/Bluetooth/system/main/shim/stack.cc:160 Start: Start Starting Gd stack
+12-02 10:40:21.592  3936  4271 I BtGdWakelockNative: packages/modules/Bluetooth/system/gd/os/android/wakelock_native.cc:79 Initialize: Initializing native wake locks
+12-02 10:40:21.628  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:21.629  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of BluetoothCounterMetrics
+12-02 10:40:21.629  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of BluetoothCounterMetrics
+12-02 10:40:21.640  3936  4282 I BluetoothCounterMetrics: packages/modules/Bluetooth/system/gd/metrics/counter_metrics.cc:40 Start: Counter metrics initialized
+12-02 10:40:21.653  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started BluetoothCounterMetrics
+12-02 10:40:21.653  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:21.654  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of HciHalHidl
+12-02 10:40:21.654  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:21.654  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:1432 GetBtSnoopMode: btsnoop_mode_empty: 1
+12-02 10:40:21.688  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:520 SnoopLogger: Snoop Logs disabled
+12-02 10:40:21.688  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:334 delete_btsnoop_files: Deleting logs if they exist
+12-02 10:40:21.694  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:340 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log.filtered"
+12-02 10:40:21.797  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:348 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log.filtered"
+12-02 10:40:21.797  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:334 delete_btsnoop_files: Deleting logs if they exist
+12-02 10:40:21.797  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:340 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log"
+12-02 10:40:21.798  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/snoop_logger.cc:348 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log"
+12-02 10:40:22.105  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of SnoopLogger
+12-02 10:40:22.106  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of SnoopLogger
+12-02 10:40:22.114  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started SnoopLogger
+12-02 10:40:22.117  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:22.117  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Btaa Module
+12-02 10:40:22.119  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Btaa Module
+12-02 10:40:22.131  3936  4282 E btaa    : packages/modules/Bluetooth/system/gd/btaa/android/activity_attribution.cc:107 impl: No suspend control service available.
+12-02 10:40:22.132  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Btaa Module
+12-02 10:40:22.152  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of HciHalHidl
+12-02 10:40:22.304  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hal/hci_hal_android_hidl.cc:417 start_aidl: Using the AIDL interface
+12-02 10:40:22.995  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started HciHalHidl
+12-02 10:40:22.995  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:22.996  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Hci Layer
+12-02 10:40:22.996  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.013  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Storage Module
+12-02 10:40:23.014  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Storage Module
+12-02 10:40:23.130  3936  4282 I droid.bluetooth: [1202/104023.128656:INFO:btif_keystore.cc(61)] ConvertEncryptOrDecryptKeyIfNeeded callback isn't ready.
+12-02 10:40:23.133  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Storage Module
+12-02 10:40:23.140  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Hci Layer
+12-02 10:40:23.141  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Hci Layer
+12-02 10:40:23.148  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.150  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of shim::Dumpsys
+12-02 10:40:23.153  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of shim::Dumpsys
+12-02 10:40:23.153  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started shim::Dumpsys
+12-02 10:40:23.155  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.158  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Vendor Specific Event Manager
+12-02 10:40:23.160  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.161  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Controller
+12-02 10:40:23.161  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:23.162  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Sysprops Module
+12-02 10:40:23.162  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Sysprops Module
+12-02 10:40:23.162  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Sysprops Module
+12-02 10:40:23.163  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Controller
+12-02 10:40:23.815  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:107 Start: LE_READ_RESOLVING_LIST_SIZE not supported, defaulting to 0
+12-02 10:40:23.815  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:115 Start: LE_READ_MAXIMUM_DATA_LENGTH not supported, defaulting to 0
+12-02 10:40:23.815  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:135 Start: LE_READ_SUGGESTED_DEFAULT_DATA_LENGTH not supported, defaulting to 27 (0x1B)
+12-02 10:40:23.816  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/controller.cc:164 Start: LE_READ_PERIODIC_ADVERTISER_LIST_SIZE not supported, defaulting to 0
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Controller
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Vendor Specific Event Manager
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Vendor Specific Event Manager
+12-02 10:40:24.101  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.102  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of AclSchedulerModule
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of AclSchedulerModule
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started AclSchedulerModule
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.103  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Acl Manager
+12-02 10:40:24.104  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Acl Manager
+12-02 10:40:24.124  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Acl Manager
+12-02 10:40:24.125  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.125  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Le Advertising Manager
+12-02 10:40:24.125  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Le Advertising Manager
+12-02 10:40:24.126  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_advertising_manager.cc:177 get_tx_path_loss_compensation: Tx path loss compensation: 0
+12-02 10:40:24.128  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Le Advertising Manager
+12-02 10:40:24.129  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.203  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/msft.cc:305 MsftExtensionManager: MsftExtensionManager()
+12-02 10:40:24.271  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Microsoft Extension Manager
+12-02 10:40:24.271  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Microsoft Extension Manager
+12-02 10:40:24.272  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/msft.cc:51 start: MsftExtensionManager start()
+12-02 10:40:24.272  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/msft.cc:63 start: MSFT extension is not supported.
+12-02 10:40:24.272  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Microsoft Extension Manager
+12-02 10:40:24.272  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.273  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Le Scanning Manager
+12-02 10:40:24.273  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Le Scanning Manager
+12-02 10:40:24.507  3936  4282 I bluetooth: packages/modules/Bluetooth/system/gd/hci/le_scanning_manager.cc:304 get_rx_path_loss_compensation: Rx path loss compensation: 0
+12-02 10:40:24.508  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Le Scanning Manager
+12-02 10:40:24.508  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:85 Start: Constructing next module
+12-02 10:40:24.509  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:89 Start: Starting dependencies of Distance Measurement Manager
+12-02 10:40:24.509  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:93 Start: Finished starting dependencies and calling Start() of Distance Measurement Manager
+12-02 10:40:25.207  3936  4271 I bluetooth: packages/modules/Bluetooth/system/gd/stack_manager.cc:52 StartUp: init_status == 1
+12-02 10:40:25.208  3936  4271 F bluetooth: assertion 'init_status == std::future_status::ready' failed - Can't start stack, last instance: starting Distance Measurement Manager
+12-02 10:40:25.433  3936  4282 I BtGdModule: packages/modules/Bluetooth/system/gd/module.cc:99 Start: Started Distance Measurement Manager
+

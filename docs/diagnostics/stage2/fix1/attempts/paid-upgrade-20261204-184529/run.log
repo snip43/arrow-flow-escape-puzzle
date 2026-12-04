@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid_upgrade.py", line 105, in <module>
+    run(p.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid_upgrade.py", line 30, in run
+    shared.board(old,out,"night04",500)
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_shared_rush.py", line 17, in board
+    d.menu_ready()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 47, in menu_ready
+    self.ready(lambda p: primary(p, 100, 1048) and self.mark(p), "Focused Classic menu")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 44, in ready
+    classic.wait_for(stable, label)
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 34, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Focused Classic menu

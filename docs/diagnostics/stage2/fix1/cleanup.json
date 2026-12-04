@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "temporary": "build/stage2/completion/fix1/config-preview.png",
+      "bytes": 6797,
+      "preserved": "build/stage2/completion/fix1/activity-20261204-183006/failed-configuration/frame.png",
+      "preserved_sha256": "c3ddbbef1cadf5dcc66b31bc990bf730bc1f435389aaff798121408cd062d401"
+    },
+    {
+      "temporary": "build/stage2/completion/fix1/hint-preview.png",
+      "bytes": 5948,
+      "preserved": "build/stage2/completion/fix1/paid-20261204-184257/hint-failed.png",
+      "preserved_sha256": "c3ddbbef1cadf5dcc66b31bc990bf730bc1f435389aaff798121408cd062d401"
+    },
+    {
+      "temporary": "build/stage2/completion/fix1/gpu-config-preview.png",
+      "bytes": 7348,
+      "preserved": "build/stage2/completion/fix1/activity-20261204-185622/failed-configuration/frame.png",
+      "preserved_sha256": "1bcd726e0c6ce9708b4fba20067ba2e451dd4a07a2a5d5f0d94759767d52afd2"
+    },
+    {
+      "temporary": "build/stage2/runtime/build/android/arrow-flow-debug.apk",
+      "bytes": 60405710,
+      "preserved": "build/stage2/completion/release/arrow-flow-neon-2i-fix1.apk",
+      "preserved_sha256": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2"
+    }
+  ],
+  "free_before": 16001376256,
+  "free_after": 16000856064,
+  "observed_free_change": -520192
+}
