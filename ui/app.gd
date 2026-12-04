@@ -337,12 +337,12 @@ func close_settings() -> void:
 	if screen == Screen.RUSH:
 		rush.show()
 		rush.freeze(suspended or unfocused)
-		rush.get_node("Layout/Footer/Settings").grab_focus()
+		rush.get_node("Layout/HeaderSettings").grab_focus()
 	elif screen == Screen.GAME:
 		game.process_mode = Node.PROCESS_MODE_INHERIT
 		game.show()
 		if game.state == game.Attempt.EXITING: game.animation.play()
-		game.get_node("%Settings").grab_focus()
+		game.get_node("Layout/HeaderSettings").grab_focus()
 	else:
 		$Layout.show()
 		menu.get_node("Settings").grab_focus()
@@ -524,8 +524,6 @@ func enter_level(id: int) -> bool:
 	Palette.apply(game,palette)
 	game.result_view.action.connect(terminal_action.bind(game))
 	game.result_view.buttons["continue"].button_down.connect(func(): game.continue_ticket=game.generation)
-	game.get_node("%Settings").show()
-	game.get_node("%Settings").pressed.connect(open_settings)
 	game.get_node("Layout/HeaderSettings").show()
 	game.get_node("Layout/HeaderSettings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt

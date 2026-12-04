@@ -77,6 +77,11 @@ func _ready() -> void:
 	resized.connect(layout_board)
 	layout_board()
 	preload("res://ui/neon/game_frame.gd").install($Layout,board,true)
+	for label in [$Layout/Instruction, $Layout/ActiveEffects]:
+		label.minimum_size_changed.connect(fit_header, CONNECT_DEFERRED)
+		label.visibility_changed.connect(fit_header, CONNECT_DEFERRED)
+	$Layout.resized.connect(fit_header, CONNECT_DEFERRED)
+	fit_header()
 	start(initial_board)
 	if restore_paid and store!=null:
 		paid=true
@@ -86,6 +91,13 @@ func _ready() -> void:
 		elif attempt.state==attempt.State.WON:
 			publish_win(attempt.generation)
 		refresh()
+
+func fit_header() -> void:
+	var top := 378.0
+	for label: Label in [$Layout/Instruction, $Layout/ActiveEffects]:
+		if label.visible:
+			top = maxf(top, label.offset_top + label.get_combined_minimum_size().y + 18)
+	board.offset_top = top
 
 func _exit_tree() -> void:
 	if store!=null: store.rush_clock.release()

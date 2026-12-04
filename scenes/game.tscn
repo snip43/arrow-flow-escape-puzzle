@@ -295,17 +295,6 @@ offset_bottom = 390
 theme_type_variation = &"Primary"
 disabled = true
 
-[node name="Settings" type="Button" parent="Layout"]
-unique_name_in_owner = true
-visible = false
-anchor_top = 1
-anchor_bottom = 1
-offset_top = -160
-offset_left = 176
-offset_right = 374
-theme_override_font_sizes/font_size = 36
-text = "Settings"
-
 [node name="HeaderSettings" type="Button" parent="Layout"]
 visible = false
 offset_left = 420

@@ -184,7 +184,7 @@ try {
         } else {
             [IO.File]::Copy($fresh,$pending)
         }
-        if ([IO.File]::Exists($output)) { [IO.File]::Replace($pending,$output,$null) }
+        if ([IO.File]::Exists($output)) { [IO.File]::Replace($pending,$output,[NullString]::Value) }
         else { [IO.File]::Move($pending,$output) }
     } finally {
         if ([IO.File]::Exists($pending)) { [IO.File]::Delete($pending) }

@@ -64,8 +64,10 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 		layout.get_node("Lives").horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 		layout.get_node("Lives").add_theme_font_size_override("font_size",32)
 		band(layout.get_node("Boosters"),.66,1,145,279)
-		band(layout.get_node("Instruction"),0,1,281,368)
-		band(layout.get_node("ActiveEffects"),0,1,281,368)
+		for key in ["Instruction", "ActiveEffects"]:
+			var label: Label = layout.get_node(key)
+			label.add_theme_font_size_override("font_size", 38)
+			band(label, 0, 1, 281, 360)
 	else:
 		layout.get_node("Mark").hide()
 		layout.get_node("Brand").hide()

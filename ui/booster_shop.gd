@@ -24,6 +24,7 @@ var cards := {}
 var counts := {}
 var detail_art:=TextureRect.new()
 var titles:={}
+var descriptions := {}
 var item := ""
 var ticket := {}
 var locked := false
@@ -115,29 +116,40 @@ func add_section(key: String, ids: Array) -> void:
 		grid.add_child(button)
 		cards[id]=button
 		var image:=Art.image(button,"Art",Art.booster(id))
-		Art.place(image,Rect2(.23,.025,.54,.39))
-		var title:=label_for(Text.label(id),39)
-		title.name="Title"
-		titles[id]=title
+		card_band(image, .23, .77, 8, 141)
+		var title := label_for(Text.label(id), 39)
+		title.name = "Title"
+		titles[id] = title
 		button.add_child(title)
-		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		Art.place(title,Rect2(.02,.41,.96,.14))
-		var help:=label_for(Text.label(id+"_help"),26)
-		help.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		help.max_lines_visible=2
-		help.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card_band(title, .02, .98, 142, 200)
+		var help := label_for(Text.label(id + "_help"), 36)
+		help.name = "Description"
+		help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		descriptions[id] = help
 		button.add_child(help)
-		Art.place(help,Rect2(.04,.56,.92,.20))
-		counts[id]=label_for("",24)
+		card_band(help, .04, .96, 207, 207)
+		help.minimum_size_changed.connect(fit_description.bind(id), CONNECT_DEFERRED)
+		fit_description.call_deferred(id)
+		counts[id] = label_for("", 30)
 		button.add_child(counts[id])
-		Art.place(counts[id],Rect2(.05,.80,.56,.16))
-		var coin:=Art.image(button,"Coin",Art.glyph("coin"))
-		Art.place(coin,Rect2(.65,.80,.12,.16))
-		var price:=label_for(str(Inventory.ITEMS[id][0]),36)
-		price.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		card_band(counts[id], .05, .64, -64, -8, 1)
+		var coin := Art.image(button, "Coin", Art.glyph("coin"))
+		card_band(coin, .65, .77, -64, -8, 1)
+		var price := label_for(str(Inventory.ITEMS[id][0]), 36)
+		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		button.add_child(price)
-		Art.place(price,Rect2(.77,.80,.18,.16))
+		card_band(price, .77, .95, -64, -8, 1)
+
+func fit_description(id: String) -> void:
+	var help: Label = descriptions[id]
+	cards[id].custom_minimum_size.y = help.offset_top + help.get_combined_minimum_size().y + 80
+
+func card_band(control: Control, left: float, right: float, top: float, bottom: float, anchor_y := 0.0) -> void:
+	Art.place(control, Rect2(left, anchor_y, right - left, 0))
+	control.offset_top = top
+	control.offset_bottom = bottom
 
 func open() -> void:
 	item = ""
@@ -157,6 +169,8 @@ func refresh(message := "") -> void:
 	notice.text = message
 	notice.visible = not message.is_empty()
 	for id in cards:
+		titles[id].text = Text.label(id)
+		descriptions[id].text = Text.label(id + "_help")
 		var count: int = bag.get(id, 0)
 		var reason := ""
 		if count >= Inventory.CAP: reason = Text.label("shop_limit")
