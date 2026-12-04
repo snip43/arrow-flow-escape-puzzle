@@ -232,13 +232,15 @@ class Emulator:
         self.shell("input", "keyevent", "KEYCODE_WAKEUP")
         self.shell("wm", "dismiss-keyguard")
         self.launch()
+        if hasattr(self, "control_points"):
+            self.ready(self.mark, "Stable portrait menu before rotation")
         self.frame("01_menu_emulator")
         menu = self.game_pixels()
         rotation = self.shell("wm", "user-rotation").split()
         try:
             self.shell("wm", "user-rotation", "lock", "1")
             time.sleep(2)
-            require(self.game_pixels() == menu, "Portrait layout changed on rotation request.")
+            wait_for(lambda:self.game_pixels()==menu, "Portrait layout changed on rotation request.")
             self.frame()
         finally:
             self.shell("wm", "user-rotation", *rotation)

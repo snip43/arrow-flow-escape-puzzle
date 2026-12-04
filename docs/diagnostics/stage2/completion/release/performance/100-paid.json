@@ -1,0 +1,13 @@
+{
+  "frames": 667,
+  "mean_ms": 28.667811094452773,
+  "fps": 34.882328361424854,
+  "min_ms": 21.52,
+  "max_ms": 53.08,
+  "seconds": 20.17199999999866,
+  "pid": "13562",
+  "first_tick": 3794,
+  "last_tick": 6208,
+  "ticks_per_second": 119.67083085465795,
+  "tap_to_panel_observed_ms": 686.9999999980791
+}

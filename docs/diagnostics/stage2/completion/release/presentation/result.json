@@ -1,0 +1,49 @@
+{
+  "installed_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "pid_before": "13929",
+  "pid_after": "14146",
+  "settings": {
+    "revision": 3,
+    "values": {
+      "appearance": "light",
+      "language": "zh_CN"
+    },
+    "version": 1
+  },
+  "system_record": {
+    "revision": 4,
+    "values": {
+      "appearance": "system",
+      "language": "zh_CN"
+    },
+    "version": 1
+  },
+  "original_system_theme": "no",
+  "slots_before": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/stickers_arrow_flow_0.json": "efaaa1edf08c8a42b1ae2bc9f84ca84368933c1a2f7b836bd5166329bf0c67c4"
+  },
+  "configured": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/display_0.json": "461925bb10735fae2a0dabb39ae4be98a53a1693bd6f69930fe1f8e5fc2fb888",
+    "preferences/display_1.json": "ed3d252ab65d26a501d5c8956909ed3b55623a33f438e4c5ef53fbac3a008cb7",
+    "preferences/stickers_arrow_flow_0.json": "efaaa1edf08c8a42b1ae2bc9f84ca84368933c1a2f7b836bd5166329bf0c67c4"
+  },
+  "slots_after": {
+    "arrow_flow/save_a.json": "bedffaf220cd20ec01c607f0de9a34602cd22e268ad480d9d124558eb3ec4ce9",
+    "preferences/display_0.json": "461925bb10735fae2a0dabb39ae4be98a53a1693bd6f69930fe1f8e5fc2fb888",
+    "preferences/display_1.json": "8a53678993dae17076070d8c56cc3a904c43b7059355088171138f72177f582c",
+    "preferences/stickers_arrow_flow_0.json": "efaaa1edf08c8a42b1ae2bc9f84ca84368933c1a2f7b836bd5166329bf0c67c4"
+  },
+  "frames": {
+    "settings-light-ru": "f5e9f8f9749f39826823db980e44d75ffd672dfd895a10df6003d48bb7bdd294",
+    "settings-light-en": "acc9f373d2acaa2d5a12179e2f7569c79a2effe9d248b46258a4d8d31d50bdac",
+    "settings-light-zh_CN": "e217369986e8eecda96a5eae54d6e2582ec39dffb9152927ed7a38e2a11896f0",
+    "light-menu-after-cold": "46a8ff61995d9fb830196fa101aef8f6646cc89a94ad4408f240426c5c3d8891",
+    "sticker-album": "c01f00646bb2bb3e0a49477a6ae48e4f76f8d7c5b7a897fb1d4bb46d9fc34079",
+    "menu-after-back": "2f861fb80cb7419a8cfe04f741766564d8118f05ee6bee512e4f5d047fbe482d",
+    "before-system": "e728ad4e489622aa140a427a181fefbab5b8859748ae6ae06827d0cb7b6f0086",
+    "system-yes": "623f6c483641d70f0d0dd508ddf2fbda0ce5aa05a177b628174a188952e8b9da",
+    "system-no": "fbe374181b934ac0eb2aedf9acc80246c4d7753fd7a7eee0a9b270b5daa6a8e5"
+  }
+}

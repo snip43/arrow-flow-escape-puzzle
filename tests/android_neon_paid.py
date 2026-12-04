@@ -1,5 +1,6 @@
 """Cold-restore all nine paid Rush effects on the named AVD from real kill fixtures."""
 import argparse
+import base64
 import hashlib
 from io import BytesIO
 import json
@@ -74,7 +75,11 @@ def run(args):
         for name,expected in row["first"]["hashes"].items():
             blob=(case/("read-%d-%s"%(row["first"]["pid"],name))).read_bytes()
             assert hashlib.sha256(blob).hexdigest()==expected
-            d.raw("shell","-T","run-as",qa.PKG,"tee","files/arrow_flow/"+name,data=blob)
+            dest="files/arrow_flow/"+name
+            assert name in ("save_a.json","save_b.json") or (name.startswith("rush_") and name.endswith(".clock") and name[5:-6].isalnum())
+            # adb shell on Windows can truncate binary stdin at a DOS EOF byte.
+            d.raw("shell","-T","run-as",qa.PKG,"sh","-c",f"'base64 -d > {dest}'",data=base64.b64encode(blob)+b"\n")
+            assert d.shell("run-as",qa.PKG,"sha256sum",dest).split()[0]==expected
         prefix=[f"perimeter_{n:02d}" for n in range(1,55)]
         d.raw("shell","-T","run-as",qa.PKG,"tee","files/rush/progress_0.json",data=json.dumps(dict(version=1,revision=54,completed=prefix)).encode())
         before=d.latest()

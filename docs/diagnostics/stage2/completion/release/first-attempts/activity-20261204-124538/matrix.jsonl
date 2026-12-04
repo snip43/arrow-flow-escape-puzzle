@@ -1,0 +1,5 @@
+{"case": "configuration-and-process-death", "old": "15874", "new": "16115", "original_night": "no", "result": "PASS"}
+{"case": "phase-configuration", "result": "PASS"}
+{"case": "campaign", "result": "PASS", "completed": ["perimeter_01"]}
+{"case": "phase-campaign", "result": "PASS"}
+{"case": "phase-legacy", "result": "FAIL", "error": "Portrait layout changed on rotation request."}

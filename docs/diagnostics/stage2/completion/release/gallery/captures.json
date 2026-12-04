@@ -1,0 +1,185 @@
+{
+  "apk": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "frames": {
+    "dark-home.png": {
+      "sha256": "92d1390048afee36353e9a35ba7aac51fb49d5bd8e97abe3cd8f553d585afede",
+      "desktop_reference": "docs\\screenshots\\stage_2b\\360x640-dark-home.png",
+      "rms": 3.16,
+      "pid": "19143"
+    },
+    "dark-settings.png": {
+      "sha256": "ba327d9ff33f073795c790754dd830403e44b57aa4b452b3de87901a45376397",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-settings.png",
+      "rms": 4.12,
+      "pid": "17650"
+    },
+    "dark-album.png": {
+      "sha256": "8a23e02859f8c2d806d89fe2057ff47355b72e00c1079803ea50d8260e8bd8f5",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\renderer-album\\360x640-dark-album.png",
+      "rms": 6.94,
+      "pid": "17650"
+    },
+    "dark-sticker-detail.png": {
+      "sha256": "36d54c23f0067a60aa24455918da62bea520bdafde17f0592894772cd23996b4",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\renderer-album\\360x640-dark-sticker-detail.png",
+      "rms": 4.35,
+      "pid": "17650"
+    },
+    "dark-shop.png": {
+      "sha256": "af751507189227f3de0c974bee7e7c9644d52a759871c8f8f4f55e8713e2d3f7",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-dark-shop-ru.png",
+      "rms": 7.61,
+      "pid": "17650"
+    },
+    "dark-portal.png": {
+      "sha256": "b3d31c7bc53d6bf865e0f93043f7b914517e3bd0ea42cc4aa72179e9061a831d",
+      "desktop_reference": "docs\\screenshots\\stage_2d\\360x640-dark-portal.png",
+      "rms": 11.91,
+      "pid": "17650"
+    },
+    "dark-classic-levels.png": {
+      "sha256": "154465832ce062695570714e0007ebfdaa87e84c0a2fe568c3bccc9fee9e37bf",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-classic-levels.png",
+      "rms": 3.52,
+      "pid": "18124"
+    },
+    "dark-classic.png": {
+      "sha256": "fdfd16fb82d693d35d1dab176e77c4ce45df4510bee81403e4e609f8e08f2d23",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-dark-classic-settings.png",
+      "rms": 4.72,
+      "pid": "18124"
+    },
+    "dark-classic-defeat.png": {
+      "sha256": "1571bb08a89db99dbc72b399540f1b527985a65a8f5de442fb711685dafd7999",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-classic-defeat.png",
+      "rms": 3.17,
+      "pid": "18124"
+    },
+    "dark-classic-victory.png": {
+      "sha256": "63d50cfa7d43aaa85002b147608c88ff9099e627b4af5d3d1e9495ce7309731d",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-classic-victory.png",
+      "rms": 11.68,
+      "pid": "18345"
+    },
+    "dark-rush-hub.png": {
+      "sha256": "38c323b9e287ac984d2a110d665fd06c109bf0e4cad5bb918e19b9b43f087661",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-rush-hub.png",
+      "rms": 12.0,
+      "pid": "18676"
+    },
+    "dark-rush-levels.png": {
+      "sha256": "5c58d74d06a8ec8e9998c34041a0fc039ea6560c66a379f8c8b842c9d3f3348f",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-rush-levels.png",
+      "rms": 4.48,
+      "pid": "18676"
+    },
+    "dark-rush-tutorial.png": {
+      "sha256": "c7faf57bc4b2dd054782197238ec8fba6cbe76c7c44098b94fc3079afb48a8f9",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-dark-tutorial-ru.png",
+      "rms": 13.38,
+      "pid": "18676"
+    },
+    "dark-rush-victory.png": {
+      "sha256": "6486e124665548705925ebd9c56fe887bf0b729704da3eccabaf30f0998e7b2f",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-rush-victory.png",
+      "rms": 11.01,
+      "pid": "18676"
+    },
+    "dark-rush-defeat.png": {
+      "sha256": "022f9ded126dab67c28b6bb8c2ac5b15aadfe0183bd476d764ec276c414468e1",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-dark-rush-defeat.png",
+      "rms": 3.39,
+      "pid": "18961"
+    },
+    "light-settings.png": {
+      "sha256": "5d0e6a2d21fc1c2bc62c85a1660954589d22db9e34e0f3f539c11a713a3d67c8",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-settings.png",
+      "rms": 5.11,
+      "pid": "19143"
+    },
+    "light-home.png": {
+      "sha256": "3b2e3c4f00dc986de435d14921033ca98ec31db19ec93d0d0f5d2b1468f90099",
+      "desktop_reference": "docs\\screenshots\\stage_2b\\360x640-light-home.png",
+      "rms": 3.69,
+      "pid": "20342"
+    },
+    "light-album.png": {
+      "sha256": "56e5a0659e263efe9ca77e58af819d007092aa238e818d7e9f69e8c9bf0f4c11",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\renderer-album\\360x640-light-album.png",
+      "rms": 15.4,
+      "pid": "19143"
+    },
+    "light-sticker-detail.png": {
+      "sha256": "8fe9bbef9128b6adb796ba5d3004137c685baf7bcbce2b81c97d0efd1937dd15",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\renderer-album\\360x640-light-sticker-detail.png",
+      "rms": 5.85,
+      "pid": "19143"
+    },
+    "light-shop.png": {
+      "sha256": "aff869084e19f170f7962e36e2d1814ee6571ea34fe4d3644fb1591bd481d63c",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-light-shop-ru.png",
+      "rms": 7.78,
+      "pid": "19143"
+    },
+    "light-portal.png": {
+      "sha256": "35e07c895064ee06f0da34587ed6d53f4fb0156f562baeae148a9d1a9d8e47e4",
+      "desktop_reference": "docs\\screenshots\\stage_2d\\360x640-light-portal.png",
+      "rms": 12.77,
+      "pid": "19143"
+    },
+    "light-classic-levels.png": {
+      "sha256": "0c9328dd6cb16b9ca56e427333f497274c7b425d1110bec13cfd1c7d2bef253e",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-classic-levels.png",
+      "rms": 4.46,
+      "pid": "19143"
+    },
+    "light-classic.png": {
+      "sha256": "8a7ba08f094ac90d75809dba3656e51bc8a4b609508147a0a88b54feb8a9ae4f",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-light-classic-settings.png",
+      "rms": 4.79,
+      "pid": "19143"
+    },
+    "light-classic-defeat.png": {
+      "sha256": "6237bc676758eee24760afd6e11e6f6be11e5ef134ea6d2174f33bacd1c39771",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-classic-defeat.png",
+      "rms": 3.6,
+      "pid": "19143"
+    },
+    "light-classic-victory.png": {
+      "sha256": "e189d0f765185b34182403a29a67ffdccf8c30dc98a8a734e47adee61c1f780d",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-classic-victory.png",
+      "rms": 3.87,
+      "pid": "19543"
+    },
+    "light-rush-hub.png": {
+      "sha256": "1613a6686b48a43a88970832fec8a94e98f474ae1c4a6299a0b683cb3634d425",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-rush-hub.png",
+      "rms": 11.88,
+      "pid": "19872"
+    },
+    "light-rush-levels.png": {
+      "sha256": "b9fa74721e07880fd58721bad168e05ad42e349d82743b316f65b1155df3d7ca",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-rush-levels.png",
+      "rms": 6.24,
+      "pid": "19872"
+    },
+    "light-rush-tutorial.png": {
+      "sha256": "d3ee478d35c66259c4b41af83cbff196ec1e2b3b89f86989ae5af84dcc3d4a7b",
+      "desktop_reference": "docs\\screenshots\\stage_2i_completion\\desktop\\360x640-light-tutorial-ru.png",
+      "rms": 16.55,
+      "pid": "19872"
+    },
+    "light-rush-victory.png": {
+      "sha256": "d347b3a5fec423216e40c90dfe5b0da6dfbaa437cb6343ffdad97b3bf074f9f4",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-rush-victory.png",
+      "rms": 3.76,
+      "pid": "19872"
+    },
+    "light-rush-defeat.png": {
+      "sha256": "84c48f0ed053e39e969db57d835698e1de0d43e2f6b864c98f34f662394fda08",
+      "desktop_reference": "docs\\screenshots\\stage_2f\\360x640-light-rush-defeat.png",
+      "rms": 3.48,
+      "pid": "20158"
+    }
+  }
+}

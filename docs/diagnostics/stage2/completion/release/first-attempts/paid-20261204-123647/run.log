@@ -1,0 +1,18 @@
+PASS hint
+PASS portal
+PASS eraser
+PASS freeze
+PASS slow
+PASS shield
+PASS reverse
+PASS ghost
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid.py", line 125, in <module>
+    run(p.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid.py", line 85, in run
+    stopped=qa.clock(d,use)
+            ^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_rush_boosters.py", line 41, in clock
+    assert len(raw)==80
+           ^^^^^^^^^^^^
+AssertionError

@@ -450,7 +450,12 @@ def classic_regression(d):
     prefix=d.progress()
     original=(settings.SHOTS, classic.SHOTS)
     try:
-        with tempfile.TemporaryDirectory(prefix="arrowflow-b2-legacy-") as folder:
+        if hasattr(d, "control_points"):
+            from contextlib import nullcontext
+            folder_context=nullcontext(LOG / "legacy-screens")
+        else:
+            folder_context=tempfile.TemporaryDirectory(prefix="arrowflow-b2-legacy-")
+        with folder_context as folder:
             settings.SHOTS=classic.SHOTS=Path(folder)
             d.cold()
             settings.settings_run(d)

@@ -1,0 +1,26 @@
+BEGIN configuration
+{'case': 'configuration-and-process-death', 'old': '15874', 'new': '16115', 'original_night': 'no', 'result': 'PASS'}
+{'case': 'phase-configuration', 'result': 'PASS'}
+BEGIN campaign
+{'case': 'campaign', 'result': 'PASS', 'completed': ['perimeter_01']}
+{'case': 'phase-campaign', 'result': 'PASS'}
+BEGIN legacy
+Game process 16949
+Game process 16949
+Game process 17153
+PASS Android menu, toggles, background, cold restart and partial attempt
+Game process 17344
+{'case': 'phase-legacy', 'result': 'FAIL', 'error': 'Portrait layout changed on rotation request.'}
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 290, in <module>
+    run()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 271, in <lambda>
+    'legacy': lambda: q.classic_regression(d),
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 458, in classic_regression
+    d.test_game()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 241, in test_game
+    require(self.game_pixels() == menu, "Portrait layout changed on rotation request.")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 25, in require
+    raise RuntimeError(message)
+RuntimeError: Portrait layout changed on rotation request.
