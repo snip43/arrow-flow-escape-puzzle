@@ -70,7 +70,7 @@ class Emulator:
         for _ in range(45):
             raw = self.raw("exec-out", "screencap")
             offset = len(raw) - 720 * 1280 * 4
-            if offset in (12, 16) and raw[offset:offset + 3] == bytes.fromhex("101d27"):
+            if offset in (12, 16) and raw[offset:offset + 3] == getattr(self, "game_background", bytes.fromhex("101d27")):
                 break
             time.sleep(1)
         else:
@@ -92,6 +92,9 @@ class Emulator:
             SHOTS.mkdir(parents=True, exist_ok=True)
             (SHOTS / (name + ".png")).write_bytes(png)
         return png
+
+    def tap_control(self, name, x, y):
+        self.tap(*getattr(self, "control_points", {}).get(name, (x, y)))
 
     def tap(self, x, y):
         self.shell("input", "tap", str(x), str(y))
@@ -136,29 +139,31 @@ class Emulator:
     def latest(self):
         return max(self.slots().values(), key=lambda slot: slot["revision"])
 
+    def matches_checkpoint(self, cp):
+        mint, gold = getattr(self, "classic_ink", ("a7f2dd", "ffd175"))
+        pixels = self.game_pixels(1280)
+        for arrow in CATALOG[cp["level"] - 1]["arrows"]:
+            key = arrow["id"]
+            x, y = self.arrow(cp["level"], key)
+            pos = (720*y+x)*4
+            color = pixels[pos:pos+3].hex()
+            if key in cp["removed"]:
+                if color in (mint, gold):
+                    return False
+            elif color != (gold if key == cp["hint"] else mint):
+                return False
+        return True
+
     def recovery(self, name):
         original = self.latest()
         cp = original["checkpoint"]
-        def matches_checkpoint():
-            pixels = self.game_pixels(1280)
-            for arrow in CATALOG[cp["level"] - 1]["arrows"]:
-                key = arrow["id"]
-                x, y = self.arrow(cp["level"], key)
-                pos = (720*y+x)*4
-                color = pixels[pos:pos+3].hex()
-                if key in cp["removed"]:
-                    if color in ("a7f2dd", "ffd175"):
-                        return False
-                elif color != ("ffd175" if key == cp["hint"] else "a7f2dd"):
-                    return False
-            return True
-        wait_for(matches_checkpoint, "Purchase was not visible on the board.")
+        wait_for(lambda: self.matches_checkpoint(cp), "Purchase was not visible on the board.")
         pid = self.shell("pidof", PACKAGE)
         for _ in range(2):
             self.shell("am", "force-stop", PACKAGE)
             new_pid = self.launch()
             require(pid != new_pid and self.latest() == original, "Paid save changed on cold start.")
-            wait_for(matches_checkpoint, "Restored arrow positions or highlight differ.")
+            wait_for(lambda: self.matches_checkpoint(cp), "Restored arrow positions or highlight differ.")
             self.frame(name)
             pid = new_pid
 
@@ -199,7 +204,7 @@ class Emulator:
 
     def test_two_fingers(self):
         with self.two_contact_driver() as remote:
-            self.tap(360, 1048)
+            self.tap_control("continue_menu", 360, 1048)
             key = CATALOG[99]["solution"][0]
             wait_for(lambda: self.has_arrow(100,key), "Expected dense field.")
             original = self.game_pixels(1280)
@@ -235,12 +240,12 @@ class Emulator:
             self.frame()
         finally:
             self.shell("wm", "user-rotation", *rotation)
-        self.tap(360, 1190)
+        self.tap_control("levels", 360, 1190)
         wait_for(lambda: self.game_pixels() != menu, "Levels selector did not open.")
         self.shell("input", "keyevent", "4")
         time.sleep(1)
         wait_for(lambda: self.game_pixels() == menu, "Android Back did not restore the menu.")
-        self.tap(360, 1048)
+        self.tap_control("continue_menu", 360, 1048)
         wait_for(lambda: self.has_arrow(1,"B"), "Tutorial did not finish loading.")
         self.frame("02_tutorial_emulator")
         field = self.game_pixels()
@@ -256,11 +261,11 @@ class Emulator:
             self.move(1, arrow)
         won = self.latest()
         require(won["campaign"]["completed_count"] == 1 and won["wallet"]["coins"] == 55, "Tutorial reward.")
-        self.tap(360, 785)
+        self.tap_control("next", 360, 785)
         first = CATALOG[1]["solution"][0]
         self.move(2, first)
         self.prepare_direct_hint(first)
-        self.tap(610, 1197)
+        self.tap_control("legacy_hint", 610, 1197)
         wait_for(lambda: self.latest().get("checkpoint", {}).get("kind") == "hint", "Hint was not published.")
         hint = self.latest()
         cp = hint["checkpoint"]
@@ -284,16 +289,16 @@ class Emulator:
         failed = self.latest()
         require(failed["checkpoint"]["state"] == "failed", "Three blocked moves.")
         self.frame("04_failed_emulator")
-        self.tap(360, 692)
+        self.tap_control("paid_continue", 360, 692)
         require(self.latest() == failed, "Insufficient funds caused a debit.")
-        self.tap(360, 1197)
+        self.tap_control("failure_retry", 360, 1197)
         wait_for(lambda: "checkpoint" not in self.latest(), "Restart did not clear the checkpoint.")
         fresh = self.latest()
         require("checkpoint" not in fresh and fresh["wallet"]["coins"] == 25, "Free restart.")
-        self.tap(610, 1197)
+        self.tap_control("legacy_hint", 610, 1197)
         require(self.latest() == fresh, "Insufficient Hint charge.")
         self.seed_dense()
-        self.tap(360, 1048)
+        self.tap_control("continue_menu", 360, 1048)
         first = CATALOG[99]["solution"][0]
         wait_for(lambda: self.has_arrow(100,first), "Dense field did not finish loading.")
         self.frame("05_level_100_emulator")
@@ -301,7 +306,7 @@ class Emulator:
         blocked = blocked_arrow(CATALOG[99], first)
         for _ in range(3):
             self.tap(*self.arrow(100, blocked))
-        self.tap(360, 692)
+        self.tap_control("paid_continue", 360, 692)
         # Android input returns before the main thread has necessarily
         # published its paid checkpoint, especially on a software renderer.
         wait_for(lambda: self.latest().get("checkpoint", {}).get("kind") == "continue",

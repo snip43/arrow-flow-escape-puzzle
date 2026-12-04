@@ -222,6 +222,15 @@ def run_stress(d, subset=None):
 
 
 def play(d):
+    neon=hasattr(d, "control_points")
+    board_one=(103,359) if neon else (360,516)
+    board_two=(270,359) if neon else (360,650)
+    restart=(180,65) if neon else (605,1198)
+    arrow_a=(360,572) if neon else (360,560)
+    arrow_b=(175,747)
+    arrow_c=(544,840)
+    mint=bytes.fromhex("8df8f6") if neon else MINT
+    red=bytes.fromhex("ff496dff") if neon else RED
     d.cold()
     classic.require(not d.progress(),"Fresh Rush campaign required")
     classic_before=d.classic_bytes()
@@ -230,11 +239,17 @@ def play(d):
     d.frame_to("11_android_hub")
     d.levels()
     initial=d.game_pixels()
-    d.press(360,653)
+    d.press(*board_two)
     def locked_card_unchanged():
         current=d.game_pixels()
         # Android gives the tapped disabled card a focus outline. Compare the
         # heading and all three card labels, excluding that outline.
+        if neon:
+            # A disabled card can acquire a focus border. Verify the active tab,
+            # the labels of the first three cards, and the unchanged campaign.
+            return (color(current,470,245)==color(initial,470,245) and
+                    all(current[(y*720+x-23)*4:(y*720+x+23)*4]==initial[(y*720+x-23)*4:(y*720+x+23)*4]
+                        for x in (103,270,433) for y in range(340,390)) and not d.progress())
         if current[195*ROW:432*ROW]!=initial[195*ROW:432*ROW]:
             return False
         for center in (516,647,775):
@@ -244,33 +259,42 @@ def play(d):
         return color(current,100,645)==color(initial,100,645)
     classic.wait_for(locked_card_unchanged,"Locked board opened")
     d.frame_to("12_android_levels_locked")
-    d.press(360,516)
+    d.press(*board_one)
     d.screen(d.patrol,"Tutorial")
+    if neon:
+        arrow_a=d.tutorial_arrow("A")
+        arrow_b=d.tutorial_arrow("B")
+        arrow_c=d.tutorial_arrow("C")
     d.frame_to("13_android_tutorial")
     def hud():
+        if neon:
+            pixels=d.game_pixels(204)
+            return b"".join(pixels[(y*720+44)*4:(y*720+448)*4] for y in range(126,204))
         return d.game_pixels(182)[110*ROW:]
     baseline=hud()
     d.tap(177,747) # B has a logical blocker, providing a one-life HUD reference.
     classic.wait_for(lambda:hud()!=baseline,"Blocked move did not cost one life")
     lost_one=hud()
     for delay in (0.45,0.8,0.15,1.1,0.0,1.6,0.3,2.0,0.65):
-        d.press(605,1198)
+        d.press(*restart)
         d.shell("sleep",str(delay))
-        d.tap(360,560)
+        d.tap(*arrow_a)
         classic.wait_for(lambda:hud()!=baseline,"Arrow did not settle")
-        if hud()==lost_one and color(d.game_pixels(),360,560)==MINT:
+        if hud()==lost_one and color(d.game_pixels(),*arrow_a)==mint:
             d.frame_to("14_android_patrol_hit")
             break
     else: raise RuntimeError("Did not observe a patrol collision")
-    d.press(605,1198)
+    d.press(*restart)
     classic.wait_for(lambda:hud()==baseline,"Fresh retry")
     lives=3
     def solve_arrow(key,x,y):
         nonlocal lives
+        if neon:
+            x,y=d.tutorial_arrow(key)
         def away(p):
-            if key=="B": return any(RED in p[i*ROW:(i*ROW+150*4)] for i in range(390,931,3))
-            return RED in p[850*ROW:977*ROW]
-        classic.require(color(d.game_pixels(),x,y)==MINT,"Expected arrow "+key)
+            if key=="B": return any(red in p[i*ROW:(i*ROW+150*4)] for i in range(390,931,3))
+            return red in p[850*ROW:977*ROW]
+        classic.require(color(d.game_pixels(),x,y)==mint,"Expected arrow "+key)
         for trial in range(3):
             d.screen(away,"Patrol away from exit "+key)
             prior=hud()
@@ -278,7 +302,7 @@ def play(d):
             classic.wait_for(lambda:hud()!=prior,"No confirmed outcome for arrow "+key)
             time.sleep(0.6)
             pixel=color(d.game_pixels(),x,y)
-            if pixel not in (MINT,RED[:3]):
+            if pixel not in (mint,red[:3]):
                 return True
             row(case="campaign-tap",arrow=key,trial=trial+1,outcome="patrol-hit",result="OBSERVED")
             if hud()==prior: raise RuntimeError("HUD reverted after tap "+key)
@@ -289,9 +313,9 @@ def play(d):
         return False
     for attempt in range(3):
         lives=3
-        if all(solve_arrow(key,x,y) for key,x,y in (("A",360,560),("B",175,747),("C",544,840))):
+        if all(solve_arrow(key,x,y) for key,x,y in (("A",*arrow_a),("B",*arrow_b),("C",*arrow_c))):
             break
-        d.press(605,1198)
+        d.press(*restart)
         classic.wait_for(lambda:hud()==baseline,"Free board retry")
     else: raise RuntimeError("Board did not clear using real taps and free retries")
     classic.wait_for(lambda:d.progress()==["perimeter_01"],"Board 1 was not published")
@@ -301,11 +325,11 @@ def play(d):
     d.levels()
     classic.require(d.progress()==["perimeter_01"],"Cold durable prefix")
     d.frame_to("16_android_cold_unlock")
-    d.press(360,650)
+    d.press(*board_two)
     d.screen(d.patrol,"Actually opened newly unlocked board")
     d.shell("input","keyevent","4")
     d.screen(lambda p:not d.patrol(p),"Back to selector")
-    d.press(360,516)
+    d.press(*board_one)
     d.screen(d.patrol,"Replay board one")
     d.frame_to("17_android_replay")
     d.settings("rush")
@@ -379,7 +403,7 @@ def recreation(d):
                         "-f","0x10008000","-n",classic.ACTIVITY)
                 classic.wait_for(lambda:token in instances("wm_on_destroy_called",pid),"No destruction of the original Activity")
                 classic.wait_for(lambda:bool(instances("wm_on_create_called",d.pid())-{token}),"No replacement onCreate")
-                d.screen(lambda p: primary(p,100,1048) and d.mark(p),"Game menu after recreation")
+                d.menu_ready()
                 d.assert_no_crash(pid)
                 new_pid=d.pid()
                 classic.require(new_pid.isdigit() and d.progress()==prior,"Progress or process lost on recreation")

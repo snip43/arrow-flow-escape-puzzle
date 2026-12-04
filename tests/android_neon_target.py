@@ -56,6 +56,17 @@ class NeonTarget(q.Campaign):
         self.press(103, 359)
         self.screen(self.patrol, "Rush board, patrol and arrows")
 
+    def tutorial_arrow(self, key, ink=MINT):
+        # Each of the three tutorial paths has its own vertical lane.
+        # Sample the shaft on the current frame because translated guidance wraps.
+        pixels=self.game_pixels(1280)
+        lane={"A":360,"B":175,"C":452}[key]
+        for x in (lane,lane-2,lane+2):
+            ys=[y for y in range(395,972) if q.color(pixels,x,y)==ink]
+            if len(ys)>15:
+                return x,ys[len(ys)//2]
+        raise RuntimeError(f"No visible tutorial arrow {key}")
+
     def classic_board(self):
         self.press(173, 760)
         self.screen(lambda p: q.color(p,115,245)==CYAN, "Classic level selector")

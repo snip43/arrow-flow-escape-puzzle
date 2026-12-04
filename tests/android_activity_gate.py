@@ -18,6 +18,7 @@ parser.add_argument('--server-port', type=int, default=5037)
 parser.add_argument('--apk', required=True, type=Path)
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--recovery', choices=('project-phoenix', 'stock'), default='project-phoenix')
+parser.add_argument('--neon', action='store_true', help='Use the Neon 720x1280 game controls.')
 parser.add_argument('--night04', action='store_true', help='Use the Night04 settings layout on a fresh QA profile.')
 parser.add_argument('--paid-back-confirmation', action='store_true', help='Exercise the FIX2 paid-leave dialog.')
 parser.add_argument('--diagnose', nargs='+', choices=('campaign','replace','configuration','stress','recording','original-recreation','legacy'),
@@ -27,6 +28,8 @@ q.LOG = args.output.resolve()
 q.LOG.mkdir(parents=True, exist_ok=False)
 q.OUT = q.LOG / 'screens'
 q.APK = args.apk.resolve()
+
+menu_settings_point = (620,1190) if args.neon else (120,79)
 
 def stamp(d):
     return d.shell('date','+%m-%d\\ %H:%M:%S.%3N')
@@ -46,7 +49,7 @@ def profile(d):
     return result
 def is_menu(d):
     p=d.game_pixels(1280)
-    return d.mark(p) and q.primary(p,100,1048)
+    return d.mark(p) if args.neon else d.mark(p) and q.primary(p,100,1048)
 @contextlib.contextmanager
 def capture_replacement(d, enabled, mode):
     if not enabled:
@@ -112,14 +115,7 @@ def rec(d,n,mode,record,paid=None):
         pid=d.pid()
         if not pid.isdigit() or (args.recovery=='project-phoenix' and pid==old): return False
         if paid:
-            pixels=d.game_pixels(1280)
-            for arrow in q.classic.CATALOG[paid['level']-1]['arrows']:
-                key=arrow['id']
-                value=q.color(pixels,*d.arrow(paid['level'],key))
-                if key in paid['removed']:
-                    if value in (q.MINT,bytes.fromhex('ffd175')):return False
-                elif value!=(bytes.fromhex('ffd175') if key==paid['hint'] else q.MINT):return False
-            return True
+            return d.matches_checkpoint(paid)
         return is_menu(d)
     q.classic.wait_for(recovered,'Live interactive replacement')
     new=d.pid()
@@ -152,7 +148,7 @@ def rec(d,n,mode,record,paid=None):
         d.settings('classic')
     else:
         d.menu_ready()
-        d.press(120,79)
+        d.press(*menu_settings_point)
         d.screen(d.settings_switches,'Touch response')
     d.shell('input','keyevent','4')
     q.classic.wait_for(recovered,'System Back response')
@@ -172,7 +168,12 @@ def rec(d,n,mode,record,paid=None):
         (case/'interactive.png').write_bytes(d.frame())
     q.row(case='replace',n=n,mode=mode,recording=record,old=old,new=new,old_activity=old_token,
           replacement_activities=sorted(new_tokens),recovery=recovery_path,profiles=before,result='PASS')
-class Target(q.Campaign):
+if args.neon:
+    from android_neon_target import NeonTarget
+else:
+    NeonTarget = q.Campaign
+
+class Target(NeonTarget):
     def leave_paid_attempt(self):
         if not args.paid_back_confirmation:
             return super().leave_paid_attempt()
@@ -221,7 +222,7 @@ def cycles():
         if mode.startswith('classic'):d.classic_board()
         if mode.startswith('rush'):d.board_one()
         if mode=='menu-settings':
-            d.press(120,79)
+            d.press(*menu_settings_point)
             d.screen(d.settings_switches,'Origin Settings')
         elif mode.endswith('settings'):d.settings(mode.split('-')[0])
         rec(d,n,mode,(n//len(modes)+n)%2==1)
@@ -236,7 +237,7 @@ def config():
         assert d.shell('cmd','uimode','night').endswith(cmd)
         q.classic.wait_for(lambda: ('night' in d.shell('am','get-config').splitlines()[0].split('-')) == (cmd == 'yes'), 'Applied Android configuration')
         d.menu_ready()
-        d.press(120,79);d.screen(d.settings_switches,'Settings after night mode')
+        d.press(*menu_settings_point);d.screen(d.settings_switches,'Settings after night mode')
         d.shell('input','keyevent','4');q.classic.wait_for(lambda:is_menu(d),'Back after real configuration change')
     finally:
         d.shell('cmd','uimode','night',orig)
@@ -274,7 +275,10 @@ with contextlib.ExitStack() as stack:
                                   stdout=stream, stderr=subprocess.STDOUT)
         readers.append(reader)
     try:
-        for name in (args.diagnose or cases):
+        phases = args.diagnose or cases
+        if args.neon and not args.diagnose:
+            phases = ('replace','stress','configuration','recording','original-recreation','campaign','legacy')
+        for name in phases:
             run=cases[name]
             try:
                 print('BEGIN', name, flush=True)

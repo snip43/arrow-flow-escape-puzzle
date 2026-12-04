@@ -48,12 +48,14 @@ def settings_run(e):
     e.shell("wm", "dismiss-keyguard")
     first_pid = e.launch()
     def menu_ready():
+        if hasattr(e, "control_points"):
+            return e.mark(e.game_pixels(1280))
         pixels = e.game_pixels(1080)
         return pixels[(1048 * 720 + 100) * 4 + 1] > 150
 
     base.wait_for(menu_ready, "Main menu did not finish loading")
     capture("01_menu")
-    e.tap(120, 79)
+    e.tap_control("menu_settings", 120, 79)
     base.wait_for(lambda: switches() == [False, True, True], "Default switches not visible")
     capture("02_settings")
     for y in rows:
@@ -67,7 +69,7 @@ def settings_run(e):
     e.shell("am", "force-stop", base.PACKAGE)
     base.require(e.launch() != first_pid, "Expected a fresh game process")
     base.wait_for(menu_ready, "Menu after restart")
-    e.tap(120, 79)
+    e.tap_control("menu_settings", 120, 79)
     base.wait_for(lambda: switches() == [True, False, False], "Cold launch did not restore switches")
     base.require(saved() == record, "Cold launch wrote preferences")
     capture("03_reopened_after_restart")
@@ -75,13 +77,13 @@ def settings_run(e):
         e.tap(605, y)
     e.shell("input", "keyevent", "4")
     time.sleep(1)
-    e.tap(360, 1048)
+    e.tap_control("continue_menu", 360, 1048)
     e.move(1, "B")
     before = e.game_pixels()
     capture("04_gameplay_access")
-    e.tap(215, 1197)
+    e.tap_control("board_settings", 215, 1197)
     base.wait_for(lambda: switches() == [False, True, True], "Settings from game")
-    e.tap(360, 1197)
+    e.tap_control("settings_back", 360, 1197)
     base.wait_for(lambda: e.game_pixels() == before, "Returning lost partial board")
     e.shell("input", "keyevent", "4")
     time.sleep(1)

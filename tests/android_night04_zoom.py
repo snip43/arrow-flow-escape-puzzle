@@ -11,7 +11,9 @@ import android_rush_boosters as qa
 
 
 def run(args):
-    d = qa.q.Campaign(args.adb,args.serial,args.server_port)
+    from android_neon_target import NeonTarget
+    device_type = NeonTarget if args.neon else qa.q.Campaign
+    d = device_type(args.adb,args.serial,args.server_port)
     assert d.shell("getprop","ro.boot.qemu.avd_name").strip()=="ArrowFlow1F1"
     digest=hashlib.sha256(args.apk.read_bytes()).hexdigest()
     assert qa.installed(d)==digest
@@ -21,14 +23,14 @@ def run(args):
     qa.seed(d,dict(schema_version=3,revision=10,campaign=dict(completed_count=1),wallet=dict(coins=271)))
     d.start_activity()
     d.menu_ready()
-    d.press(360,1048)
+    d.press(360,620 if args.neon else 1048)
     arrow=qa.q.classic.CATALOG[1]["solution"][0]
     qa.WAIT(lambda:d.focused() and d.has_arrow(2,arrow),"Classic level 2 field")
     before=d.latest()
     slots=qa.profiles(d)
     pid=d.pid()
     d.switch_rows=(420,504,590)
-    d.press(350,46)
+    d.press(70 if args.neon else 350,46)
     d.ready(d.settings_switches,"Classic header settings")
     (out/"header-settings.png").write_bytes(d.frame())
     d.shell("input","keyevent","4")
@@ -83,4 +85,5 @@ if __name__=="__main__":
     p.add_argument("--server-port",type=int,required=True)
     p.add_argument("--apk",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--neon",action="store_true")
     run(p.parse_args())

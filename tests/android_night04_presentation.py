@@ -19,7 +19,8 @@ def preferences(device):
 
 
 def run(args):
-    d = qa.q.Campaign(args.adb, args.serial, args.server_port)
+    from android_neon_target import NeonTarget
+    d = (NeonTarget if args.neon else qa.q.Campaign)(args.adb, args.serial, args.server_port)
     assert d.shell("getprop","ro.boot.qemu.avd_name").strip() == "ArrowFlow1F1"
     digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
     assert qa.installed(d) == digest
@@ -49,23 +50,27 @@ def run(args):
     dark = (16,29,39)
     light = (243,246,243)
     green = (0,96,78)
+    if args.neon:
+        dark, light, green = (4,10,27), (244,247,255), (0,126,155)
     def ink(im, box, color):
         return sum(n for n,rgb in im.crop(box).getcolors(65536) if rgb==color)
     def settings(im):
         # Enabled toggle buttons use the pressed style, distinct from the
         # normal primary Play button. Require both enabled rows separately.
+        if args.neon:
+            return all(ink(im,(532,y-35,680,y+35),(0,111,136))>1800 for y in (515,610)) and ink(im,(40,662,675,805),(217,236,240))>3000
         pressed = (0,75,60)
         return (ink(im,(530,470,683,540),pressed)>2500 and
                 ink(im,(530,555,683,624),pressed)>2500 and
                 ink(im,(50,635,657,805),(220,232,227))>3000)
 
-    d.press(120,80)
-    d.screen(lambda p:qa.q.color(p,100,1200)==qa.BUTTON,"Settings Back")
-    d.press(360,670)
+    d.press(620,1190) if args.neon else d.press(120,80)
+    d.screen(lambda p:qa.q.color(p,100,1200)==(bytes.fromhex("123b52") if args.neon else qa.BUTTON),"Settings Back")
+    d.press(360,700 if args.neon else 670)
     qa.WAIT(lambda:preferences(d).get("values",{}).get("appearance")=="light","light persisted")
     capture("settings-light-ru",light,settings)
     for locale in ("en","zh_CN"):
-        d.press(360,758)
+        d.press(360,784 if args.neon else 758)
         qa.WAIT(lambda:preferences(d).get("values",{}).get("language")==locale,"locale "+locale)
         capture("settings-light-"+locale,light,settings)
     assert len(set(frames.values())) == 3
@@ -77,20 +82,20 @@ def run(args):
     d.shell("am","force-stop",qa.PKG)
     d.start_activity()
     qa.WAIT(lambda:d.focused() and d.pid().isdigit() and d.pid()!=before,"cold process")
-    capture("light-menu-after-cold",light,lambda im:ink(im,(40,990,680,1100),green)>10000)
+    capture("light-menu-after-cold",light,lambda im:ink(im,(40,580,680,665) if args.neon else (40,990,680,1100),green)>10000)
     assert preferences(d)==record and snapshot==d.latest() and configured==qa.profiles(d)
-    d.press(300,82)
-    capture("sticker-album",light,lambda im:ink(im,(28,135,180,620),(133,84,0))>50)
+    d.press(490,1190) if args.neon else d.press(300,82)
+    capture("sticker-album",light,lambda im:ink(im,(28,135,180,620),(168,102,0) if args.neon else (133,84,0))>50)
     d.shell("input","keyevent","4")
-    capture("menu-after-back",light,lambda im:ink(im,(40,990,680,1100),green)>10000)
+    capture("menu-after-back",light,lambda im:ink(im,(40,580,680,665) if args.neon else (40,990,680,1100),green)>10000)
     d.assert_no_crash(before)
     d.assert_no_crash(d.pid())
     assert snapshot==d.latest() and configured==qa.profiles(d)
     original_mode = d.shell("cmd","uimode","night").split()[-1]
     assert original_mode in ("yes","no","auto","custom"),original_mode
-    d.press(120,80)
+    d.press(620,1190) if args.neon else d.press(120,80)
     capture("before-system",light,settings)
-    d.press(360,670)
+    d.press(360,700 if args.neon else 670)
     qa.WAIT(lambda:preferences(d)["values"]["appearance"]=="system","system theme persisted")
     chosen = preferences(d)
     try:
@@ -98,6 +103,8 @@ def run(args):
             d.shell("cmd","uimode","night",mode)
             qa.WAIT(lambda:d.shell("cmd","uimode","night").endswith(mode),"Android configuration "+mode)
             def themed_controls(im):
+                if args.neon:
+                    return all(ink(im,(532,y-35,680,y+35),(0,111,136) if mode=="no" else (30,203,216))>1800 for y in (515,610))
                 pressed = (0,75,60) if mode=="no" else (102,207,180)
                 return ink(im,(535,475,675,537),pressed)>2500 and ink(im,(535,557,675,620),pressed)>2500
             capture("system-"+mode,background,themed_controls)

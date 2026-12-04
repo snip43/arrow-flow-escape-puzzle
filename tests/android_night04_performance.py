@@ -62,20 +62,34 @@ def sample(d, out, label, paid=None):
     start = time.monotonic()
     panel(d)
     result["tap_to_panel_observed_ms"] = (time.monotonic()-start)*1000
-    d.press(360, 882)
+    if hasattr(d, "booster_menu_point"):
+        d.shell("input", "keyevent", "4")
+    else:
+        d.press(360,882)
     d.screen(d.patrol, "Back to measured board")
     (out/(label+".json")).write_text(json.dumps(result, indent=2), encoding="utf8")
 
 
 def panel(d):
-    d.press(570, 64)
-    d.screen(lambda p: qa.q.color(p, 95, 882)==qa.BUTTON and qa.q.color(p, 95, 780) in (qa.BUTTON, bytes.fromhex("192c37")), "Rush panel")
+    d.press(*getattr(d, "booster_menu_point", (570, 64)))
+    if hasattr(d, "booster_menu_point"):
+        d.screen(lambda p: qa.q.color(p, 10, 300) in (qa.BG,d.game_background) and
+                 all(qa.q.color(p, 95, y) not in (qa.BG,d.game_background,bytes(3)) for y in (557,669,780,882))
+                 and not d.patrol(p),
+                 "Rush panel and four button faces")
+    else:
+        d.screen(lambda p: qa.q.color(p, 95, 882)==qa.BUTTON and qa.q.color(p, 95, 780) in (qa.BUTTON, bytes.fromhex("192c37")), "Rush panel")
 
 
 def run(args):
     disk_guard()
     digest=hashlib.sha256(args.apk.read_bytes()).hexdigest()
-    d=qa.q.Campaign(args.adb,args.serial,args.server_port)
+    if args.neon:
+        from android_neon_target import NeonTarget
+        d=NeonTarget(args.adb,args.serial,args.server_port)
+        d.booster_menu_point=(575,180)
+    else:
+        d=qa.q.Campaign(args.adb,args.serial,args.server_port)
     assert qa.installed(d)==digest
     out=args.output
     out.mkdir(parents=True,exist_ok=False)
@@ -97,7 +111,11 @@ def run(args):
         sample(d,out,f"{board}-ordinary")
         panel(d)
         d.press(360,780)
-        d.screen(lambda p:qa.q.color(p,95,590)==qa.BG and qa.q.color(p,95,669)==qa.BUTTON,"Shield quote")
+        if args.neon:
+            d.screen(lambda p:qa.q.color(p,95,590) in (qa.BG,d.game_background) and
+                     qa.q.color(p,95,669) not in (qa.BG,d.game_background,bytes(3)), "Shield quote")
+        else:
+            d.screen(lambda p:qa.q.color(p,95,590)==qa.BG and qa.q.color(p,95,669)==qa.BUTTON,"Shield quote")
         d.press(360,669)
         qa.WAIT(lambda:d.latest()["inventory"]["stock"]["shield"]==1,"Shield purchase")
         d.screen(d.patrol,"Return after purchase")
@@ -118,5 +136,6 @@ if __name__=="__main__":
     parser.add_argument("--serial",required=True)
     parser.add_argument("--server-port",required=True,type=int)
     parser.add_argument("--apk",required=True,type=Path)
+    parser.add_argument("--neon",action="store_true")
     parser.add_argument("--output",required=True,type=Path)
     run(parser.parse_args())

@@ -103,6 +103,9 @@ def new_allowed_edge(device, before):
 
 
 def navigation(device, apk, output):
+    neon=hasattr(device,"control_points")
+    classic_y=434 if neon else 384
+    rush_first=(102,360) if neon else (360,516)
     digest=hashlib.sha256(apk.read_bytes()).hexdigest()
     assert installed(device)==digest
     assert not any(name.startswith(('arrow_flow/','rush/')) for name in profiles(device)), 'Archive the disposable QA progress before the navigation test'
@@ -116,11 +119,13 @@ def navigation(device, apk, output):
     def back():
         device.shell('input','keyevent','4')
     def first_open(p):
+        if neon:
+            return all(q.color(p,x,classic_y)==bytes.fromhex("22e6f5") for x in (65,145))
         return all(q.color(p,x,384) in (bytes.fromhex('8ce9cf'),bytes.fromhex('acf4df')) for x in (65,150))
     def fullscreen(p):
-        return q.color(p,350,4)==bytes.fromhex('101d27') and q.color(p,350,1275)!=bytes(3)
+        return q.color(p,350,4)==bytes.fromhex('040a1b' if neon else '101d27') and q.color(p,350,1275)!=bytes(3)
     def enter_levels():
-        device.press(360,1190)
+        device.press(230 if neon else 360,1190)
         device.ready(first_open,'First unlocked Classic card')
     shot('01-menu','cold launch')
     back()
@@ -132,7 +137,7 @@ def navigation(device, apk, output):
     enter_levels()
     shot('04-classic-list-top','tap Levels')
     top=device.game_pixels(1280)
-    device.shell('input','swipe','112','384','112','157','650')
+    device.shell('input','swipe','112',str(classic_y),'112','157','650')
     # Exclude the Back button's transient focus outline. The Levels title stays above the list.
     device.ready(lambda p:not first_open(p) and p[265*q.ROW:1100*q.ROW] != top[265*q.ROW:1100*q.ROW]
                  and p[178*q.ROW:222*q.ROW]==top[178*q.ROW:222*q.ROW],'Classic list scrolled, still in selector')
@@ -146,7 +151,7 @@ def navigation(device, apk, output):
             break
     device.ready(first_open,'Reverse diagonal swipe to top')
     shot('06-classic-list-return',f'{reverse_count} reverse swipes starting over locked cards')
-    device.press(112,384)
+    device.press(112,classic_y)
     q.classic.wait_for(lambda:device.has_arrow(1,'B'),'One tap opens Classic tutorial')
     shot('07-classic-board','tap first card directly after scrolling')
     device.settings('classic')
@@ -181,17 +186,18 @@ def navigation(device, apk, output):
     device.hub()
     device.levels()
     def first_rush_card(p):
+        if neon: return q.color(p,72,358)==bytes.fromhex('22e6f5')
         return q.color(p,100,516) in (bytes.fromhex('8ce9cf'),bytes.fromhex('acf4df'))
     device.ready(first_rush_card,'First Rush card visible')
-    device.shell('input','swipe','360','515','380','301','450')
-    device.ready(lambda p:q.color(p,224,207)==bytes.fromhex('f1f8f7') and not first_rush_card(p),'Rush list scrolls from unlocked card')
+    device.shell('input','swipe',*map(str,rush_first),'135','175','450') if neon else device.shell('input','swipe','360','515','380','301','450')
+    device.ready(lambda p:(q.color(p,470,245)==bytes.fromhex('22e6f5') if neon else q.color(p,224,207)==bytes.fromhex('f1f8f7')) and not first_rush_card(p),'Rush list scrolls from unlocked card')
     shot('11-rush-levels','swipe starting on Rush Board 1')
     for _ in range(8):
         device.shell('input','swipe','330','520','370','1165','530')
         if first_rush_card(device.game_pixels(1280)):
             break
     device.ready(first_rush_card,'Rush list returned to top')
-    device.press(360,516)
+    device.press(*rush_first)
     device.screen(device.patrol,'Rush tap after swipe')
     device.settings('rush')
     shot('11b-rush-settings','open Settings on Rush board')
@@ -201,16 +207,17 @@ def navigation(device, apk, output):
     back()
     device.screen(device.patrol,'System Back from Rush Settings')
     shot('12-rush-resumed','Home, Return, Back from Rush Settings')
-    device.press(360,1198)  # Settings on the real board.
+    device.press(452,55) if neon else device.press(360,1198)  # Settings on the real board.
     device.screen(device.settings_switches,'Settings opened with screen button')
     device.press(360,1198)
     device.screen(device.patrol,'On-screen Back to Rush')
-    device.press(100,1198)
-    device.ready(lambda p:q.color(p,224,207)==bytes.fromhex('f1f8f7'),'On-screen Back restores Rush list')
-    device.press(360,516)
+    device.press(76,70) if neon else device.press(100,1198)
+    device.ready(lambda p:(q.color(p,470,245)==bytes.fromhex('22e6f5') if neon else q.color(p,224,207)==bytes.fromhex('f1f8f7')),'On-screen Back restores Rush list')
+    device.press(*rush_first)
     device.screen(device.patrol,'Rush board before defeat')
     def life_count_pixels():
         p=device.game_pixels(182)
+        if neon: return b"".join(p[(y*720+210)*4:(y*720+455)*4] for y in range(128,165))
         return b''.join(p[y*q.ROW+480*4:y*q.ROW+698*4] for y in range(110,182))
     counters={life_count_pixels()}
     for _ in range(3):
@@ -218,10 +225,14 @@ def navigation(device, apk, output):
         q.classic.wait_for(lambda:life_count_pixels() not in counters,'Rush blocked move changes the life counter')
         counters.add(life_count_pixels())
     assert len(counters)==4
-    device.ready(lambda p:device.patrol(p) and fullscreen(p),'Defeat stops the patrol and preserves fullscreen')
+    def terminal(p):
+        if neon:
+            return q.color(p,120,1000)==bytes.fromhex("22e6f5") and not device.patrol(p)
+        return device.patrol(p)
+    device.ready(lambda p:terminal(p) and fullscreen(p),'Defeat stops the patrol and preserves fullscreen')
     shot('13-rush-defeat','three confirmed logical blocks')
     back()
-    device.ready(lambda p:q.color(p,224,207)==bytes.fromhex('f1f8f7'),'Back from Rush defeat opens levels')
+    device.ready(lambda p:(q.color(p,470,245)==bytes.fromhex('22e6f5') if neon else q.color(p,224,207)==bytes.fromhex('f1f8f7')),'Back from Rush defeat opens levels')
     back()
     device.ready(lambda p:q.primary(p,100,1048) and not device.mark(p),'Back from list to hub')
     back()
@@ -267,10 +278,12 @@ if __name__ == '__main__':
     parser.add_argument('--server-port',required=True,type=int)
     parser.add_argument('--apk',required=True,type=Path)
     parser.add_argument('--night04',action='store_true')
+    parser.add_argument('--neon',action='store_true')
     parser.add_argument('--previous')
     parser.add_argument('--output',required=True,type=Path)
     args=parser.parse_args()
-    device=q.Campaign(args.adb,args.serial,args.server_port)
+    from android_neon_target import NeonTarget
+    device=(NeonTarget if args.neon else q.Campaign)(args.adb,args.serial,args.server_port)
     args.output.mkdir(parents=True,exist_ok=False)
     try:
         if args.case=='upgrade':
