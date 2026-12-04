@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [Parameter(Mandatory)][string]$Python,
     [Parameter(Mandatory)][string]$Adb,
-    [ValidateSet('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade')]
+    [ValidateSet('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade','lifecycle-diagnostic')]
     [string[]]$Phase=@('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade')
 )
 $ErrorActionPreference='Stop'
@@ -34,6 +34,7 @@ try {
         $extra=@()
         switch($name){
             'activity'     {$test='android_activity_gate'; $extra=@('--neon','--paid-back-confirmation')}
+            'lifecycle-diagnostic' {$test='android_activity_gate'; $extra=@('--neon','--diagnose','stress','recording','original-recreation','replace','--diagnostic-replace-start','26')}
             'gallery'      {$test='android_neon_gallery'}
             'locale'       {$test='android_neon_locale'}
             'paid'         {$test='android_neon_paid'; $extra=@('--proof',$proofDir)}

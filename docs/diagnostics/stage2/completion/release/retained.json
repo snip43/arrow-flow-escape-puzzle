@@ -1,0 +1,10 @@
+{
+  "protected_baseline": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+  "protected_count": 44,
+  "apk_sha256": {
+    "build/stage2/completion/arrow-flow-neon-2i.apk": "3fdc06476889afda5bfdad0f09623fb91ceb63507a526bce2edf94a2bee3665f",
+    "build/stage2/completion/renderer/arrow-flow-neon-2i-final.apk": "302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d",
+    "build/stage2/completion/launch-fix/arrow-flow-neon-2i-final.apk": "c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0",
+    "build/stage2/completion/release/arrow-flow-neon-2i-final.apk": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28"
+  }
+}

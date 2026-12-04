@@ -1,0 +1,20 @@
+{
+  "night04": {
+    "apk_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+    "log_sha256": "ba36e2f92642d0c41b9e5e618507d46257f45292c1b4cb6bcbc7965afa59413b",
+    "source": "build/night04/android-night04-candidate-20261203-005459/matrix/replace-0/engine.txt",
+    "messages": [
+      "12-02 22:10:50.901 13263 13294 E godot   : USER ERROR: SceneShaderGLES3: Program linking failed:",
+      "12-02 22:10:50.901 13263 13294 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)"
+    ]
+  },
+  "neon": {
+    "apk_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+    "log_sha256": "ec62b405d6d83c3d1c57dca67b87d4047829e3269d342d6554af250b9fe17632",
+    "source": "build/stage2/completion/release/activity-20261204-132141/replace-0/engine.txt",
+    "messages": [
+      "12-04 10:22:23.904  9196  9230 E godot   : USER ERROR: SceneShaderGLES3: Program linking failed:",
+      "12-04 10:22:23.904  9196  9230 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)"
+    ]
+  }
+}

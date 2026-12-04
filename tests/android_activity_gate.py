@@ -23,7 +23,10 @@ parser.add_argument('--night04', action='store_true', help='Use the Night04 sett
 parser.add_argument('--paid-back-confirmation', action='store_true', help='Exercise the FIX2 paid-leave dialog.')
 parser.add_argument('--diagnose', nargs='+', choices=('campaign','replace','configuration','stress','recording','original-recreation','legacy'),
                     help='Run selected phases for diagnosis only. This cannot produce an acceptance result.')
+parser.add_argument('--diagnostic-replace-start',type=int,choices=range(30),metavar='0..29')
 args = parser.parse_args()
+if args.diagnostic_replace_start is not None and (not args.diagnose or 'replace' not in args.diagnose):
+    parser.error('A partial replacement series requires --diagnose replace')
 q.LOG = args.output.resolve()
 q.LOG.mkdir(parents=True, exist_ok=False)
 q.OUT = q.LOG / 'screens'
@@ -216,9 +219,10 @@ if args.night04: d.configure_night04_matrix()
 
 def cycles():
     modes=['menu','classic','rush','menu-settings','classic-settings','rush-settings','classic-moving','rush-moving']
-    for n in range(30):
+    first=args.diagnostic_replace_start or 0
+    for n in range(first,30):
         mode=modes[n%len(modes)]
-        if n==0:d.cold()
+        if n==first:d.cold()
         if mode.startswith('classic'):d.classic_board()
         if mode.startswith('rush'):d.board_one()
         if mode=='menu-settings':
@@ -282,7 +286,10 @@ with contextlib.ExitStack() as stack:
     try:
         phases = args.diagnose or cases
         if args.neon and not args.diagnose:
-            phases = ('configuration','campaign','legacy','replace','stress','recording','original-recreation')
+            # The legacy suite intentionally unlocks Classic 100. Its selector
+            # then opens on the last levels instead of the tutorial used by the
+            # lifecycle cases. Leave the dense profile as the final fixture.
+            phases = ('configuration','replace','stress','recording','original-recreation','campaign','legacy')
         for name in phases:
             run=cases[name]
             try:
@@ -311,5 +318,6 @@ if any(q.classic.PACKAGE in (q.LOG/(journal+'-continuous.txt')).read_text(errors
 outcome=dict(apk=hashlib.sha256(q.APK.read_bytes()).hexdigest(), failed=failed)
 if args.diagnose:
     outcome['diagnostic_phases']=args.diagnose
+    if args.diagnostic_replace_start is not None: outcome['diagnostic_replace_start']=args.diagnostic_replace_start
 (q.LOG/'outcome.json').write_text(json.dumps(outcome))
 sys.exit(1 if failed else 0)

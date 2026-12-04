@@ -1,0 +1,41 @@
+BEGIN configuration
+{'case': 'configuration-and-process-death', 'old': '3126', 'new': '3403', 'original_night': 'no', 'result': 'PASS'}
+{'case': 'phase-configuration', 'result': 'PASS'}
+BEGIN campaign
+{'case': 'campaign', 'result': 'PASS', 'completed': ['perimeter_01']}
+{'case': 'phase-campaign', 'result': 'PASS'}
+BEGIN legacy
+Game process 4308
+Game process 4308
+Game process 4545
+PASS Android menu, toggles, background, cold restart and partial attempt
+Game process 4769
+Game process 4769
+Game process 5263
+Game process 5425
+Game process 5520
+{'case': 'replace', 'n': 'paid-hint', 'mode': 'paid', 'recording': False, 'old': '5520', 'new': '5709', 'old_activity': '111981908', 'replacement_activities': ['200698012'], 'recovery': 'project-phoenix', 'profiles': {'preferences/last_campaign_0.json': '11ef2af8020bf369ef6ad7794fe087f01b46a8acb127e4e29de21859bb9a4f58', 'preferences/last_campaign_1.json': 'acb40d66a31c414f68bc0315aeb639833836df2b2cf4f1206367022eea67810e', 'preferences/settings_0.json': '848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b', 'preferences/settings_1.json': 'fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186', 'preferences/stickers_arrow_flow_0.json': '23ed56de2257cf2fb3dad64fcffafe15a61a0107dd3c2d830e5222721c4251f8', 'preferences/stickers_arrow_flow_1.json': 'a30e864cca3260569cc0e05e8b55edddf47b27451859495cd5a039e76c4817e2', 'rush/progress_0.json': '2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7', 'arrow_flow/save_a.json': '29793f79917e56ddaa728a16e5ed2ba46e1486c698c465d1c45b2d926d9431f1', 'arrow_flow/save_b.json': '256376d24e3d3e7066fb3a7366f59c997a2f21b659d73612e2f6bd90c52aeb34'}, 'result': 'PASS'}
+Game process 6039
+Game process 6263
+Game process 6352
+{'case': 'replace', 'n': 'paid-continue', 'mode': 'paid', 'recording': False, 'old': '6352', 'new': '6539', 'old_activity': '49302067', 'replacement_activities': ['76906546'], 'recovery': 'project-phoenix', 'profiles': {'preferences/last_campaign_0.json': '11ef2af8020bf369ef6ad7794fe087f01b46a8acb127e4e29de21859bb9a4f58', 'preferences/last_campaign_1.json': 'acb40d66a31c414f68bc0315aeb639833836df2b2cf4f1206367022eea67810e', 'preferences/settings_0.json': '848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b', 'preferences/settings_1.json': 'fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186', 'preferences/stickers_arrow_flow_0.json': '829116cf904a309b698411d5a59b649a41023f594a771c7e1a969f70b93a6130', 'preferences/stickers_arrow_flow_1.json': 'a903282fec44720c95cf0ecde9e091a36b546c5fa990c2639e86c0c901432d6f', 'rush/progress_0.json': '2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7', 'arrow_flow/save_a.json': 'd16fba65faea4bd13c3c2dc39af869275498b9e65bba0b752c46a9504a7bfa77', 'arrow_flow/save_b.json': 'b94d9625f63a16b74ca19103c42ef5804e40fdc197fce867f79fbc768a07228d'}, 'result': 'PASS'}
+Note: C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android\TwoPointerTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+PASS Android two fingers and single-tap control
+PASS Android emulator smoke and paid recovery
+{'case': 'legacy', 'result': 'PASS', 'rush_progress': ['perimeter_01']}
+{'case': 'phase-legacy', 'result': 'PASS'}
+BEGIN replace
+{'case': 'replace', 'n': 0, 'mode': 'menu', 'recording': False, 'old': '6933', 'new': '7140', 'old_activity': '253680914', 'replacement_activities': ['25717429'], 'recovery': 'project-phoenix', 'profiles': {'preferences/last_campaign_0.json': '11ef2af8020bf369ef6ad7794fe087f01b46a8acb127e4e29de21859bb9a4f58', 'preferences/last_campaign_1.json': 'acb40d66a31c414f68bc0315aeb639833836df2b2cf4f1206367022eea67810e', 'preferences/settings_0.json': '848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b', 'preferences/settings_1.json': 'fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186', 'preferences/stickers_arrow_flow_0.json': 'af2b6e90bfb1a4bb9d7e93eff561b478936e1aca8f579492534136c9763c8d4b', 'preferences/stickers_arrow_flow_1.json': 'a903282fec44720c95cf0ecde9e091a36b546c5fa990c2639e86c0c901432d6f', 'rush/progress_0.json': '2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7', 'arrow_flow/save_a.json': '41d8eba27d265b2d1625a1b526ad7606bd3e9dfee7a23baa8137218af119bf55', 'arrow_flow/save_b.json': 'b94d9625f63a16b74ca19103c42ef5804e40fdc197fce867f79fbc768a07228d'}, 'result': 'PASS'}
+{'case': 'phase-replace', 'result': 'FAIL', 'error': 'Classic tutorial arrow B'}
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 290, in <module>
+    run()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 222, in cycles
+    if mode.startswith('classic'):d.classic_board()
+                                  ^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_target.py", line 75, in classic_board
+    q.classic.wait_for(lambda: self.has_arrow(1,"B"), "Classic tutorial arrow B")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 34, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Classic tutorial arrow B

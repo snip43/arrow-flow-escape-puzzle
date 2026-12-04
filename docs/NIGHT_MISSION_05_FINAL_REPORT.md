@@ -1,5 +1,7 @@
 # NIGHT MISSION 05 — Neon Premium
 
+**Техническая приёмка Gate 2I — BLOCKED. Ручная визуальная приёмка — PENDING OWNER QA.** В 27-м пересоздании Activity на итоговом APK один системный запрос привёл к двум запускам основного процесса. Сохранены полные журналы, отдельные PID и токены Activity. Исправления интерфейса, обновление поверх Night 04, холодное восстановление бустеров, галерея и остальные подтверждённые проверки перечислены ниже. [Отдельный отчёт о дефекте](STAGE_2I_ANDROID_RECREATION_DEFECT.md).
+
 ## Итоговый APK Gate 2I
 
 **APK** · `build/stage2/completion/release/arrow-flow-neon-2i-final.apk` · 60 402 741 байт. **SHA-256** · `894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28`. Исходники сборки · `8d003e85d1f970870ee036e4e1bbf0f840efbc0d`. Ветка · `stage/2-neon-redesign`. Ручная визуальная приёмка · **PENDING OWNER QA**.
@@ -7,11 +9,13 @@
 | Проверка | Наблюдение |
 |---|---|
 | Android 14, выделенный x86_64 | Прямое обновление принятого Night 04 с сохранением десяти исходных файлов. [Протокол](diagnostics/stage2/completion/release/avd-upgrade.json) |
+| Оплаченная игра Night 04 | После обновления сохранились ластик, две оставшиеся стрелки и 500 Coins. Уровень завершён в Neon. После холодного запуска слоты и альбом совпали побайтово. [Результат](diagnostics/stage2/completion/release/paid-upgrade/result.json) |
 | Бинарник | Подпись v1/v2/v3, 144 исходных файла, 118 ссылок на ресурсы, 37 изображений, обе ABI, каталоги уровней и аудио. [Двоичный аудит](diagnostics/stage2/completion/release/package.json) · [Сверка исходников](diagnostics/stage2/completion/release/build.json) |
 | Запуск | Полное название студии на системной заставке и при запуске Godot. 122 кадра записи, ноль полноэкранных белых кадров. [Видео и данные](diagnostics/stage2/completion/release/cold-launch/) |
 | Игровые экраны | 30 исходных Android PNG, по 15 в каждой теме. Перенос текста обучения Rush, одна кнопка настроек Classic, описания девяти карточек магазина проверены также в 1 458 настольных проверках. [Галерея Android](screenshots/stage_2i_completion/avd-final/gallery/) · [Протокол интерфейса](diagnostics/stage2/completion/stage2_acceptance_layout.log) |
 | Навигация и масштабирование | 18 шагов Android, в том числе оба жеста от края и двойной Back. Возврат масштаба дал ноль отличающихся пикселей. [Навигация](diagnostics/stage2/completion/release/navigation/) · [Мультитач](diagnostics/stage2/completion/release/zoom/result.json) |
 | Языки и темы | На финальном APK переключение EN → 中文 заняло 219,89 мс от видимого нажатия. Русский, английский, китайский и системная тема проверены после сохранения настроек. [Видео переключения](diagnostics/stage2/completion/release/locale/device-switch.mp4) · [Настройки](diagnostics/stage2/completion/release/presentation/result.json) |
+| Каталоги и регрессия | 100 Classic, 100 Rush, 44 защищённых объекта Git. Набор Classic 1C прошёл 1 418 проверок. Для Rush воспроизведены 2 468 ходов без бустеров при 30, 60 и 120 FPS. Все 37 настольных наборов завершились успешно. [Наборы](diagnostics/stage2/desktop-integrations.json) · [Решения Rush](diagnostics/stage2/rush-solutions.json) · [Хеши](diagnostics/stage2/completion/release/retained.json) |
 | Сохранения и магазин | 132 принудительных остановки Godot, пять прежних читателей, девять проверок dual-checkpoint. Двойное нажатие на подтверждение одной покупки списало 50 Coins и добавило один портал. [Процессные тесты](diagnostics/stage2/completion/termination-counts.json) · [Покупка](diagnostics/stage2/completion/release/gallery/shop-transaction.json) |
 | Платные попытки Rush | 18 холодных восстановлений, по два для каждого из девяти эффектов. Сверены слоты, часы и геометрия поля. [Исходные кадры](screenshots/stage_2i_completion/avd-final/paid/) · [Результаты](diagnostics/stage2/completion/release/paid/result.json) |
 | Применение бустеров | Через интерфейс применены все девять предметов. Щит поглотил реальный контакт на Rush 55 без потери жизни. [Квитанции и состояние](diagnostics/stage2/completion/release/items/actions.json) |

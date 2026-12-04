@@ -1,0 +1,48 @@
+{
+  "apk_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "case_zero_based": 26,
+  "mode": "rush",
+  "recording": true,
+  "successful_before": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "old_pid": 18574,
+  "main_replacements": [
+    18943,
+    19071
+  ],
+  "phoenix_helpers": [
+    18921,
+    19014
+  ],
+  "host_git_blob": "2f2a1ca35126f017714cbe49b0c069d6413d4525",
+  "original_log_sha256": {
+    "events.txt": "56cd0565fc5bebb1e421f788eb54a2a6c39b7bc80226d44f39568b6f35cac9ea",
+    "lifecycle-logcat.txt": "fb9d3f9910f1457b6b0e1186dc582da872e239185aa35eae378d43062ddf7685"
+  }
+}

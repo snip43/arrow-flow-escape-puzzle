@@ -1,0 +1,27 @@
+{
+  "archive": "build/fix1/factory/android/build/libs/debug/godot-lib.template_debug.aar",
+  "sha256": "f39f9aaf2af6234838c6a17d50603969f017047c67f61cf69a596444fff0fc63",
+  "classes": [
+    {
+      "path": "build/stage2/completion/release/host-inspection/ProcessPhoenix.class",
+      "entries": [
+        "classes.jar",
+        "org/godotengine/godot/utils/ProcessPhoenix.class"
+      ],
+      "sha256": "f01f6a05d3ef67375c75b730a76e97b647efc2b6db54a878830b7171dd5536d6"
+    },
+    {
+      "path": "build/stage2/completion/release/host-inspection/GodotFragment.class",
+      "entries": [
+        "classes.jar",
+        "org/godotengine/godot/GodotFragment.class"
+      ],
+      "sha256": "bb38d399126c3763603c9866720e474edc38600491b2174cdae7983dcdc3e953"
+    }
+  ],
+  "first_relaunch_intent_flags": "0x10008000",
+  "helper_order": [
+    "startActivities",
+    "forceQuit(previous_main_pid)"
+  ]
+}

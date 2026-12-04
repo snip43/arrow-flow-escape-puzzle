@@ -1,0 +1,29 @@
+12-04 10:31:00.760   518   782 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.romiqolab.arrowflow/com.godot.game.GodotApp} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-04 10:31:00.915 18574 18608 V Godot   : OnGodotTerminating
+12-04 10:31:01.076 18574 18574 I ArrowFlowHost: Replacing retired Godot process
+12-04 10:31:01.108   518  1731 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix (has extras)} with LAUNCH_MULTIPLE from uid 10190 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-04 10:31:01.121   518   553 I ActivityManager: Start proc 18921:com.romiqolab.arrowflow:phoenix/u0a190 for next-top-activity {com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}
+12-04 10:31:01.145 18574 18574 I Process : Sending signal. PID: 18574 SIG: 9
+12-04 10:31:01.159   518   782 I ActivityManager: Process com.romiqolab.arrowflow (pid 18574) has died: fg  TOP 
+12-04 10:31:01.410   518  2214 I ActivityTaskManager: Process com.romiqolab.arrowflow:phoenix restarted
+12-04 10:31:01.461   518   553 I ActivityManager: Start proc 18943:com.romiqolab.arrowflow/u0a190 for activity {com.romiqolab.arrowflow/com.godot.game.GodotApp}
+12-04 10:31:01.608   518   544 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{21e5aa5 u0 com.romiqolab.arrowflow/com.godot.game.GodotApp t808}
+12-04 10:31:01.654   518  2073 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=com.romiqolab.arrowflow cmp=com.romiqolab.arrowflow/com.godot.game.GodotApp} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 10190 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-04 10:31:01.657 18921 18921 I Process : Sending signal. PID: 18574 SIG: 9
+12-04 10:31:01.657   518  2057 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{47c02a0 u0 com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix t808 f}}
+12-04 10:31:01.664   518  2908 I ActivityManager: Process com.romiqolab.arrowflow:phoenix (pid 18921) has died: fg  TOP 
+12-04 10:31:02.159   518   544 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{47c02a0 u0 com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix t-1 f}}
+12-04 10:31:02.518 18943 18943 I ArrowFlowHost: Replacing retired Godot process
+12-04 10:31:02.544   518  2073 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix (has extras)} with LAUNCH_MULTIPLE from uid 10190 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-04 10:31:02.552   518   553 I ActivityManager: Start proc 19014:com.romiqolab.arrowflow:phoenix/u0a190 for next-top-activity {com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix}
+12-04 10:31:03.100 18943 19006 V Godot   : OnGodotTerminating
+12-04 10:31:03.185 18943 18943 I Process : Sending signal. PID: 18943 SIG: 9
+12-04 10:31:03.202   518  2063 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=com.romiqolab.arrowflow cmp=com.romiqolab.arrowflow/com.godot.game.GodotApp} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 10190 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-04 10:31:03.209 19014 19014 I Process : Sending signal. PID: 18943 SIG: 9
+12-04 10:31:03.220   518  2908 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{efc9cad u0 com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix t808 f}}
+12-04 10:31:03.264   518  2561 I ActivityManager: Process com.romiqolab.arrowflow:phoenix (pid 19014) has died: fg  TOP 
+12-04 10:31:03.294   518  2561 I ActivityManager: Process com.romiqolab.arrowflow (pid 18943) has died: fg  TOP 
+12-04 10:31:03.348   518   553 I ActivityManager: Start proc 19071:com.romiqolab.arrowflow/u0a190 for top-activity {com.romiqolab.arrowflow/com.godot.game.GodotApp}
+12-04 10:31:03.693   518   544 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{efc9cad u0 com.romiqolab.arrowflow/org.godotengine.godot.utils.ProcessPhoenix t-1 f}}
+12-04 10:31:04.154   518  2073 I Process : Sending signal. PID: 18943 SIG: 9
+12-04 10:31:05.015   518   538 I ActivityTaskManager: Displayed com.romiqolab.arrowflow/com.godot.game.GodotApp for user 0: +4s275ms

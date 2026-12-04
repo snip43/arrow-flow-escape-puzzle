@@ -1,0 +1,30 @@
+--------- beginning of main
+12-04 10:27:14.835 14535 14535 V Godot   : OnPause: GodotFragment{c014695} (336986e9-ab37-4051-a0bf-a932c2203cd2 id=0x7f070033)
+12-04 10:27:15.914 14535 14535 V Godot   : OnStop: GodotFragment{c014695} (336986e9-ab37-4051-a0bf-a932c2203cd2 id=0x7f070033)
+12-04 10:27:16.234 14535 14596 V Godot   : OnGodotTerminating
+12-04 10:27:16.244 14535 14535 V Godot   : OnDestroy: GodotFragment{c014695} (336986e9-ab37-4051-a0bf-a932c2203cd2 id=0x7f070033)
+12-04 10:27:16.324 14535 14535 I ArrowFlowHost: Replacing retired Godot process
+12-04 10:27:16.370 14535 14535 I Process : Sending signal. PID: 14535 SIG: 9
+12-04 10:27:16.756 14877 14877 I Process : Sending signal. PID: 14535 SIG: 9
+12-04 10:27:17.536 14905 14905 V Godot   : OnCreate: GodotFragment{c014695} (c201caed-1ea2-4e81-bfa0-4b51f439f970 id=0x7f070033)
+12-04 10:27:17.537 14905 14905 V Godot   : Initializing Godot plugin registry
+12-04 10:27:17.540 14905 14905 V Godot   : OnInitNativeLayer: GodotFragment{c014695} (c201caed-1ea2-4e81-bfa0-4b51f439f970 id=0x7f070033)
+12-04 10:27:17.545 14905 14905 V Godot   : Godot native layer initialization completed: true
+12-04 10:27:17.570 14905 14905 V Godot   : Godot native layer setup completed
+12-04 10:27:17.571 14905 14905 V Godot   : OnInitRenderView: GodotFragment{c014695} (c201caed-1ea2-4e81-bfa0-4b51f439f970 id=0x7f070033)
+12-04 10:27:17.697 14905 14905 V Godot   : OnStart: GodotFragment{c014695} (c201caed-1ea2-4e81-bfa0-4b51f439f970 id=0x7f070033)
+12-04 10:27:17.700 14905 14905 V Godot   : OnResume: GodotFragment{c014695} (c201caed-1ea2-4e81-bfa0-4b51f439f970 id=0x7f070033)
+12-04 10:27:17.861 14905 14935 I godot   : Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+12-04 10:27:18.193 14905 14935 I godot   : 1: 
+12-04 10:27:18.194 14905 14935 E godot   : USER ERROR: SceneShaderGLES3: Program linking failed:
+12-04 10:27:18.194 14905 14935 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-04 10:27:18.194 14905 14935 E godot   : 
+12-04 10:27:18.195 14905 14935 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:254)
+12-04 10:27:18.195 14905 14935 E godot   : USER ERROR: Method/function failed.
+12-04 10:27:18.195 14905 14935 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:456)
+12-04 10:27:18.214 14905 14935 E godot   : USER WARNING: shader failed to compile, unable to bind shader.
+12-04 10:27:18.215 14905 14935 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:222)
+12-04 10:27:18.219 14905 14935 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-04 10:27:18.331 14905 14935 I godot   : 
+12-04 10:27:19.956 14905 14935 V Godot   : OnGodotSetupCompleted
+12-04 10:27:19.961 14905 14935 V Godot   : OnGodotMainLoopStarted
