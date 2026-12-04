@@ -1,0 +1,68 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-12-04 10:27:14.150
+  package: com.romiqolab.arrowflow
+    Historical Process Exit for uid=10190
+        ApplicationExitInfo #0:
+          timestamp=2026-12-04 15:30:40.813 pid=5276 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=400 pss=147MB rss=231MB description=null state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-04 15:30:06.727 pid=4797 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.romiqolab.arrowflow due to from pid 5205 state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-12-04 15:29:31.730 pid=3657 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=128MB rss=186MB description=stop com.romiqolab.arrowflow due to from pid 4727 state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-12-04 10:26:59.575 pid=14497 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-12-04 10:26:59.142 pid=14138 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=175MB rss=256MB description=null state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-12-04 10:26:41.096 pid=14109 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-12-04 10:26:40.617 pid=13765 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=165MB rss=245MB description=null state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-12-04 10:26:20.983 pid=13723 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-12-04 10:26:20.620 pid=13386 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=175MB rss=255MB description=null state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-12-04 10:26:00.632 pid=13360 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-12-04 10:26:00.104 pid=13048 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=150MB rss=230MB description=null state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-12-04 10:25:45.388 pid=12999 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-12-04 10:25:44.807 pid=12650 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=164MB rss=245MB description=null state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-12-04 10:25:26.834 pid=12619 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-12-04 10:25:26.395 pid=12307 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow reason=2 (SIGNALED) subreason=0 (UNKNOWN) status=9
+          importance=100 pss=176MB rss=256MB description=null state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-12-04 10:25:05.792 pid=12263 realUid=10190 packageUid=10190 definingUid=10190 user=0
+          process=com.romiqolab.arrowflow:phoenix reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null

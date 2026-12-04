@@ -1,0 +1,11 @@
+BEGIN configuration
+{'case': 'phase-configuration', 'result': 'FAIL', 'error': 'Cold restoration after background death'}
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 307, in <module>
+    run()
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_activity_gate.py", line 273, in config
+    d.start_activity();q.classic.wait_for(lambda:is_menu(d),'Cold restoration after background death')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 34, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Cold restoration after background death

@@ -1,0 +1,11 @@
+{
+  "source": "711283e48f057b7cf4a854030b9214bd7f54e37f",
+  "apk": "build/stage2/completion/release/arrow-flow-neon-2i-fix1.apk",
+  "bytes": 60405710,
+  "sha256": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2",
+  "host_blob": "4df4c548260f21bc10abda328d03464c7ff44ac6",
+  "export_blob": "6805f81d11c6a92f292c470387730291522da498",
+  "cert_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "gradle_workers": 1,
+  "gradle_heap_mib": 1024
+}
