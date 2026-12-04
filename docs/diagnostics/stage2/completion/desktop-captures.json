@@ -1,0 +1,117 @@
+{
+  "renderer": "Godot 4.3 desktop OpenGL Compatibility",
+  "captures": [
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-classic-settings.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "b180c5388fe6181b20a7431047e23da45c4f57d80ec265bb6e3dd348442a06aa"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-shop-en.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "70b4c24b26790f885903f462e232e41453ac5831cb69d53e69cc0c2934d383b3"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-shop-ru.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "3752f39c8bfd0600bea891a7c1ce66ff8bbdcde277d9326bfca59d549a4a19b0"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-shop-zh_CN.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "789882d6548d72676916af12b288ac335f3640127632a567aaa4d159b584711b"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-tutorial-en.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "3af4dd8c1e73097c5b8167c67cb00e22feb5cf74b74ff9540f10df942526eea2"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-tutorial-ru.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "6dd589f46d631c1f5331be6b8b0760b4dd3728910fb3641ffc0a347e1914c36a"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-dark-tutorial-zh_CN.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "6d2809dc95549608ccc6253553b05af408aed97c7678ba019bd2a1a2b1bb1dff"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-classic-settings.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "1fbdb3ab4d29ec2056e8d9295106f906537a5d750ac8223e7f75e7999dfdc758"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-shop-en.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "b17fe2fc76a7b8dad04c3afe3dfef309a96810c4052c41b703c3131f73389f12"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-shop-ru.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "1191fd4c1b1159992343e82c9cab08e23f5a54c1e659049cc676e2d29238e73b"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-shop-zh_CN.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "0944c3ad22e2b1e295bf2f764386ca20e38c8de0c93566626f842ae19872bad1"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-tutorial-en.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "e1abd838c9943ca35e85bcb228d6dfdc80306c2e6c028ec79668b9c4af1775ba"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-tutorial-ru.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "625a2efb2e6670ce37340a822256dfff8f33b160297988d4eccd20f26563f32b"
+    },
+    {
+      "file": "docs/screenshots/stage_2i_completion/desktop/360x640-light-tutorial-zh_CN.png",
+      "size": [
+        360,
+        640
+      ],
+      "sha256": "e77c8cac26e73c8bd753a178e46549df64ca417df7cef5ac139cdbf149dc1aa1"
+    }
+  ]
+}

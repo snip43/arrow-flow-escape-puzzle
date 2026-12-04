@@ -1,0 +1,30 @@
+[
+  {
+    "suite": "a-classic-kills",
+    "cases": 20
+  },
+  {
+    "suite": "a-expanded-kills",
+    "cases": 33
+  },
+  {
+    "suite": "a-inventory-kills",
+    "cases": 9
+  },
+  {
+    "suite": "a-last-hint-kills",
+    "cases": 4
+  },
+  {
+    "suite": "a-v6-kills",
+    "cases": 24
+  },
+  {
+    "suite": "b-shared-kills",
+    "cases": 39
+  },
+  {
+    "suite": "c-shop-kills",
+    "cases": 3
+  }
+]

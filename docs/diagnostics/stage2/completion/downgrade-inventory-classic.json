@@ -1,0 +1,101 @@
+{
+  "classic-downgrade": {
+    "install": {
+      "after": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "57a78e6b63d23b5c2db4ccffb213a157605a0524c1c8a54cb88b6b22873e6af4"
+      },
+      "before": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "57a78e6b63d23b5c2db4ccffb213a157605a0524c1c8a54cb88b6b22873e6af4"
+      },
+      "notice": "",
+      "ok": true,
+      "phase": "install",
+      "pid": 13616,
+      "version": 8
+    },
+    "old": {
+      "after": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "57a78e6b63d23b5c2db4ccffb213a157605a0524c1c8a54cb88b6b22873e6af4"
+      },
+      "before": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "57a78e6b63d23b5c2db4ccffb213a157605a0524c1c8a54cb88b6b22873e6af4"
+      },
+      "notice": "Newer save format. Saving is paused.",
+      "ok": true,
+      "phase": "old",
+      "pid": 20096,
+      "version": 4
+    },
+    "read": {
+      "after": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "57a78e6b63d23b5c2db4ccffb213a157605a0524c1c8a54cb88b6b22873e6af4"
+      },
+      "before": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "57a78e6b63d23b5c2db4ccffb213a157605a0524c1c8a54cb88b6b22873e6af4"
+      },
+      "notice": "",
+      "ok": true,
+      "phase": "read",
+      "pid": 33156,
+      "version": 8
+    }
+  },
+  "inventory-downgrade": {
+    "cleanup": {
+      "ok": true,
+      "phase": "cleanup",
+      "pid": 30440,
+      "revision": 0,
+      "slots": {}
+    },
+    "old": {
+      "after": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      },
+      "before": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      },
+      "future": true,
+      "old_version": 3,
+      "pid": 6460,
+      "write_refused": true
+    },
+    "read": {
+      "ok": true,
+      "phase": "read",
+      "pid": 34832,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    },
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 33868,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "write": {
+      "ok": true,
+      "phase": "write",
+      "pid": 1912,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    }
+  }
+}

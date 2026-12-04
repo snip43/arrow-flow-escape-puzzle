@@ -1,0 +1,27 @@
+{
+  "apk": "3fdc06476889afda5bfdad0f09623fb91ceb63507a526bce2edf94a2bee3665f",
+  "device": "LMR-LX9",
+  "size": [
+    1276,
+    2848
+  ],
+  "frames": {
+    "home.png": "f084c9c55daefe16336d876ca0ffc93b6c051499042d983eb4cc193aaad6c03c",
+    "classic-levels.png": "e497f721cdcc3d1c5ce069297c34b73bf6ce66d58766dcc484a24a65921c9114",
+    "album.png": "469b2e73701a8f5183527069e5220b7f63c91e40e2b1beccb367e7bcb65eeb42",
+    "settings-ru.png": "509c277f88d8e66d4970dbc126bda0eb9aea4e5551410c1e483a1a04f9495674",
+    "settings-en.png": "079e516b050045e5659db36af8e00f9068d24a3b9b50ec0e498e24d8c61a5882",
+    "settings-zh-1.png": "f9a7c8d1bb2bb3ec1142ef74b4ce83c663cd46ccc26c8387746619aac1c31fbb",
+    "settings-zh-2.png": "f9a7c8d1bb2bb3ec1142ef74b4ce83c663cd46ccc26c8387746619aac1c31fbb",
+    "shop-detail.png": "2e663ac29a16dcd3c898c68d254855c3d00b27b383eaeffa4f01a9e65ec5a4ce",
+    "light-classic.png": "faa2e80eca338fcec50ff8258b85ce3611511fffee4578ed95b5a1bb9e8ebbb1",
+    "light-shop.png": "5104433f98b88322b9577e7d47ac6e5337b0f23c357aea7c63f1f2b153dfddd2",
+    "light-rush-tutorial.png": "b633b61c5607f242506e0f4d8cfd1920f3da710b1e9a165401ae72321a7225f4",
+    "light-rush-hub.png": "1994a55664f9b44c850b978e7815b1035a81a2d7bb65c4a26e585d24a68200c7",
+    "light-rush-levels.png": "3f15f9258d5e63afd49d956d82e54a153d3f0a0715e104e53fa1e8c55c092f58",
+    "light-settings.png": "cfc052e083a1f95387d1e3a8359c13120abdf4967c717c9efe24b2552d83adf9",
+    "light-home.png": "f5657165e9dbf6429213bac9c789aae75664e8e30f2363fb9f51289cd35f0505",
+    "light-sticker-detail.png": "6339646f7e221d307e45f1bf3e5360866ec10a9d24325e370e64fd180503409d",
+    "light-album.png": "f81512d4ff6a67ddc6c7bf3ada9bfa9a0988f0bfb74c48d8d7e89a8235e3e6bc"
+  }
+}

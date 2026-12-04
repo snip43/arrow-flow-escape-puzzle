@@ -1,0 +1,45 @@
+{
+  "source_commit": "b701a254f166c85fa56bd673947b5ce123d8a0dc",
+  "apk": "build/stage2/completion/arrow-flow-neon-2i.apk",
+  "bytes": 60404389,
+  "sha256": "3fdc06476889afda5bfdad0f09623fb91ceb63507a526bce2edf94a2bee3665f",
+  "previous_neon_sha256": "4a9de11e92d4bb00abd2e6275652605c49631f03e1ba77cea2832bbd05b60ba9",
+  "night04_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "ui": {
+    "ui/app.gd": {
+      "tree_blob": "c474496b33ddc7a424f1db64ab3d1e0bf7561524",
+      "synced_sha256": "eb3196d3df7fc81a8e7702980b9e9909050ac552af1076d79e3812342d6077b5",
+      "previous_packaged_sha256": "b7c2a96cb4f265a642114b571e2cb3e5f4b3d8ebcecf4301dcec6a82148dfb11",
+      "current_packaged_sha256": "9a4feb079318dde0fb3b1ef4df53b235dbd58960057955dfa845d5b3223494cd"
+    },
+    "ui/neon/game_frame.gd": {
+      "tree_blob": "e0ee5ab616e93ebf58e90395c79103fced3128ec",
+      "synced_sha256": "ccbd386e37b499340110741fbed7d61257e5fafaac0c4a2010c5318050eae93a",
+      "previous_packaged_sha256": "d6335615dbb5961eca6d99369567027bdb68f56f32048a92d04859356b058163",
+      "current_packaged_sha256": "bef54de5775385d787d47b0b5857e0a7384c150d99c3d8c9a7d63ec7a28b8740"
+    },
+    "ui/rush_preview.gd": {
+      "tree_blob": "89c52ab583667032adaf4e0d7577f248e8ce2c9f",
+      "synced_sha256": "9aa258eb3520dabce500b1e9adeb5b08195fe6911dbf4ef97cc0af703e5cfed5",
+      "previous_packaged_sha256": "35e3e58f5c1a9595cfe52a0d51e692c895eec3cdc0dcd55589f7ac8b3486845e",
+      "current_packaged_sha256": "81c95c4bd970747f62b8b68c23ac54f90747fffde8ba6140f53af8e82602f828"
+    },
+    "ui/booster_shop.gd": {
+      "tree_blob": "a558e4e929304fb0ab463275e96e101f5448a9fb",
+      "synced_sha256": "686749e26ce4d418ec4288c422d73e486f9fef0156a4ea2342bacd052bb8d651",
+      "previous_packaged_sha256": "2c483a2259b1eaa22608deb75a110da210e043b5e8bea6fe4e69f4bf1170046a",
+      "current_packaged_sha256": "dd7aa10b06a68f1edf8a829364771f49f19388d766d55b6313bc7449ac50226e"
+    },
+    "scenes/game.tscn": {
+      "tree_blob": "312a222103b5e8a1515d84309e488215bf8b0e75",
+      "synced_sha256": "227349cd0d48066ca504f1139bb296964881c24f3f42a634ec2377c658d0ccf0",
+      "previous_packaged_sha256": "86fae8f2076742ea9be1c11448900b9e8c3334b73b4357b7ad782fa0e2498c17",
+      "current_packaged_sha256": "0261702a21e067456eba5c96ddde588d03f68b9e7b4d3ebe79c9e626aa6a0dbb"
+    }
+  },
+  "identical_neon_dex": {
+    "classes.dex": "c33f5c8b869314661857cf380448c6587c50ccc69477f4915a3c2e6f77e30d93",
+    "classes2.dex": "b2a2b6836d2c820d27e633ce84b3bd33c76fccd7e226468cf4ecd812c086ab13",
+    "classes3.dex": "9b2158202782ce5becfca583017799a0aec27b12b2231836875438bbfd50c0e6"
+  }
+}

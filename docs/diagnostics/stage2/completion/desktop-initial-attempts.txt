@@ -1,0 +1,10 @@
+stage2_acceptance_layout-103314.log
+ERROR: Condition "err != OK" is true.
+   at: initialize (drivers/gles3/shader_gles3.cpp:798)
+STAGE2 VIEWS: 1458 checks, 0 failures
+night04_strip-103432.log
+Night04 strip: 125 checks, 0 failures
+ERROR: Lambda capture at index 1 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:108)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'previously freed'.
+          at: <anonymous lambda> (res://ui/neon/game_frame.gd:71)

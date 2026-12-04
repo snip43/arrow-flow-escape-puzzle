@@ -1,0 +1,150 @@
+[
+  {
+    "mode": "hint-victory",
+    "item": "hint",
+    "boundary": "before",
+    "writer": 11868,
+    "termination": 1,
+    "seed": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "seed",
+      "pid": 5556,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "74f71e186f8bf895e3e2829bb12cf0a5f047984ba0978cf3df55ca45459c9959"
+      }
+    },
+    "first": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 33412,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "74f71e186f8bf895e3e2829bb12cf0a5f047984ba0978cf3df55ca45459c9959"
+      }
+    },
+    "second": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 19248,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "74f71e186f8bf895e3e2829bb12cf0a5f047984ba0978cf3df55ca45459c9959"
+      }
+    }
+  },
+  {
+    "mode": "hint-victory",
+    "item": "hint",
+    "boundary": "renamed",
+    "writer": 7628,
+    "termination": 1,
+    "seed": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "seed",
+      "pid": 25852,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "653179829566bf533713231fdcb9373b5c32465e6a751cad651c24a8b555dcd9"
+      }
+    },
+    "first": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 10848,
+      "slots": {
+        "save_a.json": "d3ea27708c08e08c92a3930fa27ba12d89da48a1c2ac1c82e1abc2960c5bb2ad",
+        "save_b.json": "653179829566bf533713231fdcb9373b5c32465e6a751cad651c24a8b555dcd9"
+      }
+    },
+    "second": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 4232,
+      "slots": {
+        "save_a.json": "d3ea27708c08e08c92a3930fa27ba12d89da48a1c2ac1c82e1abc2960c5bb2ad",
+        "save_b.json": "653179829566bf533713231fdcb9373b5c32465e6a751cad651c24a8b555dcd9"
+      }
+    }
+  },
+  {
+    "mode": "hint-victory",
+    "item": "hint",
+    "boundary": "presenting",
+    "writer": 19420,
+    "termination": 1,
+    "seed": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "seed",
+      "pid": 33948,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "132d1d2a897c0c5646e971ad69f831b7a33bbe3a3ac1de34e3431e8fc8f45ef2"
+      }
+    },
+    "first": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 18988,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "132d1d2a897c0c5646e971ad69f831b7a33bbe3a3ac1de34e3431e8fc8f45ef2"
+      }
+    },
+    "second": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 27364,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "132d1d2a897c0c5646e971ad69f831b7a33bbe3a3ac1de34e3431e8fc8f45ef2"
+      }
+    }
+  },
+  {
+    "mode": "hint-victory",
+    "item": "hint",
+    "boundary": "presented",
+    "writer": 35156,
+    "termination": 1,
+    "seed": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "seed",
+      "pid": 26908,
+      "slots": {
+        "save_a.json": "b818fcae953a807a0e2cd2b2a19ed4492803637f858469c248338c69dbabaa3e",
+        "save_b.json": "92d2cb5c99f0e76e82948b1b4fb18c14443933d9694c9ed6c026e994d5e39e66"
+      }
+    },
+    "first": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 5764,
+      "slots": {
+        "save_a.json": "7a17e423666ecd334a75d8cd2e837f490d21941d1c5ba349a6a74dfe7f02f512",
+        "save_b.json": "92d2cb5c99f0e76e82948b1b4fb18c14443933d9694c9ed6c026e994d5e39e66"
+      }
+    },
+    "second": {
+      "checks": 6,
+      "failures": 0,
+      "phase": "read",
+      "pid": 11820,
+      "slots": {
+        "save_a.json": "7a17e423666ecd334a75d8cd2e837f490d21941d1c5ba349a6a74dfe7f02f512",
+        "save_b.json": "92d2cb5c99f0e76e82948b1b4fb18c14443933d9694c9ed6c026e994d5e39e66"
+      }
+    }
+  }
+]

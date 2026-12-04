@@ -1,0 +1,9 @@
+--------- beginning of main
+12-04 07:48:42.461  3962  3989 E godot   : USER ERROR: SceneShaderGLES3: Program linking failed:
+12-04 07:48:42.461  3962  3989 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-04 07:48:42.461  3962  3989 E godot   : 
+12-04 07:48:42.470  3962  3989 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:254)
+12-04 07:48:42.475  3962  3989 E godot   : USER ERROR: Method/function failed.
+12-04 07:48:42.475  3962  3989 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:456)
+12-04 07:48:42.478  3962  3989 E godot   : USER WARNING: shader failed to compile, unable to bind shader.
+12-04 07:48:42.479  3962  3989 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:222)

@@ -1,0 +1,59 @@
+{
+  "v6": {
+    "old": {
+      "notice": "Newer save format. Saving is paused.",
+      "ok": true,
+      "pid": 29732,
+      "version": 5
+    },
+    "read": {
+      "notice": "",
+      "ok": true,
+      "pid": 36692,
+      "version": 8
+    },
+    "unchanged_files": {
+      "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+      "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+      "save_b.json": "6de17c5a0835ebedf94c876a2ab6fa85a11533e1e451ce8221fa1a04fffd08cf"
+    }
+  },
+  "v7": {
+    "old6": {
+      "notice": "Newer save format. Saving is paused.",
+      "ok": true,
+      "pid": 5768,
+      "version": 6
+    },
+    "read7": {
+      "notice": "",
+      "ok": true,
+      "pid": 2020,
+      "version": 8
+    },
+    "unchanged_files": {
+      "rush_bbda0cb82112de765dc4bd5e.clock": "e5b0514da9422d675ac3f4b462076efc19338c17d4acac2fbf0716bfcf07177b",
+      "save_a.json": "84e2aa1efac3ccf9ed9e5bc0728c282857486d6c9b4c65d07a0c4152fb1b3e2b",
+      "save_b.json": "f088c3f7e026646c558c77b72e0b5936c4fbc86f43c6f1b0434daac4877577ec"
+    }
+  },
+  "v8": {
+    "old7": {
+      "notice": "Newer save format. Saving is paused.",
+      "ok": true,
+      "pid": 21232,
+      "version": 7
+    },
+    "read8": {
+      "notice": "",
+      "ok": true,
+      "pid": 25984,
+      "version": 8
+    },
+    "unchanged_files": {
+      "rush_c3e2c387f9ad687ce911171a.clock": "a8a79eadc06094febbadca23284fdb4bc7c83d1b69f6982a53a5ecc276da184c",
+      "save_a.json": "942d73c9f3b68567866adf4364cdb157d073687ba5ccf796439b7f04f57bccf2",
+      "save_b.json": "1a3c2d6db83247d486e59a1b7fd4feb9bfcd62f4c7d324d3f89689addf336f62"
+    }
+  }
+}

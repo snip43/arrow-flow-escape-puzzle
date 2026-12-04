@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-04T07:39:54.7850324Z",
+  "free_ram_bytes": 3066306560,
+  "free_c_bytes": 22853300224,
+  "minimum_ram_bytes": 4294967296,
+  "minimum_c_bytes": 16106127360,
+  "emulators": 0,
+  "owned_runtime_processes": [],
+  "present_usb_adb_devices": 2,
+  "launch_allowed": false
+}

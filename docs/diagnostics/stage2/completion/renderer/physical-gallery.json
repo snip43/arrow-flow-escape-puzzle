@@ -1,0 +1,62 @@
+{
+  "apk": "302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d",
+  "model": "LMR-LX9",
+  "android": 12,
+  "pid": 20973,
+  "dimensions": [
+    1276,
+    2848
+  ],
+  "original_pngs": {
+    "dark-album.png": "469b2e73701a8f5183527069e5220b7f63c91e40e2b1beccb367e7bcb65eeb42",
+    "dark-classic-levels.png": "6a6126004a06e56d9e191bffb92467d4e758d48ecd42d93ae5b6e19d038a797a",
+    "dark-classic.png": "1825d5acf981ea3031d7bfe514db8d2af45934a01c4a2dba1b11fdfa84e1539c",
+    "dark-home.png": "6cfb74377d2b09c2acfdd7244718b7bf79d1535a326cb479d5013ec68e46da3d",
+    "dark-quote.png": "2e663ac29a16dcd3c898c68d254855c3d00b27b383eaeffa4f01a9e65ec5a4ce",
+    "dark-rush-hub.png": "a7c63104045936af3e8922ef7de286bc2bc42bb947edd7913b02291c775097db",
+    "dark-rush-levels.png": "f1ac9357a72287c4ba1dcf97e06fb6f883f0965d6a11c219d5ca8c1868aa3a49",
+    "dark-rush-tutorial.png": "22377349cd568358bf6a511c291be3770f1ed044b77c7c7a6f802fb2b1c90b5d",
+    "dark-settings.png": "a812d8b24574d23c1a4faea0b25962054a48ac422eec033c91d5fd2b806d3686",
+    "dark-shop.png": "4bf8b01dc57632476d840818f9959c5c463ec49c949dd16e25d20e297ebd1f71",
+    "dark-sticker.png": "35d2ef9cf79398c4f343ee67825e0d83ccc557c8c6da0858920ac3dfed371528",
+    "light-album.png": "f81512d4ff6a67ddc6c7bf3ada9bfa9a0988f0bfb74c48d8d7e89a8235e3e6bc",
+    "light-classic-levels.png": "7c37632754cc19d7265f76db1d4b8e001771605fbc1b9b7baa6c396296ff6aac",
+    "light-classic.png": "faa2e80eca338fcec50ff8258b85ce3611511fffee4578ed95b5a1bb9e8ebbb1",
+    "light-home.png": "f5657165e9dbf6429213bac9c789aae75664e8e30f2363fb9f51289cd35f0505",
+    "light-quote.png": "7e7c9bb272c301909bbe31924905422c6cebc49b7c85241e975ef86ef85d933f",
+    "light-rush-hub.png": "b41201ff3161c84750880bde22c50926c408c788f32d85a6d4e24b2c76d07f07",
+    "light-rush-levels.png": "3f15f9258d5e63afd49d956d82e54a153d3f0a0715e104e53fa1e8c55c092f58",
+    "light-rush-tutorial.png": "0d6f09a645c1171d4a43a81611b8cace7e508317838d020b5b4a4d7fb978a6a7",
+    "light-settings.png": "cfc052e083a1f95387d1e3a8359c13120abdf4967c717c9efe24b2552d83adf9",
+    "light-shop.png": "5104433f98b88322b9577e7d47ac6e5337b0f23c357aea7c63f1f2b153dfddd2",
+    "light-sticker.png": "6339646f7e221d307e45f1bf3e5360866ec10a9d24325e370e64fd180503409d",
+    "settings-en.png": "079e516b050045e5659db36af8e00f9068d24a3b9b50ec0e498e24d8c61a5882",
+    "settings-zh-1.png": "f9a7c8d1bb2bb3ec1142ef74b4ce83c663cd46ccc26c8387746619aac1c31fbb",
+    "settings-zh-2.png": "f9a7c8d1bb2bb3ec1142ef74b4ce83c663cd46ccc26c8387746619aac1c31fbb"
+  },
+  "protected_after_visit": {
+    "files/arrow_flow/save_a.json": "fd0549252270a8c28b593614c2078cdcda1fa09160c5f90dc50a8155e4663d99",
+    "files/arrow_flow/save_b.json": "da33a0afdddcbd8a3c2c0b3394b072b5e925026e06b76db094f3ac8257fd7bc4",
+    "files/arrow_flow/save_a.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/preferences/settings_0.json": "2b484f84ebe10ebd5052a9e106c8315f0ad628697615e160d98272020b118ae5",
+    "files/preferences/settings_1.json": "b387132716537f267027e7327035c53ff693efa2fff9c0290db10dfe92e513b6",
+    "files/rush/progress_0.json": "73a37807d0f7aeb993fdedc04f69c25f9026a51abfe296e3a84da98836a7ec50",
+    "files/rush/progress_1.json": "d31b09da263ca4f0fb8e3f7e4212cd03b2004f04b7aacd2044691f31d9097a20"
+  },
+  "returned_display": {
+    "revision": 27,
+    "values": {
+      "appearance": "dark",
+      "language": "ru"
+    },
+    "version": 1
+  },
+  "returned_campaign": {
+    "revision": 4,
+    "values": {
+      "mode": "classic"
+    },
+    "version": 1
+  }
+}

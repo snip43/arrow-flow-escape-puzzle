@@ -1,0 +1,7 @@
+    E: application (line=24)
+      A: android:enableOnBackInvokedCallback(0x0101066c)=(type 0x12)0xffffffff
+      E: activity (line=36)
+        A: android:theme(0x01010000)=@0x7f0c0009
+        A: android:name(0x01010003)="com.godot.game.GodotApp" (Raw: "com.godot.game.GodotApp")
+      E: activity (line=66)
+        A: android:theme(0x01010000)=@0x01030010

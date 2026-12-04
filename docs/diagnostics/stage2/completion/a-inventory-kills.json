@@ -1,0 +1,371 @@
+[
+  {
+    "action": "starter",
+    "boundary": "before",
+    "writer": 25208,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 30088,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": {
+      "ok": true,
+      "phase": "contend",
+      "pid": 32984,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 35084,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 27164,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    }
+  },
+  {
+    "action": "starter",
+    "boundary": "renamed",
+    "writer": 1396,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 31344,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": {
+      "ok": true,
+      "phase": "contend",
+      "pid": 32840,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "c48d78ec36e3cacde42375faa370ee6a602c9f5177bc2e4d5e81c3bc75418747"
+      }
+    },
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 6300,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "c48d78ec36e3cacde42375faa370ee6a602c9f5177bc2e4d5e81c3bc75418747"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 16332,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "c48d78ec36e3cacde42375faa370ee6a602c9f5177bc2e4d5e81c3bc75418747"
+      }
+    }
+  },
+  {
+    "action": "starter",
+    "boundary": "confirmed",
+    "writer": 24912,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 1752,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": null,
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 30896,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "c48d78ec36e3cacde42375faa370ee6a602c9f5177bc2e4d5e81c3bc75418747"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 14016,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "c48d78ec36e3cacde42375faa370ee6a602c9f5177bc2e4d5e81c3bc75418747"
+      }
+    }
+  },
+  {
+    "action": "buy",
+    "boundary": "before",
+    "writer": 32648,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 35784,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": {
+      "ok": true,
+      "phase": "contend",
+      "pid": 6116,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 17456,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 24964,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    }
+  },
+  {
+    "action": "buy",
+    "boundary": "renamed",
+    "writer": 480,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 32720,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": {
+      "ok": true,
+      "phase": "contend",
+      "pid": 12464,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    },
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 24628,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 25640,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    }
+  },
+  {
+    "action": "buy",
+    "boundary": "confirmed",
+    "writer": 9864,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 26344,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": null,
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 4024,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 36304,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "af4792b0b04c21079daf08e077b66950d3e6fb52866e3aefc6d8ca27a56cb97b"
+      }
+    }
+  },
+  {
+    "action": "reward",
+    "boundary": "before",
+    "writer": 11032,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 5420,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": {
+      "ok": true,
+      "phase": "contend",
+      "pid": 2104,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 26132,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 16568,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    }
+  },
+  {
+    "action": "reward",
+    "boundary": "renamed",
+    "writer": 16840,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 27112,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": {
+      "ok": true,
+      "phase": "contend",
+      "pid": 18116,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "446a7d2f0b1835b2662eac9c5f7c996953e983ada24955a34828587831569cf5"
+      }
+    },
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 25172,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "446a7d2f0b1835b2662eac9c5f7c996953e983ada24955a34828587831569cf5"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 34708,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "446a7d2f0b1835b2662eac9c5f7c996953e983ada24955a34828587831569cf5"
+      }
+    }
+  },
+  {
+    "action": "reward",
+    "boundary": "confirmed",
+    "writer": 31968,
+    "kill": 1,
+    "seed": {
+      "ok": true,
+      "phase": "seed",
+      "pid": 28928,
+      "revision": 1,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5"
+      }
+    },
+    "contender": null,
+    "first": {
+      "ok": true,
+      "phase": "read",
+      "pid": 28516,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "446a7d2f0b1835b2662eac9c5f7c996953e983ada24955a34828587831569cf5"
+      }
+    },
+    "again": {
+      "ok": true,
+      "phase": "read",
+      "pid": 26172,
+      "revision": 2,
+      "slots": {
+        "save_a.json": "1031745a52c29c04e40f62265aac7ddd55727ec4b82f68544db3d612f2452ca5",
+        "save_b.json": "446a7d2f0b1835b2662eac9c5f7c996953e983ada24955a34828587831569cf5"
+      }
+    }
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "method": "Host monotonic time from dispatch of adb input tap to receipt of a complete Android PNG. Compare rendered title ROI to English and the stable Chinese frame, then confirm active persisted locale. Upper bound includes input transport and screenshot readback.",
+  "model": "LMR-LX9",
+  "apk": "3fdc06476889afda5bfdad0f09623fb91ceb63507a526bce2edf94a2bee3665f",
+  "runs": [
+    {
+      "run": 1,
+      "adb_tap_return_ms": 74.9199,
+      "lower_bound_ms": 1222.89,
+      "upper_bound_ms": 2176.73,
+      "captures": [
+        {
+          "begin_ms": 170.84,
+          "received_ms": 659.64,
+          "chinese": false
+        },
+        {
+          "begin_ms": 659.65,
+          "received_ms": 1184.15,
+          "chinese": false
+        },
+        {
+          "begin_ms": 1222.89,
+          "received_ms": 1724.67,
+          "chinese": false
+        },
+        {
+          "begin_ms": 1760.84,
+          "received_ms": 2176.73,
+          "chinese": true
+        },
+        {
+          "begin_ms": 2219.83,
+          "received_ms": 2641.66,
+          "chinese": true
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "adb_tap_return_ms": 84.3407,
+      "lower_bound_ms": 1155.26,
+      "upper_bound_ms": 2150.57,
+      "captures": [
+        {
+          "begin_ms": 127.82,
+          "received_ms": 592.37,
+          "chinese": false
+        },
+        {
+          "begin_ms": 592.37,
+          "received_ms": 1108.71,
+          "chinese": false
+        },
+        {
+          "begin_ms": 1155.26,
+          "received_ms": 1665.1,
+          "chinese": false
+        },
+        {
+          "begin_ms": 1711.67,
+          "received_ms": 2150.57,
+          "chinese": true
+        },
+        {
+          "begin_ms": 2192.81,
+          "received_ms": 2620.03,
+          "chinese": true
+        }
+      ]
+    }
+  ]
+}

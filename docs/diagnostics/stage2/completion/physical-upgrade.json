@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-04T07:51:32.329965+00:00",
+  "model": "LMR-LX9",
+  "abi": "arm64-v8a",
+  "android": "12",
+  "from_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "installed_sha256": "3fdc06476889afda5bfdad0f09623fb91ceb63507a526bce2edf94a2bee3665f",
+  "before": {
+    "files/arrow_flow/save_a.json": "fd0549252270a8c28b593614c2078cdcda1fa09160c5f90dc50a8155e4663d99",
+    "files/arrow_flow/save_b.json": "da33a0afdddcbd8a3c2c0b3394b072b5e925026e06b76db094f3ac8257fd7bc4",
+    "files/arrow_flow/save_a.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/preferences/settings_0.json": "2b484f84ebe10ebd5052a9e106c8315f0ad628697615e160d98272020b118ae5",
+    "files/preferences/settings_1.json": "b387132716537f267027e7327035c53ff693efa2fff9c0290db10dfe92e513b6",
+    "files/preferences/display_0.json": "ecc2b5cfd7dc9c0479e040c6cf3610dfd68b88f2025eb0647a2fcdbeabed5049",
+    "files/preferences/display_1.json": "2942c6ba25542f8c6d8f9a414a22010ad6b71cd5902f91d41649d37339823462",
+    "files/preferences/stickers_arrow_flow_0.json": "aa0a1c41d9da1fdaa460ee534141d41cb559ef2b7f3a484800363a1c29282893",
+    "files/preferences/stickers_arrow_flow_1.json": "b35cb8a081be658457dfbbd15a9f70649069430f14a7a9c847813b7b7b32287f",
+    "files/rush/progress_0.json": "73a37807d0f7aeb993fdedc04f69c25f9026a51abfe296e3a84da98836a7ec50",
+    "files/rush/progress_1.json": "d31b09da263ca4f0fb8e3f7e4212cd03b2004f04b7aacd2044691f31d9097a20"
+  },
+  "after": {
+    "files/arrow_flow/save_a.json": "fd0549252270a8c28b593614c2078cdcda1fa09160c5f90dc50a8155e4663d99",
+    "files/arrow_flow/save_b.json": "da33a0afdddcbd8a3c2c0b3394b072b5e925026e06b76db094f3ac8257fd7bc4",
+    "files/arrow_flow/save_a.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/preferences/settings_0.json": "2b484f84ebe10ebd5052a9e106c8315f0ad628697615e160d98272020b118ae5",
+    "files/preferences/settings_1.json": "b387132716537f267027e7327035c53ff693efa2fff9c0290db10dfe92e513b6",
+    "files/preferences/display_0.json": "ecc2b5cfd7dc9c0479e040c6cf3610dfd68b88f2025eb0647a2fcdbeabed5049",
+    "files/preferences/display_1.json": "2942c6ba25542f8c6d8f9a414a22010ad6b71cd5902f91d41649d37339823462",
+    "files/preferences/stickers_arrow_flow_0.json": "d7d44295a2d6eb0cbda420f4f70a2a74dc83b2b2ae3f38dace01e31309af3433",
+    "files/preferences/stickers_arrow_flow_1.json": "b35cb8a081be658457dfbbd15a9f70649069430f14a7a9c847813b7b7b32287f",
+    "files/rush/progress_0.json": "73a37807d0f7aeb993fdedc04f69c25f9026a51abfe296e3a84da98836a7ec50",
+    "files/rush/progress_1.json": "d31b09da263ca4f0fb8e3f7e4212cd03b2004f04b7aacd2044691f31d9097a20"
+  },
+  "identical": false,
+  "scope": "initial adb install -r timed out on the locked screen; installed hash verified after owner unlocked",
+  "all_previous_album_values_retained": true,
+  "added_album_fields": [
+    "classic_replay_clear",
+    "rush_replay_clear",
+    "visit_mono",
+    "visit_scope",
+    "visit_wall"
+  ],
+  "latest_album_revisions": [
+    14,
+    15
+  ],
+  "before_and_after_other_files_identical": true
+}

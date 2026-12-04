@@ -1,0 +1,59 @@
+{
+  "verified_removed": [
+    {
+      "directory": "build/stage2/completion/paid-regression-20261204-102000/classic-downgrade/b1",
+      "archive": "build/stage2/completion/paid-regression-20261204-102000/classic-downgrade/b1.zip",
+      "zip_sha256": "f32f5ecbd83a03e4d12836695832ca6cfc8578e12129e0a040c1647adb88d6f7",
+      "verified_archive_files": 110,
+      "logical_bytes": 1516128
+    },
+    {
+      "directory": "build/stage2/completion/paid-regression-20261204-102000/inventory-downgrade/gate-a",
+      "archive": "build/stage2/completion/paid-regression-20261204-102000/inventory-downgrade/gate-a.zip",
+      "zip_sha256": "d415c72879d916bb94fdc7a0d7ec857597b8473e970e1a6181ec63a89135d5eb",
+      "verified_archive_files": 100,
+      "logical_bytes": 1475881
+    },
+    {
+      "directory": "build/stage2/completion/paid-regression-20261204-102000/v6-downgrade/previous",
+      "archive": "build/stage2/completion/paid-regression-20261204-102000/v6-downgrade/previous.zip",
+      "zip_sha256": "e4279a7e0739466d25b53099c93a0c73d4d6fb3d91874b12cf6218d4bd14e417",
+      "verified_archive_files": 118,
+      "logical_bytes": 1568268
+    },
+    {
+      "directory": "build/stage2/completion/paid-regression-20261204-102000/v6-original/previous",
+      "archive": "build/stage2/completion/paid-regression-20261204-102000/v6-original/previous.zip",
+      "zip_sha256": "e4279a7e0739466d25b53099c93a0c73d4d6fb3d91874b12cf6218d4bd14e417",
+      "verified_archive_files": 118,
+      "logical_bytes": 1568268
+    },
+    {
+      "directory": "build/2iqa/v6/previous",
+      "archive": "build/2iqa/v6/previous.zip",
+      "zip_sha256": "e4279a7e0739466d25b53099c93a0c73d4d6fb3d91874b12cf6218d4bd14e417",
+      "verified_archive_files": 118,
+      "logical_bytes": 1568268
+    },
+    {
+      "directory": "build/2iqa/v7/previous",
+      "archive": "build/2iqa/v7/previous.zip",
+      "zip_sha256": "d6bd70f97dbf459f0bb67d8094e541d553b34a7fe787395776008db84703b30c",
+      "verified_archive_files": 132,
+      "overwritten_test": "tests/rush_downgrade_reader.gd",
+      "logical_bytes": 1631109
+    },
+    {
+      "directory": "build/2iqa/v8/previous",
+      "archive": "build/2iqa/v8/previous.zip",
+      "zip_sha256": "299c24cc155cd3b03a82e926a5820e755e1c393b4299af31bc307a6c0d65ba89",
+      "verified_archive_files": 138,
+      "overwritten_test": "tests/rush_downgrade_reader.gd",
+      "logical_bytes": 1657920
+    }
+  ],
+  "logical_bytes": 10985842.0,
+  "free_before": 22858240000,
+  "free_after": 22871179264,
+  "observed_delta": 12939264
+}

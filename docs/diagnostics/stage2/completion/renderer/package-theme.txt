@@ -1,0 +1,20 @@
+      spec resource 0x7f030013 com.romiqolab.arrowflow:attr/windowSplashScreenAnimatedIcon: flags=0x00000000
+        resource 0x7f030013 com.romiqolab.arrowflow:attr/windowSplashScreenAnimatedIcon: <bag>
+      spec resource 0x7f06000f com.romiqolab.arrowflow:drawable/romiqo_studio: flags=0x00000000
+      spec resource 0x7f060010 com.romiqolab.arrowflow:drawable/studio_launch: flags=0x00000000
+        resource 0x7f060010 com.romiqolab.arrowflow:drawable/studio_launch: t=0x03 d=0x00000046 (s=0x0008 r=0x00)
+          (string8) "res/drawable/studio_launch.xml"
+        resource 0x7f06000f com.romiqolab.arrowflow:drawable/romiqo_studio: t=0x03 d=0x00000036 (s=0x0008 r=0x00)
+          (string8) "res/drawable-nodpi-v4/romiqo_studio.png"
+      spec resource 0x7f0c0008 com.romiqolab.arrowflow:style/GodotAppMainTheme: flags=0x00000000
+      spec resource 0x7f0c0009 com.romiqolab.arrowflow:style/GodotAppSplashTheme: flags=0x00000400
+        resource 0x7f0c0008 com.romiqolab.arrowflow:style/GodotAppMainTheme: <bag>
+          #0 (Key=0x01010031): (color) #ff040a1b
+          #1 (Key=0x01010054): (color) #ff040a1b
+          #2 (Key=0x01010451): (color) #ff040a1b
+          #3 (Key=0x01010452): (color) #ff040a1b
+        resource 0x7f0c0009 com.romiqolab.arrowflow:style/GodotAppSplashTheme: <bag>
+          #2 (Key=0x7f030015): (color) #ff040a1b
+        resource 0x7f0c0009 com.romiqolab.arrowflow:style/GodotAppSplashTheme: <bag>
+          #0 (Key=0x0101062c): (color) #ff040a1b
+          #4 (Key=0x7f030015): (color) #ff040a1b

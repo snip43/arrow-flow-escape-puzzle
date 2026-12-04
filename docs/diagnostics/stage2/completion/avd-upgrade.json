@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-04T07:48:44.404930+00:00",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "android": "14",
+  "package": "com.romiqolab.arrowflow",
+  "from_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+  "installed_sha256": "3fdc06476889afda5bfdad0f09623fb91ceb63507a526bce2edf94a2bee3665f",
+  "adb_install": "Performing Streamed Install\r\nSuccess",
+  "before": {
+    "files/arrow_flow/save_a.json": "41d8eba27d265b2d1625a1b526ad7606bd3e9dfee7a23baa8137218af119bf55",
+    "files/arrow_flow/save_a.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json": "3c99e50bd0a0769560a28f6fb87a04bb0bde015abd484ab66c514c55c14b1ef3",
+    "files/preferences/display_0.json": "4137b35aaac53b16dca33a4261600a43239f963773a0920409b9fafa43108111",
+    "files/preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b",
+    "files/preferences/stickers_arrow_flow_0.json": "1660fdabb5873f305f27cc3b207ed2d5d99ed9d10fa3f61b25ce75c10c7f2f4d",
+    "files/preferences/stickers_arrow_flow_1.json": "ba54789a6fa6ba3cce769efb41349829a4bd9745e777f774c5d3941c279b0ea7",
+    "files/preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186",
+    "files/rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"
+  },
+  "after": {
+    "files/arrow_flow/save_a.json": "41d8eba27d265b2d1625a1b526ad7606bd3e9dfee7a23baa8137218af119bf55",
+    "files/arrow_flow/save_a.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json.expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/arrow_flow/save_b.json": "3c99e50bd0a0769560a28f6fb87a04bb0bde015abd484ab66c514c55c14b1ef3",
+    "files/preferences/display_0.json": "4137b35aaac53b16dca33a4261600a43239f963773a0920409b9fafa43108111",
+    "files/preferences/settings_0.json": "848e747bb8a46db8f64c43b471539018ed025039ee121661b9c39203865e012b",
+    "files/preferences/stickers_arrow_flow_0.json": "1660fdabb5873f305f27cc3b207ed2d5d99ed9d10fa3f61b25ce75c10c7f2f4d",
+    "files/preferences/stickers_arrow_flow_1.json": "ba54789a6fa6ba3cce769efb41349829a4bd9745e777f774c5d3941c279b0ea7",
+    "files/preferences/settings_1.json": "fb1176f0fc23577a47904d158fbc1e1f984e5caf76557b2b1f11b6725c091186",
+    "files/rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"
+  },
+  "identical": true,
+  "local_private_backup": "build\\stage2\\completion\\avd-original-20261204-104828",
+  "scope": "in-place installation before launching the new version"
+}

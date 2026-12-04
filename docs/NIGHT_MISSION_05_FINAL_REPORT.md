@@ -1,5 +1,28 @@
 # NIGHT MISSION 05 — Neon Premium
 
+## Gate 2I · продолжение 4 декабря 2026 года
+
+Финальный APK собран из `21d6e14b9ef0fc22106e045b9adc2b8feb1d0beb` в рабочей ветке `stage/2-neon-redesign`. В сборку вошли исправление `602e335`, учёт высоты обучения Rush, одна кнопка настроек Classic, перенос описаний магазина и исправление отображения фирменной графики на программном GLES. [Отчёт Gate 2I](STAGE_2I_REPORT.md).
+
+| Артефакт | Результат |
+|---|---|
+| Финальный APK | `build/stage2/completion/renderer/arrow-flow-neon-2i-final.apk`, 60 404 609 байт |
+| SHA-256 | `302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d` |
+| Бинарный аудит | ZIP, подписи v1/v2/v3, обе ABI, 118 ссылок, 37 изображений, аудио и каталоги. [Протокол](diagnostics/stage2/completion/renderer/package.json) |
+| Регрессия сохранений | 132 принудительных завершения Godot, пять старых читателей и 9 проверок dual-checkpoint. [Диагностика](diagnostics/stage2/completion/) |
+| Обновление | Проверено на ARM64 LMR-LX9 и выделенном Android 14 x86_64. [Телефон](diagnostics/stage2/completion/renderer/physical-install.json) · [Эмулятор](diagnostics/stage2/completion/renderer/avd-upgrade.json) |
+| Ручная визуальная приёмка | **PENDING OWNER QA** |
+
+Установка финального APK поверх установленного приложения с сохранением данных, из корня проекта в PowerShell
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r ".\build\stage2\completion\renderer\arrow-flow-neon-2i-final.apk"
+```
+
+## Архив предыдущего прогона от d40e737
+
+Далее приведены результаты и ограничения на момент первой остановки, включая прежнюю сборку и команду её установки.
+
 **Собран и проверен APK-кандидат. Gate I остановлен по дисковому порогу. Расширенные аварийные испытания и Android-приёмка остаются открытыми.** Рабочая ветка `stage/2-neon-redesign` основана на принятом Night 04 `8e5a09161844a0247da8fb09cf493406c60bebe4`. Ветка `main` остаётся на принятой версии.
 
 ## Этапы и коммиты

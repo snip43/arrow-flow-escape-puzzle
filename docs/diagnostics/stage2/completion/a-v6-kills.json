@@ -1,0 +1,1109 @@
+[
+  {
+    "item": "freeze",
+    "boundary": "before",
+    "writer": 26880,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "4bccce1db8c275805c3f2cf90906e5dcb264155d9313d8f5f715dd902c290bcf"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 18504
+    },
+    "compete": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "4bccce1db8c275805c3f2cf90906e5dcb264155d9313d8f5f715dd902c290bcf"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 12552
+    },
+    "first": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "4bccce1db8c275805c3f2cf90906e5dcb264155d9313d8f5f715dd902c290bcf"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 5292
+    },
+    "again": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "4bccce1db8c275805c3f2cf90906e5dcb264155d9313d8f5f715dd902c290bcf"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 15352
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "renamed",
+    "writer": 6404,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "6463d403d19e43efa505ea4c33c3d429fdc4e445b9a937b70bdf3c9430df52b2"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 26452
+    },
+    "compete": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "6463d403d19e43efa505ea4c33c3d429fdc4e445b9a937b70bdf3c9430df52b2"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 28136
+    },
+    "first": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "6463d403d19e43efa505ea4c33c3d429fdc4e445b9a937b70bdf3c9430df52b2"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 17988
+    },
+    "again": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "6463d403d19e43efa505ea4c33c3d429fdc4e445b9a937b70bdf3c9430df52b2"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 25452
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "activated",
+    "writer": 23708,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "79b6ab82d83d94a9c986bf950231a54f99462ccd2c881ae7925b97a822095301"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 2248
+    },
+    "compete": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "79b6ab82d83d94a9c986bf950231a54f99462ccd2c881ae7925b97a822095301"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 35084
+    },
+    "first": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "79b6ab82d83d94a9c986bf950231a54f99462ccd2c881ae7925b97a822095301"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 1944
+    },
+    "again": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "1c6dffb82d8e7e8560b0f6e6cd0ed1f7d839259c344e4ce759587f0e9c63338e",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "79b6ab82d83d94a9c986bf950231a54f99462ccd2c881ae7925b97a822095301"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 9996
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "torn-clock",
+    "writer": 32204,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "69d1ce6dc2af7aa5db56959fe2d0659fa441b675cd2706ac07d16dd9b1159549"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 29424
+    },
+    "compete": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "02e0685b216c9c16f89f15bae1efe22f3543b869d54f6af83fd1c02e0059047b",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "69d1ce6dc2af7aa5db56959fe2d0659fa441b675cd2706ac07d16dd9b1159549"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 34668
+    },
+    "first": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "02e0685b216c9c16f89f15bae1efe22f3543b869d54f6af83fd1c02e0059047b",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "69d1ce6dc2af7aa5db56959fe2d0659fa441b675cd2706ac07d16dd9b1159549"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 4500
+    },
+    "again": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "02e0685b216c9c16f89f15bae1efe22f3543b869d54f6af83fd1c02e0059047b",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "69d1ce6dc2af7aa5db56959fe2d0659fa441b675cd2706ac07d16dd9b1159549"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 6396
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "clock",
+    "writer": 23012,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "6de17c5a0835ebedf94c876a2ab6fa85a11533e1e451ce8221fa1a04fffd08cf"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 33304
+    },
+    "compete": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "6de17c5a0835ebedf94c876a2ab6fa85a11533e1e451ce8221fa1a04fffd08cf"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 21692
+    },
+    "first": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "6de17c5a0835ebedf94c876a2ab6fa85a11533e1e451ce8221fa1a04fffd08cf"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 15008
+    },
+    "again": {
+      "hashes": {
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "6de17c5a0835ebedf94c876a2ab6fa85a11533e1e451ce8221fa1a04fffd08cf"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 26956
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "exit-before",
+    "writer": 35520,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "3ab9fdee0ca8ad169d9dd4376b1a18c13d5be680bcd1ab34d1f9a1743a1c0b79"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 29088
+    },
+    "compete": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "3ab9fdee0ca8ad169d9dd4376b1a18c13d5be680bcd1ab34d1f9a1743a1c0b79"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 35816
+    },
+    "first": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "3ab9fdee0ca8ad169d9dd4376b1a18c13d5be680bcd1ab34d1f9a1743a1c0b79"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 29352
+    },
+    "again": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "3ab9fdee0ca8ad169d9dd4376b1a18c13d5be680bcd1ab34d1f9a1743a1c0b79"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 3756
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "exit-renamed",
+    "writer": 31668,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "581d51d6d050c7809e3d4cdb6dc695499f08ed7e2b8ff551a1e0db0a67335c8c"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 13488
+    },
+    "compete": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "097ea30f72ffc778acad7460fc8bf31575777eac2001c772ee2030cf496949b1"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 36316
+    },
+    "first": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "097ea30f72ffc778acad7460fc8bf31575777eac2001c772ee2030cf496949b1"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 14928
+    },
+    "again": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "097ea30f72ffc778acad7460fc8bf31575777eac2001c772ee2030cf496949b1"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 29032
+    }
+  },
+  {
+    "item": "freeze",
+    "boundary": "exit-presented",
+    "writer": 18440,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "6cfed2b6463f902fde65153847fc035e028cb95bf453808e69195952009a470e"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 6784
+    },
+    "compete": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "097ea30f72ffc778acad7460fc8bf31575777eac2001c772ee2030cf496949b1"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 6752
+    },
+    "first": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "097ea30f72ffc778acad7460fc8bf31575777eac2001c772ee2030cf496949b1"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 404
+    },
+    "again": {
+      "hashes": {
+        "rush_0edcf168dfc8626c7787b139.clock": "70eb56ae33b47fffb1186bdbb08eb7c76ba0453ca89d2413128837571c95d22a",
+        "rush_fc219be18adf655e07802c2a.clock": "6c20fc71598127e7886b540078fae49116ffc11bc7f240d4d63646c8679820d3",
+        "save_a.json": "67c62db9545bbf1e1234e39934bb4c0ebf6c17ba177eebf12d4d793f0344913c",
+        "save_b.json": "097ea30f72ffc778acad7460fc8bf31575777eac2001c772ee2030cf496949b1"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 25156
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "before",
+    "writer": 36072,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "9ca9f2d88fe2bb0c5bacbe834d5e716136105a38452fc1297f33d07653e472e0"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 20884
+    },
+    "compete": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "9ca9f2d88fe2bb0c5bacbe834d5e716136105a38452fc1297f33d07653e472e0"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 36296
+    },
+    "first": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "9ca9f2d88fe2bb0c5bacbe834d5e716136105a38452fc1297f33d07653e472e0"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 17600
+    },
+    "again": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "9ca9f2d88fe2bb0c5bacbe834d5e716136105a38452fc1297f33d07653e472e0"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 1912
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "renamed",
+    "writer": 36844,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "bccb19256cfe9fc27be4de319ce75937baf72ee7c9f3d94858fcd994e331529e"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 4152
+    },
+    "compete": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "bccb19256cfe9fc27be4de319ce75937baf72ee7c9f3d94858fcd994e331529e"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 35588
+    },
+    "first": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "bccb19256cfe9fc27be4de319ce75937baf72ee7c9f3d94858fcd994e331529e"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 5132
+    },
+    "again": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "bccb19256cfe9fc27be4de319ce75937baf72ee7c9f3d94858fcd994e331529e"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 21236
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "activated",
+    "writer": 36800,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "1f5a2e23cb88323a7ba3c9652defea1c4132d6a3f29d6679a52a4ea1e86ac4c9"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 31136
+    },
+    "compete": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "1f5a2e23cb88323a7ba3c9652defea1c4132d6a3f29d6679a52a4ea1e86ac4c9"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 36176
+    },
+    "first": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "1f5a2e23cb88323a7ba3c9652defea1c4132d6a3f29d6679a52a4ea1e86ac4c9"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 17384
+    },
+    "again": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "20c1162dc53d2765218c09fa10de4629a8217218231ac7ab3c5e71ab105e029f",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "1f5a2e23cb88323a7ba3c9652defea1c4132d6a3f29d6679a52a4ea1e86ac4c9"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 35728
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "torn-clock",
+    "writer": 6116,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "c7caeab6a196ed7677158322a388667b815ed1b33ab500cbcf393819c18f7a1b"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 12100
+    },
+    "compete": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "b01036d0e29a6df0ff4974bf76669c290b4a4843b7a41df924b4e7b11cd630ba",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "c7caeab6a196ed7677158322a388667b815ed1b33ab500cbcf393819c18f7a1b"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 3756
+    },
+    "first": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "b01036d0e29a6df0ff4974bf76669c290b4a4843b7a41df924b4e7b11cd630ba",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "c7caeab6a196ed7677158322a388667b815ed1b33ab500cbcf393819c18f7a1b"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 4328
+    },
+    "again": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "b01036d0e29a6df0ff4974bf76669c290b4a4843b7a41df924b4e7b11cd630ba",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "c7caeab6a196ed7677158322a388667b815ed1b33ab500cbcf393819c18f7a1b"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 2588
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "clock",
+    "writer": 30220,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "014d9fa36813da9d4f17c8d4c392ce2b7461dfc525490c356abe543cb9b4791a"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 444
+    },
+    "compete": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "014d9fa36813da9d4f17c8d4c392ce2b7461dfc525490c356abe543cb9b4791a"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 28504
+    },
+    "first": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "014d9fa36813da9d4f17c8d4c392ce2b7461dfc525490c356abe543cb9b4791a"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 35664
+    },
+    "again": {
+      "hashes": {
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "014d9fa36813da9d4f17c8d4c392ce2b7461dfc525490c356abe543cb9b4791a"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 31388
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "exit-before",
+    "writer": 36420,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "29bc3a5c793071fa6a85773c1610033f962e496069fc69b6fe7cd383894ba368"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 11332
+    },
+    "compete": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "29bc3a5c793071fa6a85773c1610033f962e496069fc69b6fe7cd383894ba368"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 36656
+    },
+    "first": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "29bc3a5c793071fa6a85773c1610033f962e496069fc69b6fe7cd383894ba368"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 25676
+    },
+    "again": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "29bc3a5c793071fa6a85773c1610033f962e496069fc69b6fe7cd383894ba368"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 28180
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "exit-renamed",
+    "writer": 33352,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "22857def16f3b5011e18f3debaff56e1416e42d6b1aa611cf8695856061b7163"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 25988
+    },
+    "compete": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "0913671256ce37061edf5977cb2559ee6118ebd32cfaa48a9b6183397a7c4046"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 14788
+    },
+    "first": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "0913671256ce37061edf5977cb2559ee6118ebd32cfaa48a9b6183397a7c4046"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 34700
+    },
+    "again": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "0913671256ce37061edf5977cb2559ee6118ebd32cfaa48a9b6183397a7c4046"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 35660
+    }
+  },
+  {
+    "item": "slow",
+    "boundary": "exit-presented",
+    "writer": 30544,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "35806e07c6b3d9210d082a6f82a80e04c9ee79be7372d4cb767d887f973ee300"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 30088
+    },
+    "compete": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "0913671256ce37061edf5977cb2559ee6118ebd32cfaa48a9b6183397a7c4046"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 32924
+    },
+    "first": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "0913671256ce37061edf5977cb2559ee6118ebd32cfaa48a9b6183397a7c4046"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 3756
+    },
+    "again": {
+      "hashes": {
+        "rush_2ab3af9f552eaa290982e2c2.clock": "e20fa7e756d3de86b24d1da1df676a4324b5efe4a2279ffb08e209e516dc82c3",
+        "rush_aefb04061fd16f5c5865d81d.clock": "0ea67578d70d21bd06ef96e9153edf4c36e912b15a7c71facf5027d7b25bd299",
+        "save_a.json": "2fcedf8853287d87d8465807c78916ac4c846dce3a6f9fc5805dd918918bd582",
+        "save_b.json": "0913671256ce37061edf5977cb2559ee6118ebd32cfaa48a9b6183397a7c4046"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 34416
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "before",
+    "writer": 35740,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "b6b6600080d3495ed37d133cb6666921e399d0215685515e06604db3e29ce8f7"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 31808
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "b6b6600080d3495ed37d133cb6666921e399d0215685515e06604db3e29ce8f7"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 35968
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "b6b6600080d3495ed37d133cb6666921e399d0215685515e06604db3e29ce8f7"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 33896
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "b6b6600080d3495ed37d133cb6666921e399d0215685515e06604db3e29ce8f7"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 27572
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "renamed",
+    "writer": 35956,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "6d0cdf640648c82208318fe595b3f08090014b1ce45ce583698da53d4c6df119"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 12500
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "6d0cdf640648c82208318fe595b3f08090014b1ce45ce583698da53d4c6df119"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 23708
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "6d0cdf640648c82208318fe595b3f08090014b1ce45ce583698da53d4c6df119"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 29824
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "6d0cdf640648c82208318fe595b3f08090014b1ce45ce583698da53d4c6df119"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 18968
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "activated",
+    "writer": 12656,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "4f15bd7f35e305b87ae532bcdc662c32f62790b45693fc0d91076a4d8de71fe1"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 15336
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "4f15bd7f35e305b87ae532bcdc662c32f62790b45693fc0d91076a4d8de71fe1"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 36012
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "4f15bd7f35e305b87ae532bcdc662c32f62790b45693fc0d91076a4d8de71fe1"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 23048
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "52b554213cae1f1f674bb650aa36258ca916ba7cf9df9ea53dc01775498d9c28",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "4f15bd7f35e305b87ae532bcdc662c32f62790b45693fc0d91076a4d8de71fe1"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 4152
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "torn-clock",
+    "writer": 20092,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "afcc669a7a12791c60d7d5b37f131fb3dc65ce432efe03b88260b0b930e70eaa"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 30812
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "3b9315efca381a51d71ffc03ec700aa90cb66ae7cd786085749d9d9514ac9442",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "afcc669a7a12791c60d7d5b37f131fb3dc65ce432efe03b88260b0b930e70eaa"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 20096
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "3b9315efca381a51d71ffc03ec700aa90cb66ae7cd786085749d9d9514ac9442",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "afcc669a7a12791c60d7d5b37f131fb3dc65ce432efe03b88260b0b930e70eaa"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 24848
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "3b9315efca381a51d71ffc03ec700aa90cb66ae7cd786085749d9d9514ac9442",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "afcc669a7a12791c60d7d5b37f131fb3dc65ce432efe03b88260b0b930e70eaa"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 25172
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "clock",
+    "writer": 5948,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "1804b63a9c2d8fa589864aacdea1825d061df8040568ac93f399b9ffadc31dac"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 5836
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "1804b63a9c2d8fa589864aacdea1825d061df8040568ac93f399b9ffadc31dac"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 26652
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "1804b63a9c2d8fa589864aacdea1825d061df8040568ac93f399b9ffadc31dac"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 19796
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "1804b63a9c2d8fa589864aacdea1825d061df8040568ac93f399b9ffadc31dac"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 32052
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "exit-before",
+    "writer": 29064,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "3ae587e6a2c084e7953fc7fef3cb68be9dd7dcb162f537ebf0d5084420103989"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 23712
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "3ae587e6a2c084e7953fc7fef3cb68be9dd7dcb162f537ebf0d5084420103989"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 35180
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "3ae587e6a2c084e7953fc7fef3cb68be9dd7dcb162f537ebf0d5084420103989"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 26304
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "3ae587e6a2c084e7953fc7fef3cb68be9dd7dcb162f537ebf0d5084420103989"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 36140
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "exit-renamed",
+    "writer": 36148,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "5f882fd3ad4fef4cd4b38e6dcf18dc421e2a08cf8128ae7619c8ae83e43f2e90"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 28212
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "ccb639ce1ef30ce1179d879a6670588d56d3517cb96a8e8fc1a43501979039a5"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 17588
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "ccb639ce1ef30ce1179d879a6670588d56d3517cb96a8e8fc1a43501979039a5"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 12800
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "ccb639ce1ef30ce1179d879a6670588d56d3517cb96a8e8fc1a43501979039a5"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 25776
+    }
+  },
+  {
+    "item": "shield",
+    "boundary": "exit-presented",
+    "writer": 22144,
+    "kill": 1,
+    "seed": {
+      "hashes": {
+        "save_a.json": "4ff33e60e9db69906951de8012a721fa50c94c8e7d3638d363d00ac07a86dce7",
+        "save_b.json": "3c95ea717c2653c68eca097d8e216aed47c9b2814fc4a0581d984a2a15cdda6a"
+      },
+      "ok": true,
+      "phase": "seed",
+      "pid": 2588
+    },
+    "compete": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "ccb639ce1ef30ce1179d879a6670588d56d3517cb96a8e8fc1a43501979039a5"
+      },
+      "ok": true,
+      "phase": "compete",
+      "pid": 9868
+    },
+    "first": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "ccb639ce1ef30ce1179d879a6670588d56d3517cb96a8e8fc1a43501979039a5"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 3056
+    },
+    "again": {
+      "hashes": {
+        "rush_3f3e744460160b16324cfd5b.clock": "4af16bb5415c933dc91cde2169ae567317f2c21aa245f5dda9ecf057677da426",
+        "rush_76b113c7637e14eac412fce6.clock": "74d3a6d05d224a287ebeeeed2aaff3cdabdd120b42e23242a5abe5fd430d22f3",
+        "save_a.json": "629def696c3e481e260a24c3e7ced0cc9d55f36d27436463e6a128af0e6a2c04",
+        "save_b.json": "ccb639ce1ef30ce1179d879a6670588d56d3517cb96a8e8fc1a43501979039a5"
+      },
+      "ok": true,
+      "phase": "read",
+      "pid": 12888
+    }
+  }
+]
