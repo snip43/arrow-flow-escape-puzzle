@@ -85,6 +85,7 @@ func close_detail() -> void:
 func inspect_sticker(card:Button,key:String,threshold:int,value:int) -> void:
 	detail_art.texture=card.get_node("Art").texture
 	detail_art.material=card.get_node("Art").material
+	detail_art.self_modulate=card.get_node("Art").self_modulate
 	detail_text.text="%s\n%d / %d" % [title(key),mini(value,threshold),threshold]
 	layout.hide()
 	detail.show()
@@ -154,7 +155,7 @@ func open(album:Album) -> void:
 			if not unlocked:
 				var mat:=ShaderMaterial.new()
 				mat.shader=Shade
-				mat.set_shader_parameter("ink",get_theme_color("muted","Flow").darkened(.22))
+				badge.self_modulate=get_theme_color("muted","Flow").darkened(.22)
 				badge.material=mat
 			var label:=Label.new()
 			label.text=title(key)
