@@ -1,0 +1,6 @@
+package: name='com.romiqolab.arrowflow' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'21'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.VIBRATE'
+launchable-activity: name='com.godot.game.GodotApp'  label='Arrow Flow: Escape Puzzle' icon=''
+native-code: 'arm64-v8a' 'x86_64'

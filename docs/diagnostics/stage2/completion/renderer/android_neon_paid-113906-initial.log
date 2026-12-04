@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid.py", line 98, in <module>
+    run(p.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_paid.py", line 59, in run
+    assert use["item"]==item and board["board"]=="perimeter_55" and before["inventory"]["stock"][item]==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

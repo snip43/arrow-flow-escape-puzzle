@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_night04_performance.py", line 128, in <module>
+    run(parser.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_night04_performance.py", line 102, in run
+    sample(d,out,f"{board}-ordinary")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_night04_performance.py", line 63, in sample
+    panel(d)
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_night04_performance.py", line 72, in panel
+    d.screen(lambda p: qa.q.color(p, 95, 882)==qa.BUTTON and qa.q.color(p, 95, 780) in (qa.BUTTON, bytes.fromhex("192c37")), "Rush panel")
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1e_3b_2.py", line 55, in screen
+    classic.wait_for(lambda: predicate(self.game_pixels(1280)), label)
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_stage_1f_1.py", line 34, in wait_for
+    raise RuntimeError(message)
+RuntimeError: Rush panel

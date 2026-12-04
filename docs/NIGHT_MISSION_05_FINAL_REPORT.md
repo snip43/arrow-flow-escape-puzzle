@@ -2,21 +2,23 @@
 
 ## Gate 2I · продолжение 4 декабря 2026 года
 
-Финальный APK собран из `21d6e14b9ef0fc22106e045b9adc2b8feb1d0beb` в рабочей ветке `stage/2-neon-redesign`. В сборку вошли исправление `602e335`, учёт высоты обучения Rush, одна кнопка настроек Classic, перенос описаний магазина и исправление отображения фирменной графики на программном GLES. [Отчёт Gate 2I](STAGE_2I_REPORT.md).
+Кандидат с исправлением материалов собран из `21d6e14b9ef0fc22106e045b9adc2b8feb1d0beb` в рабочей ветке `stage/2-neon-redesign`. В сборку вошли исправление `602e335`, учёт высоты обучения Rush, одна кнопка настроек Classic, перенос описаний магазина и исправление отображения фирменной графики на программном GLES. [Отчёт Gate 2I](STAGE_2I_REPORT.md).
 
 | Артефакт | Результат |
 |---|---|
-| Финальный APK | `build/stage2/completion/renderer/arrow-flow-neon-2i-final.apk`, 60 404 609 байт |
+| Проверенный на LMR-LX9 APK | `build/stage2/completion/renderer/arrow-flow-neon-2i-final.apk`, 60 404 609 байт |
 | SHA-256 | `302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d` |
 | Бинарный аудит | ZIP, подписи v1/v2/v3, обе ABI, 118 ссылок, 37 изображений, аудио и каталоги. [Протокол](diagnostics/stage2/completion/renderer/package.json) |
 | Регрессия сохранений | 132 принудительных завершения Godot, пять старых читателей и 9 проверок dual-checkpoint. [Диагностика](diagnostics/stage2/completion/) |
 | Обновление | Проверено на ARM64 LMR-LX9 и выделенном Android 14 x86_64. [Телефон](diagnostics/stage2/completion/renderer/physical-install.json) · [Эмулятор](diagnostics/stage2/completion/renderer/avd-upgrade.json) |
 | Ручная визуальная приёмка | **PENDING OWNER QA** |
 
-Установка финального APK поверх установленного приложения с сохранением данных, из корня проекта в PowerShell
+После просмотра нативной заставки выпущена сборка из `eb430d01db43150bae0a1c64203358be6c653ba8`. В ней системная маска Android и изображение загрузки Godot учитывают ширину логотипа. Новый APK занимает 60 404 642 байта, SHA-256 `c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0`. [Двоичный аудит](diagnostics/stage2/completion/launch-fix/package.json).
+
+Установка наиболее свежей сборки поверх существующей игры, из корня проекта в PowerShell
 
 ```powershell
-& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r ".\build\stage2\completion\renderer\arrow-flow-neon-2i-final.apk"
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r ".\build\stage2\completion\launch-fix\arrow-flow-neon-2i-final.apk"
 ```
 
 ## Архив предыдущего прогона от d40e737

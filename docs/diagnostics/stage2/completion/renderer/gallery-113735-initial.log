@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_gallery.py", line 149, in <module>
+    run(parser.parse_args())
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_gallery.py", line 108, in run
+    d.press(360,1190); capture("shop","stage_2i_completion/desktop","shop-ru")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rko43\Documents\ChatGPT\ARROW FLOW_ ESCAPE PUZZLE\tests\android_neon_gallery.py", line 65, in capture
+    raise RuntimeError(f"Expected {key} in {theme}, last RMS {error:.1f}")
+RuntimeError: Expected shop in dark, last RMS 69.8
