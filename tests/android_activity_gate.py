@@ -24,7 +24,11 @@ parser.add_argument('--paid-back-confirmation', action='store_true', help='Exerc
 parser.add_argument('--diagnose', nargs='+', choices=('campaign','replace','configuration','stress','recording','original-recreation','legacy'),
                     help='Run selected phases for diagnosis only. This cannot produce an acceptance result.')
 parser.add_argument('--diagnostic-replace-start',type=int,choices=range(30),metavar='0..29')
+parser.add_argument('--stress-60', action='store_true', help='Run a separate uninterrupted 60-case replacement series.')
+parser.add_argument('--verify-engine', action='store_true', help='Require one native engine claim and initialization in the replacement PID.')
 args = parser.parse_args()
+if args.stress_60 and args.diagnose:
+    parser.error('The 60-case acceptance series cannot be resumed or combined with diagnosis')
 if args.diagnostic_replace_start is not None and (not args.diagnose or 'replace' not in args.diagnose):
     parser.error('A partial replacement series requires --diagnose replace')
 q.LOG = args.output.resolve()
@@ -129,6 +133,10 @@ def rec(d,n,mode,record,paid=None):
     new_tokens=activity_ids(lines,'wm_on_create_called',new)-{old_token}
     assert new_tokens,'distinct replacement Activity creation'
     engine=d.run('logcat','-d','-T',start,'ArrowFlowHost:I','Godot:V','godot:V','Process:I','libc:F','*:S')
+    if args.verify_engine or args.stress_60:
+        native_lines = [line for line in engine.splitlines() if len(line.split()) > 3 and line.split()[2] == new]
+        for marker in ('Claiming native engine', 'OnCreate: GodotFragment', 'Godot Engine v4.', 'OnGodotMainLoopStarted'):
+            assert sum(marker in line for line in native_lines) == 1, (n, new, marker)
     recovery_path='stock'
     if args.recovery=='project-phoenix':
         starts=[l for l in events.splitlines() if 'am_proc_start' in l and ','+q.classic.PACKAGE+',' in l]
@@ -167,7 +175,7 @@ def rec(d,n,mode,record,paid=None):
     (case/'events.txt').write_text('\n'.join(lines),encoding='utf-8')
     (case/'engine.txt').write_text(engine,encoding='utf-8')
     (case/'exit.txt').write_text(blocks[0] if blocks else 'No exit recorded for original PID',encoding='utf-8')
-    if paid or n in (0,1,2,29):
+    if paid or n in (0,1,2,29,59):
         (case/'interactive.png').write_bytes(d.frame())
     q.row(case='replace',n=n,mode=mode,recording=record,old=old,new=new,old_activity=old_token,
           replacement_activities=sorted(new_tokens),recovery=recovery_path,profiles=before,result='PASS')
@@ -220,7 +228,7 @@ if args.night04: d.configure_night04_matrix()
 def cycles():
     modes=['menu','classic','rush','menu-settings','classic-settings','rush-settings','classic-moving','rush-moving']
     first=args.diagnostic_replace_start or 0
-    for n in range(first,30):
+    for n in range(first,60 if args.stress_60 else 30):
         mode=modes[n%len(modes)]
         if n==first:d.cold()
         if mode.startswith('classic'):d.classic_board()
@@ -290,6 +298,8 @@ with contextlib.ExitStack() as stack:
             # then opens on the last levels instead of the tutorial used by the
             # lifecycle cases. Leave the dense profile as the final fixture.
             phases = ('configuration','replace','stress','recording','original-recreation','campaign','legacy')
+        if args.stress_60:
+            phases = ('replace',)
         for name in phases:
             run=cases[name]
             try:
@@ -316,6 +326,8 @@ if any(q.classic.PACKAGE in (q.LOG/(journal+'-continuous.txt')).read_text(errors
     q.diagnostic(d, 'system-failure')
     failed = True
 outcome=dict(apk=hashlib.sha256(q.APK.read_bytes()).hexdigest(), failed=failed)
+if args.stress_60:
+    outcome['continuous_stress'] = 60
 if args.diagnose:
     outcome['diagnostic_phases']=args.diagnose
     if args.diagnostic_replace_start is not None: outcome['diagnostic_replace_start']=args.diagnostic_replace_start

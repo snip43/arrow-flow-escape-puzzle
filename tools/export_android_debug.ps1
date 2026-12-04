@@ -84,6 +84,21 @@ try {
     $manifestFile = Join-Path $android 'AndroidManifest.xml'
     [xml]$manifest = Get-Content -Raw -LiteralPath $manifestFile
     $null = $manifest.manifest.application.SetAttribute('enableOnBackInvokedCallback', 'http://schemas.android.com/apk/res/android', 'true')
+    # Keep Phoenix's CLEAR_TASK and finishAndRemoveTask outside the game's task.
+    $androidNamespace = 'http://schemas.android.com/apk/res/android'
+    $phoenix = $manifest.CreateElement('activity')
+    $phoenix.SetAttribute('name', $androidNamespace, 'org.godotengine.godot.utils.ProcessPhoenix') | Out-Null
+    $phoenix.SetAttribute('taskAffinity', $androidNamespace, 'com.romiqolab.arrowflow.phoenix') | Out-Null
+    $manifest.manifest.application.AppendChild($phoenix) | Out-Null
+    $relay = $manifest.CreateElement('activity')
+    foreach ($attribute in @{
+        name='com.godot.game.GodotApp$RestartRelay'; process=':restartRelay'; exported='false';
+        excludeFromRecents='true'; taskAffinity='com.romiqolab.arrowflow.restartRelay';
+        theme='@android:style/Theme.Translucent.NoTitleBar'
+    }.GetEnumerator()) {
+        $relay.SetAttribute($attribute.Key, $androidNamespace, $attribute.Value) | Out-Null
+    }
+    $manifest.manifest.application.AppendChild($relay) | Out-Null
     $manifest.Save($manifestFile)
     [IO.File]::WriteAllText((Join-Path $stage 'android/.build_version'), '4.3.stable')
     New-Item -ItemType File -Force (Join-Path $android '.gdignore') | Out-Null

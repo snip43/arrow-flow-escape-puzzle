@@ -2,8 +2,12 @@ package com.godot.game;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.IBinder;
+import android.os.RemoteException;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
@@ -19,11 +23,25 @@ import org.godotengine.godot.GodotFragment;
 import org.godotengine.godot.GodotHost;
 import org.godotengine.godot.R;
 import org.godotengine.godot.utils.ProcessPhoenix;
+import java.lang.ref.WeakReference;
+import java.util.UUID;
 
 /** Application host for the 4.3 Android library, based on GodotActivity. */
 public class GodotApp extends FragmentActivity implements GodotHost {
     // Activity creation runs on the main thread. A cold Android process gets a fresh flag.
     private static boolean engineClaimed;
+    private static boolean restartRequested;
+    private static final Binder processLifetime = new Binder();
+    private static final String LIFETIME = "arrowflow.old_process";
+    private static final String LAUNCH = "arrowflow.launch";
+    private static final String GENERATION = "arrowflow.handoff";
+    private static WeakReference<GodotApp> owner = new WeakReference<>(null);
+    private String awaiting;
+    private final Runnable recoverOrphan = () -> {
+        // Force-stop can cancel the private relay after its generation was committed.
+        // A late relay only resumes the task, so this fallback cannot clear a live game.
+        if (awaiting != null && hasWindowFocus() && !isFinishing() && !isDestroyed()) claimDeferred();
+    };
     private GodotFragment fragment;
     private final ViewTreeObserver.OnGlobalLayoutListener fullscreenListener = this::onFullscreenLayout;
     private final Runnable restoreFullscreen = this::applyFullscreen;
@@ -35,12 +53,53 @@ public class GodotApp extends FragmentActivity implements GodotHost {
         if (engineClaimed) {
             // Restoring FragmentManager state here would initialize a second native engine.
             super.onCreate(null);
-            Log.i("ArrowFlowHost", "Replacing retired Godot process");
-            ProcessPhoenix.triggerRebirth(this);
+            GodotApp active = owner.get();
+            if (active != null && !active.isFinishing() && !active.isDestroyed()) {
+                Log.i("ArrowFlowHost", "Closing duplicate Activity while engine owner is live");
+                finish();
+                return;
+            }
+            restartGame(getIntent());
+            return;
+        }
+        awaiting = handoff().getString(GENERATION, null);
+        if (awaiting != null && !awaiting.equals(getIntent().getStringExtra(GENERATION))) {
+            // Framework can restore the old Activity record before the tagged relaunch.
+            // In particular, never restore a native GodotFragment into this placeholder.
+            super.onCreate(null);
+            Log.i("ArrowFlowHost", "Waiting for handoff " + awaiting);
             return;
         }
         engineClaimed = true;
+        owner = new WeakReference<>(this);
+        if (awaiting != null) consumeGeneration();
         super.onCreate(state);
+        attachEngine();
+    }
+
+    private SharedPreferences handoff() {
+        return getSharedPreferences("android_engine_handoff", MODE_PRIVATE);
+    }
+
+    private void consumeGeneration() {
+        awaiting = null;
+        handoff().edit().remove(GENERATION).apply();
+        getWindow().getDecorView().removeCallbacks(recoverOrphan);
+    }
+
+    private void claimDeferred() {
+        if (engineClaimed) {
+            finish();
+            return;
+        }
+        engineClaimed = true;
+        owner = new WeakReference<>(this);
+        consumeGeneration();
+        attachEngine();
+    }
+
+    private void attachEngine() {
+        Log.i("ArrowFlowHost", "Claiming native engine");
         setContentView(R.layout.godot_app_layout);
         if (getIntent().getBooleanExtra("force_quit_requested", false)) {
             ProcessPhoenix.forceQuit(this);
@@ -74,7 +133,9 @@ public class GodotApp extends FragmentActivity implements GodotHost {
         if (intent.getBooleanExtra("force_quit_requested", false)) {
             ProcessPhoenix.forceQuit(this);
         } else if (intent.getBooleanExtra("new_launch_requested", false)) {
-            ProcessPhoenix.triggerRebirth(this, new Intent(intent).putExtra("new_launch_requested", false));
+            restartGame(intent);
+        } else if (awaiting != null && awaiting.equals(intent.getStringExtra(GENERATION))) {
+            claimDeferred();
         } else if (fragment != null) {
             fragment.onNewIntent(intent);
         }
@@ -120,11 +181,17 @@ public class GodotApp extends FragmentActivity implements GodotHost {
 
     @Override public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);
+        if (awaiting != null) {
+            View decor = getWindow().getDecorView();
+            decor.removeCallbacks(recoverOrphan);
+            if (focused) decor.postDelayed(recoverOrphan, 2500);
+        }
         if (focused && fragment != null) getWindow().getDecorView().post(this::applyFullscreen);
     }
 
     @Override protected void onDestroy() {
         View decor = getWindow().getDecorView();
+        decor.removeCallbacks(recoverOrphan);
         decor.removeCallbacks(restoreFullscreen);
         decor.getViewTreeObserver().removeOnGlobalLayoutListener(fullscreenListener);
         super.onDestroy();
@@ -135,7 +202,83 @@ public class GodotApp extends FragmentActivity implements GodotHost {
     }
 
     @Override public void onGodotRestartRequested(Godot instance) {
-        runOnUiThread(() -> { if (getGodot() == instance) ProcessPhoenix.triggerRebirth(this); });
+        runOnUiThread(() -> { if (getGodot() == instance) restartGame(getIntent()); });
+    }
+
+    private void restartGame(Intent incoming) {
+        if (restartRequested) return;
+        restartRequested = true;
+        String generation = UUID.randomUUID().toString();
+        if (!handoff().edit().putString(GENERATION, generation).commit()) {
+            Log.w("ArrowFlowHost", "Could not persist handoff; using isolated relay task");
+        }
+        Intent launch = new Intent(incoming).setComponent(getComponentName())
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(GENERATION, generation)
+                .putExtra("new_launch_requested", false);
+        Bundle handoff = new Bundle();
+        handoff.putBinder(LIFETIME, processLifetime);
+        handoff.putParcelable(LAUNCH, launch);
+        Log.i("ArrowFlowHost", "Replacing retired Godot process");
+        // Phoenix adds CLEAR_TASK to its destination. Only its private relay task
+        // may be cleared. Android may already have restored the game's task.
+        ProcessPhoenix.triggerRebirth(this, new Intent(this, RestartRelay.class).putExtras(handoff));
+    }
+
+    /** Runs outside the engine process. Binder death covers either order of framework/Phoenix recovery. */
+    public static final class RestartRelay extends Activity implements IBinder.DeathRecipient {
+        private IBinder retired;
+        private boolean resumed;
+        private boolean delivered;
+
+        @Override protected void onCreate(Bundle state) {
+            super.onCreate(state);
+            Bundle extras = getIntent().getExtras();
+            retired = extras == null ? null : extras.getBinder(LIFETIME);
+            if (retired != null) {
+                try {
+                    retired.linkToDeath(this, 0);
+                } catch (RemoteException alreadyDead) {
+                    retired = null;
+                }
+            }
+        }
+
+        @Override public void binderDied() {
+            runOnUiThread(() -> {
+                retired = null;
+                deliverIfReady();
+            });
+        }
+
+        @Override protected void onResume() {
+            super.onResume();
+            resumed = true;
+            deliverIfReady();
+        }
+
+        @Override protected void onPause() {
+            resumed = false;
+            super.onPause();
+        }
+
+        private void deliverIfReady() {
+            if (!resumed || delivered || isFinishing() || isDestroyed()) return;
+            if (retired != null && retired.isBinderAlive()) return;
+            delivered = true;
+            Intent launch = getIntent().getParcelableExtra(LAUNCH);
+            if (launch == null) launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
+            launch.setClass(this, GodotApp.class)
+                    .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            Log.i("ArrowFlowHost", "Returning to game after retired process exit");
+            startActivity(launch);
+            finish();
+        }
+
+        @Override protected void onDestroy() {
+            if (retired != null) retired.unlinkToDeath(this, 0);
+            super.onDestroy();
+        }
     }
 
     @Override public void onActivityResult(int request, int result, Intent data) {

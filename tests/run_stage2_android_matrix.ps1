@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [Parameter(Mandatory)][string]$Python,
     [Parameter(Mandatory)][string]$Adb,
-    [ValidateSet('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade','lifecycle-diagnostic')]
+    [switch]$VerifyEngine,
+    [ValidateSet('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade','lifecycle-diagnostic','stress-60')]
     [string[]]$Phase=@('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade')
 )
 $ErrorActionPreference='Stop'
@@ -34,6 +35,7 @@ try {
         $extra=@()
         switch($name){
             'activity'     {$test='android_activity_gate'; $extra=@('--neon','--paid-back-confirmation')}
+            'stress-60'    {$test='android_activity_gate'; $extra=@('--neon','--stress-60')}
             'lifecycle-diagnostic' {$test='android_activity_gate'; $extra=@('--neon','--diagnose','stress','recording','original-recreation','replace','--diagnostic-replace-start','26')}
             'gallery'      {$test='android_neon_gallery'}
             'locale'       {$test='android_neon_locale'}
@@ -46,7 +48,8 @@ try {
             'navigation'   {$test='android_stage_1e_3b_2_fix2'; $extra=@('navigation','--neon')}
         }
         $dir=Join-Path $root ("$name-"+(Get-Date -Format 'yyyyMMdd-HHmmss'))
-        if($name -in ('activity','navigation')){
+        if($name -eq 'activity' -and $VerifyEngine){$extra+='--verify-engine'}
+        if($name -in ('activity','navigation','stress-60')){
             & $Python -B tests/archive_android_qa_profile.py @common --manifest-dir "$dir-prior"
             if($LASTEXITCODE){throw "Preserving synthetic profile failed before $name"}
         }
