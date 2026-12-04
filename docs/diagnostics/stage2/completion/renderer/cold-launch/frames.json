@@ -1,0 +1,1286 @@
+{
+  "apk_sha256": "302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d",
+  "game_pid": "21044",
+  "frames": [
+    {
+      "index": 0,
+      "t": 0.0,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.62
+    },
+    {
+      "index": 1,
+      "t": 0.814756,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.625
+    },
+    {
+      "index": 2,
+      "t": 0.852622,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.625
+    },
+    {
+      "index": 3,
+      "t": 0.877311,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.622
+    },
+    {
+      "index": 4,
+      "t": 0.9391,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.621
+    },
+    {
+      "index": 5,
+      "t": 0.9839,
+      "white_fraction": 0.0434,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 81.631
+    },
+    {
+      "index": 6,
+      "t": 1.018333,
+      "white_fraction": 0.013,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 75.065
+    },
+    {
+      "index": 7,
+      "t": 1.048611,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        94,
+        58,
+        266,
+        98
+      ],
+      "mark_rms": null,
+      "loading_distance": 58.265
+    },
+    {
+      "index": 8,
+      "t": 1.090422,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        90,
+        57,
+        270,
+        99
+      ],
+      "mark_rms": null,
+      "loading_distance": 48.225
+    },
+    {
+      "index": 9,
+      "t": 1.109267,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        90,
+        57,
+        270,
+        99
+      ],
+      "mark_rms": null,
+      "loading_distance": 48.209
+    },
+    {
+      "index": 10,
+      "t": 1.127322,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        88,
+        57,
+        272,
+        99
+      ],
+      "mark_rms": null,
+      "loading_distance": 44.819
+    },
+    {
+      "index": 11,
+      "t": 1.153533,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        86,
+        56,
+        274,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 43.028
+    },
+    {
+      "index": 12,
+      "t": 1.180878,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        85,
+        56,
+        275,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.955
+    },
+    {
+      "index": 13,
+      "t": 1.198133,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.864
+    },
+    {
+      "index": 14,
+      "t": 1.231544,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.818
+    },
+    {
+      "index": 15,
+      "t": 1.265422,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.818
+    },
+    {
+      "index": 16,
+      "t": 1.302622,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 17,
+      "t": 1.3458,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 18,
+      "t": 2.038367,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 19,
+      "t": 2.094833,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 20,
+      "t": 2.111989,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 21,
+      "t": 2.1543,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 22,
+      "t": 2.3664,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 23,
+      "t": 2.406244,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 24,
+      "t": 2.428778,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 25,
+      "t": 2.509644,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 26,
+      "t": 2.575789,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.817
+    },
+    {
+      "index": 27,
+      "t": 2.6463,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.816
+    },
+    {
+      "index": 28,
+      "t": 2.678078,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.993
+    },
+    {
+      "index": 29,
+      "t": 2.718756,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        84,
+        56,
+        276,
+        100
+      ],
+      "mark_rms": null,
+      "loading_distance": 41.993
+    },
+    {
+      "index": 30,
+      "t": 2.747489,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.013
+    },
+    {
+      "index": 31,
+      "t": 2.784089,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.442
+    },
+    {
+      "index": 32,
+      "t": 2.812678,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.442
+    },
+    {
+      "index": 33,
+      "t": 2.843967,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.44
+    },
+    {
+      "index": 34,
+      "t": 2.863844,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.441
+    },
+    {
+      "index": 35,
+      "t": 2.905622,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 36,
+      "t": 2.934133,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 37,
+      "t": 2.970822,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 38,
+      "t": 2.998689,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 39,
+      "t": 3.034822,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 40,
+      "t": 3.067189,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 41,
+      "t": 3.097944,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 42,
+      "t": 3.131311,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 43,
+      "t": 3.503878,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 42.439
+    },
+    {
+      "index": 44,
+      "t": 3.588156,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": null,
+      "mark_rms": null,
+      "loading_distance": 52.339
+    },
+    {
+      "index": 45,
+      "t": 3.677922,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        5,
+        43,
+        360,
+        113
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.167
+    },
+    {
+      "index": 46,
+      "t": 6.296611,
+      "white_fraction": 0.003,
+      "mark": null,
+      "bounds": [
+        21,
+        0,
+        334,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 2.257
+    },
+    {
+      "index": 47,
+      "t": 10.445056,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.704
+    },
+    {
+      "index": 48,
+      "t": 10.619189,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.706
+    },
+    {
+      "index": 49,
+      "t": 10.708733,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.707
+    },
+    {
+      "index": 50,
+      "t": 10.765656,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.695
+    },
+    {
+      "index": 51,
+      "t": 10.836656,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.696
+    },
+    {
+      "index": 52,
+      "t": 10.880522,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 53,
+      "t": 10.928311,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.693
+    },
+    {
+      "index": 54,
+      "t": 10.951978,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 55,
+      "t": 11.016756,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 56,
+      "t": 11.070956,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 57,
+      "t": 11.129222,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 58,
+      "t": 11.169044,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 59,
+      "t": 11.221389,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 60,
+      "t": 11.285633,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 61,
+      "t": 11.356267,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 62,
+      "t": 11.385344,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 63,
+      "t": 11.459556,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 64,
+      "t": 11.528167,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 65,
+      "t": 11.6229,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 66,
+      "t": 11.730644,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 67,
+      "t": 11.822278,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 68,
+      "t": 11.898244,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 69,
+      "t": 11.948633,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 70,
+      "t": 12.018822,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 71,
+      "t": 12.118433,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 72,
+      "t": 12.2236,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 73,
+      "t": 12.283889,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 74,
+      "t": 12.375622,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 75,
+      "t": 12.4523,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 76,
+      "t": 12.481378,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 77,
+      "t": 12.582233,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 78,
+      "t": 12.6394,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 79,
+      "t": 12.6981,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 80,
+      "t": 12.769622,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 81,
+      "t": 12.816044,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 82,
+      "t": 12.853267,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 83,
+      "t": 12.8932,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 84,
+      "t": 12.918889,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 85,
+      "t": 12.963733,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 86,
+      "t": 13.042189,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 87,
+      "t": 13.092944,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 88,
+      "t": 13.114089,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 89,
+      "t": 13.200533,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 90,
+      "t": 13.249711,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 91,
+      "t": 13.301211,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 92,
+      "t": 13.343322,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 93,
+      "t": 13.394767,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 94,
+      "t": 13.458822,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 95,
+      "t": 13.514956,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 96,
+      "t": 13.583778,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 97,
+      "t": 13.648756,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    },
+    {
+      "index": 98,
+      "t": 13.717567,
+      "white_fraction": 0.0,
+      "mark": null,
+      "bounds": [
+        24,
+        10,
+        336,
+        156
+      ],
+      "mark_rms": null,
+      "loading_distance": 42.694
+    }
+  ],
+  "studio_frames": {},
+  "loading_frame": 46,
+  "white_frames": [],
+  "mp4_sha256": "deb286c4b2bea7a52cbafeb91e849253d2410c60692501a07de4ae1f07161416"
+}

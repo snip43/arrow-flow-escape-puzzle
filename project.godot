@@ -6,7 +6,7 @@ config/name="ARROW FLOW: Escape Puzzle"
 config/icon="res://ui/neon/assets/branding/app_icon_512.png"
 boot_splash/bg_color=Color(0.0157,0.0392,0.1059,1)
 boot_splash/image="res://ui/neon/assets/branding/studio_logo.png"
-boot_splash/fullsize=false
+boot_splash/fullsize=true
 run/main_scene="res://scenes/startup.tscn"
 
 [display]
