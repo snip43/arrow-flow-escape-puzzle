@@ -93,7 +93,25 @@ try {
     New-Item -ItemType Directory -Path $drawable,$nodpi -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/neon_themes.xml') -Destination (Join-Path $android 'res/values/themes.xml') -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/studio_launch.xml') -Destination (Join-Path $drawable 'studio_launch.xml')
-    Copy-Item -LiteralPath (Join-Path $stage 'ui/neon/assets/branding/studio_logo.png') -Destination (Join-Path $nodpi 'romiqo_studio.png')
+    # Android masks and normalizes the launch icon. Bake an opaque square so
+    # its transparent margins cannot be trimmed from the wide studio wordmark.
+    Add-Type -AssemblyName System.Drawing
+    $mark = [Drawing.Image]::FromFile((Join-Path $stage 'ui/neon/assets/branding/studio_logo.png'))
+    $tile = [Drawing.Bitmap]::new(576,576)
+    $brush = [Drawing.Graphics]::FromImage($tile)
+    try {
+        $brush.Clear([Drawing.Color]::FromArgb(4,10,27))
+        $brush.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $width = 352
+        $height = [int][Math]::Round($width * $mark.Height / $mark.Width)
+        $rect = [Drawing.Rectangle]::new((576-$width)/2,(576-$height)/2,$width,$height)
+        $brush.DrawImage($mark,$rect)
+        $tile.Save((Join-Path $nodpi 'romiqo_studio.png'),[Drawing.Imaging.ImageFormat]::Png)
+    } finally {
+        $brush.Dispose()
+        $tile.Dispose()
+        $mark.Dispose()
+    }
     $scriptFile = Join-Path $android 'build.gradle'
     $scriptText = [IO.File]::ReadAllText($scriptFile).Replace("`r`n","`n")
     $debugBlock = "    signingConfigs {`n        debug {"
