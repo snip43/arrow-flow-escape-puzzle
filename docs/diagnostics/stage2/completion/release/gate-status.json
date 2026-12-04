@@ -1,0 +1,33 @@
+{
+  "gate": "2I",
+  "technical": "BLOCKED",
+  "owner_visual": "PENDING OWNER QA",
+  "apk_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "apk_source": "8d003e85d1f970870ee036e4e1bbf0f840efbc0d",
+  "device": "ArrowFlow1F1 Android 14 x86_64",
+  "continuous_replacements": {
+    "required": 30,
+    "consecutive_passes": 26,
+    "first_failed_case": 27,
+    "old_pid": 18574,
+    "new_main_pids": [
+      18943,
+      19071
+    ],
+    "evidence": "double-restart/result.json"
+  },
+  "diagnostic": {
+    "cold_starts": 20,
+    "home_returns": 30,
+    "additional_cases": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "evidence": "lifecycle-diagnostic/matrix.jsonl"
+  },
+  "strict_audit": "double-restart/full-audit.log",
+  "features": "feature-audit.json",
+  "baseline_apk_sha256": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527"
+}

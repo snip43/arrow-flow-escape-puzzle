@@ -1,0 +1,70 @@
+BEGIN stress
+{'case': 'cold', 'n': 0, 'mode': 'classic', 'pid': '19319', 'result': 'PASS'}
+{'case': 'home', 'n': 0, 'k': 0, 'mode': 'classic', 'settings': True, 'pid': '19319', 'result': 'PASS'}
+{'case': 'cold', 'n': 0, 'mode': 'rush', 'pid': '19557', 'result': 'PASS'}
+{'case': 'home', 'n': 0, 'k': 0, 'mode': 'rush', 'settings': True, 'pid': '19557', 'result': 'PASS'}
+{'case': 'cold', 'n': 1, 'mode': 'classic', 'pid': '19771', 'result': 'PASS'}
+{'case': 'home', 'n': 1, 'k': 0, 'mode': 'classic', 'settings': False, 'pid': '19771', 'result': 'PASS'}
+{'case': 'home', 'n': 1, 'k': 1, 'mode': 'classic', 'settings': True, 'pid': '19771', 'result': 'PASS'}
+{'case': 'cold', 'n': 1, 'mode': 'rush', 'pid': '20017', 'result': 'PASS'}
+{'case': 'home', 'n': 1, 'k': 0, 'mode': 'rush', 'settings': False, 'pid': '20017', 'result': 'PASS'}
+{'case': 'home', 'n': 1, 'k': 1, 'mode': 'rush', 'settings': True, 'pid': '20017', 'result': 'PASS'}
+{'case': 'cold', 'n': 2, 'mode': 'classic', 'pid': '20270', 'result': 'PASS'}
+{'case': 'home', 'n': 2, 'k': 0, 'mode': 'classic', 'settings': True, 'pid': '20270', 'result': 'PASS'}
+{'case': 'cold', 'n': 2, 'mode': 'rush', 'pid': '20482', 'result': 'PASS'}
+{'case': 'home', 'n': 2, 'k': 0, 'mode': 'rush', 'settings': True, 'pid': '20482', 'result': 'PASS'}
+{'case': 'cold', 'n': 3, 'mode': 'classic', 'pid': '20686', 'result': 'PASS'}
+{'case': 'home', 'n': 3, 'k': 0, 'mode': 'classic', 'settings': False, 'pid': '20686', 'result': 'PASS'}
+{'case': 'home', 'n': 3, 'k': 1, 'mode': 'classic', 'settings': True, 'pid': '20686', 'result': 'PASS'}
+{'case': 'cold', 'n': 3, 'mode': 'rush', 'pid': '20928', 'result': 'PASS'}
+{'case': 'home', 'n': 3, 'k': 0, 'mode': 'rush', 'settings': False, 'pid': '20928', 'result': 'PASS'}
+{'case': 'home', 'n': 3, 'k': 1, 'mode': 'rush', 'settings': True, 'pid': '20928', 'result': 'PASS'}
+{'case': 'cold', 'n': 4, 'mode': 'classic', 'pid': '21170', 'result': 'PASS'}
+{'case': 'home', 'n': 4, 'k': 0, 'mode': 'classic', 'settings': True, 'pid': '21170', 'result': 'PASS'}
+{'case': 'cold', 'n': 4, 'mode': 'rush', 'pid': '21374', 'result': 'PASS'}
+{'case': 'home', 'n': 4, 'k': 0, 'mode': 'rush', 'settings': True, 'pid': '21374', 'result': 'PASS'}
+{'case': 'cold', 'n': 5, 'mode': 'classic', 'pid': '21584', 'result': 'PASS'}
+{'case': 'home', 'n': 5, 'k': 0, 'mode': 'classic', 'settings': False, 'pid': '21584', 'result': 'PASS'}
+{'case': 'home', 'n': 5, 'k': 1, 'mode': 'classic', 'settings': True, 'pid': '21584', 'result': 'PASS'}
+{'case': 'cold', 'n': 5, 'mode': 'rush', 'pid': '21828', 'result': 'PASS'}
+{'case': 'home', 'n': 5, 'k': 0, 'mode': 'rush', 'settings': False, 'pid': '21828', 'result': 'PASS'}
+{'case': 'home', 'n': 5, 'k': 1, 'mode': 'rush', 'settings': True, 'pid': '21828', 'result': 'PASS'}
+{'case': 'cold', 'n': 6, 'mode': 'classic', 'pid': '22058', 'result': 'PASS'}
+{'case': 'home', 'n': 6, 'k': 0, 'mode': 'classic', 'settings': True, 'pid': '22058', 'result': 'PASS'}
+{'case': 'cold', 'n': 6, 'mode': 'rush', 'pid': '22267', 'result': 'PASS'}
+{'case': 'home', 'n': 6, 'k': 0, 'mode': 'rush', 'settings': True, 'pid': '22267', 'result': 'PASS'}
+{'case': 'cold', 'n': 7, 'mode': 'classic', 'pid': '22477', 'result': 'PASS'}
+{'case': 'home', 'n': 7, 'k': 0, 'mode': 'classic', 'settings': False, 'pid': '22477', 'result': 'PASS'}
+{'case': 'home', 'n': 7, 'k': 1, 'mode': 'classic', 'settings': True, 'pid': '22477', 'result': 'PASS'}
+{'case': 'cold', 'n': 7, 'mode': 'rush', 'pid': '22725', 'result': 'PASS'}
+{'case': 'home', 'n': 7, 'k': 0, 'mode': 'rush', 'settings': False, 'pid': '22725', 'result': 'PASS'}
+{'case': 'home', 'n': 7, 'k': 1, 'mode': 'rush', 'settings': True, 'pid': '22725', 'result': 'PASS'}
+{'case': 'cold', 'n': 8, 'mode': 'classic', 'pid': '22966', 'result': 'PASS'}
+{'case': 'home', 'n': 8, 'k': 0, 'mode': 'classic', 'settings': True, 'pid': '22966', 'result': 'PASS'}
+{'case': 'cold', 'n': 8, 'mode': 'rush', 'pid': '23173', 'result': 'PASS'}
+{'case': 'home', 'n': 8, 'k': 0, 'mode': 'rush', 'settings': True, 'pid': '23173', 'result': 'PASS'}
+{'case': 'cold', 'n': 9, 'mode': 'classic', 'pid': '23374', 'result': 'PASS'}
+{'case': 'home', 'n': 9, 'k': 0, 'mode': 'classic', 'settings': False, 'pid': '23374', 'result': 'PASS'}
+{'case': 'home', 'n': 9, 'k': 1, 'mode': 'classic', 'settings': True, 'pid': '23374', 'result': 'PASS'}
+{'case': 'cold', 'n': 9, 'mode': 'rush', 'pid': '23615', 'result': 'PASS'}
+{'case': 'home', 'n': 9, 'k': 0, 'mode': 'rush', 'settings': False, 'pid': '23615', 'result': 'PASS'}
+{'case': 'home', 'n': 9, 'k': 1, 'mode': 'rush', 'settings': True, 'pid': '23615', 'result': 'PASS'}
+{'case': 'phase-stress', 'result': 'PASS'}
+BEGIN recording
+{'case': 'steady-classic-plain', 'result': 'PASS', 'pid': '23852'}
+{'case': 'steady-classic-capture', 'result': 'PASS', 'pid': '24014'}
+{'case': 'steady-rush-plain', 'result': 'PASS', 'pid': '24232'}
+{'case': 'steady-rush-capture', 'result': 'PASS', 'pid': '24395'}
+{'case': 'phase-recording', 'result': 'PASS'}
+BEGIN original-recreation
+{'case': 'recreate-classic-plain', 'result': 'PASS', 'pid': '24653', 'after': '24870', 'old_activity': '196219695'}
+{'case': 'recreate-classic-capture', 'result': 'PASS', 'pid': '25015', 'after': '25278', 'old_activity': '177602208'}
+{'case': 'recreate-rush-plain', 'result': 'PASS', 'pid': '25415', 'after': '25631', 'old_activity': '47662799'}
+{'case': 'recreate-rush-capture', 'result': 'PASS', 'pid': '25777', 'after': '26081', 'old_activity': '12160909'}
+{'case': 'phase-original-recreation', 'result': 'PASS'}
+BEGIN replace
+{'case': 'replace', 'n': 26, 'mode': 'rush', 'recording': True, 'old': '26226', 'new': '26552', 'old_activity': '90815646', 'replacement_activities': ['123536134'], 'recovery': 'project-phoenix', 'profiles': {'preferences/last_campaign_0.json': '91f775cac5746ebbd7cd8f28e1fff2e51e9bf165fa08eeb83e6450caf5af4b79', 'preferences/last_campaign_1.json': '0c4547d400b39e2f2036789f15cd9096d5ae50589eb6e27698b791581ae8a9ab', 'preferences/stickers_arrow_flow_0.json': 'cce1ce3937e94581a60623029ec067959b5810ef22ae51d367e68dbcddc9183b', 'preferences/stickers_arrow_flow_1.json': '5276896fa29981f4d6343d6f5810febf2f9204a5659f8cdf954df0d53d648f6e'}, 'result': 'PASS'}
+{'case': 'replace', 'n': 27, 'mode': 'menu-settings', 'recording': False, 'old': '26552', 'new': '26874', 'old_activity': '123536134', 'replacement_activities': ['62585941'], 'recovery': 'framework-after-self-exit', 'profiles': {'preferences/last_campaign_0.json': '91f775cac5746ebbd7cd8f28e1fff2e51e9bf165fa08eeb83e6450caf5af4b79', 'preferences/last_campaign_1.json': '0c4547d400b39e2f2036789f15cd9096d5ae50589eb6e27698b791581ae8a9ab', 'preferences/stickers_arrow_flow_0.json': 'cce1ce3937e94581a60623029ec067959b5810ef22ae51d367e68dbcddc9183b', 'preferences/stickers_arrow_flow_1.json': '5276896fa29981f4d6343d6f5810febf2f9204a5659f8cdf954df0d53d648f6e'}, 'result': 'PASS'}
+{'case': 'replace', 'n': 28, 'mode': 'classic-settings', 'recording': True, 'old': '26874', 'new': '27303', 'old_activity': '62585941', 'replacement_activities': ['24287737'], 'recovery': 'project-phoenix', 'profiles': {'preferences/last_campaign_0.json': '91f775cac5746ebbd7cd8f28e1fff2e51e9bf165fa08eeb83e6450caf5af4b79', 'preferences/last_campaign_1.json': '02f75fba816dacb0edc90552a43be22fbab921ab85f24ef574273524157b3fd8', 'preferences/stickers_arrow_flow_0.json': 'c01c2ee1d76e752f365df39f144ac534ec64eac62a9ce429765f4981773c0b4e', 'preferences/stickers_arrow_flow_1.json': '5276896fa29981f4d6343d6f5810febf2f9204a5659f8cdf954df0d53d648f6e'}, 'result': 'PASS'}
+{'case': 'replace', 'n': 29, 'mode': 'rush-settings', 'recording': False, 'old': '27303', 'new': '27671', 'old_activity': '24287737', 'replacement_activities': ['22253530'], 'recovery': 'project-phoenix', 'profiles': {'preferences/last_campaign_0.json': '001e83baebfaf2515f6caebb3226b3ccb663fc84d6ee60b94609e4d588d80839', 'preferences/last_campaign_1.json': '02f75fba816dacb0edc90552a43be22fbab921ab85f24ef574273524157b3fd8', 'preferences/stickers_arrow_flow_0.json': 'c01c2ee1d76e752f365df39f144ac534ec64eac62a9ce429765f4981773c0b4e', 'preferences/stickers_arrow_flow_1.json': 'fc150093cbedd8c26795e56dde908529a4530f1c568386c3a7b2a20905ed1f6f'}, 'result': 'PASS'}
+{'case': 'phase-replace', 'result': 'PASS'}

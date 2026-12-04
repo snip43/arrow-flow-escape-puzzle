@@ -1,0 +1,64 @@
+{
+  "logical_bytes": 60805061.0,
+  "free_before": 20198154240,
+  "free_after": 20198445056,
+  "observed_delta": 290816,
+  "files": [
+    {
+      "path": "build/stage2/completion/release/gallery-review.jpg",
+      "bytes": 156393,
+      "retained": "docs/screenshots/stage_2i_completion/avd-final/gallery/dark-home.png",
+      "source_sha256": "92d1390048afee36353e9a35ba7aac51fb49d5bd8e97abe3cd8f553d585afede",
+      "kind": "derived review preview"
+    },
+    {
+      "path": "build/stage2/completion/release/gallery-20261204-123432/victory-diagnostic-preview.png",
+      "bytes": 48962,
+      "retained": "docs/diagnostics/stage2/completion/release/first-attempts/gallery-20261204-123432/unmatched-dark-classic-victory.png",
+      "source_sha256": "ccdfe9165e705099233328330d548f5826b5743b10a15813eecbd668ef891585",
+      "kind": "derived review preview"
+    },
+    {
+      "path": "build/stage2/completion/release/activity-20261204-130117/failed-legacy/preview.png",
+      "bytes": 102966,
+      "retained": "build/stage2/completion/release/activity-20261204-130117/failed-legacy/frame.png",
+      "source_sha256": "0ed8d8e8fb8d1249a7dc2f3ab82161a40560ad2dff907347b978f59fcf029c03",
+      "kind": "derived review preview"
+    },
+    {
+      "path": "build/stage2/completion/release/paid-20261204-125311/effect-text-review.jpg",
+      "bytes": 20423,
+      "retained": "docs/screenshots/stage_2i_completion/avd-final/paid/pulse-1.png",
+      "source_sha256": "176126da80b3be94723bfef6cdcec56dc8f51d735bb7c33a2b40fc2ed722bb7c",
+      "kind": "derived review preview"
+    },
+    {
+      "path": "build/stage2/completion/release/activity-20261204-131102/failed-replace/preview.png",
+      "bytes": 53872,
+      "retained": "docs/diagnostics/stage2/completion/release/first-attempts/activity-20261204-131102/frame.png",
+      "source_sha256": "e02ac9153a15e502cd81f91fa7c2f1e3cb2af88dd8b7654feec53c381c105e74",
+      "kind": "derived review preview"
+    },
+    {
+      "path": "build/stage2/runtime/build/android/arrow-flow-debug.apk",
+      "bytes": 60402741,
+      "retained": "build/stage2/completion/release/arrow-flow-neon-2i-final.apk",
+      "source_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+      "kind": "redundant export hard link"
+    },
+    {
+      "path": "build/stage2/completion/release/host-inspection/ProcessPhoenix.class",
+      "bytes": 4729,
+      "retained": "build/fix1/factory/android/build/libs/debug/godot-lib.template_debug.aar",
+      "source_sha256": "f01f6a05d3ef67375c75b730a76e97b647efc2b6db54a878830b7171dd5536d6",
+      "kind": "verified duplicate extracted class"
+    },
+    {
+      "path": "build/stage2/completion/release/host-inspection/GodotFragment.class",
+      "bytes": 14975,
+      "retained": "build/fix1/factory/android/build/libs/debug/godot-lib.template_debug.aar",
+      "source_sha256": "bb38d399126c3763603c9866720e474edc38600491b2174cdae7983dcdc3e953",
+      "kind": "verified duplicate extracted class"
+    }
+  ]
+}

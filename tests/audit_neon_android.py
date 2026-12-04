@@ -43,7 +43,6 @@ def image(path, size, expected=None):
 
 def audit(args):
     digest=hashlib.sha256(args.apk.read_bytes()).hexdigest()
-    matrix=audit_activity(args.matrix,args.apk)
     gallery=read(args.gallery/"captures.json")
     assert gallery["apk"]==digest
     screens=("home","settings","album","sticker-detail","shop","portal","classic-levels","classic",
@@ -118,9 +117,14 @@ def audit(args):
             timing=read(args.performance/(label+".json"))
             assert timing["frames"]>0 and timing["seconds"]>=20
             timings[label]=timing["fps"]
-    return dict(apk_sha256=digest,activity=matrix,game_screens=len(expected),paid_effects=len(effects["effects"]),
+    result=dict(apk_sha256=digest,game_screens=len(expected),paid_effects=len(effects["effects"]),
                 frame_rates=timings,launch_frames=len(launch["frames"]),locale_ms=locale_timing["device_pts_difference_ms"],
                 navigation=len(navigation["steps"]),manual_review="PENDING OWNER QA")
+    if args.features_only:
+        result.update(scope="Feature evidence only",full_matrix_assessed=False)
+    else:
+        result["activity"]=audit_activity(args.matrix,args.apk)
+    return result
 
 
 if __name__=="__main__":
@@ -129,4 +133,6 @@ if __name__=="__main__":
         parser.add_argument("--"+key,required=True,type=Path)
     for key in ("launch","gallery","paid"):
         parser.add_argument("--"+key+"-pngs",type=Path,help="Location of the published original screenshots")
+    parser.add_argument("--features-only",action="store_true",
+                        help="Verify feature evidence separately; does not produce an Activity or Gate verdict")
     print(json.dumps(audit(parser.parse_args()),indent=2))

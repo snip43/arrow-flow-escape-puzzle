@@ -1,5 +1,7 @@
 # Gate 2I · повторный перезапуск процесса при замене Activity
 
+Отдельно повторены случаи 27–30 на том же APK. Во всех четырёх новый процесс сохранился. При повторе 27-го случая PID сменился с 26226 на 26552. Обязательная непрерывная серия при первом проявлении дефекта прервалась. Сводный аудит сохранил отказ. [Отдельный диагностический прогон](diagnostics/stage2/completion/release/lifecycle-diagnostic/matrix.jsonl) · [Результат строгой проверки](diagnostics/stage2/completion/release/double-restart/full-audit.log).
+
 **Статус — воспроизведён на Android 14 x86_64, ArrowFlow1F1.** При одной принудительной замене Activity из режима Rush Android запустил основной процесс дважды. Произошло это в 27-й проверке серии, при включённой записи экрана. Предыдущие 26 замен прошли. Установленный APK имеет SHA-256 `894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28`. [Исход проверки](diagnostics/stage2/completion/release/double-restart/result.json) · [Полный журнал матрицы](diagnostics/stage2/completion/release/double-restart/matrix.jsonl).
 
 | Время гостевой системы | Наблюдение |

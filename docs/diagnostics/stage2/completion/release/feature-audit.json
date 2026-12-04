@@ -1,0 +1,17 @@
+{
+  "apk_sha256": "894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28",
+  "game_screens": 30,
+  "paid_effects": 9,
+  "frame_rates": {
+    "55-ordinary": 39.906495684314145,
+    "55-paid": 34.34455562131448,
+    "100-ordinary": 32.927028481623594,
+    "100-paid": 34.882328361424854
+  },
+  "launch_frames": 122,
+  "locale_ms": 219.89,
+  "navigation": 18,
+  "manual_review": "PENDING OWNER QA",
+  "scope": "Feature evidence only",
+  "full_matrix_assessed": false
+}

@@ -8,6 +8,8 @@
 
 | Проверка | Наблюдение |
 |---|---|
+| Замена Activity | **FAIL на 27-й из 30 последовательных замен.** Появились два новых основных PID. Отдельный прогон четырёх последних сценариев прошёл. [Исходная ошибка](STAGE_2I_ANDROID_RECREATION_DEFECT.md) · [Строгий аудит](diagnostics/stage2/completion/release/double-restart/full-audit.log) |
+| Холодный старт и возврат из фона | 20/20 холодных запусков, 30/30 Home/Return. Дополнительно прошли восемь сценариев Classic/Rush с записью и без неё. Исходный профиль эмулятора восстановлен. [Журнал](diagnostics/stage2/completion/release/lifecycle-diagnostic/matrix.jsonl) · [Сверка профиля](diagnostics/stage2/completion/release/guest-restored.json) |
 | Android 14, выделенный x86_64 | Прямое обновление принятого Night 04 с сохранением десяти исходных файлов. [Протокол](diagnostics/stage2/completion/release/avd-upgrade.json) |
 | Оплаченная игра Night 04 | После обновления сохранились ластик, две оставшиеся стрелки и 500 Coins. Уровень завершён в Neon. После холодного запуска слоты и альбом совпали побайтово. [Результат](diagnostics/stage2/completion/release/paid-upgrade/result.json) |
 | Бинарник | Подпись v1/v2/v3, 144 исходных файла, 118 ссылок на ресурсы, 37 изображений, обе ABI, каталоги уровней и аудио. [Двоичный аудит](diagnostics/stage2/completion/release/package.json) · [Сверка исходников](diagnostics/stage2/completion/release/build.json) |

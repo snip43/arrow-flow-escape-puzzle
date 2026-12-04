@@ -1,0 +1,9 @@
+{
+  "samples": 2308,
+  "min_available_ram_bytes": 360779776.0,
+  "min_free_disk_bytes": 20197756928.0,
+  "final_available_ram_bytes": 6477410304,
+  "final_free_disk_bytes": 20195762176,
+  "emulator_processes": [],
+  "measured_utc": "2026-12-04T10:48:29.2917949Z"
+}
