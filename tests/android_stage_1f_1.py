@@ -182,6 +182,8 @@ class Emulator:
                  data=json.dumps(fixture).encode())
         self.shell("run-as", PACKAGE, "mv", path + ".tmp", path)
         self.launch()
+        if hasattr(self, "control_points"):
+            self.ready(self.mark, "Interactive menu after importing the level 100 fixture")
 
     @contextmanager
     def two_contact_driver(self):

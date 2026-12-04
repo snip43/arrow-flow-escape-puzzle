@@ -4,8 +4,8 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [Parameter(Mandatory)][string]$Python,
     [Parameter(Mandatory)][string]$Adb,
-    [ValidateSet('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items')]
-    [string[]]$Phase=@('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items')
+    [ValidateSet('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade')]
+    [string[]]$Phase=@('activity','gallery','locale','paid','zoom','performance','presentation','navigation','items','paid-upgrade')
 )
 $ErrorActionPreference='Stop'
 $apkFile=(Resolve-Path -LiteralPath $Apk).Path
@@ -38,6 +38,7 @@ try {
             'locale'       {$test='android_neon_locale'}
             'paid'         {$test='android_neon_paid'; $extra=@('--proof',$proofDir)}
             'items'        {$test='android_neon_item_actions'}
+            'paid-upgrade' {$test='android_neon_paid_upgrade'; $extra=@('--previous','build/night04/arrow-flow-night04-final.apk')}
             'zoom'         {$test='android_night04_zoom'; $extra=@('--neon')}
             'performance'  {$test='android_night04_performance'; $extra=@('--neon')}
             'presentation' {$test='android_night04_presentation'; $extra=@('--neon')}

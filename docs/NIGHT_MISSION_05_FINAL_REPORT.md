@@ -1,23 +1,25 @@
 # NIGHT MISSION 05 — Neon Premium
 
-## Gate 2I · продолжение 4 декабря 2026 года
+## Итоговый APK Gate 2I
 
-Кандидат с исправлением материалов собран из `21d6e14b9ef0fc22106e045b9adc2b8feb1d0beb` в рабочей ветке `stage/2-neon-redesign`. В сборку вошли исправление `602e335`, учёт высоты обучения Rush, одна кнопка настроек Classic, перенос описаний магазина и исправление отображения фирменной графики на программном GLES. [Отчёт Gate 2I](STAGE_2I_REPORT.md).
+**APK** · `build/stage2/completion/release/arrow-flow-neon-2i-final.apk` · 60 402 741 байт. **SHA-256** · `894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28`. Исходники сборки · `8d003e85d1f970870ee036e4e1bbf0f840efbc0d`. Ветка · `stage/2-neon-redesign`. Ручная визуальная приёмка · **PENDING OWNER QA**.
 
-| Артефакт | Результат |
+| Проверка | Наблюдение |
 |---|---|
-| Проверенный на LMR-LX9 APK | `build/stage2/completion/renderer/arrow-flow-neon-2i-final.apk`, 60 404 609 байт |
-| SHA-256 | `302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d` |
-| Бинарный аудит | ZIP, подписи v1/v2/v3, обе ABI, 118 ссылок, 37 изображений, аудио и каталоги. [Протокол](diagnostics/stage2/completion/renderer/package.json) |
-| Регрессия сохранений | 132 принудительных завершения Godot, пять старых читателей и 9 проверок dual-checkpoint. [Диагностика](diagnostics/stage2/completion/) |
-| Обновление | Проверено на ARM64 LMR-LX9 и выделенном Android 14 x86_64. [Телефон](diagnostics/stage2/completion/renderer/physical-install.json) · [Эмулятор](diagnostics/stage2/completion/renderer/avd-upgrade.json) |
-| Ручная визуальная приёмка | **PENDING OWNER QA** |
+| Android 14, выделенный x86_64 | Прямое обновление принятого Night 04 с сохранением десяти исходных файлов. [Протокол](diagnostics/stage2/completion/release/avd-upgrade.json) |
+| Бинарник | Подпись v1/v2/v3, 144 исходных файла, 118 ссылок на ресурсы, 37 изображений, обе ABI, каталоги уровней и аудио. [Двоичный аудит](diagnostics/stage2/completion/release/package.json) · [Сверка исходников](diagnostics/stage2/completion/release/build.json) |
+| Запуск | Полное название студии на системной заставке и при запуске Godot. 122 кадра записи, ноль полноэкранных белых кадров. [Видео и данные](diagnostics/stage2/completion/release/cold-launch/) |
+| Игровые экраны | 30 исходных Android PNG, по 15 в каждой теме. Перенос текста обучения Rush, одна кнопка настроек Classic, описания девяти карточек магазина проверены также в 1 458 настольных проверках. [Галерея Android](screenshots/stage_2i_completion/avd-final/gallery/) · [Протокол интерфейса](diagnostics/stage2/completion/stage2_acceptance_layout.log) |
+| Навигация и масштабирование | 18 шагов Android, в том числе оба жеста от края и двойной Back. Возврат масштаба дал ноль отличающихся пикселей. [Навигация](diagnostics/stage2/completion/release/navigation/) · [Мультитач](diagnostics/stage2/completion/release/zoom/result.json) |
+| Языки и темы | На финальном APK переключение EN → 中文 заняло 219,89 мс от видимого нажатия. Русский, английский, китайский и системная тема проверены после сохранения настроек. [Видео переключения](diagnostics/stage2/completion/release/locale/device-switch.mp4) · [Настройки](diagnostics/stage2/completion/release/presentation/result.json) |
+| Сохранения и магазин | 132 принудительных остановки Godot, пять прежних читателей, девять проверок dual-checkpoint. Двойное нажатие на подтверждение одной покупки списало 50 Coins и добавило один портал. [Процессные тесты](diagnostics/stage2/completion/termination-counts.json) · [Покупка](diagnostics/stage2/completion/release/gallery/shop-transaction.json) |
+| Платные попытки Rush | 18 холодных восстановлений, по два для каждого из девяти эффектов. Сверены слоты, часы и геометрия поля. [Исходные кадры](screenshots/stage_2i_completion/avd-final/paid/) · [Результаты](diagnostics/stage2/completion/release/paid/result.json) |
+| Применение бустеров | Через интерфейс применены все девять предметов. Щит поглотил реальный контакт на Rush 55 без потери жизни. [Квитанции и состояние](diagnostics/stage2/completion/release/items/actions.json) |
+| Производительность | Rush 55 и 100 дали 32,93–39,91 FPS на SwiftShader. На том же типе эмулятора итоговый Night 04 показывал 56,47–69,69 FPS в отдельном прогоне. [Четыре серии](diagnostics/stage2/completion/release/performance/) |
 
-После просмотра нативной заставки выпущена сборка из `eb430d01db43150bae0a1c64203358be6c653ba8`. В ней системная маска Android и изображение загрузки Godot учитывают ширину логотипа. Новый APK занимает 60 404 642 байта, SHA-256 `c28e263b628653c5b0e6264f2fe1772b4512cb4398b44b003455baf4cf8e2bb0`. [Двоичный аудит](diagnostics/stage2/completion/launch-fix/package.json).
+На физическом ARM64 LMR-LX9 проверен предыдущий APK `302ff6c6279f6a1b12b05863493d12b4b8145559cdf4a33579c0d4b600ee2e0d`. После выявления обрезки логотипа владелец выбрал эмулятор для последующих проверок. Оригиналы с телефона и первые неудачные записи заставки сохранены с указанием конкретного бинарника. [25 кадров ARM64](screenshots/stage_2i_completion/arm64-final/) · [История исправлений и доказательства](STAGE_2I_REPORT.md).
 
-Последняя сборка для приёмки — `894fc34bb2a717b17904b4a18abf193013c1e39be8b339fbd14353069821dc28`, 60 402 741 байт, исходники `8d003e85d1f970870ee036e4e1bbf0f840efbc0d`. В неё вошла подготовка исходного знака студии под нативную маску Android. По выбору владельца аппаратные доказательства относятся к `302ff6c6…`, новая сборка проверяется на выделенном эмуляторе. [Двоичный аудит](diagnostics/stage2/completion/release/package.json) · [Обновление поверх Night 04](diagnostics/stage2/completion/release/avd-upgrade.json).
-
-Установка наиболее свежей сборки поверх существующей игры, из корня проекта в PowerShell
+Команда PowerShell для установки итогового APK поверх существующей игры из корня проекта
 
 ```powershell
 & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r ".\build\stage2\completion\release\arrow-flow-neon-2i-final.apk"

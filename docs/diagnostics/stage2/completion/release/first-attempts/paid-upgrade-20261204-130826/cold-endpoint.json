@@ -1,0 +1,140 @@
+{
+  "pid": "2841",
+  "focused": true,
+  "album_slots": [
+    {
+      "revision": 4,
+      "values": {
+        "best": 0,
+        "classic": 1,
+        "classic_assisted": 0,
+        "classic_clean": 0,
+        "classic_fast": 0,
+        "classic_finished": 0,
+        "classic_goal": 0,
+        "classic_hour": 0,
+        "classic_paid": 0,
+        "classic_replay_clear": 0,
+        "classic_sequence": 0,
+        "classic_spend_revision": 0,
+        "classic_streak": 0,
+        "classic_used": 0,
+        "clean": 0,
+        "daily": 1,
+        "daily_best": 1,
+        "day": 0,
+        "day_index": 20791,
+        "fast": 0,
+        "first": 1,
+        "morning": 0,
+        "night": 0,
+        "rush": 0,
+        "rush_assisted": 1,
+        "rush_clean": 1,
+        "rush_fast": 1,
+        "rush_finished": 0,
+        "rush_goal": 1,
+        "rush_hour": 10,
+        "rush_paid": 1,
+        "rush_replay_clear": 0,
+        "rush_sequence": 1,
+        "rush_spend_revision": 0,
+        "rush_streak": 0,
+        "rush_used": 0,
+        "unassisted": 0,
+        "visit_mono": 0,
+        "visit_scope": 1046914786,
+        "visit_wall": 29939649
+      },
+      "version": 1
+    },
+    {
+      "revision": 5,
+      "values": {
+        "best": 1,
+        "classic": 1,
+        "classic_assisted": 0,
+        "classic_clean": 0,
+        "classic_fast": 0,
+        "classic_finished": 0,
+        "classic_goal": 0,
+        "classic_hour": 0,
+        "classic_paid": 0,
+        "classic_replay_clear": 0,
+        "classic_sequence": 0,
+        "classic_spend_revision": 0,
+        "classic_streak": 0,
+        "classic_used": 0,
+        "clean": 1,
+        "daily": 1,
+        "daily_best": 1,
+        "day": 0,
+        "day_index": 20791,
+        "fast": 1,
+        "first": 1,
+        "morning": 1,
+        "night": 0,
+        "rush": 1,
+        "rush_assisted": 1,
+        "rush_clean": 1,
+        "rush_fast": 1,
+        "rush_finished": 1,
+        "rush_goal": 0,
+        "rush_hour": 10,
+        "rush_paid": 1,
+        "rush_replay_clear": 0,
+        "rush_sequence": 1,
+        "rush_spend_revision": 0,
+        "rush_streak": 1,
+        "rush_used": 0,
+        "unassisted": 0,
+        "visit_mono": 0,
+        "visit_scope": 1046914786,
+        "visit_wall": 29939649
+      },
+      "version": 1
+    }
+  ],
+  "changes": {
+    "best": [
+      0,
+      1
+    ],
+    "clean": [
+      0,
+      1
+    ],
+    "fast": [
+      0,
+      1
+    ],
+    "morning": [
+      0,
+      1
+    ],
+    "rush": [
+      0,
+      1
+    ],
+    "rush_finished": [
+      0,
+      1
+    ],
+    "rush_goal": [
+      1,
+      0
+    ],
+    "rush_streak": [
+      0,
+      1
+    ]
+  },
+  "files": {
+    "arrow_flow/save_a.json": "3feb26ac3b22d65a34f333f52b1aaa18575e79264312665744a79baa56ee0823",
+    "arrow_flow/save_b.json": "62fe60175366bb25000097756cfcd9976b90312cda58b7df31d2f83caac67185",
+    "preferences/last_campaign_0.json": "11ef2af8020bf369ef6ad7794fe087f01b46a8acb127e4e29de21859bb9a4f58",
+    "preferences/stickers_arrow_flow_0.json": "aa43d1960886dcb13947484b3b80ceeab3d315b3c003aa7e282d7b24153eee8e",
+    "preferences/stickers_arrow_flow_1.json": "7491b44eb3c1f2c218551f90cc6df80cf8a8ea8d61ed884e4088bfe15a6d53df",
+    "rush/progress_0.json": "2981c88ef8b7cd8abc00c5698df1b95966f85ea93925f48f218a98475fb315c7"
+  }
+}
