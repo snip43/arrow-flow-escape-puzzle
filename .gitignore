@@ -32,3 +32,10 @@ mono_crash.*.json
 *.jks
 local.properties
 __pycache__/
+
+# QA originals are retained locally. Existing tracked evidence stays in history.
+/docs/screenshots/
+/docs/diagnostics/**/*
+!/docs/diagnostics/**/
+!/docs/diagnostics/**/*.json
+!/docs/diagnostics/**/*.md

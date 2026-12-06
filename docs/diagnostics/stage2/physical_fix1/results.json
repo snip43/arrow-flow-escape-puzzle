@@ -1,0 +1,236 @@
+{
+  "stage": "2I FIX1 physical",
+  "status": "FAIL",
+  "blocker": "Paid Rush cold recovery on LMR-LX9",
+  "source_base": "4abdef3222740845ec4d2dc534eb0040920831e1",
+  "apk": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2",
+  "device": {
+    "product.model": "LMR-LX9",
+    "product.manufacturer": "HUAWEI",
+    "product.cpu.abi": "arm64-v8a",
+    "build.version.release": "12",
+    "build.version.sdk": "31",
+    "hardware": "kirin9020",
+    "soc.model": "Kirin",
+    "display": "Physical size: 1276x2848",
+    "density": "Physical density: 560",
+    "memory": "MemTotal:       11869896 kB",
+    "version": [
+      "versionCode=1",
+      "versionName=0.1.0"
+    ]
+  },
+  "profile_files": 14,
+  "byte_identical": true,
+  "restored_manifest_sha256": "ebdd1ef07b4d2ba62da58962dce7e4f8771ea2a635ca83a525fd81bc2b4b5878",
+  "gates": {
+    "cold": true,
+    "home-continuous": true,
+    "duplicate": true,
+    "activity-first": true,
+    "relay-first": true,
+    "series-30": true,
+    "series-60": true,
+    "rush-items": false,
+    "shop": true,
+    "classic-paid": true,
+    "pinch-and-toolbar": true,
+    "rush-55": true,
+    "rush-75": true,
+    "rush-100": true,
+    "main-screens": true,
+    "languages": true,
+    "vibrator-service": true,
+    "restoration": true
+  },
+  "duplicate": {
+    "pid": "4855",
+    "tokens": [
+      "163444387",
+      "71299860"
+    ],
+    "native_claims": 1
+  },
+  "cycles": {
+    "30": [
+      {
+        "folder": "series-30",
+        "completed": 6,
+        "uninterrupted": false
+      },
+      {
+        "folder": "series-30-1796552669369534600",
+        "completed": 30,
+        "uninterrupted": true
+      }
+    ],
+    "60": [
+      {
+        "folder": "series-60",
+        "completed": 35,
+        "uninterrupted": false
+      },
+      {
+        "folder": "series-60-1796553899905315900",
+        "completed": 60,
+        "uninterrupted": true
+      }
+    ]
+  },
+  "cold_launches": 20,
+  "home_returns": 30,
+  "cold_timing": {
+    "android_totaltime_ms": {
+      "min": 459,
+      "median": 471.5,
+      "max": 486
+    },
+    "process_start_to_godot_mainloop_ms": {
+      "min": 656,
+      "median": 667.0,
+      "max": 699
+    },
+    "rendered_menu_upper_ms": {
+      "min": 2063,
+      "median": 3680.0,
+      "max": 4234
+    }
+  },
+  "rush_items": {
+    "hint": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "portal": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "eraser": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "freeze": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "slow": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "shield": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "reverse": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "ghost": {
+      "activation": true,
+      "cold_restore": false
+    },
+    "pulse": {
+      "activation": true,
+      "cold_restore": false
+    }
+  },
+  "freeze_diagnosis": {
+    "retired_pid": "15490",
+    "blocked_pid": "15714",
+    "confirmed_process_gone": true,
+    "lease_owner_pid": 15490,
+    "clock_stopped": 265,
+    "clock_on_ordinary_restore": 265,
+    "toybox": "kill: Unknown signal '(null)'\r\nexit=1",
+    "save_unchanged": true,
+    "only_intervention": "moved stale lease from disposable QA copy while app stopped",
+    "control_pid": "16253",
+    "control_clock": 410
+  },
+  "shop": {
+    "item": "hint",
+    "coins_delta": -30,
+    "stock_delta": 1,
+    "cold_preserved": true,
+    "fixture": false
+  },
+  "classic_paid": {
+    "item": "hint",
+    "wallet_and_stock_identical": true,
+    "target_preserved": true,
+    "old_pid": "19690",
+    "new_pid": "19958",
+    "visible_hint_pixels": 2376
+  },
+  "zoom": {
+    "two_pointer_contacts": true,
+    "board_changed_pixels": 24666,
+    "toolbar_changed_pixels": 0
+  },
+  "sensory": {
+    "build_sha256": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2",
+    "source": "Owner observation on the connected physical phone during this run",
+    "music_audible": true,
+    "game_effects_audible": true,
+    "haptics_subjectively_confirmed": null
+  },
+  "chinese_ms": [
+    [
+      807.02,
+      1977.19
+    ],
+    [
+      93.06,
+      1292.93
+    ],
+    [
+      87.43,
+      1227.14
+    ]
+  ],
+  "open_settings_upper_ms": 550.58,
+  "rush_performance": [
+    {
+      "level": 55,
+      "matching_path_vertices": 149,
+      "progress_fixture": true,
+      "layer": "SurfaceView[com.romiqolab.arrowflow/com.godot.game.GodotApp](BLAST)#32147",
+      "presented": 614,
+      "seconds": 9.725422032,
+      "fps": 63.030683705346476,
+      "p95_ms": 16.651094,
+      "max_ms": 16.873593,
+      "over_33ms": 0
+    },
+    {
+      "level": 75,
+      "progress_fixture": true,
+      "layer": "SurfaceView[com.romiqolab.arrowflow/com.godot.game.GodotApp](BLAST)#29045",
+      "presented": 675,
+      "seconds": 10.374827968,
+      "fps": 64.96493263106413,
+      "p95_ms": 16.651719,
+      "max_ms": 16.894688,
+      "over_33ms": 0,
+      "matching_path_vertices": 160
+    },
+    {
+      "level": 100,
+      "progress_fixture": true,
+      "layer": "SurfaceView[com.romiqolab.arrowflow/com.godot.game.GodotApp](BLAST)#29069",
+      "presented": 662,
+      "seconds": 10.036587969,
+      "fps": 65.85903516629656,
+      "p95_ms": 16.653281,
+      "max_ms": 16.896562,
+      "over_33ms": 0,
+      "matching_path_vertices": 178
+    }
+  ],
+  "evidence_counts": {
+    "png": 58,
+    "h264_clips": 60,
+    "diagnostic_files": 589
+  },
+  "evidence_index_sha256": "fda1959b02f3b3437540015f43e81c1db7a3209c5ce5d75f024f5bc03e907f1f"
+}
