@@ -1,0 +1,73 @@
+{
+  "baseline": "e74c746b938cb57ca8625cc6bdec3d1145db0749",
+  "status": "PENDING ANDROID QA",
+  "uid_probe": {
+    "self": {
+      "pid": 14033,
+      "status": 0,
+      "diagnostic": ""
+    },
+    "live": {
+      "pid": 14034,
+      "status": 0,
+      "diagnostic": ""
+    },
+    "occupied_old_token": {
+      "pid": 14034,
+      "status": 0,
+      "diagnostic": ""
+    },
+    "foreign": {
+      "pid": 1,
+      "status": 1,
+      "diagnostic": "arrow-flow: kill: 1: Operation not permitted"
+    },
+    "retired": {
+      "pid": 14034,
+      "status": 1,
+      "diagnostic": "arrow-flow: kill: 14034: No such process"
+    },
+    "unknown": {
+      "pid": 14034,
+      "status": 127,
+      "diagnostic": "arrow-flow: command_that_does_not_exist_arrowflow: inaccessible or not found"
+    }
+  },
+  "protected_unchanged": 43,
+  "desktop": {
+    "profile_write_guard_android": "Android PID diagnostics: 12 checks, 0 failures",
+    "inventory_reap_recovery": "Windows abandoned-owner recovery: 8 checks, 0 failures",
+    "inventory_path_stress": "SEED PROBE completed with 0 failures",
+    "rush_dual_checkpoint": "Coexisting paid attempts: 9 checks, 0 failures",
+    "huawei-diagnostics": "Android PID diagnostics: 18 checks, 0 failures"
+  },
+  "desktop_forced_terminations": {
+    "inventory": 9,
+    "shop": 3,
+    "rush": 24,
+    "expansion": 33,
+    "shared": 39,
+    "classic": 20,
+    "last-hint": 4,
+    "stickers": 4,
+    "stickers-replay": 4
+  },
+  "legacy_paid_crashes": 26,
+  "physical_paid_cases": 0,
+  "physical_paid_required": 18,
+  "local_evidence_root": "build/stage2/completion/fix2",
+  "index_sha256": "873a049e144eb5433fd050421f19dc555fda6fc73c04e6734054afede45e2533",
+  "install_observation": {
+    "installed_sha256": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2",
+    "owner_byte_identical": true,
+    "trial_byte_identical": true,
+    "owner_files_moved": false,
+    "secure_keyguard_showing": true,
+    "verified_files": 24
+  },
+  "apk": {
+    "path": "build/stage2/completion/release/arrow-flow-neon-2i-fix2.apk",
+    "sha256": "e1e3ae34f8397b92171d882d9d332e7a45b771b8ddfd8a0a2b204b82f210db4e"
+  },
+  "certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45"
+}

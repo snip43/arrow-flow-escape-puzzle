@@ -77,8 +77,8 @@ def hub_to_board(level=1):
     return raw
 
 
-def buy():
-    reset_clone()
+def buy(reset=reset_clone):
+    reset()
     launch()
     wait_screen("dark-home")
     tap(181,742)
@@ -123,8 +123,16 @@ def buy():
           old_pid=old,new_pid=pid(),visible_hint_pixels=gold))
 
 
-def action(item):
-    reset_clone()
+def vibration_log():
+    return [line.strip() for line in shell("dumpsys","vibrator_manager").splitlines()
+            if "opPkg: "+PKG+"," in line and "duration=12" in line and "status: finished" in line]
+
+
+RUSH_BUTTONS = {"hint":(45,721),"portal":(117,721),"eraser":(180,721),"freeze":(244,721),"slow":(313,721),
+                "shield":(51,779),"reverse":(137,779),"ghost":(221,779),"pulse":(307,779)}
+
+
+def commit_rush_item(item):
     state=latest()
     state["revision"]+=10
     state["inventory"]["stock"][item]=1
@@ -132,12 +140,8 @@ def action(item):
     first=hub_to_board()
     before=latest()
     assert before["inventory"]["stock"][item]==1
-    def vibration_log():
-        return [line.strip() for line in shell("dumpsys","vibrator_manager").splitlines()
-                if "opPkg: "+PKG+"," in line and "duration=12" in line and "status: finished" in line]
     prior_vibrations=set(vibration_log())
-    point={"hint":(45,721),"portal":(117,721),"eraser":(180,721),"freeze":(244,721),"slow":(313,721),
-           "shield":(51,779),"reverse":(137,779),"ghost":(221,779),"pulse":(307,779)}[item]
+    point=RUSH_BUTTONS[item]
     for _ in range(8):
         tap(*point)
         if item in ("eraser","ghost"):
@@ -160,6 +164,14 @@ def action(item):
         assert len(s["remaining"])==2 and use["target"] not in s["remaining"]
     elif item=="hint": assert s["hint_ticks"]==600 and s["hint_id"]==use["target"]
     else: assert s[item]==dict(freeze=600,slow=1800,shield=True,reverse=True,pulse=1200)[item]
+    return after, prior_vibrations
+
+
+def action(item):
+    reset_clone()
+    after, prior_vibrations = commit_rush_item(item)
+    use = after["inventory"]["rush_use"]
+    s = use["board"]
     old=pid()
     shell("am","force-stop",PKG)
     held=clock(Phone(),use)

@@ -2,6 +2,12 @@ extends RefCounted
 
 static var held_files := {}
 
+# kill(2) with signal zero checks a numeric PID without signalling its owner.
+# Android's toybox can reject signal zero before making the system call.
+static func android_reports_missing(pid: int, status: int, diagnostic: String) -> bool:
+	if pid <= 0 or pid > 2147483647 or status != 1: return false
+	return diagnostic.strip_edges() == "arrow-flow: kill: %d: No such process" % pid
+
 # An already populated directory is published in one rename. Another writer
 # cannot replace it. Only the exact owner's token can release the directory.
 static func owner_gone(directory: String, token: String, pid: int) -> bool:
@@ -16,11 +22,16 @@ static func owner_gone(directory: String, token: String, pid: int) -> bool:
 		return FileAccess.file_exists(dead)
 	if pid==OS.get_process_id(): return false
 	var output := []
-	if OS.get_name() in ["Android","Linux"]:
-		var binary := "/system/bin/toybox" if OS.get_name()=="Android" else "/bin/kill"
+	if OS.get_name()=="Android":
+		if pid > 2147483647: return false
+		# Only a validated integer enters the command. A reused PID, EPERM,
+		# an unsupported shell or an unexpected response keeps the lock.
+		var probe := "export LC_ALL=C; builtin kill -0 %d" % pid
+		var status := OS.execute("/system/bin/sh",PackedStringArray(["-c",probe,"arrow-flow"]),output,true)
+		return android_reports_missing(pid,status,"\n".join(output))
+	if OS.get_name()=="Linux":
 		var args := PackedStringArray(["-0",str(pid)])
-		if OS.get_name()=="Android": args.insert(0,"kill")
-		var status := OS.execute(binary,args,output,true)
+		var status := OS.execute("/bin/kill",args,output,true)
 		return status==1 and "\n".join(output).contains("No such process")
 	return false
 

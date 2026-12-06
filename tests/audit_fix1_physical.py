@@ -16,16 +16,11 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
-def main():
-    upgrade=load(ROOT/"upgrade.json")
-    assert upgrade["installed_sha256"]==EXPECTED
-    journal={}
-    def record(key,passed,**values):
-        journal[key]=dict(passed=bool(passed),**values)
+def audit_lifecycle(root, record):
     for name,amount in (("cold",20),("home-continuous",30)):
-        rows=[load(f) for f in sorted((ROOT/name).glob("[0-9][0-9].json"))]
+        rows=[load(f) for f in sorted((root/name).glob("[0-9][0-9].json"))]
         pids=[r["pid"] for r in rows]
-        lines=(ROOT/(name+"-system")/"lifecycle.log").read_text(encoding="utf8").splitlines()
+        lines=(root/(name+"-system")/"lifecycle.log").read_text(encoding="utf8").splitlines()
         valid=[r["n"] for r in rows]==list(range(1,amount+1)) and all(r["settings_and_back"] for r in rows)
         if name=="cold":
             for p in pids:
@@ -38,14 +33,14 @@ def main():
         valid &= not any("am_crash:" in s or "am_anr:" in s for s in lines)
         bounds=[r["menu_upper_s"] for r in rows]
         record(name,valid,cases=len(rows),menu_upper_s_min=min(bounds),menu_upper_s_median=statistics.median(bounds),menu_upper_s_max=max(bounds))
-    duplicate=load(ROOT/"duplicate-live/result.json")
+    duplicate=load(root/"duplicate-live/result.json")
     record("duplicate",duplicate["pass"] and len(duplicate["tokens"])==2 and all(v==1 for v in duplicate["markers"].values()))
-    sequences=[load(p) for p in (ROOT/"orders").glob("*/result.json")]
+    sequences=[load(p) for p in (root/"orders").glob("*/result.json")]
     for order in ("activity-first","relay-first"):
         record(order,any(row["order"]==order and row["passed"] for row in sequences))
     for count in (30,60):
         trials=[]
-        for folder in sorted(ROOT.glob(f"series-{count}*")):
+        for folder in sorted(root.glob(f"series-{count}*")):
             files=sorted(folder.glob("*/result.json"))
             rows=[load(p) for p in files]
             good=all(row["passed"] and row["all_profile_slots_equal"] for row in rows)
@@ -64,6 +59,15 @@ def main():
                     good &= recording["size"]>2000 and len(recording["sha256"])==64
             trials.append(dict(folder=folder.name,completed=len(rows),uninterrupted=good and len(rows)==count))
         record("series-"+str(count),any(t["uninterrupted"] for t in trials),trials=trials)
+
+
+def main():
+    upgrade=load(ROOT/"upgrade.json")
+    assert upgrade["installed_sha256"]==EXPECTED
+    journal={}
+    def record(key,passed,**values):
+        journal[key]=dict(passed=bool(passed),**values)
+    audit_lifecycle(ROOT, record)
     items={}
     for item in ("hint","portal","eraser","freeze","slow","shield","reverse","ghost","pulse"):
         p=ROOT/f"paid-{item}.json"

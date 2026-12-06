@@ -1,0 +1,20 @@
+{
+  "root": "build/stage2/completion/fix2",
+  "files": {
+    "preflight/backup.json": "51cc3de189c5d9e16d97ee643779fe595a4f5ecfa33e9af99bd559d859a76bfe",
+    "preflight/owner-before.tar": "941c30faeb15f3ae58d67512ed41cffe6a044d12dd8159e4b05fc1e151ca5c54",
+    "preflight/uid-probe.log": "0c931d1022f5c840d439dd27416c2f82fdab12b661c599897dbb81a545fa43c4",
+    "protected.json": "2fb9449e779ca52de03030a7308d784d6dcb38fdfd1a81164ef5dfd3597b4c91",
+    "classic-paid.json": "d5e01173d77c01144634a39367702bcea3c46c266ca609f20a17b2ecbf31a3a6",
+    "binary.json": "4107f730481e7580701471539d31618a30c1edc36e1f8adc4f2d14464b633127",
+    "physical/original.tar": "941c30faeb15f3ae58d67512ed41cffe6a044d12dd8159e4b05fc1e151ca5c54",
+    "hygiene.json": "675cedc99707ad10ed9156069f2378853bc7c73f4e5f10c2bb8ec749e3c7458e",
+    "preflight/uid-probe.json": "523b95dd3e0a2120710a4416db5dd389e1d02cb1626d3d61a50a168850eb4d14",
+    "physical/install-state.json": "fde6de4fc4faa40429f0f66f235d3ca54d33553209c199b857b7260833437d0b"
+  },
+  "detailed_index": {
+    "path": "evidence-index.json",
+    "sha256": "873a049e144eb5433fd050421f19dc555fda6fc73c04e6734054afede45e2533",
+    "entries": 2100
+  }
+}
