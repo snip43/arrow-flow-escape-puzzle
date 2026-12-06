@@ -1,6 +1,6 @@
 {
   "baseline": "e74c746b938cb57ca8625cc6bdec3d1145db0749",
-  "status": "PENDING ANDROID QA",
+  "status": "PASS",
   "uid_probe": {
     "self": {
       "pid": 14033,
@@ -53,11 +53,16 @@
     "stickers-replay": 4
   },
   "legacy_paid_crashes": 26,
-  "physical_paid_cases": 0,
+  "physical_paid_cases": 18,
   "physical_paid_required": 18,
   "local_evidence_root": "build/stage2/completion/fix2",
-  "index_sha256": "873a049e144eb5433fd050421f19dc555fda6fc73c04e6734054afede45e2533",
-  "install_observation": {
+  "index_sha256": "c204a338515875c1b60d26fea34f9ec9314b5ce9d7a558fba9d8f351cc4970b3",
+  "apk": {
+    "path": "build/stage2/completion/release/arrow-flow-neon-2i-fix2.apk",
+    "sha256": "e1e3ae34f8397b92171d882d9d332e7a45b771b8ddfd8a0a2b204b82f210db4e"
+  },
+  "certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "initial_install_observation": {
     "installed_sha256": "53a07b3e10bef52563650e7b3cde6567e04e54e12cdf85e15dd8d53c6174a2b2",
     "owner_byte_identical": true,
     "trial_byte_identical": true,
@@ -65,9 +70,231 @@
     "secure_keyguard_showing": true,
     "verified_files": 24
   },
-  "apk": {
-    "path": "build/stage2/completion/release/arrow-flow-neon-2i-fix2.apk",
-    "sha256": "e1e3ae34f8397b92171d882d9d332e7a45b771b8ddfd8a0a2b204b82f210db4e"
+  "physical": {
+    "status": "PASS",
+    "apk": "e1e3ae34f8397b92171d882d9d332e7a45b771b8ddfd8a0a2b204b82f210db4e",
+    "paid": {
+      "hint": [
+        [
+          "31621",
+          "31969",
+          386,
+          519
+        ],
+        [
+          "6480",
+          "6870",
+          477,
+          629
+        ]
+      ],
+      "portal": [
+        [
+          "32229",
+          "32494",
+          516,
+          666
+        ],
+        [
+          "7190",
+          "7871",
+          583,
+          744
+        ]
+      ],
+      "eraser": [
+        [
+          "32745",
+          "953",
+          569,
+          703
+        ],
+        [
+          "8332",
+          "8812",
+          665,
+          810
+        ]
+      ],
+      "freeze": [
+        [
+          "1645",
+          "2134",
+          420,
+          571
+        ],
+        [
+          "9152",
+          "9506",
+          474,
+          629
+        ]
+      ],
+      "slow": [
+        [
+          "2464",
+          "2719",
+          395,
+          554
+        ],
+        [
+          "9827",
+          "10107",
+          468,
+          619
+        ]
+      ],
+      "shield": [
+        [
+          "3099",
+          "3646",
+          378,
+          526
+        ],
+        [
+          "10500",
+          "10776",
+          474,
+          625
+        ]
+      ],
+      "reverse": [
+        [
+          "4152",
+          "4686",
+          392,
+          540
+        ],
+        [
+          "11284",
+          "11637",
+          474,
+          630
+        ]
+      ],
+      "ghost": [
+        [
+          "5100",
+          "5447",
+          579,
+          738
+        ],
+        [
+          "11929",
+          "12254",
+          663,
+          821
+        ]
+      ],
+      "pulse": [
+        [
+          "5766",
+          "6200",
+          387,
+          533
+        ],
+        [
+          "12541",
+          "12973",
+          488,
+          650
+        ]
+      ]
+    },
+    "readings": [
+      "old_pid",
+      "new_pid",
+      "stopped_tick",
+      "resumed_tick"
+    ],
+    "shop": {
+      "item": "hint",
+      "coins_delta": -30,
+      "stock_delta": 1,
+      "cold_preserved": true,
+      "fixture": false
+    },
+    "classic": {
+      "item": "hint",
+      "wallet_and_stock_identical": true,
+      "target_preserved": true,
+      "old_pid": "13595",
+      "new_pid": "13849",
+      "visible_hint_pixels": 2376
+    },
+    "paid_continue": {
+      "cost": 75,
+      "lives": 1,
+      "old_pid": "14093",
+      "new_pid": "14315",
+      "cold_save_identical": true
+    },
+    "dual_upgrade": {
+      "old": "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527",
+      "new": "e1e3ae34f8397b92171d882d9d332e7a45b771b8ddfd8a0a2b204b82f210db4e",
+      "old_pid": "15094",
+      "new_pid": "17331",
+      "stopped": 261,
+      "receipt": "4d055f086e157e49efd8d53d2a48aa7563e1052c51bdb8986e4ede3a0bd2c5e1",
+      "rush_restored": true,
+      "classic_restored": true,
+      "stock_and_wallet_identical": true
+    },
+    "legacy_lock": {
+      "held_while_pid_occupied": true,
+      "old_marker": "15631-9d589a4f15704d1e9e386cd528b7b0d1",
+      "automatic_reap_after_exit": true,
+      "new_marker": "15754-103d42878f4ea209042999e990f94820",
+      "numeric_pid_collision_fixture": true
+    },
+    "lifecycle": {
+      "cold": {
+        "passed": true,
+        "cases": 20,
+        "menu_upper_s_min": 3.7180000000007567,
+        "menu_upper_s_median": 3.8515000000006694,
+        "menu_upper_s_max": 4.125
+      },
+      "home-continuous": {
+        "passed": true,
+        "cases": 30,
+        "menu_upper_s_min": 1.1560000000026776,
+        "menu_upper_s_median": 1.2179999999971187,
+        "menu_upper_s_max": 1.25
+      },
+      "duplicate": {
+        "passed": true
+      },
+      "activity-first": {
+        "passed": true
+      },
+      "relay-first": {
+        "passed": true
+      },
+      "series-30": {
+        "passed": true,
+        "trials": [
+          {
+            "folder": "series-30",
+            "completed": 30,
+            "uninterrupted": true
+          }
+        ]
+      },
+      "series-60": {
+        "passed": true,
+        "trials": [
+          {
+            "folder": "series-60",
+            "completed": 60,
+            "uninterrupted": true
+          }
+        ]
+      }
+    },
+    "restored_files": 24,
+    "restored_manifest": "83453315277597526bba5832a28e41bc22a8d68c14b9135768ca3ccdd96b24fa"
   },
-  "certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45"
+  "physical_fixture": "verified isolated owner copy",
+  "owner_qa": "PENDING OWNER QA"
 }

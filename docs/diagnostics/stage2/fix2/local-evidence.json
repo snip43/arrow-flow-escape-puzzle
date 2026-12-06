@@ -10,11 +10,25 @@
     "physical/original.tar": "941c30faeb15f3ae58d67512ed41cffe6a044d12dd8159e4b05fc1e151ca5c54",
     "hygiene.json": "675cedc99707ad10ed9156069f2378853bc7c73f4e5f10c2bb8ec749e3c7458e",
     "preflight/uid-probe.json": "523b95dd3e0a2120710a4416db5dd389e1d02cb1626d3d61a50a168850eb4d14",
-    "physical/install-state.json": "fde6de4fc4faa40429f0f66f235d3ca54d33553209c199b857b7260833437d0b"
+    "physical/install-state.json": "fde6de4fc4faa40429f0f66f235d3ca54d33553209c199b857b7260833437d0b",
+    "physical/diagnostics/restore.json": "ce1f1df7129d0c46cafeec3b6f6f138a7f9c080ed06759c395033e3a06c39f69",
+    "physical/diagnostics/dual-upgrade.json": "16983bf875b63b7b1ea49c843ca7a94969914f90729e7252f6d27fb24f7b92b9",
+    "physical/diagnostics/legacy-busy.json": "d598a8b03802e64ed5a3139efa9bad2f17a255c284cc8c2ff46ab721a14345d4",
+    "physical/diagnostics/final-audit.json": "d94b390107888767ac17d55fccaeba5fe7e20e0a33f237d8a9a21174a3660743",
+    "physical/diagnostics/lifecycle-audit.json": "7261946aa87dceea1eb7a3f591a37972c67d3123bd3b8dce2216c5a0beaddfe5",
+    "physical/post-test-vault.tar": "d6af5909c0a143e02a317263cafc163870059790da751fc9c7b7f98b5262da5b"
   },
   "detailed_index": {
     "path": "evidence-index.json",
-    "sha256": "873a049e144eb5433fd050421f19dc555fda6fc73c04e6734054afede45e2533",
-    "entries": 2100
+    "sha256": "c204a338515875c1b60d26fea34f9ec9314b5ce9d7a558fba9d8f351cc4970b3",
+    "entries": 2722
+  },
+  "media": {
+    "png": 53,
+    "mp4": 45
+  },
+  "apk": {
+    "path": "build/stage2/completion/release/arrow-flow-neon-2i-fix2.apk",
+    "sha256": "e1e3ae34f8397b92171d882d9d332e7a45b771b8ddfd8a0a2b204b82f210db4e"
   }
 }

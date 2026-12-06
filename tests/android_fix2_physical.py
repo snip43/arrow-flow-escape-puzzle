@@ -16,6 +16,7 @@ import android_fix1_physical as phone
 
 ITEMS = ("hint", "portal", "eraser", "freeze", "slow", "shield", "reverse", "ghost", "pulse")
 LOCAL = Path("build/stage2/completion/fix2")
+NIGHT04 = "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527"
 
 
 def original_verified():
@@ -98,8 +99,9 @@ def legacy_busy_pid():
     saved_clock = phone.adb("exec-out","run-as",phone.PKG,"cat","files/arrow_flow/"+clock_name)
     assert len(saved_clock) == 80
     phone.shell("input","keyevent","4")
-    wait_until(lambda: "rush_use" not in game.latest()["inventory"] and
+    wait_until(lambda: game.latest()["inventory"]["rush_use"]["board"] == {} and
                phone.runas(f"test ! -d {phone.LEASE}/write.lock; echo $?") == "0")
+    assert game.latest()["inventory"]["rush_use"]["receipt"] == use["receipt"]
     phone.shell("am","force-stop",phone.PKG)
     after["revision"] = game.latest()["revision"] + 1
     game.payload("files/arrow_flow/save_a.json", after)
@@ -260,9 +262,16 @@ def dual_upgrade():
     from android_rush_boosters import clock
 
     fresh_fixture()
-    assert phone.runas(f"test ! -d {phone.LEASE}/write.lock; echo $?") == "0", "Run upgrade before the paid series"
+    def released():
+        return phone.runas(f"test ! -d {phone.LEASE}/write.lock; echo $?") == "0"
+    if not released():
+        assert phone.installed() == phone.EXPECTED
+        game.commit_rush_item("freeze")
+        phone.shell("input","keyevent","4")
+        wait_until(released)
+        fresh_fixture()
     old = Path("build/night04/arrow-flow-night04-final.apk")
-    old_hash = "afb2dd6d6aaeeb555bac077a4d81439893a2e407ecf49f630d64101615d25527"
+    old_hash = NIGHT04
     assert phone.digest(old.read_bytes()) == old_hash
     case = LOCAL / "rush/freeze-clock"
     rows = [json.loads(line) for line in (case/"read.log").read_text().splitlines() if line.startswith("{")]
@@ -276,8 +285,13 @@ def dual_upgrade():
     state = game.latest()
     use = state["inventory"]["rush_use"]
     assert state["checkpoint"]["assist"]["item"] == "eraser" and use["item"] == "freeze"
+    level = int(use["board"]["board"].removeprefix("perimeter_"))
+    game.payload("files/rush/progress_0.json", dict(version=1, revision=level-1,
+                 completed=[f"perimeter_{i:02}" for i in range(1, level)]))
     try:
-        assert "Success" in phone.adb("install", "-r", str(old)).decode() and phone.installed() == old_hash
+        if phone.installed() != old_hash:
+            assert "Success" in phone.adb("install", "-r", "-d", str(old), timeout=240).decode()
+        assert phone.installed() == old_hash
         launch()
         baseline = clock(game.Phone(), use)
         wait_until(lambda: clock(game.Phone(), use) > baseline)
@@ -288,7 +302,7 @@ def dual_upgrade():
         assert token.split("-")[0] == before_pid and game.latest() == state
     finally:
         if phone.installed() == old_hash:
-            assert "Success" in phone.adb("install", "-r", str(phone.APK)).decode()
+            assert "Success" in phone.adb("install", "-r", str(phone.APK), timeout=240).decode()
     assert phone.installed() == phone.EXPECTED and game.latest() == state and lease() == token
     launch()
     wait_until(lambda: clock(game.Phone(), use) > stopped)
@@ -297,8 +311,9 @@ def dual_upgrade():
     game.board(raw)
     assert proof("night04-paid-upgrade", raw)
     phone.shell("input","keyevent","4")
-    wait_until(lambda: "rush_use" not in game.latest()["inventory"])
+    wait_until(lambda: game.latest()["inventory"]["rush_use"]["board"] == {})
     classic = game.latest()
+    assert classic["inventory"]["rush_use"]["receipt"] == use["receipt"]
     assert classic["checkpoint"] == state["checkpoint"] and classic["wallet"] == state["wallet"]
     assert classic["inventory"]["stock"] == state["inventory"]["stock"]
     assert proof("dual-return-classic", phone.frame())
@@ -373,7 +388,8 @@ def lifecycle():
     from android_fix1_physical_race import run as race
     from android_fix1_physical_suite import run as cycles
     verify_paid_series()
-    for filename in ("purchase", "classic-paid", "continue", "dual-upgrade"):
+    # The historical upgrade has its own gate in the final offline audit.
+    for filename in ("purchase", "classic-paid", "continue"):
         assert (phone.OUT / (filename + ".json")).is_file()
     fresh_fixture()
     launch()
@@ -440,7 +456,7 @@ def main():
         phone.restore()
         return
     original_verified()
-    assert phone.installed() == phone.EXPECTED
+    assert phone.installed() in ((phone.EXPECTED, NIGHT04) if options.action == "dual-upgrade" else (phone.EXPECTED,))
     if options.action == "probe":
         probe()
     elif options.action == "legacy":
