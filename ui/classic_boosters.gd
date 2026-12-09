@@ -20,71 +20,111 @@ var item_names:=NAMES.duplicate()
 var descriptions:=DESCRIPTIONS.duplicate()
 var heading:="Бустеры Classic"
 
+const Art:=preload("res://ui/neon/neon.gd")
+const Copy:=preload("res://ui/rush_text.gd")
+var grid:=GridContainer.new()
+var sheet:=PanelContainer.new()
+var heading_label:=Label.new()
+var illustration:=TextureRect.new()
+
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	color = Color("#101d27")
-	add_child(layout)
-	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layout.alignment=BoxContainer.ALIGNMENT_CENTER
-	layout.add_theme_constant_override("separation",22)
-	var title := Label.new()
-	title.text=heading
-	title.add_theme_font_size_override("font_size",64)
-	layout.add_child(title)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	color=Color(0.015,0.025,0.065,.78)
+	var center:=CenterContainer.new()
+	add_child(center)
+	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	center.add_child(sheet)
+	sheet.add_child(layout)
+	layout.add_theme_constant_override("separation",18)
+	var header:=HBoxContainer.new()
+	layout.add_child(header)
+	heading_label.size_flags_horizontal=SIZE_EXPAND_FILL
+	heading_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	heading_label.add_theme_font_size_override("font_size",50)
+	header.add_child(heading_label)
+	cancel.text="×"
+	cancel.tooltip_text="Back"
+	cancel.custom_minimum_size=Vector2(94,94)
+	cancel.pressed.connect(dismissed.emit)
+	header.add_child(cancel)
+	layout.add_child(illustration)
+	illustration.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	illustration.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	illustration.custom_minimum_size.y=196
+	message.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	message.custom_minimum_size.y=100
-	message.add_theme_font_size_override("font_size",36)
+	message.add_theme_font_size_override("font_size",34)
 	layout.add_child(message)
+	grid.columns=3
+	grid.add_theme_constant_override("h_separation",20)
+	grid.add_theme_constant_override("v_separation",18)
+	layout.add_child(grid)
 	for item in item_names:
 		var b:=Button.new()
 		b.name=item
-		b.custom_minimum_size.y=144
-		b.add_theme_font_size_override("font_size",42)
-		b.tooltip_text=descriptions[item]
-		layout.add_child(b)
+		b.custom_minimum_size.y=230
+		b.size_flags_horizontal=SIZE_EXPAND_FILL
+		b.clip_text=true
+		grid.add_child(b)
 		buttons[item]=b
 		b.pressed.connect(selected.emit.bind(item))
+		Art.place(Art.image(b,"Art",Art.booster(item)),Rect2(.19,.05,.62,.45))
+		for key in ["Title","Action","Stock"]:
+			var caption:=Label.new()
+			caption.name=key
+			caption.mouse_filter=MOUSE_FILTER_IGNORE
+			caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+			caption.add_theme_font_size_override("font_size",35 if key=="Title" else 29)
+			b.add_child(caption)
+			if key=="Title": Art.place(caption,Rect2(.02,.49,.96,.22))
+			elif key=="Action": Art.place(caption,Rect2(.02,.72,.96,.20))
+			else: Art.place(caption,Rect2(.72,.04,.24,.18))
+		var info:=Button.new()
+		info.text="i"
+		info.tooltip_text=Copy.label(item+"_help")
+		info.flat=true
+		info.add_theme_font_size_override("font_size",32)
+		b.add_child(info)
+		Art.place(info,Rect2(.01,.02,.24,.27))
+		info.pressed.connect(func(): message.text=Copy.label(item+"_help"))
 	confirm.name="Buy"
-	confirm.custom_minimum_size.y=144
+	confirm.custom_minimum_size.y=120
+	confirm.theme_type_variation=&"Primary"
 	confirm.pressed.connect(buy_confirmed.emit)
 	layout.add_child(confirm)
-	cancel.text="Назад"
-	cancel.custom_minimum_size.y=126
-	cancel.pressed.connect(dismissed.emit)
-	layout.add_child(cancel)
-	add_child(shop_button)
-	shop_button.text = preload("res://ui/rush_text.gd").label("shop")
-	shop_button.add_theme_font_size_override("font_size", 40)
+	layout.add_child(shop_button)
+	shop_button.custom_minimum_size.y=108
 	shop_button.pressed.connect(shop_requested.emit)
 	resized.connect(resize_panel)
+	visibility_changed.connect(func():
+		if visible: Art.reveal(sheet))
 	resize_panel()
 
 func resize_panel() -> void:
-	preload("res://ui/safe_layout.gd").apply(self,layout,1080)
-	shop_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	shop_button.offset_right = layout.offset_right
-	shop_button.offset_left = shop_button.offset_right - 330
-	shop_button.offset_bottom = layout.offset_bottom
-	shop_button.offset_top = shop_button.offset_bottom - 136
+	sheet.custom_minimum_size.x=minf(1050,maxf(0,size.x-96))
 
-func refresh(stock: Dictionary, coins: int, free_arrow: bool, hint_available: bool, notice := "", unavailable := {}) -> void:
-	var strings := preload("res://ui/rush_text.gd")
+func refresh(stock:Dictionary,coins:int,free_arrow:bool,hint_available:bool,notice:="",unavailable:={}) -> void:
+	heading_label.text=(Copy.label("shop_rush") if item_names.size()>3 else tr("Classic boosters")) if purchase.is_empty() else Copy.label(purchase)
 	message.text=notice if notice!="" else tr("Balance · %d") % coins
+	grid.visible=purchase.is_empty()
+	shop_button.visible=grid.visible
+	shop_button.text=Copy.label("shop")
+	confirm.visible=not grid.visible
+	illustration.visible=confirm.visible
 	for item in buttons:
-		var b: Button=buttons[item]
-		var item_label:String = strings.label(item)
-		b.tooltip_text = strings.label(item+"_help")
-		b.visible=purchase==""
+		var b:Button=buttons[item]
+		b.visible=grid.visible
+		b.tooltip_text=Copy.label(item+"_help")
 		b.disabled=unavailable.get(item,false) or (item=="hint" and not hint_available) or (item=="portal" and not free_arrow)
-		if purchase==item:
-			var price: int=Inventory.ITEMS[item][0]
-			message.text=tr("%s · %d Coins. Balance %d.") % [item_label,price,coins] if notice=="" else notice
-			confirm.text=strings.label("shop_confirm") % price
-			confirm.disabled=coins<price
-		elif stock[item]==0:
-			b.text=tr("%s · 0   Buy…") % item_label
-		else:
-			b.text="%s · %d" % [item_label,stock[item]]
-	cancel.text="Отмена" if purchase!="" else "Назад"
-	confirm.visible=purchase!=""
-	shop_button.visible=purchase.is_empty()
+		b.get_node("Title").text=Copy.label(item)
+		b.get_node("Stock").text="×%d" % stock[item]
+		b.get_node("Action").text=tr("Apply") if stock[item]>0 else tr("Buy · %d") % Inventory.ITEMS[item][0]
+	if not purchase.is_empty():
+		var price:int=Inventory.ITEMS[purchase][0]
+		illustration.texture=Art.booster(purchase)
+		confirm.text=tr("Buy · %d") % price
+		confirm.icon=Art.glyph("coin")
+		confirm.disabled=coins<price
+		message.text=Copy.label(purchase+"_help")+"\n"+(tr("Balance · %d") % coins)
+		if coins<price: message.text+="\n"+tr("Need %d more coins") % (price-coins)
+		if notice!="": message.text+="\n"+notice

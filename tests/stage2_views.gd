@@ -52,7 +52,7 @@ func run() -> void:
 func screens() -> void:
 	await shot("home")
 	var m=app.menu
-	check(m.get_node("Wallet").text=="500 Coins","actual wallet")
+	check(m.get_node("Wallet").previous==500,"actual wallet")
 	check(m.get_node("Timed").disabled and m.get_node("Opposite").disabled and m.get_node("Video").disabled,"future modes and ad inert")
 	for id in ["Classic","Levels","Collection","Settings","Shop","Rush"]:
 		m.get_node(id).pressed.emit()

@@ -11,6 +11,10 @@ const RUSH := ["freeze", "slow", "shield", "reverse", "ghost", "pulse"]
 const Art:=preload("res://ui/neon/neon.gd")
 var store
 var permitted: Callable
+var filters:=HBoxContainer.new()
+var sections:={}
+var active_filter:="All"
+var catalog_nav_allowed:=true
 var layout := VBoxContainer.new()
 var wallet := preload("res://ui/coin_balance.gd").new()
 var notice := Label.new()
@@ -24,7 +28,6 @@ var cards := {}
 var counts := {}
 var detail_art:=TextureRect.new()
 var titles:={}
-var descriptions := {}
 var item := ""
 var ticket := {}
 var locked := false
@@ -40,16 +43,29 @@ func _ready() -> void:
 	layout.add_theme_constant_override("separation", 18)
 	var header := HBoxContainer.new()
 	layout.add_child(header)
+	Art.back_icon(back_button)
+	back_button.custom_minimum_size=Vector2(130,116)
+	header.add_child(back_button)
 	var title := label_for(Text.label("shop"), 64)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	header.add_child(title)
 	header.add_child(wallet)
 	wallet.add_theme_font_size_override("font_size", 44)
-	wallet.custom_minimum_size.x=310
+	wallet.custom_minimum_size.x=150
 	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.add_theme_font_size_override("font_size", 34)
 	layout.add_child(notice)
+	layout.add_child(filters)
+	filters.add_theme_constant_override("separation",18)
+	for mode in ["All","Classic","Rush"]:
+		var tab:=Button.new()
+		tab.text=mode
+		tab.custom_minimum_size.y=106
+		tab.size_flags_horizontal=SIZE_EXPAND_FILL
+		filters.add_child(tab)
+		tab.pressed.connect(set_filter.bind(mode))
 	layout.add_child(scroll)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -68,7 +84,22 @@ func _ready() -> void:
 	video.add_theme_font_size_override("font_size",34)
 	list.add_child(video)
 	list.move_child(video,0)
-	layout.add_child(detail)
+	var center:=CenterContainer.new()
+	center.name="QuotePanel"
+	layout.add_child(center)
+	center.size_flags_vertical=SIZE_EXPAND_FILL
+	var frame:=PanelContainer.new()
+	center.add_child(frame)
+	frame.custom_minimum_size.x=820
+	frame.add_child(detail)
+	var dismiss_quote:=Button.new()
+	dismiss_quote.text="×"
+	dismiss_quote.tooltip_text="Back"
+	dismiss_quote.size_flags_horizontal=SIZE_SHRINK_END
+	dismiss_quote.custom_minimum_size=Vector2(94,88)
+	detail.add_child(dismiss_quote)
+	dismiss_quote.pressed.connect(back)
+
 	detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	detail.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail.add_theme_constant_override("separation", 30)
@@ -85,7 +116,7 @@ func _ready() -> void:
 	detail.add_child(confirm)
 	back_button.custom_minimum_size.y = 120
 	back_button.pressed.connect(back)
-	layout.add_child(back_button)
+
 	resized.connect(resize_shop)
 	resize_shop()
 
@@ -100,8 +131,10 @@ func label_for(caption: String, font_size: int) -> Label:
 	return label
 
 func add_section(key: String, ids: Array) -> void:
-	list.add_child(label_for(Text.label(key), 40))
+	var subtitle:=label_for(Text.label(key),38)
+	list.add_child(subtitle)
 	var grid:=GridContainer.new()
+	sections[key]=[subtitle,grid]
 	grid.columns=2
 	grid.add_theme_constant_override("h_separation",18)
 	grid.add_theme_constant_override("v_separation",18)
@@ -109,42 +142,40 @@ func add_section(key: String, ids: Array) -> void:
 	for id in ids:
 		var button:=Button.new()
 		button.name=id
-		button.custom_minimum_size.y=356
+		button.custom_minimum_size.y=236
 		button.size_flags_horizontal=SIZE_EXPAND_FILL
 		button.mouse_filter=MOUSE_FILTER_PASS
 		button.pressed.connect(quote.bind(id))
 		grid.add_child(button)
 		cards[id]=button
 		var image:=Art.image(button,"Art",Art.booster(id))
-		card_band(image, .23, .77, 8, 141)
-		var title := label_for(Text.label(id), 39)
+		card_band(image,.10,.46,13,137)
+		var title := label_for(Text.label(id), 35)
 		title.name = "Title"
 		titles[id] = title
 		button.add_child(title)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		card_band(title, .02, .98, 142, 200)
-		var help := label_for(Text.label(id + "_help"), 36)
-		help.name = "Description"
-		help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		descriptions[id] = help
-		button.add_child(help)
-		card_band(help, .04, .96, 207, 207)
-		help.minimum_size_changed.connect(fit_description.bind(id), CONNECT_DEFERRED)
-		fit_description.call_deferred(id)
+		card_band(title,.02,.98,138,189)
 		counts[id] = label_for("", 30)
 		button.add_child(counts[id])
-		card_band(counts[id], .05, .64, -64, -8, 1)
+		card_band(counts[id],.05,.96,179,229)
 		var coin := Art.image(button, "Coin", Art.glyph("coin"))
-		card_band(coin, .65, .77, -64, -8, 1)
-		var price := label_for(str(Inventory.ITEMS[id][0]), 36)
+		card_band(coin,.52,.62,65,114)
+		var price := label_for(str(Inventory.ITEMS[id][0]), 37)
 		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		button.add_child(price)
-		card_band(price, .77, .95, -64, -8, 1)
+		card_band(price,.63,.90,65,114)
+		var buy:=label_for("Buy",28)
+		buy.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		button.add_child(buy)
+		card_band(buy,.49,.96,13,65)
 
-func fit_description(id: String) -> void:
-	var help: Label = descriptions[id]
-	cards[id].custom_minimum_size.y = help.offset_top + help.get_combined_minimum_size().y + 80
+func set_filter(mode:String) -> void:
+	active_filter=mode
+	for tab in filters.get_children():
+		tab.theme_type_variation=&"Primary" if tab.text==mode else &"Quiet"
+	for node in sections.shop_rush: node.visible=mode!="Classic"
+	scroll.scroll_vertical=0
 
 func card_band(control: Control, left: float, right: float, top: float, bottom: float, anchor_y := 0.0) -> void:
 	Art.place(control, Rect2(left, anchor_y, right - left, 0))
@@ -158,7 +189,7 @@ func open() -> void:
 	mouse_dragged = false
 	show()
 	refresh(Text.label("shop_failed") if locked else "")
-	scroll.scroll_vertical = 0
+	set_filter("All")
 	back_button.grab_focus()
 
 func refresh(message := "") -> void:
@@ -170,7 +201,6 @@ func refresh(message := "") -> void:
 	notice.visible = not message.is_empty()
 	for id in cards:
 		titles[id].text = Text.label(id)
-		descriptions[id].text = Text.label(id + "_help")
 		var count: int = bag.get(id, 0)
 		var reason := ""
 		if count >= Inventory.CAP: reason = Text.label("shop_limit")
@@ -178,17 +208,24 @@ func refresh(message := "") -> void:
 		counts[id].text = Text.label("shop_count") % count
 		cards[id].tooltip_text = Text.label(id+"_help")+"  "+reason
 		if count == 0: cards[id].tooltip_text += "  "+Text.label("video_item_pending")
-		cards[id].disabled = locked or not bag.has(id) or reason != ""
+		cards[id].disabled = locked or not bag.has(id)
+
 	scroll.visible = item.is_empty()
 	detail.visible = not item.is_empty()
-	back_button.text = Text.label("shop_back") if item.is_empty() else Text.label("shop_cancel")
+	layout.get_node("QuotePanel").visible=detail.visible
+	filters.visible=item.is_empty()
+	back_button.visible=item.is_empty()
+	if layout.has_node("SectionNav"): layout.get_node("SectionNav").visible=catalog_nav_allowed and item.is_empty()
+	back_button.tooltip_text=Text.label("shop_back") if item.is_empty() else Text.label("shop_cancel")
 	if detail.visible:
 		detail_art.texture=Art.booster(item)
 		question.text = Text.label("shop_question") % [Text.label(item), Inventory.ITEMS[item][0], bag[item]]
 		question.text += "\n"+Text.label(item+"_help")
-		if bag[item]==0: question.text += "\n"+Text.label("video_item_pending")
+		var missing:int=Inventory.ITEMS[item][0]-coins
+		if missing>0: question.text+="\n"+tr("Need %d more coins") % missing
+		elif bag[item]>=Inventory.CAP: question.text+="\n"+Text.label("shop_limit")
 		confirm.text = Text.label("shop_confirm") % Inventory.ITEMS[item][0]
-		confirm.disabled = locked or cards[item].disabled
+		confirm.disabled = locked or cards[item].disabled or coins<Inventory.ITEMS[item][0] or bag[item]>=Inventory.CAP
 
 func can_interact() -> bool:
 	return is_visible_in_tree() and not mouse_dragged and permitted.is_valid() and permitted.call()
@@ -212,7 +249,7 @@ func quote(id: String) -> void:
 	confirmation_action = confirm_purchase.bind(ticket.duplicate())
 	confirm.pressed.connect(confirmation_action)
 	refresh()
-	back_button.grab_focus()
+	detail.get_child(0).grab_focus()
 
 func confirm_purchase(expected: Dictionary) -> void:
 	if not can_interact() or item.is_empty() or ticket.is_empty() or confirm.disabled or ticket != expected: return
@@ -222,6 +259,7 @@ func confirm_purchase(expected: Dictionary) -> void:
 	ticket = {}
 	var ok: bool = store.inventory_operation("buy", id, intent)
 	if ok:
+		Art.reveal(cards[id])
 		purchased.emit()
 	else:
 		locked = store.needs_reload or store.spending_blocked

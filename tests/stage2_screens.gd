@@ -9,7 +9,7 @@ func screens() -> void:
 	check(app.cards.size()==100 and app.cards[100].disabled,"Classic catalog and locks")
 	await shot("classic-levels")
 	app.selector.get_node("CampaignTabs").get_child(1).pressed.emit()
-	check(app.screen==app.Screen.RUSH_LEVELS and app.rush_hub.get_node("Scroll/Cards").get_child_count()==100,"Rush selector tab")
+	check(app.screen==app.Screen.RUSH_LEVELS and app.rush_hub.cards.size()==100,"Rush selector tab")
 	await shot("rush-levels")
 	app.rush_hub.get_node("CampaignTabs").get_child(0).pressed.emit()
 	check(app.selector.is_visible_in_tree() and not app.rush_hub.visible,"Classic selector tab")
@@ -21,7 +21,7 @@ func screens() -> void:
 		g.animation.pause()
 		g.animation.custom_step(5)
 	await create_timer(.18).timeout
-	check(g.result_view.visible and g.result_view.reward.text=="0 Coins","replay victory shows actual zero")
+	check(g.result_view.visible and g.result_view.reward.text==tr("Reward already collected"),"replay explains prior reward")
 	await shot("classic-victory")
 	g.result_view.buttons.home.pressed.emit()
 	check(app.menu.is_visible_in_tree(),"victory to main")
@@ -43,7 +43,7 @@ func screens() -> void:
 	r.set_process(false)
 	await settle_board(r)
 	await create_timer(.18).timeout
-	check(r.result_view.visible and r.result_view.reward.text=="0 Coins","Rush win")
+	check(r.result_view.visible and not r.result_view.reward.visible,"Rush win")
 	await shot("rush-victory")
 	r.result_view.buttons.home.pressed.emit()
 	check(app.menu.is_visible_in_tree(),"Rush victory to main")

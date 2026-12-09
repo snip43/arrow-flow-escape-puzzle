@@ -272,7 +272,7 @@ func restore_checkpoint(cp: Dictionary) -> void:
 		complete.show()
 		$Layout/Overlay.show()
 		%Next.visible=level_id<100
-		$Layout/Overlay/Reward.text="Already cleared" if assistance.reward<0 else "+%d Coins"%assistance.reward
+		$Layout/Overlay/Reward.text="Already cleared" if assistance.reward<0 else tr("+%d coins")%assistance.reward
 		$Layout/Overlay/Reward.show()
 		reward_ticket=generation
 	$Layout/Failed.visible = state==Attempt.FAILED

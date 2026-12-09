@@ -4,8 +4,7 @@ func stage_id() -> String: return "1e_4b_2"
 
 func extra(r) -> void:
 	r.open_panel()
-	r.panel.switch_page.pressed.emit()
-	check(r.panel.page==1 and r.panel.buttons.ghost.visible,"second page")
+	check(r.panel.grid.columns==3 and r.panel.buttons.size()==9 and r.panel.buttons.ghost.is_visible_in_tree(),"full item grid")
 
 func run() -> void:
 	capture="--capture" in OS.get_cmdline_user_args()

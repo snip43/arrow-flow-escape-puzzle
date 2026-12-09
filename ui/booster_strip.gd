@@ -21,19 +21,19 @@ func _ready() -> void:
 	anchor_top = 1
 	anchor_bottom = 1
 	offset_top = -318
-	offset_bottom = -162
-	add_theme_constant_override("separation",10)
+	offset_bottom = -184
+	add_theme_constant_override("separation",18)
 	items=PAGES[0].duplicate()
 	if expanded:
 		items.append_array(PAGES[1])
 		items.append_array(PAGES[2])
 		offset_top=-321
-		offset_bottom=-3
+		offset_bottom=-14
 	var row:HBoxContainer
 	for index in items.size():
 		if index in [0,5]:
 			row=HBoxContainer.new()
-			row.add_theme_constant_override("separation",10)
+			row.add_theme_constant_override("separation",18)
 			row.size_flags_vertical=SIZE_EXPAND_FILL
 			add_child(row)
 		var button := Button.new()

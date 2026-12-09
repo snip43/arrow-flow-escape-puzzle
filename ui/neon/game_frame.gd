@@ -20,7 +20,7 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 	layout.move_child(frame,0)
 	var restyle:=func():
 		var surface:=layout.get_theme_color("surface","Flow")
-		var edge:=layout.get_theme_color("ghost" if rush else "accent","Flow")
+		var edge:=layout.get_theme_color("coral" if rush else "accent","Flow")
 		frame.add_theme_stylebox_override("panel",Neon.box(surface,edge,28,true))
 	layout.theme_changed.connect(restyle)
 	restyle.call()
@@ -38,7 +38,7 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	settings.add_theme_constant_override("icon_max_width",55)
 	settings.flat=false
-	band(settings,.005,.13,0,98)
+	band(settings,.55,.68,0,98)
 	var wallet:Label
 	if rush:
 		wallet=layout.get_node("RushWallet")
@@ -54,6 +54,11 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 			nav.expand_icon=true
 			nav.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			nav.add_theme_constant_override("icon_max_width",52)
+		var track:=ProgressBar.new()
+		track.name="RushTrack"
+		track.show_percentage=false
+		layout.add_child(track)
+		band(track,.03,.62,272,280)
 		band(brand,.32,.57,0,90)
 		band(settings,.58,.705,0,138)
 		band(layout.get_node("Heading"),0,.29,145,214)
@@ -69,6 +74,10 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 			label.add_theme_font_size_override("font_size", 38)
 			band(label, 0, 1, 281, 360)
 	else:
+		var back:Button=layout.get_node("Back")
+		Neon.back_icon(back)
+		band(back,0,.14,0,98)
+		band(brand,.18,.54,0,92)
 		layout.get_node("Mark").hide()
 		layout.get_node("Brand").hide()
 		wallet=layout.get_node("Wallet")

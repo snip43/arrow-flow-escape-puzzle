@@ -4,8 +4,7 @@ func stage_id() -> String: return "1e_4b_3"
 
 func shared_panel(r) -> void:
 	r.open_panel()
-	for i in 2: r.panel.switch_page.pressed.emit()
-	check(r.panel.page==2 and r.panel.buttons.eraser.visible,"shared panel")
+	check(r.panel.grid.columns==3 and r.panel.buttons.size()==9 and r.panel.buttons.eraser.is_visible_in_tree(),"full item grid")
 
 func run() -> void:
 	capture="--capture" in OS.get_cmdline_user_args()

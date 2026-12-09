@@ -32,7 +32,17 @@ func _ready() -> void:
 	add_child(layout)
 	layout.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	layout.add_theme_constant_override("separation",24)
-	layout.add_child(heading)
+	var header:=HBoxContainer.new()
+	layout.add_child(header)
+	header.add_child(close_button)
+	Art.back_icon(close_button)
+	close_button.custom_minimum_size=Vector2(120,122)
+	header.add_child(heading)
+	heading.size_flags_horizontal=SIZE_EXPAND_FILL
+	heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var spacer:=Control.new()
+	spacer.custom_minimum_size.x=120
+	header.add_child(spacer)
 	heading.add_theme_font_size_override("font_size",65)
 	layout.add_child(streak)
 	layout.add_child(counter)
@@ -50,8 +60,7 @@ func _ready() -> void:
 	grid.columns = 3
 	grid.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(grid)
-	layout.add_child(close_button)
-	close_button.custom_minimum_size.y = 138
+
 	close_button.pressed.connect(dismissed.emit)
 	resized.connect(func(): preload("res://ui/safe_layout.gd").apply(self,layout,1200))
 	preload("res://ui/safe_layout.gd").apply(self,layout,1200)
@@ -136,7 +145,7 @@ func open(album:Album) -> void:
 	progress.value=album.earned(album.values).size()
 	scroll.scroll_vertical=0
 	if not album.last_error.is_empty(): streak.text = tr(album.last_error)
-	close_button.text = tr("Back")
+	Art.back_icon(close_button)
 	for card in grid.get_children(): card.free()
 	for key in Album.THRESHOLDS:
 		for threshold in Album.THRESHOLDS[key]:
@@ -147,7 +156,7 @@ func open(album:Album) -> void:
 			card.size_flags_horizontal=SIZE_EXPAND_FILL
 			card.custom_minimum_size.y=282
 			var unlocked:bool=album.values[key]>=threshold
-			card.add_theme_stylebox_override("normal",Art.box(get_theme_color("surface","Flow"),get_theme_color("accent" if unlocked else "track","Flow"),26,unlocked))
+			card.theme_type_variation=&"RushCard" if unlocked else &"Quiet"
 			card.pressed.connect(inspect_sticker.bind(card,key,threshold,album.values[key]))
 			grid.add_child(card)
 			var badge:=Art.image(card,"Art",load("res://ui/neon/assets/stickers/%s.png" % id))

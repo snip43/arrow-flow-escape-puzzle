@@ -1,7 +1,7 @@
 extends RefCounted
 
 const STRINGS := {
-	"video_coins_pending":["100 Coins за видео · скоро","100 Coins for a video · coming soon","观看视频获得 100 Coins · 即将推出"],
+	"video_coins_pending":["100 монет за видео · скоро","100 Coins for a video · coming soon","观看视频获得 100 金币 · 即将推出"],
 	"video_item_pending":["1 за видео · скоро","1 for a video · coming soon","观看视频获得 1 个 · 即将推出"],
 	"shop":["Магазин","Shop","商店"],
 	"shop_common":["Общие бустеры","Shared boosters","通用道具"],
@@ -11,8 +11,8 @@ const STRINGS := {
 	"shop_short":["Мало монет","Not enough Coins","金币不足"],
 	"shop_back":["Назад","Back","返回"],
 	"shop_cancel":["Отмена","Cancel","取消"],
-	"shop_question":["%s · 1 шт. за %d Coins\nСейчас в запасе · %d","%s · 1 for %d Coins\nCurrently owned · %d","%s · 1 件，价格 %d Coins\n当前持有 · %d"],
-	"shop_confirm":["Купить за %d Coins","Buy for %d Coins","花 %d Coins 购买"],
+	"shop_question":["%s · 1 шт. за %d монет\nСейчас в запасе · %d","%s · 1 for %d Coins\nCurrently owned · %d","%s · 1 件，价格 %d 金币\n当前持有 · %d"],
+	"shop_confirm":["Купить за %d монет","Buy for %d Coins","花 %d 金币 购买"],
 	"shop_bought":["%s · добавлено в запас","%s · added to inventory","%s · 已加入库存"],
 	"shop_failed":["Покупка недоступна. Проверьте сохранение.","Purchase unavailable. Check the save.","无法购买，请检查存档。"],
 	"freeze":["Заморозка","Freeze","冻结"],

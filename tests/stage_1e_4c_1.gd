@@ -50,7 +50,7 @@ func run() -> void:
 	mount()
 	app.menu.get_node("Shop").pressed.emit()
 	var shop = app.shop
-	check(shop.visible and shop.cards.size()==9 and shop.wallet.text=="500 Coins", "entry and catalog")
+	check(shop.visible and shop.cards.size()==9 and shop.wallet.previous==500, "entry and catalog")
 	await photograph("shared")
 	shop.scroll.scroll_vertical = 9999
 	await photograph("rush-special")

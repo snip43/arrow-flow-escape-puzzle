@@ -45,6 +45,8 @@ var last_system_back_frame := -1
 @onready var confirmation: Control = $BackConfirmation
 
 func _ready() -> void:
+	get_tree().node_added.connect(bind_button_motion)
+	for node in find_children("*","Button",true,false): bind_button_motion(node)
 	add_child(feedback)
 	display.folder = feedback.preferences.folder
 	display.restore()
@@ -72,6 +74,7 @@ func _ready() -> void:
 	add_child(settings)
 	settings.requested.connect(change_option)
 	settings.display_requested.connect(change_display)
+	settings.chosen_language.connect(func(code): change_display("language",code))
 	settings.dismissed.connect(close_settings)
 	settings.inventory_requested.connect(open_inventory)
 	menu.get_node("Settings").pressed.connect(open_settings)
@@ -83,8 +86,7 @@ func _ready() -> void:
 	menu.get_node("Levels").pressed.connect(open_selector)
 	campaign_tabs(selector,false)
 	campaign_tabs(rush_hub,true)
-	selector.get_node("Title").add_theme_font_size_override("font_size",64)
-	selector.get_node("Title").offset_bottom=273
+	preload("res://ui/neon/catalog.gd").install(selector)
 	selector.get_node("Back").pressed.connect(button_back)
 	resized.connect(update_margins)
 	update_margins()
@@ -119,6 +121,12 @@ func _ready() -> void:
 	calendar.start()
 	album.unlocked.connect(func(_keys): feedback.queue_achievement())
 	menu.get_node("Collection").pressed.connect(open_collection)
+	for host in [self,settings,shop,collection]: preload("res://ui/neon/neon.gd").backdrop(host)
+	add_section_nav(selector,"Levels")
+	add_section_nav(rush_hub,"Levels")
+	add_section_nav(shop.layout,"Shop")
+	add_section_nav(collection.layout,"Collection")
+	add_section_nav(settings.layout,"Settings")
 	update_appearance()
 	show_menu()
 	if DisplayServer.get_name() != "headless": add_child(preload("res://ui/neon/font_warmup.gd").new())
@@ -136,6 +144,41 @@ func _ready() -> void:
 			# An existing paid terminal checkpoint proves this win. A retained
 			# journal already credited any recorded timing information above.
 			album.finish("classic",game.challenge_sequence,true,session.completed_count(),cp.errors==0,-1,-1,true)
+
+func bind_button_motion(node:Node) -> void:
+	if not node is Button or not is_ancestor_of(node): return
+	var button:=node as Button
+	button.button_down.connect(func():
+		button.pivot_offset=button.size*.5
+		button.scale=Vector2(.975,.975))
+	button.button_up.connect(func(): button.create_tween().tween_property(button,"scale",Vector2.ONE,.13))
+	button.visibility_changed.connect(func(): button.scale=Vector2.ONE)
+
+func add_section_nav(host:Control,active:String) -> void:
+	var bar:=Control.new()
+	bar.name="SectionNav"
+	host.add_child(bar)
+	if host is Container:
+		bar.custom_minimum_size.y=134
+	else:
+		preload("res://ui/neon/neon.gd").place(bar,Rect2(0,.905,1,.09))
+	var tabs:=preload("res://ui/neon/navigation.gd").build(bar,active)
+	for key in tabs:
+		if key!=active: tabs[key].pressed.connect(switch_section.bind(key))
+
+func switch_section(key:String) -> void:
+	if suspended or unfocused or cancel_activation or screen in [Screen.GAME,Screen.RUSH]: return
+	if shop.visible:
+		if not shop.item.is_empty(): return
+		shop.back()
+	if settings.visible: close_settings()
+	if collection.visible: close_collection()
+	show_menu()
+	match key:
+		"Levels": open_selector()
+		"Shop": open_shop()
+		"Collection": open_collection()
+		"Settings": open_settings()
 
 func update_margins() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,$Layout,1200)
@@ -168,16 +211,18 @@ func system_appearance_changed() -> void:
 func update_appearance() -> void:
 	palette = Palette.create(display.values.appearance)
 	Palette.apply(self,palette)
+	preload("res://ui/neon/neon.gd").set_keyboard_focus(palette,preload("res://ui/neon/neon.gd").keyboard_focus)
 	settings.refresh_display(display.values)
 	if is_instance_valid(rush):
 		rush.board.static_key.clear()
 		rush.board.moving_key.clear()
 		rush.board.queue_redraw()
 
-func change_display(key:String) -> void:
+func change_display(key:String,chosen:="") -> void:
 	if not settings.visible or cancel_activation or not display.CHOICES.has(key): return
 	var options:Array = display.CHOICES[key]
-	var next:String = options[(options.find(display.values[key])+1)%options.size()]
+	var next:String = options[(options.find(display.values[key])+1)%options.size()] if chosen.is_empty() else chosen
+	if next not in options: return
 	if not display.write_option(key,next):
 		settings.refresh(feedback.preferences.values,tr("Could not save settings. Try again."))
 		return
@@ -223,8 +268,11 @@ func show_rush_hub(levels: bool) -> void:
 	$Layout.show()
 	menu.hide()
 	selector.hide()
+	rush_hub.get_node("Wallet").set_balance(session.coins)
+	rush_hub.get_node("SectionNav").visible=levels
 	rush_hub.refresh(levels)
 	rush_hub.show()
+	preload("res://ui/neon/neon.gd").reveal(rush_hub)
 
 func open_rush_levels() -> void:
 	if screen == Screen.RUSH_HUB and not cancel_activation:
@@ -283,6 +331,7 @@ func open_shop() -> void:
 		_: return
 	move_child(shop, -1)
 	shop.store = store
+	shop.catalog_nav_allowed=screen==Screen.MENU
 	shop.open()
 	if not shop.locked: rush_profile_changed()
 	feedback.cue("click")
@@ -323,12 +372,16 @@ func open_settings() -> void:
 	move_child(settings,-1)
 	settings.refresh(feedback.preferences.values)
 	settings.show_options(screen==Screen.MENU)
+	settings.layout.get_node("SectionNav").visible=screen==Screen.MENU
 	settings.show()
 	settings.get_node("Layout/Back").grab_focus()
 	feedback.cue("click")
 
 func close_settings() -> void:
 	if not settings.visible or cancel_activation: return
+	if settings.language_modal.visible:
+		settings.close_languages()
+		return
 	if settings.get_node("Layout/Stock").visible:
 		settings.show_options(screen==Screen.MENU)
 		settings.get_node("Layout/Inventory").grab_focus()
@@ -393,6 +446,7 @@ func show_selector() -> void:
 	menu.hide()
 	rush_hub.hide()
 	selector.show()
+	preload("res://ui/neon/neon.gd").reveal(selector)
 	retry_save()
 	if cards.is_empty():
 		build_cards()
@@ -404,7 +458,8 @@ func show_selector() -> void:
 		var status := "Locked"
 		if session.is_completed(id): status = "Cleared"
 		elif not card.disabled: status = "Open"
-		card.get_node("Content/Status").text = status
+		card.get_node("Content/Status").text = ""
+		preload("res://ui/neon/catalog.gd").card_state(card,id,status)
 		card.theme_type_variation = &"Primary" if status == "Open" else &"Button"
 		var ink := card.get_theme_color("muted","Flow")
 		var caption := ink
@@ -414,8 +469,10 @@ func show_selector() -> void:
 		elif status == "Open":
 			ink = card.get_theme_color("bg","Flow")
 			caption = ink
+		if status=="Open": ink=Color("12384a")
 		card.get_node("Content/Number").add_theme_color_override("font_color",ink)
 		card.get_node("Content/Status").add_theme_color_override("font_color",caption)
+	selector.get_node("CampaignProgress").value=session.completed_count()
 	var target := session.next_incomplete()
 	if target <= 1:
 		scroll.scroll_vertical = 0
@@ -453,22 +510,12 @@ func build_cards() -> void:
 	for entry in catalog.entries():
 		if tier != entry.tier:
 			tier = entry.tier
-			var header := Label.new()
-			header.text = tier
-			header.theme_type_variation = &"Wordmark"
-			header.add_theme_font_size_override("font_size",43)
-			header.custom_minimum_size.y = 90
-			groups.add_child(header)
-			grid = GridContainer.new()
-			grid.columns = 4
-			grid.add_theme_constant_override("h_separation",14)
-			grid.add_theme_constant_override("v_separation",14)
-			groups.add_child(grid)
+			grid=preload("res://ui/neon/catalog.gd").group(groups,tier,{"Tutorial":"mint","Easy":"accent","Normal":"gold","Hard":"coral"}.get(tier,"paper"))
 		var card := Button.new()
 		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.name = "Level%d" % entry.id
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.custom_minimum_size = Vector2(150,168)
+		card.custom_minimum_size = Vector2(150,148)
 		grid.add_child(card)
 		var content := VBoxContainer.new()
 		content.name = "Content"
@@ -484,7 +531,7 @@ func build_cards() -> void:
 			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			label.add_theme_font_size_override("font_size",52 if part=="Number" else 32)
 			content.add_child(label)
-		content.get_node("Number").text = str(entry.id)
+		content.get_node("Number").text = "%02d" % entry.id
 		card.pressed.connect(card_pressed.bind(entry.id))
 		cards[entry.id] = card
 
@@ -534,7 +581,7 @@ func enter_level(id: int) -> bool:
 		if boosters.visible: select_booster(item)
 	)
 	game.eraser_selected.connect(erase_target)
-	game.clock_running=func(): return not suspended and not unfocused and game.is_visible_in_tree()
+	game.clock_running=func(): return not suspended and not unfocused and game.is_visible_in_tree() and not boosters.visible and not shop.visible
 	var back_button: Button = game.get_node("%Back")
 	back_button.tooltip_text = "Return to %s. An unfinished board starts over on re-entry." % ("Levels" if origin == Screen.LEVELS else "the menu")
 	back_button.show()
@@ -572,7 +619,7 @@ func level_completed(id: int, source: Control) -> void:
 		if not dirty: record_classic_win(source)
 		if not dirty: feedback.cue("victory")
 		return
-	receipt.text = "+%d Coins" % reward.base
+	receipt.text = tr("+%d coins") % reward.base
 	if reward.bonus > 0: receipt.text += tr("   ·   Perfect +%d") % reward.bonus
 	if not paid:
 		dirty = true
@@ -669,7 +716,6 @@ func open_boosters() -> void:
 	booster_token=store.Inventory.ticket(base_snapshot.revision)
 	booster_generation=game.generation
 	game.invalidate_purchase_input()
-	game.hide()
 	game.process_mode=Node.PROCESS_MODE_DISABLED
 	move_child(boosters,-1)
 	boosters.purchase=""
@@ -773,7 +819,8 @@ func update_notice() -> void:
 		panel.get_node("SaveNotice").visible = not store.notice.is_empty()
 	var tabs_top:=275 if store.notice.is_empty() else 405
 	preload("res://ui/neon/game_frame.gd").band(selector.get_node("CampaignTabs"),0,1,tabs_top,tabs_top+134)
-	scroll.offset_top = tabs_top+139
+	scroll.offset_top = tabs_top+149
+	scroll.anchor_bottom=.90
 	if is_instance_valid(game):
 		var label: Label = game.get_node("Layout/SaveNotice")
 		label.text = store.notice
@@ -781,7 +828,7 @@ func update_notice() -> void:
 		var price := Economy.CONTINUE_COST if failed else Economy.HINT
 		var legacy: bool=base_snapshot.has("checkpoint") and not base_snapshot.checkpoint.has("assist")
 		if (failed or legacy) and store.notice.is_empty() and game.level_id > 1 and not game.complete.visible and session.coins < price:
-			label.text = "Not enough coins"
+			label.text = tr("Need %d more coins") % (price-session.coins)
 		label.visible = not label.text.is_empty()
 		game.get_node("Layout/Tutorial").visible = game.level_id == 1 and not game.complete.visible and store.notice.is_empty()
 		var wallet: Label = game.get_node("Layout/Wallet")
@@ -1027,6 +1074,11 @@ func _notification(what: int) -> void:
 		cancel_activation = true
 
 func _input(event: InputEvent) -> void:
+	if palette != null:
+		var art:=preload("res://ui/neon/neon.gd")
+		var key_input:=event is InputEventKey or event is InputEventJoypadButton
+		if (key_input or event is InputEventScreenTouch or event is InputEventMouseButton) and art.keyboard_focus!=key_input:
+			art.set_keyboard_focus(palette,key_input)
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			get_viewport().set_input_as_handled()

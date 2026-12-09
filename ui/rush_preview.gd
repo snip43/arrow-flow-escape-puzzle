@@ -59,7 +59,6 @@ func _ready() -> void:
 	panel.selected.connect(select_item)
 	panel.buy_confirmed.connect(buy_item)
 	panel.dismissed.connect(panel_back)
-	panel.page_changed.connect(refresh_panel)
 	$Layout/Boosters.pressed.connect(func():
 		if selection.is_empty(): open_panel()
 		elif allowed(): cancel_ghost()
@@ -213,7 +212,11 @@ func _process(delta: float) -> void:
 
 func refresh() -> void:
 	var cleared: int = attempt.total - attempt.model.ids().size()
-	$Layout/Heading.text = "Rush"
+	if $Layout.has_node("RushTrack"):
+		$Layout/RushTrack.max_value=attempt.total
+		$Layout/RushTrack.value=cleared
+	$Layout/Heading.text = "Rush · "+tr(preload("res://ui/neon/catalog.gd").rush_tier(attempt.index+1))
+	$Layout/Heading.add_theme_font_size_override("font_size",36)
 	$Layout/Info.text = tr("Board %d / %d    ·    %d / %d cleared") % [attempt.index+1,progress.IDS.size(),cleared,attempt.total]
 	$Layout/Lives.set_lives(attempt.lives)
 	var message := "Wait for the red arrow to pass."
@@ -244,7 +247,7 @@ func refresh() -> void:
 	if attempt.state in [attempt.State.WON,attempt.State.LOST]:
 		var won:bool=attempt.state==attempt.State.WON
 		result_view.notice.text=tr("Retry save") if won and not saved else ""
-		result_view.present(won,attempt.index+1,"0 Coins" if won else "",true,false,false,tr("%d / %d cleared") % [cleared,attempt.total])
+		result_view.present(won,attempt.index+1,"",true,false,false,tr("%d / %d cleared") % [cleared,attempt.total])
 		if won and not saved: result_view.buttons.next.text=tr("Retry save")
 		elif won and attempt.index+1==progress.IDS.size(): result_view.buttons.next.text=tr("Levels")
 	else: result_view.hide()
@@ -274,9 +277,6 @@ func quick_item(item:String) -> void:
 	if not strip.is_visible_in_tree() or not allowed() or not selection.is_empty(): return
 	open_panel()
 	if not panel.visible: return
-	for group in strip.PAGES.size():
-		if item in strip.PAGES[group]: panel.page=[2,0,1][group]
-	refresh_panel()
 	select_item(item)
 
 func open_panel() -> void:
@@ -293,9 +293,8 @@ func open_panel() -> void:
 	panel_base=store.last_snapshot.duplicate(true)
 	panel_token=store.Inventory.ticket(panel_base.revision)
 	panel.purchase=""
-	panel.page=0
 	panel.show()
-	$Layout.hide()
+	$Layout.process_mode=Node.PROCESS_MODE_DISABLED
 	freeze(external_pause)
 	refresh_panel()
 
@@ -303,18 +302,8 @@ func refresh_panel(notice:="") -> void:
 	var unavailable:={}
 	for id in panel.item_names:
 		unavailable[id]=not attempt.effects_compatible(id)
-	if notice=="" and panel.page==1:
-		if attempt.shield: notice=Text.label("shield_conflict")
-		elif attempt.patrol.reversed or attempt.pulse_ticks+attempt.freeze_ticks+attempt.slow_ticks>0: notice=Text.label("timing_conflict")
-	if panel.page==2:
-		for id in ["hint","portal"]:
-			unavailable[id]=attempt.Shared.plan(attempt,id).is_empty()
-		if notice=="" and panel.purchase=="":
-			var reasons:=PackedStringArray()
-			if attempt.shield: reasons.append(Text.label("portal_shield"))
-			elif unavailable.portal: reasons.append(Text.label("no_window"))
-			if unavailable.hint and attempt.hint_ticks==0: reasons.append(Text.label("hint_no_window"))
-			notice=" ".join(reasons)
+	for id in ["hint","portal"]:
+		unavailable[id]=attempt.Shared.plan(attempt,id).is_empty()
 	panel.refresh(panel_base.inventory.stock,panel_base.coins,true,true,notice,unavailable)
 
 func panel_allowed() -> bool:
@@ -324,6 +313,7 @@ func close_panel() -> void:
 	panel.hide()
 	panel.purchase=""
 	panel_token={}
+	$Layout.process_mode=Node.PROCESS_MODE_INHERIT
 	$Layout.show()
 	freeze(external_pause)
 	$Layout/Boosters.grab_focus()

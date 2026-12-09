@@ -51,18 +51,17 @@ func screens() -> void:
 		var shop = app.shop
 		await layout_frames()
 		for item in shop.cards:
-			var help: Label = shop.descriptions[item]
-			var card: Button = shop.cards[item]
-			var stock: Label = shop.counts[item]
-			check(help.text == shop.Text.label(item + "_help", locale) and not help.text.is_empty(), "complete localized description " + item)
-			var ink := help.get_theme_color("font_color").srgb_to_linear().get_luminance()
-			for state in ["normal", "disabled"]:
-				var style: StyleBoxFlat = card.get_theme_stylebox(state)
-				var face := style.bg_color.srgb_to_linear().get_luminance()
-				check((maxf(ink, face) + .05) / (minf(ink, face) + .05) >= 4.5, "description contrast " + state + " " + item)
-			check(help.max_lines_visible == -1 and help.get_visible_line_count() == help.get_line_count(), "all lines visible " + item)
-			check(help.size.y >= help.get_minimum_size().y and help.get_theme_font_size("font_size") * view.size.x / 1080.0 >= 12, "legible font " + item)
-			check(help.position.y >= shop.titles[item].get_rect().end.y and help.get_rect().end.y + 4 <= stock.position.y and stock.get_rect().end.y <= card.size.y, "card text separated " + item)
+			shop.quote(item)
+			await process_frame
+			var help:Label=shop.question
+			check(shop.Text.label(item+"_help",locale) in help.text,"complete localized description "+item)
+			check(help.is_visible_in_tree() and help.get_visible_line_count()==help.get_line_count(),"all lines visible "+item)
+			check(help.get_global_rect().end.y<=shop.confirm.get_global_rect().position.y,"quote button clear of description "+item)
+			check(help.get_theme_font_size("font_size")*view.size.x/1080.0>=12,"readable description "+item)
+			var ink:=help.get_theme_color("font_color").srgb_to_linear().get_luminance()
+			var face:float=shop.get_theme_color("surface","Flow").srgb_to_linear().get_luminance()
+			check((maxf(ink,face)+.05)/(minf(ink,face)+.05)>=4.5,"quote contrast "+item)
+			shop.back()
 		if view.size.x == 360:
 			await shot("shop-" + locale)
 		shop.back()

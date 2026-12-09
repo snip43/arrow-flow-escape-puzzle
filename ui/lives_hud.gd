@@ -5,7 +5,8 @@ var lives := 0
 
 func set_lives(value: int) -> void:
 	lives = value
-	text = tr("Lives %d/%d") % [value, Economy.ATTEMPT_LIVES]
+	text = ""
+	tooltip_text = tr("Lives %d/%d") % [value, Economy.ATTEMPT_LIVES]
 	queue_redraw()
 
 func _draw() -> void:

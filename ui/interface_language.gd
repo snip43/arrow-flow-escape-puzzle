@@ -3,12 +3,21 @@ extends RefCounted
 const BoosterText := preload("res://ui/rush_text.gd")
 # Stable source messages also serve as the English translation.
 const MESSAGES := {
+	"+%d coins":["+%d монет","+%d 金币"],
+	"Album":["Альбом","贴纸册"],
+	"Expert":["Эксперт","专家"],
+	"Need %d more coins":["Не хватает %d монет","还差 %d 枚金币"],
+	"Buy · %d":["Купить · %d","购买 · %d"], "Apply":["Применить","使用"],
+	"Reward already collected":["Награда уже получена","奖励已领取"],
+	"Buy":["Купить","购买"], "All":["Все","全部"], "Choose level":["Выбрать уровень","选择关卡"],
+	"Continue · Level %d":["Продолжить · Уровень %d","继续 · 第 %d 关"],
+	"Clear arrows between patrol passes.":["Выпускайте стрелки, пока путь свободен от патруля.","趁巡逻箭头经过后移出箭头。"],
 	"Level cleared!":["Уровень пройден!","关卡完成！"], "Out of lives":["Жизни закончились","生命耗尽"],
 	"Next level":["Следующий уровень","下一关"], "Level":["Уровень","关卡"], "Main menu":["Главное меню","主菜单"],
 	"Continue with video · soon":["Продолжить за видео · скоро","观看视频继续 · 即将推出"], "Version":["Версия","版本"],
 	"Best streak":["Лучшая серия","最佳连胜"],
 	"Home":["Главная","主页"], "Time attack":["На время","限时"], "In reverse":["Наоборот","反向"],
-	"Soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 Coins · Видео скоро","+100 金币 · 视频即将推出"],
+	"Soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 монет · Видео скоро","+100 金币 · 视频即将推出"],
 	"Hint not purchased. Please retry.":["Не удалось купить подсказку. Повторите попытку.","未能购买提示，请重试。"],
 	"Continue not purchased. Please retry.":["Не удалось купить продолжение. Повторите попытку.","未能购买继续机会，请重试。"],
 	"Return to Levels. An unfinished board starts over on re-entry.":["Вернуться к уровням. Незавершённое поле начнётся заново.","返回关卡列表。再次进入时将重新开始未完成的关卡。"],

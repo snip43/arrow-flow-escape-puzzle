@@ -7,6 +7,45 @@ const LIGHT_BG := preload("res://ui/neon/assets/backgrounds/light.png")
 const LOGO := preload("res://ui/neon/assets/branding/logo.png")
 const EMBLEM := preload("res://ui/neon/assets/branding/app_icon_512.png")
 
+const GLASS:=preload("res://ui/neon/surfaces/glass.svg")
+const PEARL:=preload("res://ui/neon/surfaces/pearl.svg")
+const ACTION:=preload("res://ui/neon/surfaces/action.svg")
+const EMBER:=preload("res://ui/neon/surfaces/ember.svg")
+const RUBY:=preload("res://ui/neon/surfaces/ruby.svg")
+const LAGOON:=preload("res://ui/neon/surfaces/lagoon.svg")
+const BUTTONS:=["Button","Primary","RushCard","Quiet","Nav","Ember","ClassicCard","TimedCard","ReverseCard"]
+static var keyboard_focus:=false
+
+static func skin_box(skin:Texture2D,tint:Color) -> StyleBoxTexture:
+	var face:=StyleBoxTexture.new()
+	face.texture=skin
+	face.modulate_color=tint
+	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
+		face.set_texture_margin(side,31)
+		face.set_content_margin(side,12)
+	return face
+
+static func set_keyboard_focus(palette:Theme,enabled:bool) -> void:
+	keyboard_focus=enabled
+	var ring:=box(Color.TRANSPARENT,palette.get_color("accent","Flow"),23)
+	ring.draw_center=false
+	ring.set_border_width_all(4)
+	for type in BUTTONS:
+		palette.set_stylebox("focus",type,ring if enabled else StyleBoxEmpty.new())
+
+static func back_icon(btn:Button) -> void:
+	btn.text=""
+	btn.tooltip_text="Back"
+	btn.icon=glyph("back")
+	btn.expand_icon=true
+	btn.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	btn.add_theme_constant_override("icon_max_width",55)
+	btn.theme_type_variation=&"Quiet"
+
+static func reveal(node:Control) -> void:
+	node.modulate.a=.52
+	node.create_tween().tween_property(node,"modulate:a",1.0,.16)
+
 static func box(fill:Color, edge:Color, radius:int, glow:=false) -> StyleBoxFlat:
 	var style:=StyleBoxFlat.new()
 	style.bg_color=fill
@@ -27,36 +66,61 @@ static func style(palette:Theme,light:bool) -> void:
 	var accent:=Color(tokens.accent)
 	var text:=Color(tokens.paper)
 	var surface:=Color(tokens.surface)
-	for type in ["Button","Primary","RushCard","Quiet","Nav"]:
+	for type in BUTTONS:
 		if type!="Button": palette.set_type_variation(type,"Button")
-		var edge:=Color(tokens.ghost) if type=="RushCard" else accent
-		var full:bool=type=="Primary"
-		var quiet:bool=type in ["Quiet","Nav"]
-		var fill:=edge if full else surface.lerp(edge,0.10 if quiet else 0.15)
-		for state in ["normal","hover","pressed","disabled"]:
-			var face:=fill
-			if state=="hover": face=fill.lerp(edge.lightened(0.35),0.22)
-			if state=="pressed": face=fill.lerp(edge,0.45).darkened(0.12)
-			if state=="disabled": face=Color(tokens.raised)
-			var rim:=edge if not quiet else surface.lerp(edge,0.35)
-			palette.set_stylebox(state,type,box(face,rim if state!="disabled" else Color(tokens.track),32,not quiet and state!="disabled"))
-		var focus:=box(Color.TRANSPARENT,Color(tokens.gold),32)
-		focus.draw_center=false
-		focus.set_border_width_all(4)
-		palette.set_stylebox("focus",type,focus)
-		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
-			palette.set_color(state,type,(Color.WHITE if light else Color("031923")) if full else text)
+		var primary:bool=type in ["Primary","Ember"]
+		var skin:Texture2D=PEARL if light else GLASS
+		if primary: skin=ACTION if type=="Primary" else EMBER
+		var tint:Color=Color.WHITE
+		if type=="RushCard": skin=RUBY
+		if type=="ClassicCard": skin=LAGOON
+		if type in ["ClassicCard","RushCard"] and light: skin=PEARL
+		if type=="RushCard" and light: tint=Color("ffe1d4")
+		if type=="ClassicCard" and light: tint=Color("cdfff7")
+		if type=="Quiet" or type=="Nav": tint=Color("d6e0ef")
+		for state in ["normal","hover","pressed","disabled","hover_pressed"]:
+			var tone:=tint
+			if state=="hover": tone=tint.lightened(.14)
+			if state in ["pressed","hover_pressed"]: tone=tint.darkened(.19)
+			if state=="disabled": tone=Color("c2c9d7") if light else Color("96a2b5")
+			palette.set_stylebox(state,type,skin_box((PEARL if light else GLASS) if state=="disabled" else skin,tone))
+		for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color"]:
+			palette.set_color(state,type,Color("0a2638") if primary else text)
 		palette.set_color("font_disabled_color",type,Color(tokens.muted))
+		var icon_tint:=Color("416484") if light or primary else Color.WHITE
+		for key in ["icon_normal_color","icon_pressed_color","icon_hover_color","icon_focus_color"]:
+			palette.set_color(key,type,icon_tint)
+	set_keyboard_focus(palette,keyboard_focus)
+	for state in ["grabber","grabber_highlight","grabber_pressed"]:
+		palette.set_stylebox(state,"VScrollBar",box(Color(tokens.track),Color(tokens.track),6))
+	palette.set_stylebox("scroll","VScrollBar",box(surface,surface,6))
 	for type in ["Label","Caption","Wordmark"]:
 		palette.set_color("font_color",type,Color(tokens.muted) if type=="Caption" else text)
-	palette.set_stylebox("panel","PanelContainer",box(surface,Color(tokens.track),30))
+	var panel:=box(surface,Color(tokens.track),26,true)
+	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]: panel.set_content_margin(side,22)
+	palette.set_stylebox("panel","PanelContainer",panel)
 	palette.set_stylebox("background","ProgressBar",box(Color(tokens.raised),Color(tokens.track),12))
 	palette.set_stylebox("fill","ProgressBar",box(accent,accent,12))
+
+static func backdrop(host:Control) -> void:
+	var plane:=image(host,"Atmosphere",DARK_BG)
+	host.move_child(plane,0)
+	plane.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	plane.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var update:=func():
+		plane.texture=LIGHT_BG if host.get_theme_color("bg","Flow").get_luminance()>.5 else DARK_BG
+	host.theme_changed.connect(update)
+	update.call()
 
 static func image(parent:Control,id:String,texture:Texture2D) -> TextureRect:
 	var pic:=TextureRect.new()
 	pic.name=id
 	pic.texture=texture
+	if texture==LOGO or texture==EMBLEM:
+		var mat:=ShaderMaterial.new()
+		mat.shader=preload("res://ui/neon/art_edge.gdshader")
+		mat.set_shader_parameter("wordmark",texture==LOGO)
+		pic.material=mat
 	pic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.mouse_filter=Control.MOUSE_FILTER_IGNORE

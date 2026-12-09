@@ -20,13 +20,9 @@ func _ready() -> void:
 	background.offset_top=-48
 	background.offset_bottom=48
 	var logo:=Neon.image(self,"Brand",Neon.LOGO)
-	Neon.place(logo,Rect2(.13,.063,.74,.129))
+	Neon.place(logo,Rect2(.07,.06,.86,.141))
 	var hero:=Neon.image(self,"Emblem",Neon.EMBLEM)
-	Neon.place(hero,Rect2(.33,.208,.34,.16))
-	var edge:=ShaderMaterial.new()
-	edge.shader=preload("res://ui/neon/art_edge.gdshader")
-	hero.material=edge
-	logo.material=edge
+	Neon.place(hero,Rect2(.29,.198,.42,.177))
 	var wallet:=Coins.new()
 	wallet.name="Wallet"
 	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
@@ -42,10 +38,12 @@ func _ready() -> void:
 	Neon.place(track,Rect2(.16,.421,.68,.011))
 	var play:=button("Play","Continue","Primary",52)
 	play.icon=Neon.glyph("play")
+	play.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	play.add_theme_constant_override("h_separation",26)
 	Neon.place(play,Rect2(.045,.448,.91,.087))
 	for data in [["Classic","Classic","classic",.02,.55],["Rush","Rush","rush",.505,.55],["Timed","Time attack","clock",.02,.677],["Opposite","In reverse","reverse",.505,.677]]:
 		var key:String=data[0]
-		var card:=button(key,"","RushCard" if key=="Rush" else "Button",42)
+		var card:=button(key,"",{"Classic":"ClassicCard","Rush":"RushCard","Timed":"TimedCard","Opposite":"ReverseCard"}[key],42)
 		Neon.place(card,Rect2(data[3],data[4],.475,.117),4)
 		var icon:=Neon.image(card,"Icon",Neon.glyph(data[2]))
 		Neon.place(icon,Rect2(.06,.13,.18,.74))
@@ -54,6 +52,7 @@ func _ready() -> void:
 		var count:=card_label(card,"Detail","",30)
 		count.theme_type_variation=&"Caption"
 		Neon.place(count,Rect2(.28,.54,.70,.30))
+		icon.self_modulate=Color("ffd47c") if key=="Timed" else (Color("d7a1ff") if key=="Opposite" else Color.WHITE)
 		card.disabled=key in ["Timed","Opposite"]
 		mode_buttons[key]=card
 		mode_counts[key]=count
@@ -64,18 +63,8 @@ func _ready() -> void:
 	var notice:=label("SaveNotice",27)
 	Neon.place(notice,Rect2(.01,.878,.98,.026))
 	notice.hide()
-	var entries:=[["Home","Home","home"],["Levels","Levels","levels"],["Shop","Shop","shop"],["Collection","Sticker album","stickers"],["Settings","Settings","settings"]]
-	for index in entries.size():
-		var entry:Array=entries[index]
-		var tab:=button(entry[0],"","Nav",28)
-		Neon.place(tab,Rect2(index*.2,.905,.2,.09),3)
-		var icon:=Neon.image(tab,"Icon",Neon.glyph(entry[2]))
-		Neon.place(icon,Rect2(.24,.09,.52,.44))
-		var title:=card_label(tab,"Title",entry[1],27)
-		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		Neon.place(title,Rect2(0,.53,1,.43))
-		nav[entry[0]]=tab
-	$Home.disabled=true
+	nav=preload("res://ui/neon/navigation.gd").build(self,"Home",true)
+	$Home.focus_mode=Control.FOCUS_NONE
 	refresh(0,0,"classic")
 
 func label(id:String,font_size:int) -> Label:

@@ -41,8 +41,7 @@ anchor_right = 1
 anchor_bottom = 1
 offset_top = 425
 
-[node name="Cards" type="GridContainer" parent="Scroll"]
-columns = 4
+[node name="Cards" type="VBoxContainer" parent="Scroll"]
 theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 14
 size_flags_horizontal = 3

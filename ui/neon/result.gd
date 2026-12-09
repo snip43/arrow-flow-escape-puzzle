@@ -16,6 +16,7 @@ var stamp:=""
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter=MOUSE_FILTER_STOP
+	Art.backdrop(self)
 	art=Art.image(self,"Emblem",Stars)
 	Art.place(art,Rect2(.10,.17,.80,.22))
 	for entry in [[notice,.09,.066,30],[heading,.38,.082,67],[detail,.468,.07,37],[reward,.54,.065,43]]:
@@ -46,9 +47,13 @@ func bind_button(key:String,caption:String,y:float,enabled:bool,primary:=false) 
 func present(won:bool,level:int,coins:String,can_next:bool,offer_continue:bool,can_continue:bool,stats:String) -> void:
 	color=get_theme_color("bg","Flow")
 	art.texture=Stars if won else Heart
+	heading.add_theme_color_override("font_color",get_theme_color("gold" if won else "coral","Flow"))
 	heading.text=tr("Level cleared!") if won else tr("Out of lives")
 	detail.text="%s %d   ·   %s" % [tr("Level"),level,stats]
-	reward.text=coins
+	reward.text=tr("Reward already collected") if won and coins=="0 Coins" else coins
+	reward.add_theme_color_override("font_color",get_theme_color("gold","Flow"))
+	reward.add_theme_stylebox_override("normal",Art.box(get_theme_color("surface","Flow"),get_theme_color("gold","Flow"),24,true))
+	reward.visible=won and reward.text!=""
 	for btn in buttons.values(): btn.hide()
 	if won:
 		bind_button("next",tr("Next level"),.63,can_next,true)
@@ -60,6 +65,9 @@ func present(won:bool,level:int,coins:String,can_next:bool,offer_continue:bool,c
 		bind_button("retry",tr("Restart"),.74,true,not offer_continue)
 		bind_button("home",tr("Main menu"),.835,true)
 	if not visible:
+		art.pivot_offset=art.size*.5
+		art.scale=Vector2(.89,.89)
+		create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_property(art,"scale",Vector2.ONE,.22)
 		celebration=1.0 if won else 0.0
 		set_process(won)
 		show()
