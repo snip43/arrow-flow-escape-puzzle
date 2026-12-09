@@ -26,6 +26,7 @@ var grid:=GridContainer.new()
 var sheet:=PanelContainer.new()
 var heading_label:=Label.new()
 var illustration:=TextureRect.new()
+var quote_caption:Label
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -92,6 +93,7 @@ func _ready() -> void:
 	confirm.theme_type_variation=&"Primary"
 	confirm.pressed.connect(buy_confirmed.emit)
 	layout.add_child(confirm)
+	quote_caption=Art.centered_caption(confirm,Art.glyph("coin"))
 	layout.add_child(shop_button)
 	shop_button.custom_minimum_size.y=108
 	shop_button.pressed.connect(shop_requested.emit)
@@ -122,9 +124,10 @@ func refresh(stock:Dictionary,coins:int,free_arrow:bool,hint_available:bool,noti
 	if not purchase.is_empty():
 		var price:int=Inventory.ITEMS[purchase][0]
 		illustration.texture=Art.booster(purchase)
-		confirm.text=tr("Buy · %d") % price
-		confirm.icon=Art.glyph("coin")
+		quote_caption.text=tr("Buy · %d") % price
+		confirm.tooltip_text=quote_caption.text
 		confirm.disabled=coins<price
+		quote_caption.add_theme_color_override("font_color",get_theme_color("muted","Flow") if confirm.disabled else Color("103443"))
 		message.text=Copy.label(purchase+"_help")+"\n"+(tr("Balance · %d") % coins)
 		if coins<price: message.text+="\n"+tr("Need %d more coins") % (price-coins)
 		if notice!="": message.text+="\n"+notice

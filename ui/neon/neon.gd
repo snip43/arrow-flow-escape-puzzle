@@ -33,6 +33,32 @@ static func set_keyboard_focus(palette:Theme,enabled:bool) -> void:
 	for type in BUTTONS:
 		palette.set_stylebox("focus",type,ring if enabled else StyleBoxEmpty.new())
 
+const NAV_HEIGHT:=150
+const BACK_SIZE:=124
+
+static func top_back(btn:Button) -> void:
+	back_icon(btn)
+	btn.custom_minimum_size=Vector2(BACK_SIZE,BACK_SIZE)
+	btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	btn.size=btn.custom_minimum_size
+
+static func centered_caption(button:Button,texture:Texture2D) -> Label:
+	var center:=CenterContainer.new()
+	button.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var row:=HBoxContainer.new()
+	row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation",12)
+	center.add_child(row)
+	var symbol:=image(row,"Symbol",texture)
+	symbol.custom_minimum_size=Vector2(44,44)
+	var caption:=Label.new()
+	caption.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	caption.add_theme_font_size_override("font_size",button.get_theme_font_size("font_size"))
+	row.add_child(caption)
+	return caption
+
 static func back_icon(btn:Button) -> void:
 	btn.text=""
 	btn.tooltip_text="Back"
@@ -92,8 +118,14 @@ static func style(palette:Theme,light:bool) -> void:
 			palette.set_color(key,type,icon_tint)
 	set_keyboard_focus(palette,keyboard_focus)
 	for state in ["grabber","grabber_highlight","grabber_pressed"]:
-		palette.set_stylebox(state,"VScrollBar",box(Color(tokens.track),Color(tokens.track),6))
-	palette.set_stylebox("scroll","VScrollBar",box(surface,surface,6))
+		var thumb:=box(Color(tokens.track),Color(tokens.track),4)
+		thumb.content_margin_left=4
+		thumb.content_margin_right=4
+		palette.set_stylebox(state,"VScrollBar",thumb)
+	var rail:=box(surface,surface,4)
+	rail.content_margin_left=4
+	rail.content_margin_right=4
+	palette.set_stylebox("scroll","VScrollBar",rail)
 	for type in ["Label","Caption","Wordmark"]:
 		palette.set_color("font_color",type,Color(tokens.muted) if type=="Caption" else text)
 	var panel:=box(surface,Color(tokens.track),26,true)
@@ -121,6 +153,10 @@ static func image(parent:Control,id:String,texture:Texture2D) -> TextureRect:
 		mat.shader=preload("res://ui/neon/art_edge.gdshader")
 		mat.set_shader_parameter("wordmark",texture==LOGO)
 		pic.material=mat
+		if texture==LOGO:
+			var update:=func(): mat.set_shader_parameter("daylight",parent.get_theme_color("bg","Flow").get_luminance()>.5)
+			parent.theme_changed.connect(update)
+			update.call()
 	pic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.mouse_filter=Control.MOUSE_FILTER_IGNORE

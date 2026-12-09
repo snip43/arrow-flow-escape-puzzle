@@ -3,6 +3,7 @@ extends RefCounted
 const BoosterText := preload("res://ui/rush_text.gd")
 # Stable source messages also serve as the English translation.
 const MESSAGES := {
+	"Rush boosts":["Спецбустеры","特殊道具"], "Shared":["Общие","通用"],
 	"+%d coins":["+%d монет","+%d 金币"],
 	"Album":["Альбом","贴纸册"],
 	"Expert":["Эксперт","专家"],

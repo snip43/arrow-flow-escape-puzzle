@@ -59,10 +59,6 @@ func _ready() -> void:
 	panel.selected.connect(select_item)
 	panel.buy_confirmed.connect(buy_item)
 	panel.dismissed.connect(panel_back)
-	$Layout/Boosters.pressed.connect(func():
-		if selection.is_empty(): open_panel()
-		elif allowed(): cancel_ghost()
-	)
 	board.attempt = attempt
 	board.model = attempt.model
 	board.tapped.connect(on_tap)
@@ -70,17 +66,11 @@ func _ready() -> void:
 	attempt.feedback.connect(on_feedback)
 	$Layout/Footer/Back.pressed.connect(navigate.bind("back"))
 	$Layout/Footer/Restart.pressed.connect(navigate.bind("restart"))
-	$Layout/Footer/Settings.pressed.connect(navigate.bind("settings"))
 	$Layout/HeaderSettings.pressed.connect(navigate.bind("settings"))
 	$Layout/Next.pressed.connect(navigate.bind("next"))
 	resized.connect(layout_board)
 	layout_board()
 	preload("res://ui/neon/game_frame.gd").install($Layout,board,true)
-	for label in [$Layout/Instruction, $Layout/ActiveEffects]:
-		label.minimum_size_changed.connect(fit_header, CONNECT_DEFERRED)
-		label.visibility_changed.connect(fit_header, CONNECT_DEFERRED)
-	$Layout.resized.connect(fit_header, CONNECT_DEFERRED)
-	fit_header()
 	start(initial_board)
 	if restore_paid and store!=null:
 		paid=true
@@ -90,13 +80,6 @@ func _ready() -> void:
 		elif attempt.state==attempt.State.WON:
 			publish_win(attempt.generation)
 		refresh()
-
-func fit_header() -> void:
-	var top := 378.0
-	for label: Label in [$Layout/Instruction, $Layout/ActiveEffects]:
-		if label.visible:
-			top = maxf(top, label.offset_top + label.get_combined_minimum_size().y + 18)
-	board.offset_top = top
 
 func _exit_tree() -> void:
 	if store!=null: store.rush_clock.release()
@@ -215,9 +198,9 @@ func refresh() -> void:
 	if $Layout.has_node("RushTrack"):
 		$Layout/RushTrack.max_value=attempt.total
 		$Layout/RushTrack.value=cleared
-	$Layout/Heading.text = "Rush · "+tr(preload("res://ui/neon/catalog.gd").rush_tier(attempt.index+1))
-	$Layout/Heading.add_theme_font_size_override("font_size",36)
-	$Layout/Info.text = tr("Board %d / %d    ·    %d / %d cleared") % [attempt.index+1,progress.IDS.size(),cleared,attempt.total]
+	$Layout/Heading.text=tr("LEVEL %d") % (attempt.index+1)
+	$Layout/Tier.text=preload("res://ui/neon/catalog.gd").rush_tier(attempt.index+1)
+	$Layout/Info.text=tr("%d / %d cleared") % [cleared,attempt.total]
 	$Layout/Lives.set_lives(attempt.lives)
 	var message := "Wait for the red arrow to pass."
 	if attempt.index == 0:
@@ -233,16 +216,13 @@ func refresh() -> void:
 	$Layout/Next.text = "Retry save" if not saved else ("Levels" if attempt.index+1 == progress.IDS.size() else "Next board")
 	$Layout/Footer/Restart.tooltip_text = tr("Replay") if saved else tr("Restart")
 	board.locked = attempt.state != attempt.State.ACTIVE
-	$Layout/Boosters.visible=store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING] and not recovery_failed
-	$Layout/Boosters.disabled=attempt.state!=attempt.State.ACTIVE
-	strip.visible = store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
-	strip.set_interactive($Layout/Boosters.visible and not $Layout/Boosters.disabled and selection.is_empty() and not attempt.paused)
+	strip.visible=store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
+	strip.set_interactive(not recovery_failed and attempt.state==attempt.State.ACTIVE and not attempt.paused)
 	coins.visible = store != null
 	if store != null:
 		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}),store.last_snapshot.get("revision",0))
 		coins.set_balance(store.last_snapshot.get("coins",0))
 		coins.add_theme_font_size_override("font_size",28 if coins.text.length()>12 else 36)
-	$Layout/Boosters.text = Text.label("shop_cancel") if not selection.is_empty() else tr("Бустеры")
 	show_effects()
 	if attempt.state in [attempt.State.WON,attempt.State.LOST]:
 		var won:bool=attempt.state==attempt.State.WON
@@ -256,6 +236,7 @@ func refresh() -> void:
 func show_effects() -> void:
 	var marks:=PackedStringArray()
 	if attempt.hint_ticks>0:
+		marks.append(tr("%s · %d s") % [Text.label("hint"),ceili(float(attempt.hint_ticks)/attempt.HZ)])
 		if attempt.tick<attempt.hint_window:
 			marks.append(Text.label("hint_wait") % (float(attempt.hint_window-attempt.tick)/attempt.HZ))
 		elif attempt.tick<=attempt.hint_window+attempt.Shared.WINDOW_TICKS: marks.append(Text.label("safe_now"))
@@ -274,10 +255,14 @@ func show_effects() -> void:
 	if not selection.is_empty(): $Layout/ActiveEffects.hide()
 
 func quick_item(item:String) -> void:
-	if not strip.is_visible_in_tree() or not allowed() or not selection.is_empty(): return
+	if not strip.is_visible_in_tree() or not allowed(): return
+	if not selection.is_empty():
+		cancel_ghost()
+		return
 	open_panel()
+	if item=="special": return
 	if not panel.visible: return
-	select_item(item)
+	select_item(item,true)
 
 func open_panel() -> void:
 	if store==null or not allowed() or attempt.state!=attempt.State.ACTIVE:return
@@ -316,7 +301,7 @@ func close_panel() -> void:
 	$Layout.process_mode=Node.PROCESS_MODE_INHERIT
 	$Layout.show()
 	freeze(external_pause)
-	$Layout/Boosters.grab_focus()
+	strip.slots.back().grab_focus()
 	refresh()
 
 func panel_back() -> void:
@@ -326,8 +311,9 @@ func panel_back() -> void:
 		refresh_panel()
 	else:close_panel()
 
-func select_item(item:String) -> void:
-	if not panel_allowed() or panel.purchase!="" or not panel.buttons.has(item) or not panel.buttons[item].visible or panel.buttons[item].disabled:return
+func select_item(item:String,from_strip:=false) -> void:
+	if not panel_allowed() or panel.purchase!="" or not panel.buttons.has(item) or panel.buttons[item].disabled:return
+	if not panel.buttons[item].visible and not (from_strip and item in strip.PAGES[0]):return
 	var target:=""
 	if item in ["hint","portal"]:
 		var plan:=attempt.Shared.plan(attempt,item)

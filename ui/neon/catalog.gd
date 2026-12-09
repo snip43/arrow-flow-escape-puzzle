@@ -3,8 +3,7 @@ const Art:=preload("res://ui/neon/neon.gd")
 const Frame:=preload("res://ui/neon/game_frame.gd")
 
 static func install(host:Control) -> void:
-	Art.back_icon(host.get_node("Back"))
-	Frame.band(host.get_node("Back"),0,.14,0,115)
+	Art.top_back(host.get_node("Back"))
 	var title:Label=host.get_node("Title")
 	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	Frame.band(title,.17,.81,0,115)
@@ -34,6 +33,7 @@ static func card_state(card:Button,id:int,status:String) -> void:
 	if mark==null:
 		mark=Art.image(card,"StateIcon",null)
 		Art.place(mark,Rect2(.35,.61,.3,.25))
+	mark.self_modulate=Color("345471") if status!="Open" and card.get_theme_color("bg","Flow").get_luminance()>.5 else Color.WHITE
 	mark.texture=Art.glyph({"Open":"play","Cleared":"cleared","Locked":"locked"}[status])
 
 static func group(parent:Control,title:String,accent:String) -> GridContainer:
@@ -41,7 +41,9 @@ static func group(parent:Control,title:String,accent:String) -> GridContainer:
 	caption.text=title
 	caption.custom_minimum_size.y=83
 	caption.add_theme_font_size_override("font_size",42)
-	caption.add_theme_color_override("font_color",parent.get_theme_color(accent,"Flow"))
+	var recolor:=func(): caption.add_theme_color_override("font_color",parent.get_theme_color(accent,"Flow"))
+	parent.theme_changed.connect(recolor)
+	recolor.call()
 	parent.add_child(caption)
 	var grid:=GridContainer.new()
 	grid.columns=4

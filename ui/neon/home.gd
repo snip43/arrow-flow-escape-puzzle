@@ -2,7 +2,7 @@ extends Control
 
 const Neon:=preload("res://ui/neon/neon.gd")
 const Coins:=preload("res://ui/coin_balance.gd")
-var background:TextureRect
+var play_caption:Label
 var classic_count:=0
 var rush_count:=0
 var current_mode:="classic"
@@ -12,24 +12,20 @@ var nav:={}
 var progress_tween:Tween
 
 func _ready() -> void:
-	background=Neon.image(self,"Backdrop",Neon.DARK_BG)
-	background.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	background.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	background.offset_left=-50
-	background.offset_right=50
-	background.offset_top=-48
-	background.offset_bottom=48
 	var logo:=Neon.image(self,"Brand",Neon.LOGO)
 	Neon.place(logo,Rect2(.07,.06,.86,.141))
 	var hero:=Neon.image(self,"Emblem",Neon.EMBLEM)
-	Neon.place(hero,Rect2(.29,.198,.42,.177))
+	Neon.place(hero,Rect2(.32,.211,.36,.153))
+	var breathe:=hero.create_tween().set_loops()
+	breathe.tween_property(hero,"self_modulate",Color(.84,.94,1),1.9)
+	breathe.tween_property(hero,"self_modulate",Color.WHITE,1.9)
 	var wallet:=Coins.new()
 	wallet.name="Wallet"
 	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	wallet.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	wallet.add_theme_font_size_override("font_size",37)
 	add_child(wallet)
-	Neon.place(wallet,Rect2(.56,.0,.42,.055))
+	Neon.place(wallet,Rect2(.72,.0,.255,.053))
 	Neon.place(label("Progress",35),Rect2(.03,.377,.94,.038))
 	var track:=ProgressBar.new()
 	track.name="Track"
@@ -37,9 +33,9 @@ func _ready() -> void:
 	add_child(track)
 	Neon.place(track,Rect2(.16,.421,.68,.011))
 	var play:=button("Play","Continue","Primary",52)
-	play.icon=Neon.glyph("play")
-	play.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
-	play.add_theme_constant_override("h_separation",26)
+	play.text=""
+	play_caption=Neon.centered_caption(play,Neon.glyph("play"))
+	play_caption.add_theme_color_override("font_color",Color("0d3640"))
 	Neon.place(play,Rect2(.045,.448,.91,.087))
 	for data in [["Classic","Classic","classic",.02,.55],["Rush","Rush","rush",.505,.55],["Timed","Time attack","clock",.02,.677],["Opposite","In reverse","reverse",.505,.677]]:
 		var key:String=data[0]
@@ -104,10 +100,13 @@ func refresh(classic:int,rush:int,mode:String) -> void:
 		progress_tween=create_tween()
 		progress_tween.tween_property($Track,"value",float(count),.16)
 	else: $Track.value=count
-	$Play.text=tr("Continue") if count<100 else tr("Replay levels")
+	play_caption.text=tr("Continue") if count<100 else tr("Replay levels")
+	$Play.tooltip_text=play_caption.text
 	mode_counts.Classic.text="%d / 100" % classic
 	mode_counts.Rush.text="%d / 100" % rush
 	mode_counts.Timed.text=tr("Soon")
 	mode_counts.Opposite.text=tr("Soon")
-	background.texture=Neon.LIGHT_BG if get_theme_color("bg","Flow").get_luminance()>.5 else Neon.DARK_BG
-
+	var light:=get_theme_color("bg","Flow").get_luminance()>.5
+	$Wallet.add_theme_stylebox_override("normal",Neon.box(get_theme_color("surface","Flow"),get_theme_color("gold","Flow"),25))
+	for key in mode_buttons:
+		mode_buttons[key].get_node("Icon").self_modulate=Color("456181") if light else Color.WHITE

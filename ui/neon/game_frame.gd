@@ -29,68 +29,71 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 		frame.size=board.size+Vector2(8,8)
 	board.item_rect_changed.connect(sync)
 	sync.call()
-	var brand:=Neon.image(layout,"GameLogo",Neon.LOGO)
-	band(brand,.29,.71,0,84)
+	var back:Button=layout.get_node("Footer/Back" if rush else "Back")
+	var restart:Button=layout.get_node("Footer/Restart" if rush else "Restart")
 	var settings:Button=layout.get_node("HeaderSettings")
-	settings.icon=Neon.glyph("settings")
-	settings.text=""
-	settings.expand_icon=true
-	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	settings.add_theme_constant_override("icon_max_width",55)
-	settings.flat=false
-	band(settings,.55,.68,0,98)
-	var wallet:Label
 	if rush:
-		wallet=layout.get_node("RushWallet")
-		var footer:HBoxContainer=layout.get_node("Footer")
-		band(footer,0,.31,0,138)
-		footer.add_theme_constant_override("separation",5)
-		footer.get_node("Settings").hide()
-		for key in ["Back","Restart"]:
-			var nav:Button=footer.get_node(key)
-			nav.text=""
-			nav.tooltip_text=key
-			nav.icon=Neon.glyph("back" if key=="Back" else "restart")
-			nav.expand_icon=true
-			nav.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
-			nav.add_theme_constant_override("icon_max_width",52)
-		var track:=ProgressBar.new()
+		layout.get_node("Footer").set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for entry in [[back,"back",0.0],[restart,"restart",.72],[settings,"settings",.865]]:
+		var button:Button=entry[0]
+		button.text=""
+		button.icon=Neon.glyph(entry[1])
+		button.tooltip_text=tr_key(layout,entry[1])
+		button.theme_type_variation=&"Quiet"
+		button.expand_icon=true
+		button.flat=false
+		button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		button.add_theme_constant_override("icon_max_width",57)
+		band(button,entry[2],float(entry[2])+.135,0,128)
+	var level:Label=layout.get_node("Heading" if rush else "Level")
+	var wallet:Label=layout.get_node("RushWallet" if rush else "Wallet")
+	band(level,.153,.488,0,128)
+	level.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	level.add_theme_font_size_override("font_size",46)
+	band(wallet,.50,.682,0,128)
+	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	wallet.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	var tier:Label
+	var track:ProgressBar
+	if rush:
+		tier=Label.new()
+		tier.name="Tier"
+		layout.add_child(tier)
+		track=ProgressBar.new()
 		track.name="RushTrack"
 		track.show_percentage=false
 		layout.add_child(track)
-		band(track,.03,.62,272,280)
-		band(brand,.32,.57,0,90)
-		band(settings,.58,.705,0,138)
-		band(layout.get_node("Heading"),0,.29,145,214)
-		layout.get_node("Heading").add_theme_font_size_override("font_size",51)
-		band(layout.get_node("Info"),0,.67,217,276)
-		layout.get_node("Info").add_theme_font_size_override("font_size",34)
-		band(layout.get_node("Lives"),.30,.63,148,209)
-		layout.get_node("Lives").horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
-		layout.get_node("Lives").add_theme_font_size_override("font_size",32)
-		band(layout.get_node("Boosters"),.66,1,145,279)
-		for key in ["Instruction", "ActiveEffects"]:
-			var label: Label = layout.get_node(key)
-			label.add_theme_font_size_override("font_size", 38)
-			band(label, 0, 1, 281, 360)
 	else:
-		var back:Button=layout.get_node("Back")
-		Neon.back_icon(back)
-		band(back,0,.14,0,98)
-		band(brand,.18,.54,0,92)
 		layout.get_node("Mark").hide()
 		layout.get_node("Brand").hide()
-		wallet=layout.get_node("Wallet")
-		band(layout.get_node("SaveNotice"),0,1,100,173)
-		band(layout.get_node("Level"),0,.66,92,166)
-		layout.get_node("Level").add_theme_font_size_override("font_size",50)
-		band(layout.get_node("Tier"),.65,1,100,172)
-		band(layout.get_node("Lives"),0,.38,174,238)
-		band(layout.get_node("Track"),.40,.67,200,218)
-		band(layout.get_node("Count"),.68,1,174,239)
-		band(layout.get_node("Tutorial"),0,1,238,308)
-		layout.get_node("Tutorial").add_theme_font_size_override("font_size",29)
-	band(wallet,.71,1,4,86)
-	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	wallet.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		tier=layout.get_node("Tier")
+		track=layout.get_node("Track")
+	band(layout.get_node("Lives"),0,.15,144,207)
+	band(tier,.16,.47,144,207)
+	tier.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	tier.add_theme_font_size_override("font_size",36)
+	var count:Label=layout.get_node("Info" if rush else "Count")
+	band(count,.49,1,144,207)
+	count.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	count.add_theme_font_size_override("font_size",36)
+	band(track,0,1,220,238)
+	var advice_labels:Array[Label]=[]
+	for key in (["Instruction","ActiveEffects"] if rush else ["Tutorial","SaveNotice"]):
+		var label:Label=layout.get_node(key)
+		advice_labels.append(label)
+		label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size",34)
+	var reserve_advice:=func():
+		var label:=advice_labels[0]
+		var line:=ceili(label.get_theme_font("font").get_height(label.get_theme_font_size("font_size")))
+		var bottom:=248+maxi(97,2*line+label.get_theme_constant("line_spacing"))
+		for advice in advice_labels: band(advice,0,1,248,bottom)
+		board.offset_top=bottom+13
+	layout.theme_changed.connect(reserve_advice)
+	reserve_advice.call()
+	board.offset_bottom=-254
 
+static func tr_key(node:Control,key:String) -> String:
+	return node.tr({"back":"Back","restart":"Restart","settings":"Settings"}[key])

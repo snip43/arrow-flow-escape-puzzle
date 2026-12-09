@@ -6,7 +6,19 @@ func size_view(pixels:Vector2i) -> void:
 
 func shot(id:String) -> void:
 	await create_timer(.27).timeout
-	await super.shot(id)
+	if DisplayServer.get_name()!="headless":
+		await super.shot(id)
+
+func check_hud(layout:Control,strip:Control,rush:bool) -> void:
+	var back:Control=layout.get_node("Footer/Back" if rush else "Back")
+	var restart:Control=layout.get_node("Footer/Restart" if rush else "Restart")
+	var settings:Control=layout.get_node("HeaderSettings")
+	var advice:Control=layout.get_node("Instruction" if rush else "Tutorial")
+	var board:Control=layout.get_node("Board")
+	check(back.size.is_equal_approx(settings.size) and back.size.is_equal_approx(restart.size),"equal HUD touch targets")
+	check(back.global_position.y==settings.global_position.y and restart.global_position.y==back.global_position.y,"HUD actions share baseline")
+	check(advice.get_global_rect().end.y<board.global_position.y,"advice clears board")
+	check(board.get_global_rect().end.y<strip.global_position.y,"board clears booster cards")
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
@@ -29,11 +41,14 @@ func run() -> void:
 	app.show_menu()
 	await shot("home")
 	app.menu.get_node("Settings").pressed.emit()
+	await process_frame
+	check(app.settings.get_node("Layout/SectionNav").get_child(0).size.is_equal_approx(app.menu.get_node("Home").size),"fixed nav geometry")
 	check(app.settings.visible and not app.settings.get_node("Layout/Inventory").visible,"settings route")
 	await shot("settings")
 	app.settings.display_buttons.language.pressed.emit()
 	await shot("languages")
 	app.request_back()
+	check(app.settings.get_node("Layout/SectionNav").get_child(0).size.is_equal_approx(app.menu.get_node("Home").size),"fixed nav geometry")
 	check(app.settings.visible and not app.settings.language_modal.visible,"Back from language picker")
 	app.close_settings()
 	var pointer:=InputEventScreenTouch.new()
@@ -46,26 +61,41 @@ func run() -> void:
 	app._input(pointer)
 	app.open_selector()
 	await shot("classic-levels")
+	app.scroll.scroll_vertical=420
+	var classic_position:int=app.scroll.scroll_vertical
 	app.selector.get_node("CampaignTabs/RushTab").pressed.emit()
 	check(app.rush_hub.get_node("Wallet").previous==65,"same Rush wallet")
 	await shot("rush-levels")
+	app.rush_hub.get_node("CampaignTabs/ClassicTab").pressed.emit()
+	await process_frame
+	await process_frame
+	check(classic_position>0 and app.scroll.scroll_vertical==classic_position,"Classic catalog retains scroll")
+	app.selector.get_node("CampaignTabs/RushTab").pressed.emit()
 	app.request_back()
 	await shot("rush-hub")
 	app.rush_hub.play()
 	await shot("rush")
-	app.rush.open_panel()
-	check(app.rush.panel.grid.get_child_count()==9 and app.rush.attempt.paused,"nine options over a paused Rush board")
+	var rush=app.rush
+	check_hud(rush.get_node("Layout"),rush.strip,true)
+	check(not rush.get_node("Layout").has_node("GameLogo") and rush.strip.slots.size()==4,"compact Rush HUD")
+	check(rush.get_node("Layout/Heading").text==tr("LEVEL %d")%1,"level format")
+	rush.strip.slots[3].pressed.emit()
+	check(app.rush.panel.grid.get_children().filter(func(card):return card.visible).size()==6 and app.rush.attempt.paused,"six special boosters over paused board")
 	await shot("rush-boosters")
+	for id in ["freeze","slow","shield","reverse","ghost","pulse"]:
+		check(rush.panel.buttons[id].is_visible_in_tree(),"special booster "+id)
+	check(rush.strip.items.slice(0,3)==["hint","portal","eraser"],"shared boosters on strip")
 	app.request_back()
 	app.leave_rush_board(false)
 	app.show_menu()
 	size_view(Vector2i(390,845))
 	app.open_shop()
 	var shop=app.shop
-	shop.set_filter("Classic")
+	shop.set_filter("Shared")
 	check(not shop.sections.shop_rush[1].visible and shop.cards.hint.is_visible_in_tree(),"Classic filter")
 	shop.set_filter("Rush")
-	check(shop.cards.shield.is_visible_in_tree() and shop.cards.hint.is_visible_in_tree(),"Rush includes shared items")
+	check(shop.cards.shield.is_visible_in_tree() and not shop.cards.hint.is_visible_in_tree(),"Rush specials only")
+	shop.set_filter("All")
 	await shot("shop")
 	var before:Dictionary=store.last_snapshot.duplicate(true)
 	shop.cards.eraser.pressed.emit()
@@ -80,10 +110,9 @@ func run() -> void:
 	app.request_back()
 	app.open_level(2)
 	await shot("classic")
-	app.open_boosters()
-	check(app.boosters.grid.get_child_count()==3 and app.game.is_visible_in_tree(),"three options over Classic")
-	await shot("classic-boosters")
-	app.select_booster("eraser")
+	check_hud(app.game.get_node("Layout"),app.game.strip,false)
+	check(app.game.strip.slots.size()==3 and not app.game.has_node("Layout/Boosters"),"direct Classic controls")
+	app.game.strip.slots[2].pressed.emit()
 	await shot("classic-quote")
 	var snapshot:Dictionary=store.last_snapshot.duplicate(true)
 	app.booster_back()
@@ -102,6 +131,9 @@ func run() -> void:
 		game.animation.pause()
 		game.animation.custom_step(5)
 	check(game.result_view.visible,"victory panel")
+	var rewarded:Dictionary=store.last_snapshot.duplicate(true)
+	await create_timer(1.12).timeout
+	check(store.last_snapshot==rewarded,"star animation performs no transaction")
 	await shot("victory")
 	game.result_view.buttons.home.pressed.emit()
 	size_view(Vector2i(432,960))
@@ -114,6 +146,10 @@ func run() -> void:
 	await shot("home-zh")
 	app.open_collection()
 	await shot("album")
+	app.collection.grid.get_child(0).pressed.emit()
+	check(app.collection.detail.is_visible_in_tree(),"sticker details")
+	await shot("sticker")
+	app.request_back()
 	app.close_collection()
 	app.open_settings()
 	app.settings.chosen_language.emit("en")
@@ -138,5 +174,5 @@ func run() -> void:
 	check(disk.last_snapshot==store.last_snapshot,"profile survives reopen")
 	app.free()
 	for owner in [store,rush_files,preference_files]: check(Fixture.clean(owner),"clean isolated fixture")
-	print("STAGE 2J: %d checks, %d failures" % [checks,failures])
+	print("STAGE 2J.1: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)

@@ -103,7 +103,6 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	lives = Economy.ATTEMPT_LIVES if id > 1 else 0
 	$Layout/Lives.visible = id > 1
 	$Layout/Lives.set_lives(lives)
-	$Layout/Track.anchor_left=.40 if id>1 else 0.0
 	$Layout/Track.offset_left=0
 	$Layout/Failed.hide()
 	removed_ids.clear()

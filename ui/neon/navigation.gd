@@ -11,7 +11,8 @@ static func build(host:Control,active:String,home:=false) -> Dictionary:
 		tab.tooltip_text=entry[1]
 		tab.theme_type_variation=&"Primary" if active==entry[0] else &"Nav"
 		host.add_child(tab)
-		Art.place(tab,Rect2(i*.2,.905 if home else 0.0,.2,.09 if home else 1.0),5)
+		Art.place(tab,Rect2(i*.2,1.0 if home else 0.0,.2,0.0 if home else 1.0),5)
+		if home: tab.offset_top=-Art.NAV_HEIGHT+5
 		var icon:=Art.image(tab,"Icon",Art.glyph(entry[2]))
 		var ink:=func():
 			var light:=tab.get_theme_color("bg","Flow").get_luminance()>.5

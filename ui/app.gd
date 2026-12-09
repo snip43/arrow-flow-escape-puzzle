@@ -35,6 +35,7 @@ var suspended := false
 var unfocused := false
 var base_snapshot := {}
 var catalog := Catalog.new()
+var catalog_positions := {}
 var cards := {}
 var screen := Screen.MENU
 var origin := Screen.MENU
@@ -159,9 +160,10 @@ func add_section_nav(host:Control,active:String) -> void:
 	bar.name="SectionNav"
 	host.add_child(bar)
 	if host is Container:
-		bar.custom_minimum_size.y=134
+		bar.custom_minimum_size.y=preload("res://ui/neon/neon.gd").NAV_HEIGHT
 	else:
-		preload("res://ui/neon/neon.gd").place(bar,Rect2(0,.905,1,.09))
+		preload("res://ui/neon/neon.gd").place(bar,Rect2(0,1,1,0))
+		bar.offset_top=-preload("res://ui/neon/neon.gd").NAV_HEIGHT
 	var tabs:=preload("res://ui/neon/navigation.gd").build(bar,active)
 	for key in tabs:
 		if key!=active: tabs[key].pressed.connect(switch_section.bind(key))
@@ -498,8 +500,15 @@ func campaign_tabs(host:Control,in_rush:bool) -> void:
 		btn.theme_type_variation=&"Primary" if (mode=="Rush")==in_rush else &"Button"
 		btn.pressed.connect(func():
 			if cancel_activation or suspended or unfocused: return
+			if (mode=="Rush")==in_rush: return
+			var rush_scroll:ScrollContainer=rush_hub.get_node("Scroll")
+			var outgoing:=rush_scroll if in_rush else scroll
+			catalog_positions["Rush" if in_rush else "Classic"]=outgoing.scroll_vertical
 			if mode=="Rush": show_rush_hub(true)
-			else: show_selector())
+			else: show_selector()
+			if catalog_positions.has(mode):
+				var incoming:=scroll if in_rush else rush_scroll
+				incoming.set_deferred("scroll_vertical",catalog_positions[mode]))
 		tabs.add_child(btn)
 	if in_rush: tabs.hide()
 
@@ -574,9 +583,11 @@ func enter_level(id: int) -> bool:
 	game.get_node("Layout/HeaderSettings").show()
 	game.get_node("Layout/HeaderSettings").pressed.connect(open_settings)
 	game.before_reset = clear_attempt
-	game.connect_navigation(game.get_node("%Boosters"),open_boosters)
 	game.strip.selected.connect(func(item):
-		if not game.strip.is_visible_in_tree() or game.choosing_eraser: return
+		if not game.strip.is_visible_in_tree(): return
+		if game.choosing_eraser:
+			open_boosters()
+			return
 		open_boosters()
 		if boosters.visible: select_booster(item)
 	)
@@ -732,7 +743,7 @@ func close_boosters() -> void:
 	game.show()
 	game.process_mode=Node.PROCESS_MODE_INHERIT
 	game.board.tap.clear()
-	game.get_node("%Boosters").grab_focus()
+	game.strip.slots[0].grab_focus()
 	update_notice()
 
 func booster_back() -> void:
@@ -820,7 +831,8 @@ func update_notice() -> void:
 	var tabs_top:=275 if store.notice.is_empty() else 405
 	preload("res://ui/neon/game_frame.gd").band(selector.get_node("CampaignTabs"),0,1,tabs_top,tabs_top+134)
 	scroll.offset_top = tabs_top+149
-	scroll.anchor_bottom=.90
+	scroll.anchor_bottom=1
+	scroll.offset_bottom=-preload("res://ui/neon/neon.gd").NAV_HEIGHT-20
 	if is_instance_valid(game):
 		var label: Label = game.get_node("Layout/SaveNotice")
 		label.text = store.notice
@@ -837,17 +849,12 @@ func update_notice() -> void:
 		var hint: Button = game.get_node("%Hint")
 		hint.text = tr("Hint · %d") % Economy.HINT
 		hint.visible = not failed and legacy
-		var opener: Button=game.get_node("%Boosters")
-		opener.visible=not failed and not game.complete.visible
-		opener.offset_top=-292 if legacy else -160
-		opener.offset_bottom=-170 if legacy else 0
-		label.offset_right=0
-		opener.text="Отмена" if game.choosing_eraser else "Бустеры"
 		if game.choosing_eraser:
-			label.text="Выберите стрелку для ластика"
+			game.get_node("Layout/Tutorial").hide()
+			label.text=tr("Choose an arrow to erase")
 			label.show()
-		game.get_node("Layout/Level").visible=not label.visible
-		game.get_node("Layout/Tier").visible=not label.visible
+		game.get_node("Layout/Level").show()
+		game.get_node("Layout/Tier").show()
 		var blocked: bool = game.purchase_pending or suspended or unfocused or dirty or store.spending_blocked
 		var resume: Button = game.get_node("%Continue")
 		resume.disabled = not failed or blocked or session.coins < Economy.CONTINUE_COST
@@ -855,9 +862,12 @@ func update_notice() -> void:
 			var info: Label = game.get_node("Layout/Failed/Panel/Description")
 			info.text = "Restart for free to try again." if resume.disabled else tr("Resume this board with %d life.") % Economy.CONTINUE_LIVES
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
-		opener.disabled=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
-		game.strip.visible = game.state in [game.Attempt.ACTIVE,game.Attempt.EXITING] and not legacy
-		game.strip.set_interactive(not opener.disabled and not game.choosing_eraser and not label.visible)
+		var strip_blocked:bool=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
+		game.strip.visible = game.state in [game.Attempt.ACTIVE,game.Attempt.EXITING]
+		game.strip.offset_bottom=-154 if hint.visible else -10
+		game.strip.offset_top=game.strip.offset_bottom-212
+		game.board.offset_bottom=game.strip.offset_top-32
+		game.strip.set_interactive(not strip_blocked and (not label.visible or legacy or game.choosing_eraser))
 		if game.strip.visible: game.strip.refresh(base_snapshot.get("inventory",{}).get("stock",{}),base_snapshot.get("revision",0))
 		if failed or game.state==game.Attempt.WON:
 			var receipt:Label=game.get_node("Layout/Overlay/Reward")

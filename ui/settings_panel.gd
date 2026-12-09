@@ -19,14 +19,15 @@ func _ready() -> void:
 	$Layout/Rows.add_theme_constant_override("separation",25)
 	$Layout/Rows.offset_left=20
 	$Layout/Rows.offset_right=-20
-	art.back_icon($Layout/Back)
-	art.place($Layout/Back,Rect2(0,0,.14,.065))
+	art.top_back($Layout/Back)
 	var logo:=art.image(layout,"Logo",art.LOGO)
-	art.place(logo,Rect2(.25,.02,.5,.105))
+	art.place(logo,Rect2(.30,.025,.40,.092))
 	$Layout/Title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	$Layout/Title.add_theme_font_size_override("font_size",72)
-	$Layout/Title.anchor_top=.14
-	$Layout/Title.anchor_bottom=.14
+	$Layout/Rows.anchor_top=.235
+	$Layout/Rows.anchor_bottom=.235
+	$Layout/Title.anchor_top=.12
+	$Layout/Title.anchor_bottom=.12
 	var version:=Label.new()
 	version.name="Version"
 	layout.add_child(version)
@@ -56,6 +57,9 @@ func _ready() -> void:
 		var toggle:=preload("res://ui/neon/switch.gd").new()
 		toggle.name = key
 		toggle.toggle_mode = true
+		toggle.flat=true
+		for state in ["normal","hover","pressed","hover_pressed"]:
+			toggle.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 		toggle.custom_minimum_size.x = 162
 		toggle.add_theme_font_size_override("font_size",42)
 		toggle.tooltip_text = LABELS[key]

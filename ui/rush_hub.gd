@@ -51,7 +51,8 @@ func select(index: int) -> void:
 
 func refresh(show_levels: bool) -> void:
 	levels = show_levels
-	$Scroll.anchor_bottom=.90
+	$Scroll.anchor_bottom=1
+	$Scroll.offset_bottom=-Art.NAV_HEIGHT-20
 	var total: int = progress.IDS.size()
 	$Title.text="Levels" if levels else "RUSH"
 	$Title.add_theme_font_size_override("font_size",56 if levels else 78)

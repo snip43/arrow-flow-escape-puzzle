@@ -26,6 +26,8 @@ var confirm := Button.new()
 var back_button := Button.new()
 var cards := {}
 var counts := {}
+var buy_actions:={}
+var quote_caption:Label
 var detail_art:=TextureRect.new()
 var titles:={}
 var item := ""
@@ -44,7 +46,7 @@ func _ready() -> void:
 	var header := HBoxContainer.new()
 	layout.add_child(header)
 	Art.back_icon(back_button)
-	back_button.custom_minimum_size=Vector2(130,116)
+	back_button.custom_minimum_size=Vector2(Art.BACK_SIZE,Art.BACK_SIZE)
 	header.add_child(back_button)
 	var title := label_for(Text.label("shop"), 64)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -59,7 +61,7 @@ func _ready() -> void:
 	layout.add_child(notice)
 	layout.add_child(filters)
 	filters.add_theme_constant_override("separation",18)
-	for mode in ["All","Classic","Rush"]:
+	for mode in ["All","Shared","Rush"]:
 		var tab:=Button.new()
 		tab.text=mode
 		tab.custom_minimum_size.y=106
@@ -114,7 +116,8 @@ func _ready() -> void:
 	confirm.custom_minimum_size.y = 144
 	confirm.theme_type_variation = &"Primary"
 	detail.add_child(confirm)
-	back_button.custom_minimum_size.y = 120
+	quote_caption=Art.centered_caption(confirm,Art.glyph("coin"))
+	back_button.custom_minimum_size.y = Art.BACK_SIZE
 	back_button.pressed.connect(back)
 
 	resized.connect(resize_shop)
@@ -122,6 +125,7 @@ func _ready() -> void:
 
 func resize_shop() -> void:
 	preload("res://ui/safe_layout.gd").apply(self, layout, 1200)
+	for group in sections.values(): group[1].columns=3 if layout.size.x>=870 else 2
 
 func label_for(caption: String, font_size: int) -> Label:
 	var label := Label.new()
@@ -142,39 +146,41 @@ func add_section(key: String, ids: Array) -> void:
 	for id in ids:
 		var button:=Button.new()
 		button.name=id
-		button.custom_minimum_size.y=236
+		button.custom_minimum_size.y=365
 		button.size_flags_horizontal=SIZE_EXPAND_FILL
 		button.mouse_filter=MOUSE_FILTER_PASS
 		button.pressed.connect(quote.bind(id))
 		grid.add_child(button)
 		cards[id]=button
 		var image:=Art.image(button,"Art",Art.booster(id))
-		card_band(image,.10,.46,13,137)
-		var title := label_for(Text.label(id), 35)
-		title.name = "Title"
-		titles[id] = title
+		card_band(image,.20,.80,15,143)
+		var title:=label_for(Text.label(id),36)
+		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		title.name="Title"
+		titles[id]=title
 		button.add_child(title)
-		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		card_band(title,.02,.98,138,189)
-		counts[id] = label_for("", 30)
+		card_band(title,.03,.97,145,200)
+		counts[id]=label_for("",29)
+		counts[id].horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		button.add_child(counts[id])
-		card_band(counts[id],.05,.96,179,229)
-		var coin := Art.image(button, "Coin", Art.glyph("coin"))
-		card_band(coin,.52,.62,65,114)
-		var price := label_for(str(Inventory.ITEMS[id][0]), 37)
-		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		button.add_child(price)
-		card_band(price,.63,.90,65,114)
-		var buy:=label_for("Buy",28)
-		buy.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		card_band(counts[id],.03,.97,198,243)
+		var buy:=Button.new()
+		buy.name="Buy"
+		buy.add_theme_font_size_override("font_size",31)
 		button.add_child(buy)
-		card_band(buy,.49,.96,13,65)
+		buy.pressed.connect(quote.bind(id))
+		card_band(buy,.06,.94,250,344)
+		var price:=Art.centered_caption(buy,Art.glyph("coin"))
+		price.text=str(Inventory.ITEMS[id][0])
+		buy.tooltip_text=tr("Buy · %d") % Inventory.ITEMS[id][0]
+		buy_actions[id]=buy
 
 func set_filter(mode:String) -> void:
 	active_filter=mode
 	for tab in filters.get_children():
 		tab.theme_type_variation=&"Primary" if tab.text==mode else &"Quiet"
-	for node in sections.shop_rush: node.visible=mode!="Classic"
+	for node in sections.shop_rush: node.visible=mode!="Shared"
+	for node in sections.shop_common: node.visible=mode!="Rush"
 	scroll.scroll_vertical=0
 
 func card_band(control: Control, left: float, right: float, top: float, bottom: float, anchor_y := 0.0) -> void:
@@ -209,6 +215,8 @@ func refresh(message := "") -> void:
 		cards[id].tooltip_text = Text.label(id+"_help")+"  "+reason
 		if count == 0: cards[id].tooltip_text += "  "+Text.label("video_item_pending")
 		cards[id].disabled = locked or not bag.has(id)
+		buy_actions[id].disabled=cards[id].disabled or reason!=""
+		buy_actions[id].theme_type_variation=&"Quiet" if buy_actions[id].disabled else &"ClassicCard"
 
 	scroll.visible = item.is_empty()
 	detail.visible = not item.is_empty()
@@ -224,8 +232,10 @@ func refresh(message := "") -> void:
 		var missing:int=Inventory.ITEMS[item][0]-coins
 		if missing>0: question.text+="\n"+tr("Need %d more coins") % missing
 		elif bag[item]>=Inventory.CAP: question.text+="\n"+Text.label("shop_limit")
-		confirm.text = Text.label("shop_confirm") % Inventory.ITEMS[item][0]
+		quote_caption.text=tr("Buy · %d") % Inventory.ITEMS[item][0]
+		confirm.tooltip_text=quote_caption.text
 		confirm.disabled = locked or cards[item].disabled or coins<Inventory.ITEMS[item][0] or bag[item]>=Inventory.CAP
+		quote_caption.add_theme_color_override("font_color",get_theme_color("muted","Flow") if confirm.disabled else Color("103443"))
 
 func can_interact() -> bool:
 	return is_visible_in_tree() and not mouse_dragged and permitted.is_valid() and permitted.call()

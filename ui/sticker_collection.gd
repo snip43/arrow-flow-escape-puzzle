@@ -36,12 +36,12 @@ func _ready() -> void:
 	layout.add_child(header)
 	header.add_child(close_button)
 	Art.back_icon(close_button)
-	close_button.custom_minimum_size=Vector2(120,122)
+	close_button.custom_minimum_size=Vector2(Art.BACK_SIZE,Art.BACK_SIZE)
 	header.add_child(heading)
 	heading.size_flags_horizontal=SIZE_EXPAND_FILL
 	heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var spacer:=Control.new()
-	spacer.custom_minimum_size.x=120
+	spacer.custom_minimum_size.x=Art.BACK_SIZE
 	header.add_child(spacer)
 	heading.add_theme_font_size_override("font_size",65)
 	layout.add_child(streak)
@@ -50,7 +50,7 @@ func _ready() -> void:
 	layout.add_child(progress)
 	progress.show_percentage=false
 	progress.max_value=21
-	progress.custom_minimum_size.y=18
+	progress.custom_minimum_size.y=32
 	streak.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	streak.add_theme_font_size_override("font_size",32)
 	grid.add_theme_constant_override("h_separation",16)
@@ -81,10 +81,13 @@ func _ready() -> void:
 	detail_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	detail_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var back:=Button.new()
-	back.text="Back"
-	back.custom_minimum_size.y=118
+	back.text="×"
+	back.tooltip_text="Back"
+	back.size_flags_horizontal=SIZE_SHRINK_END
+	back.custom_minimum_size=Vector2(100,100)
 	back.pressed.connect(close_detail)
 	content.add_child(back)
+	content.move_child(back,0)
 	detail.hide()
 
 func close_detail() -> void:
@@ -140,7 +143,8 @@ func open(album:Album) -> void:
 	album.restore()
 	heading.text = tr("Sticker album")
 	streak.text = "Classic  %d     Rush  %d     ·     %s  %d" % [album.values.classic_streak,album.values.rush_streak,title("daily_best"),album.values.daily]
-	streak.text+="   ·   "+tr("Best streak")+"  "+str(album.values.best)
+	streak.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	streak.text+="\n"+tr("Best streak")+"  "+str(album.values.best)
 	counter.text="%d / 21" % album.earned(album.values).size()
 	progress.value=album.earned(album.values).size()
 	scroll.scroll_vertical=0
@@ -156,11 +160,15 @@ func open(album:Album) -> void:
 			card.size_flags_horizontal=SIZE_EXPAND_FILL
 			card.custom_minimum_size.y=282
 			var unlocked:bool=album.values[key]>=threshold
-			card.theme_type_variation=&"RushCard" if unlocked else &"Quiet"
+			card.theme_type_variation=&"ClassicCard" if unlocked else &"Quiet"
+			if unlocked:
+				var light:=get_theme_color("bg","Flow").get_luminance()>.5
+				var face:=Art.box(Color("fff5df" if light else "122e3d"),get_theme_color("gold","Flow"),26,true)
+				card.add_theme_stylebox_override("normal",face)
 			card.pressed.connect(inspect_sticker.bind(card,key,threshold,album.values[key]))
 			grid.add_child(card)
 			var badge:=Art.image(card,"Art",load("res://ui/neon/assets/stickers/%s.png" % id))
-			Art.place(badge,Rect2(.04,.01,.92,.66))
+			Art.place(badge,Rect2(.09,.055,.82,.50))
 			if not unlocked:
 				var mat:=ShaderMaterial.new()
 				mat.shader=Shade
@@ -172,12 +180,12 @@ func open(album:Album) -> void:
 			label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 			label.add_theme_font_size_override("font_size",27)
 			card.add_child(label)
-			Art.place(label,Rect2(.02,.64,.96,.21))
+			Art.place(label,Rect2(.04,.57,.92,.22))
 			var count:=Label.new()
 			count.text="%d / %d" % [mini(album.values[key],threshold),threshold]
 			count.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			count.add_theme_font_size_override("font_size",25)
 			card.add_child(count)
-			Art.place(count,Rect2(.04,.85,.92,.14))
+			Art.place(count,Rect2(.05,.79,.90,.14))
 	show()
 	close_button.grab_focus()

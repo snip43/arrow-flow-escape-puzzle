@@ -20,22 +20,15 @@ func _ready() -> void:
 	anchor_right = 1
 	anchor_top = 1
 	anchor_bottom = 1
-	offset_top = -318
-	offset_bottom = -184
-	add_theme_constant_override("separation",18)
+	offset_top=-222
+	offset_bottom=-10
 	items=PAGES[0].duplicate()
-	if expanded:
-		items.append_array(PAGES[1])
-		items.append_array(PAGES[2])
-		offset_top=-321
-		offset_bottom=-14
-	var row:HBoxContainer
+	if expanded: items.append("special")
+	var row:=HBoxContainer.new()
+	row.add_theme_constant_override("separation",22)
+	row.size_flags_vertical=SIZE_EXPAND_FILL
+	add_child(row)
 	for index in items.size():
-		if index in [0,5]:
-			row=HBoxContainer.new()
-			row.add_theme_constant_override("separation",18)
-			row.size_flags_vertical=SIZE_EXPAND_FILL
-			add_child(row)
 		var button := Button.new()
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
 		button.add_theme_font_size_override("font_size",30)
@@ -46,22 +39,22 @@ func _ready() -> void:
 		button.clip_text = true
 		row.add_child(button)
 		var icon:=Art.image(button,"Art",null)
-		Art.place(icon,Rect2(.12,.04,.76,.69))
+		Art.place(icon,Rect2(.17,.09,.66,.47))
 		var title:=Label.new()
 		title.name="Title"
 		title.mouse_filter=MOUSE_FILTER_IGNORE
 		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-		title.add_theme_font_size_override("font_size",24 if expanded else 27)
+		title.add_theme_font_size_override("font_size",31 if expanded else 34)
 		button.add_child(title)
-		Art.place(title,Rect2(.02,.67,.96,.31))
+		Art.place(title,Rect2(.02,.59,.96,.24))
 		var number:=Label.new()
 		number.name="Stock"
 		number.mouse_filter=MOUSE_FILTER_IGNORE
 		number.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 		number.add_theme_font_size_override("font_size",31)
 		button.add_child(number)
-		Art.place(number,Rect2(.65,.04,.30,.42))
+		Art.place(number,Rect2(.69,.06,.23,.23))
 		slots.append(button)
 	refresh(stock)
 
@@ -85,6 +78,11 @@ func refresh(counts:Dictionary, profile_revision := -1) -> void:
 	stock=counts.duplicate()
 	for i in slots.size():
 		var item:String = items[i]
+		if item=="special":
+			slots[i].get_node("Art").texture=Art.glyph("rush")
+			slots[i].get_node("Title").text=tr("Rush boosts")
+			slots[i].tooltip_text=Text.label("shop_rush")
+			continue
 		var count:int = counts.get(item,Bag.ITEMS[item][1])
 		var icon:TextureRect = slots[i].get_node("Art")
 		var last:int = icon.get_meta("stock",count)
