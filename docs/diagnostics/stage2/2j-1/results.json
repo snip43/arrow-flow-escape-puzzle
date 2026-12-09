@@ -1,0 +1,96 @@
+{
+  "source": "01cb72cfdcb8b22acd5a7023f4e6a030d2e2802b",
+  "apk": "build/stage2j-1/arrow-flow-neon-2j-1.apk",
+  "sha256": "0da7d5cfc490675db77e2246127b845264a0f8efa516f8ea2bc6354adf26c277",
+  "bytes": 60545113,
+  "stage2j": "4658eb0e6b65075ab87e5b06b80c93a4ca4462a65b2e125a7d55d791b68f4aa9",
+  "certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "schemes": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "package": [
+    "package: name='com.romiqolab.arrowflow' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "sdkVersion:'21'",
+    "targetSdkVersion:'34'",
+    "native-code: 'arm64-v8a' 'x86_64'"
+  ],
+  "protected_source_blobs": 44,
+  "protected_apk_entries": 80,
+  "resource_remaps": 135,
+  "previous_headless_checks": 52,
+  "desktop_failures": 0,
+  "android_install": "not run",
+  "status": "PENDING OWNER VISUAL QA",
+  "local_root": "build/stage2j-1",
+  "screenshots": {
+    "screens-verified/390x845-dark-classic.png": "aec255ebc6c6d1848d6ef8e5b94d2d6acf058755a6991f0d3b0b0db882872d01",
+    "screens-verified/390x845-dark-shop-shortfall.png": "8b69cb0ab917ee2debf1a08d49307bb648762091f716de5e1cd5d1e2016234e9",
+    "screens-verified/390x845-dark-shop.png": "863ff0c3bbca84d887afc5e530cdf7742d2c008f08195a19b04bedd55ff02492",
+    "screens-verified/390x845-dark-victory.png": "5987f168fb4cccf3c332b4e781b4a5a8219aac488588ecc7cf2d1efdd33b3c69",
+    "screens-verified/390x845-light-album.png": "0bd952f3718639dfa0c6a91899bf4b0ba875713fa62ad4d762c86396b2d0d2bf",
+    "screens-verified/390x845-light-home-zh.png": "19dd8565ba6f0c318524854bf3973a3f0c14e6b1cefb1a3421267ea781d9c3a2",
+    "screens-verified/390x845-light-settings-en.png": "ff1337008d499010313298911f72d306924a1c343331ba91df300c14ff50975f",
+    "screens-verified/390x845-light-sticker.png": "34f5e717aac5948c67a46349fec4b4e5cf3dccf9d4746a4133f82b5e019c544b",
+    "screens-verified/405x720-dark-classic-levels.png": "59108e341b08a28dc78405341ca4ff55ef43c19e63e3bb466244feb6303a705f",
+    "screens-verified/405x720-dark-home.png": "e98a6596d209a50550ca8af5f5dbafeab83d08d9bcbfdbe931763e87101e9fe9",
+    "screens-verified/405x720-dark-languages.png": "e52f44215145c3aeaca949595ec10b72d0bdb9a84663f814cd7c3001b3cc4213",
+    "screens-verified/405x720-dark-rush-boosters.png": "c1cb79fd76a21627d6966b13db6f594344294cd0e9f146ad25ab819b4bc676c4",
+    "screens-verified/405x720-dark-rush-levels.png": "78401a5984051778c5649ac59e3e083b7ec97bb62941b184a9d0a4c4dc11c5d6",
+    "screens-verified/405x720-dark-rush.png": "0db385183fa51d22d175bcc5ec233e2c5121ece8cde26d1e77bb324552e32cf1",
+    "screens-verified/405x720-dark-settings.png": "83049eee657a508283c168710908141e2f60612ea026767f800559daba0172cb"
+  },
+  "cleanup": [
+    [
+      "build/fix1/factory/android/build/build/outputs/apk/debug/android_debug.apk",
+      "build/fix1/recovery-final.apk",
+      true,
+      "ce747947098b0fa2dc5a72a654cd165c598a962492ac1ee78afc1f06b6074b0c",
+      false,
+      [
+        54476800,
+        1
+      ]
+    ],
+    [
+      "build/fix1/patched/android/build/build/outputs/apk/debug/android_debug.apk",
+      "build/fix1/recovery-cached.apk",
+      true,
+      "5e37171057fc85cddaac9dc456eb236a4b81f05b6d64d51529bf9cc8b0a034f6",
+      false,
+      [
+        153153536,
+        1
+      ]
+    ],
+    [
+      "build/resume472/project/android/build/build/outputs/apk/standard/debug/android_debug.apk",
+      "build/resume472/D472.apk",
+      true,
+      "916382d80b3b22787e5f3aa6d17c3ba87a71d22c0731f932bfa7c15d8701ac87",
+      false,
+      [
+        163303424,
+        1
+      ]
+    ],
+    [
+      "build/resume472/gradle/wrapper/dists/gradle-8.11.1-bin/2orw1gd4e2xfx9y3aws2cdaw1/gradle-8.11.1-bin.zip",
+      "build/resume472/dist/gradle-8.11.1-bin.zip",
+      true,
+      "f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6",
+      false,
+      [
+        136921088,
+        1
+      ]
+    ]
+  ],
+  "logs": {
+    "20261209-184113-export-resources.tsv": "a0b70755b7f42fa4a66268bd54296ffb076c962fddf55b901f7bd2dcec01f317",
+    "graphical.log": "f046ebc1e07c6be575557db9cc30b761361df1cb5671e38fa7d02c554d4b6c75",
+    "launch.log": "5afe428c512d15f8dd03c6b7ff4fd161886d519e47b5758375ecaa9a5840c797",
+    "import.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa"
+  }
+}
