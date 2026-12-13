@@ -1,0 +1,291 @@
+{
+  "stage": "2J.2A.1",
+  "base": "411b31fc3d75e655e1d5a235d66e668540cbd0b4",
+  "source": "b87913b59ec35693fbc8dc3a717d953ee60a0bc6",
+  "status": "PASS",
+  "platform": "Windows Godot 4.3, OpenGL, RTX 3050 Laptop, 405x720",
+  "checks": {
+    "paid": 231,
+    "boundaries": 57,
+    "dual_checkpoint": 9,
+    "latency": 113
+  },
+  "boosters": [
+    "hint",
+    "portal",
+    "eraser",
+    "freeze",
+    "slow",
+    "shield",
+    "reverse",
+    "ghost",
+    "pulse"
+  ],
+  "recovery": [
+    {
+      "source": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+      "boundary": "before",
+      "seed": 38660,
+      "killed": 29408,
+      "contender": 31216,
+      "reads": [
+        25132,
+        39912
+      ],
+      "revision": 4,
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 469,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 262,
+        "phases": [
+          50000
+        ],
+        "remaining": [
+          "B"
+        ],
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 131
+      }
+    },
+    {
+      "source": "31aff8eb5d987e046a1c63007e929521de4cb1c3",
+      "boundary": "renamed",
+      "seed": 43652,
+      "killed": 25928,
+      "contender": 38948,
+      "reads": [
+        42424,
+        3396
+      ],
+      "revision": 4,
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 469,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 262,
+        "phases": [
+          50000
+        ],
+        "remaining": [
+          "B"
+        ],
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 131
+      }
+    },
+    {
+      "source": "d7480f8718ac8a0fb8c8972b459dc5c6b7e524f8",
+      "boundary": "presented",
+      "seed": 26844,
+      "killed": 30636,
+      "contender": 37124,
+      "reads": [
+        940,
+        28912
+      ],
+      "revision": 4,
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 469,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 262,
+        "phases": [
+          50000
+        ],
+        "remaining": [
+          "B"
+        ],
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 131
+      }
+    },
+    {
+      "source": "d7480f8718ac8a0fb8c8972b459dc5c6b7e524f8",
+      "boundary": "torn",
+      "seed": 19268,
+      "killed": 31772,
+      "contender": 39388,
+      "reads": [
+        33408,
+        42784
+      ],
+      "revision": 4,
+      "board": {
+        "board": "perimeter_01",
+        "freeze": 530,
+        "lives": 3,
+        "mode": "rush",
+        "phase_delay": 140,
+        "phases": [
+          50000
+        ],
+        "remaining": [
+          "B",
+          "C"
+        ],
+        "shield": false,
+        "slow": 0,
+        "state": 0,
+        "tick": 70
+      }
+    }
+  ],
+  "latency": {
+    "measurement": "20 paired releases, 2 warmups; median, p95 (rank 19), maximum in ms",
+    "initial": {
+      "decision_A": [
+        90.532,
+        103.864,
+        114.564
+      ],
+      "decision_C": [
+        117.364,
+        133.842,
+        210.116
+      ],
+      "draw_A": [
+        216.236,
+        259.831,
+        298.732
+      ],
+      "draw_C": [
+        127.905,
+        145.171,
+        221.732
+      ]
+    },
+    "initial_with_idle": {
+      "decision_A": [
+        78.041,
+        98.291,
+        114.802
+      ],
+      "decision_C": [
+        93.806,
+        135.433,
+        154.083
+      ],
+      "draw_A": [
+        187.106,
+        247.34,
+        262.547
+      ],
+      "draw_C": [
+        102.883,
+        151.475,
+        159.453
+      ]
+    },
+    "journal_before_reservation": {
+      "decision_A": [
+        20.328,
+        82.428,
+        671.877
+      ],
+      "decision_C": [
+        9.643,
+        12.096,
+        13.405
+      ],
+      "draw_A": [
+        47.256,
+        95.33,
+        695.024
+      ],
+      "draw_C": [
+        23.771,
+        29.713,
+        31.629
+      ]
+    },
+    "reserved": {
+      "decision_A": [
+        6.54,
+        7.903,
+        8.318
+      ],
+      "decision_C": [
+        6.468,
+        7.969,
+        7.97
+      ],
+      "draw_A": [
+        21.47,
+        25.957,
+        26.959
+      ],
+      "draw_C": [
+        14.687,
+        17.853,
+        20.113
+      ]
+    },
+    "final": {
+      "decision_A": [
+        5.948,
+        8.034,
+        8.251
+      ],
+      "decision_C": [
+        6.144,
+        7.171,
+        10.671
+      ],
+      "draw_A": [
+        18.922,
+        29.043,
+        29.431
+      ],
+      "draw_C": [
+        13.346,
+        20.705,
+        21.328
+      ]
+    }
+  },
+  "evidence_sha256": {
+    "build/stage2j-2a-1/latency.log": "e5c1eed80c81f99ec67ecb51305e4f209a54dce9808986b9d2f8b702e84c9b71",
+    "build/stage2j-2a-1/warm.log": "81bdc1a89463491bcc3b8ee40ab10b5b6ae49ac3846fd45db9de1a8f48511ba7",
+    "build/stage2j-2a-1/io.log": "bd00d9787343f9f99883169533ce45aea2a92e0206e6858f6150e74bb134bfb6",
+    "build/stage2j-2a-1/appdata.log": "cc487e04f2f3d35a44adea887d31e611867b089cb38ee43f19f75da35e586372",
+    "build/stage2j-2a-1/paid-accepted.log": "0208635196663cb463257bb1ef3c0e9605c19d115e52f4c7f3eff48057483621",
+    "build/stage2j-2a-1/ready-paid.log": "afbcb703a1697e93b145a12114b200cd641143ea9a11f332ef3a0830d966c1ea",
+    "build/stage2j-2a-1/ready-latency.log": "3c197d5723a0c8935b4818d4378ec91da2ec00ce4049c5ac09e545a005ab1ed7",
+    "build/stage2j-2a-1/acceptance.log": "7c38633e928b82b494a8adcc531184715dde9fd9004ebac091d0f28350a63d5a",
+    "build/stage2j-2a-1/boundary-final.log": "64f66997a3de892d1a46cc5945706bf1d5d669904bcbdd4f0837eb18df8cd960",
+    "build/stage2j-2a-1/dual-final.log": "202935f56a610bc4148b29813e5a906000c203490784c9659e83e9407dcfbb69",
+    "build/stage2j-2a-1/latency-final.log": "024a79f0682e1b99b821976a7f54ccb02d12452a459c41d04ead748c12be21e7",
+    "build/stage2j-2a-1/recovery/kills.json": "5c7cbdbdc5d7b307842e4e59e8be1df89a32dbb489e358d15ab0e502ada05e6b",
+    "build/stage2j-2a-1/recovery/before/contend.log": "8fd518eaa7740ce94eade520772b77170c9d733cd23a0f229ec2bede97571d85",
+    "build/stage2j-2a-1/recovery/before/final.log": "4725ca41abba42f6e6965c4dc4f58bb0d3f98065b6aed027aa702b0222d5f81a",
+    "build/stage2j-2a-1/recovery/before/read.log": "919aa5c7b7d1aab5be43211aac8be9c787bf916cd8a1da1d6a6a26ebd6b200a5",
+    "build/stage2j-2a-1/recovery/before/seed.log": "d6ce677dc7913202d5460abde2a4ffb9db8d7e00726a497f089fe0132b75636e",
+    "build/stage2j-2a-1/recovery/before/write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "build/stage2j-2a-1/recovery/presented/contend.log": "e4c3db8f3504b51ef9144d0e5b2ee855371ffaeb636bc48db6771185ce317f05",
+    "build/stage2j-2a-1/recovery/presented/final.log": "a28c1816c9519414d2aa408fddf7e9962516264420b0a7fb1e5a51c11cec0c1a",
+    "build/stage2j-2a-1/recovery/presented/read.log": "f55962750549cdba42ed0b801b8f7a07e3817a7c4f38cb8498e927ca02bd38ed",
+    "build/stage2j-2a-1/recovery/presented/seed.log": "4e65cb79dff1188510a8828fc4dd905958cd7c5ffdfad7de49a94bafdf51071c",
+    "build/stage2j-2a-1/recovery/presented/write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "build/stage2j-2a-1/recovery/renamed/contend.log": "6c42e60e0af81d6b2818ebaa88ee6b7af6ce95956be0763eee81090ec2af3fc4",
+    "build/stage2j-2a-1/recovery/renamed/final.log": "b8cdb090c779b86a271b5e6e260929a4cc89f28a202ce22de8fe31cc08666cd6",
+    "build/stage2j-2a-1/recovery/renamed/read.log": "d62b415b6e6aeabd135eca61be1cd4c9f18f2e59d467db464296865d6c7a477d",
+    "build/stage2j-2a-1/recovery/renamed/seed.log": "edbf446f3a19caaa65620c429f7049473d5b1b9a06a6d9b0da809a684427ebdf",
+    "build/stage2j-2a-1/recovery/renamed/write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "build/stage2j-2a-1/recovery/torn/contend.log": "9e087c8f116562d524722dd7fd01ec5097f8a5e92db34d3ed3d7c41a712924a5",
+    "build/stage2j-2a-1/recovery/torn/final.log": "2d2cb1acea50eec0da0afae2435f9925cab3c2219f23ac8da1a0003093e5e96d",
+    "build/stage2j-2a-1/recovery/torn/read.log": "e20c550a06dcd4ec296de87a61911fd87117d4621297548c4c24dfe018330e16",
+    "build/stage2j-2a-1/recovery/torn/seed.log": "e20a0a8690dfac9e1449e9c3b902f3b46d2c45b5d1070429d9c70e22cfd778dc",
+    "build/stage2j-2a-1/recovery/torn/write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "build/stage2j-2a-1/STAGE_2J_2A_1_QA.zip": "b27aa59ae7ee1d61c0afa582a383942cdca6a2a24de363893e0e44ec377dfbb2"
+  }
+}
