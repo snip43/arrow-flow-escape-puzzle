@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#94ceeb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 8h30v21L28 41H9zM27 40V28h12"/><path d="m24 12 2.5 5 5.5 1-4 4 1 5-5-2.5-5 2.5 1-5-4-4 5.5-1z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48">
+<defs><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#ffe997"/><stop offset=".53" stop-color="#ffb92c"/><stop offset="1" stop-color="#e88915"/></linearGradient></defs>
+<g fill="none" stroke="#bc7212" stroke-width="3" stroke-linejoin="round"><path d="M14 10H4q0 14 13 14M34 10h10q0 14-13 14"/><path fill="url(#cup)" d="M12 5h24q0 21-10 24v7l8 3v3H14v-3l8-3v-7Q12 26 12 5z"/></g>
+<path fill="#fff8da" d="m24 9 2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z"/></svg>

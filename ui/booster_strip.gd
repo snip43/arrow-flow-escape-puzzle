@@ -69,7 +69,11 @@ func _ready() -> void:
 		button.clip_text = true
 		row.add_child(button)
 		var icon:=Art.image(button,"Art",null)
-		Art.place(icon,Rect2(.17,.09,.66,.47))
+		Art.place(icon,Rect2(.21,.09,.58,.47))
+		if items[index]=="special":
+			var tint:=func(): icon.self_modulate=Color("d85238") if get_theme_color("bg","Flow").get_luminance()>.5 else Color.WHITE
+			theme_changed.connect(tint)
+			tint.call()
 		var title:=Label.new()
 		title.name="Title"
 		title.mouse_filter=MOUSE_FILTER_IGNORE
@@ -84,7 +88,7 @@ func _ready() -> void:
 		number.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 		number.add_theme_font_size_override("font_size",31)
 		button.add_child(number)
-		Art.place(number,Rect2(.69,.06,.23,.23))
+		Art.place(number,Rect2(.72,.06,.21,.23))
 		slots.append(button)
 	refresh(stock)
 
@@ -114,7 +118,7 @@ func refresh(counts:Dictionary, profile_revision := -1) -> void:
 		var item:String = items[i]
 		if item=="special":
 			slots[i].get_node("Art").texture=Art.glyph("rush")
-			slots[i].get_node("Title").text=tr("Rush boosts")
+			slots[i].get_node("Title").text="Rush"
 			slots[i].tooltip_text=Text.label("shop_rush")
 			continue
 		var count:int = counts.get(item,Bag.ITEMS[item][1])

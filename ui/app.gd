@@ -4,7 +4,7 @@ const Game := preload("res://scenes/game.tscn")
 const Session := preload("res://game/player_profile.gd")
 const Economy := Session.Economy
 const Catalog := preload("res://levels/level_catalog.gd")
-enum Screen { MENU, LEVELS, GAME, RUSH, RUSH_HUB, RUSH_LEVELS }
+enum Screen { MENU, LEVELS, GAME, RUSH, RUSH_HUB, RUSH_LEVELS, CLASSIC_HUB }
 var rush_origin := Screen.RUSH_HUB
 var rush_progress := preload("res://game/rush_progress.gd").new()
 @onready var rush_hub = $Layout/RushHub
@@ -35,7 +35,7 @@ var suspended := false
 var unfocused := false
 var base_snapshot := {}
 var catalog := Catalog.new()
-var catalog_positions := {}
+var restarting:=false
 var cards := {}
 var screen := Screen.MENU
 var origin := Screen.MENU
@@ -68,7 +68,7 @@ func _ready() -> void:
 	shop.permitted = func(): return not suspended and not unfocused and not cancel_activation
 	shop.purchased.connect(rush_profile_changed)
 	shop.dismissed.connect(close_shop)
-	menu.get_node("Classic").pressed.connect(open_selector)
+	menu.get_node("Classic").pressed.connect(show_classic_hub)
 	menu.get_node("Shop").pressed.connect(open_shop)
 	settings = preload("res://scenes/settings.tscn").instantiate()
 	settings.hide()
@@ -84,9 +84,6 @@ func _ready() -> void:
 	confirmation.get_node("Choices/Leave").pressed.connect(confirm_back)
 	menu.get_node("Rush").pressed.connect(open_rush)
 	menu.get_node("Play").pressed.connect(continue_campaign)
-	menu.get_node("Levels").pressed.connect(open_selector)
-	campaign_tabs(selector,false)
-	campaign_tabs(rush_hub,true)
 	preload("res://ui/neon/catalog.gd").install(selector)
 	selector.get_node("Back").pressed.connect(button_back)
 	resized.connect(update_margins)
@@ -94,6 +91,7 @@ func _ready() -> void:
 	rush_progress.restore()
 	rush_hub.progress = rush_progress
 	rush_hub.board_requested.connect(enter_rush_board)
+	rush_hub.classic_requested.connect(open_level)
 	rush_hub.levels_requested.connect(open_rush_levels)
 	rush_hub.back_requested.connect(button_back)
 	store.restore()
@@ -123,8 +121,8 @@ func _ready() -> void:
 	album.unlocked.connect(func(_keys): feedback.queue_achievement())
 	menu.get_node("Collection").pressed.connect(open_collection)
 	for host in [self,settings,shop,collection]: preload("res://ui/neon/neon.gd").backdrop(host)
-	add_section_nav(selector,"Levels")
-	add_section_nav(rush_hub,"Levels")
+	add_section_nav(selector,"Home")
+	add_section_nav(rush_hub,"Home")
 	add_section_nav(shop.layout,"Shop")
 	add_section_nav(collection.layout,"Collection")
 	add_section_nav(settings.layout,"Settings")
@@ -166,7 +164,7 @@ func add_section_nav(host:Control,active:String) -> void:
 		bar.offset_top=-preload("res://ui/neon/neon.gd").NAV_HEIGHT
 	var tabs:=preload("res://ui/neon/navigation.gd").build(bar,active)
 	for key in tabs:
-		if key!=active: tabs[key].pressed.connect(switch_section.bind(key))
+		if key!=active or key=="Home": tabs[key].pressed.connect(switch_section.bind(key))
 
 func switch_section(key:String) -> void:
 	if suspended or unfocused or cancel_activation or screen in [Screen.GAME,Screen.RUSH]: return
@@ -177,7 +175,6 @@ func switch_section(key:String) -> void:
 	if collection.visible: close_collection()
 	show_menu()
 	match key:
-		"Levels": open_selector()
 		"Shop": open_shop()
 		"Collection": open_collection()
 		"Settings": open_settings()
@@ -191,9 +188,6 @@ func open_collection() -> void:
 	collection.open(album)
 
 func close_collection() -> void:
-	if collection.detail.visible:
-		collection.close_detail()
-		return
 	collection.hide()
 	$Layout.show()
 	menu.get_node("Collection").grab_focus()
@@ -260,6 +254,17 @@ func continue_campaign() -> void:
 	else:
 		play()
 
+func show_classic_hub() -> void:
+	if cancel_activation or settings.visible or shop.visible or confirmation.visible: return
+	screen=Screen.CLASSIC_HUB
+	$Layout.show()
+	selector.hide()
+	menu.hide()
+	rush_hub.get_node("Wallet").set_balance(session.coins)
+	rush_hub.refresh(false,session.completed_count())
+	rush_hub.show()
+	preload("res://ui/neon/neon.gd").reveal(rush_hub)
+
 func open_rush() -> void:
 	if screen != Screen.MENU or shop.visible or settings.visible or confirmation.visible or cancel_activation: return
 	show_rush_hub(false)
@@ -271,13 +276,15 @@ func show_rush_hub(levels: bool) -> void:
 	menu.hide()
 	selector.hide()
 	rush_hub.get_node("Wallet").set_balance(session.coins)
-	rush_hub.get_node("SectionNav").visible=levels
 	rush_hub.refresh(levels)
 	rush_hub.show()
 	preload("res://ui/neon/neon.gd").reveal(rush_hub)
 
 func open_rush_levels() -> void:
-	if screen == Screen.RUSH_HUB and not cancel_activation:
+	if screen==Screen.CLASSIC_HUB and not cancel_activation:
+		show_selector()
+		feedback.cue("click")
+	elif screen == Screen.RUSH_HUB and not cancel_activation:
 		show_rush_hub(true)
 		feedback.cue("click")
 
@@ -300,9 +307,10 @@ func enter_rush_board(index: int) -> void:
 		album.prepare_win("rush",rush.challenge_sequence,rush.attempt.index+1,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid,rush.paid,0,rush_progress.count))
 	rush.outcome.connect(func(won):
 		album.finish("rush",rush.challenge_sequence,won,rush_progress.count,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid))
+	rush.restart_requested.connect(request_restart)
 	rush.profile_changed.connect(rush_profile_changed)
 	rush.levels_requested.connect(leave_rush_board.bind(true))
-	rush.navigation_allowed = func(): return not cancel_activation and not suspended and not unfocused and not settings.visible
+	rush.navigation_allowed = func(): return not cancel_activation and not suspended and not unfocused and not settings.visible and not confirmation.visible
 	rush.cue.connect(feedback.cue)
 	rush.back_requested.connect(button_back)
 	rush.settings_requested.connect(open_settings)
@@ -447,6 +455,7 @@ func show_selector() -> void:
 	$Layout.show()
 	menu.hide()
 	rush_hub.hide()
+	selector.get_node("Title").text="Classic"
 	selector.show()
 	preload("res://ui/neon/neon.gd").reveal(selector)
 	retry_save()
@@ -471,46 +480,11 @@ func show_selector() -> void:
 		elif status == "Open":
 			ink = card.get_theme_color("bg","Flow")
 			caption = ink
-		if status=="Open": ink=Color("12384a")
+		if status=="Open": ink=card.get_theme_color("font_color","Primary")
 		card.get_node("Content/Number").add_theme_color_override("font_color",ink)
 		card.get_node("Content/Status").add_theme_color_override("font_color",caption)
 	selector.get_node("CampaignProgress").value=session.completed_count()
-	var target := session.next_incomplete()
-	if target <= 1:
-		scroll.scroll_vertical = 0
-	else:
-		reveal.call_deferred(target)
-
-func reveal(id: int) -> void:
-	if screen == Screen.LEVELS:
-		scroll.ensure_control_visible(cards[id])
-
-func campaign_tabs(host:Control,in_rush:bool) -> void:
-	var tabs:=HBoxContainer.new()
-	tabs.name="CampaignTabs"
-	host.add_child(tabs)
-	preload("res://ui/neon/game_frame.gd").band(tabs,0,1,275,409)
-	tabs.add_theme_constant_override("separation",12)
-	for mode in ["Classic","Rush"]:
-		var btn:=Button.new()
-		btn.name=mode+"Tab"
-		btn.custom_minimum_size.y=132
-		btn.text=mode
-		btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		btn.theme_type_variation=&"Primary" if (mode=="Rush")==in_rush else &"Button"
-		btn.pressed.connect(func():
-			if cancel_activation or suspended or unfocused: return
-			if (mode=="Rush")==in_rush: return
-			var rush_scroll:ScrollContainer=rush_hub.get_node("Scroll")
-			var outgoing:=rush_scroll if in_rush else scroll
-			catalog_positions["Rush" if in_rush else "Classic"]=outgoing.scroll_vertical
-			if mode=="Rush": show_rush_hub(true)
-			else: show_selector()
-			if catalog_positions.has(mode):
-				var incoming:=scroll if in_rush else rush_scroll
-				incoming.set_deferred("scroll_vertical",catalog_positions[mode]))
-		tabs.add_child(btn)
-	if in_rush: tabs.hide()
+	preload("res://ui/neon/catalog.gd").align_row(scroll,cards[mini(100,session.next_incomplete())])
 
 func build_cards() -> void:
 	var groups := scroll.get_node("Groups")
@@ -549,7 +523,7 @@ func card_pressed(id: int) -> void:
 		open_level(id)
 
 func open_level(id: int) -> bool:
-	if shop.visible or settings.visible or confirmation.visible or screen not in [Screen.MENU,Screen.LEVELS] or cancel_activation or not session.can_play(id):
+	if shop.visible or settings.visible or confirmation.visible or screen not in [Screen.MENU,Screen.LEVELS,Screen.CLASSIC_HUB] or cancel_activation or not session.can_play(id):
 		return false
 	var opened := enter_level(id)
 	if opened: feedback.cue("click")
@@ -574,6 +548,7 @@ func enter_level(id: int) -> bool:
 	game.hint_requested.connect(buy_hint.bind(game))
 	game.continue_requested.connect(buy_continue.bind(game))
 	game.completed.connect(level_completed.bind(game))
+	game.restart_requested.connect(request_restart)
 	game.back_requested.connect(button_back)
 	game.allow_next = allow_next
 	add_child(game)
@@ -828,9 +803,7 @@ func update_notice() -> void:
 		panel.get_node("Wallet").show()
 		panel.get_node("SaveNotice").text = store.notice
 		panel.get_node("SaveNotice").visible = not store.notice.is_empty()
-	var tabs_top:=275 if store.notice.is_empty() else 405
-	preload("res://ui/neon/game_frame.gd").band(selector.get_node("CampaignTabs"),0,1,tabs_top,tabs_top+134)
-	scroll.offset_top = tabs_top+149
+	scroll.offset_top=262 if store.notice.is_empty() else 416
 	scroll.anchor_bottom=1
 	scroll.offset_bottom=-preload("res://ui/neon/neon.gd").NAV_HEIGHT-20
 	if is_instance_valid(game):
@@ -891,18 +864,52 @@ func terminal_action(id:String,source:Control) -> void:
 	elif source==game:
 		match id:
 			"next": game.next_level()
-			"retry": game.restart_from_button()
+			"retry": request_restart()
 			"continue":
 				var resume:Button=game.get_node("%Continue")
 				if not resume.disabled: game.request_continue()
 	else:
-		if id in ["next","retry"]: rush.navigate("next" if id=="next" else "restart")
+		if id=="retry": request_restart()
+		elif id=="next": rush.navigate("next")
 
 func button_back() -> void:
 	if not cancel_activation:
 		request_back()
 
+func request_restart() -> void:
+	if cancel_activation or suspended or unfocused or confirmation.visible or shop.visible or settings.visible: return
+	if screen==Screen.GAME:
+		if game.purchase_pending or boosters.visible: return
+	elif screen==Screen.RUSH:
+		if not rush.allowed(): return
+	else: return
+	restarting=true
+	confirmation.get_node("Choices/Question").text="Restart this level?"
+	var detail:=confirmation.get_node("Choices/Detail") as Label
+	detail.show()
+	detail.text="Progress in this attempt and active effects will be lost. Spent coins and boosters will not be refunded."
+	confirmation.get_node("Choices/Stay").text="Cancel"
+	confirmation.get_node("Choices/Leave").text="Start over"
+	pause_for_prompt()
+
+func pause_for_prompt() -> void:
+	if screen==Screen.MENU: $Layout.hide()
+	elif screen==Screen.RUSH:
+		rush.freeze(true,restarting)
+		rush.hide()
+	else:
+		if not restarting: game.invalidate_purchase_input()
+		game.pause_flights(true)
+		game.hide()
+		game.process_mode=Node.PROCESS_MODE_DISABLED
+	confirmation.show()
+	move_child(confirmation,-1)
+	confirmation.get_node("Choices/Stay").grab_focus()
+
 func request_back() -> void:
+	if confirmation.visible:
+		cancel_back()
+		return
 	if collection.visible:
 		close_collection()
 		return
@@ -923,32 +930,21 @@ func request_back() -> void:
 		booster_token={}
 		update_notice()
 		return
-	if confirmation.visible:
-		cancel_back()
-		return
 	if settings.visible:
 		back()
 		return
 	if screen == Screen.GAME and is_instance_valid(game) and game.board.reset_view(): return
 	if is_instance_valid(rush) and rush.is_visible_in_tree() and rush.board.reset_view(): return
 	if is_instance_valid(game) and game.purchase_pending: return
-	if screen == Screen.MENU or (screen == Screen.GAME and base_snapshot.has("checkpoint")):
+	if screen == Screen.MENU or (screen == Screen.GAME and base_snapshot.has("checkpoint")) or (screen==Screen.RUSH and rush.paid and not rush.recovery_failed):
 		var exiting := screen == Screen.MENU
 		confirmation.get_node("Choices/Question").text = "Exit Arrow Flow?" if exiting else "Leave this attempt?"
 		var detail: Label = confirmation.get_node("Choices/Detail")
 		detail.visible = not exiting
 		detail.text = "Leaving clears this paid attempt. Spent Coins are not refunded."
 		confirmation.get_node("Choices/Leave").text = "Exit" if exiting else "Leave"
-		if exiting:
-			$Layout.hide()
-		else:
-			game.invalidate_purchase_input()
-			if game.state == game.Attempt.EXITING: game.pause_flights(true)
-			game.hide()
-			game.process_mode = Node.PROCESS_MODE_DISABLED
-		confirmation.show()
-		move_child(confirmation,-1)
-		confirmation.get_node("Choices/Stay").grab_focus()
+		confirmation.get_node("Choices/Stay").text="Stay"
+		pause_for_prompt()
 		return
 	back_from_screen()
 
@@ -959,7 +955,12 @@ func cancel_back() -> void:
 	feedback.cue("click")
 
 func restore_after_confirmation() -> void:
+	restarting=false
 	confirmation.hide()
+	if screen==Screen.RUSH:
+		rush.show()
+		rush.freeze(suspended or unfocused)
+		return
 	if screen == Screen.GAME:
 		game.process_mode = Node.PROCESS_MODE_INHERIT
 		game.show()
@@ -969,7 +970,12 @@ func restore_after_confirmation() -> void:
 		$Layout.show()
 
 func confirm_back() -> void:
-	if not confirmation.visible or cancel_activation: return
+	if not confirmation.visible or cancel_activation or suspended or unfocused: return
+	if restarting:
+		restore_after_confirmation()
+		if screen==Screen.RUSH: rush.navigate("restart")
+		else: game.restart_from_button()
+		return
 	if screen == Screen.MENU:
 		retry_save()
 		if dirty:
@@ -1027,9 +1033,13 @@ func back(to_levels := false) -> void:
 		if to_levels or origin == Screen.LEVELS:
 			show_selector()
 		else:
-			show_menu()
+			show_classic_hub()
 	elif screen == Screen.LEVELS:
+		show_classic_hub()
+		feedback.cue("click")
+	elif screen==Screen.CLASSIC_HUB:
 		show_menu()
+		menu.get_node("Classic").grab_focus()
 		feedback.cue("click")
 
 func leave_rush_board(levels: bool) -> void:
@@ -1069,7 +1079,7 @@ func _notification(what: int) -> void:
 		game.invalidate_purchase_input()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED] and is_node_ready():
 		if shop.visible and not shop.item.is_empty() and (suspended or unfocused): shop.cancel_quote()
-		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible or shop.visible)
+		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible or shop.visible or confirmation.visible)
 		if is_instance_valid(game) and game.state==game.Attempt.EXITING:
 			if suspended or unfocused or settings.visible or confirmation.visible: game.pause_flights(true)
 			else: game.pause_flights(false)

@@ -48,11 +48,13 @@ var challenge_started := -1
 var result_view:=preload("res://ui/neon/result.gd").new()
 var strip := preload("res://ui/booster_strip.gd").new()
 
+signal restart_requested
+
 func _ready() -> void:
 	add_child(result_view)
 	$Layout.add_child(strip)
 	board.tapped.connect(move)
-	connect_navigation(%Restart,restart_from_button)
+	connect_navigation(%Restart,restart_requested.emit)
 	connect_navigation(%Next,next_level)
 	connect_navigation(%Back,back_requested.emit)
 	%Hint.button_down.connect(func(): hint_ticket = generation)
@@ -123,7 +125,7 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	board.model = model
 	total = model.ids().size()
 	update_progress()
-	$Layout/Level.text = tr("LEVEL %d") % id
+	$Layout/Level.text = tr("Level %d") % id
 	$Layout/Tier.text = data.tier
 	$Layout/Tutorial.visible = id == 1
 	$Layout/Overlay.hide()
@@ -359,6 +361,7 @@ func finish_assistance(cp: Dictionary, ticket: int) -> void:
 	gameplay_feedback.emit("victory" if state==Attempt.WON else "exit")
 
 func update_progress() -> void:
+	$Layout/Level.text=tr("Level %d") % level_id
 	var cleared := total - model.ids().size()
 	$Layout/Count.text = tr("%d / %d cleared") % [cleared,total]
 	$Layout/Track.max_value = total

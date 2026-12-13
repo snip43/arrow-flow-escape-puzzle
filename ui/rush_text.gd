@@ -4,7 +4,7 @@ const STRINGS := {
 	"video_coins_pending":["100 монет за видео · скоро","100 Coins for a video · coming soon","观看视频获得 100 金币 · 即将推出"],
 	"video_item_pending":["1 за видео · скоро","1 for a video · coming soon","观看视频获得 1 个 · 即将推出"],
 	"shop":["Магазин","Shop","商店"],
-	"shop_common":["Общие бустеры","Shared boosters","通用道具"],
+	"shop_common":["Бустеры Classic","Classic boosters","Classic 道具"],
 	"shop_rush":["Бустеры Rush","Rush boosters","Rush 道具"],
 	"shop_count":["В запасе · %d","Owned · %d","持有 · %d"],
 	"shop_limit":["Максимум 99","Maximum 99","上限 99"],

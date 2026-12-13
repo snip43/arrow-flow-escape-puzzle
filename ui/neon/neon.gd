@@ -1,9 +1,8 @@
 extends RefCounted
 
 const DARK := {"bg":"040a1b","surface":"101d35","raised":"162542","paper":"f3f8ff","muted":"b5c5db","track":"283d65","mint":"8df8f6","accent":"22e6f5","gold":"ffc64b","dot":"254565","patrol":"ff496d","coral":"ff607f","ghost":"ee58f5"}
-const LIGHT := {"bg":"f4f7ff","surface":"ffffff","raised":"e8edfc","paper":"102042","muted":"42577d","track":"879ec7","mint":"087c92","accent":"007e9b","gold":"a86600","dot":"b9c7dc","patrol":"c62248","coral":"c62248","ghost":"9f219f"}
+const LIGHT := {"bg":"ffffff","surface":"ffffff","raised":"eef1f5","paper":"101e32","muted":"41536a","track":"8593a3","mint":"00786f","accent":"00786f","gold":"925600","dot":"b5c3cd","patrol":"ca281e","coral":"c33b1e","ghost":"7927b9"}
 const DARK_BG := preload("res://ui/neon/assets/backgrounds/dark.png")
-const LIGHT_BG := preload("res://ui/neon/assets/backgrounds/light.png")
 const LOGO := preload("res://ui/neon/assets/branding/logo.png")
 const EMBLEM := preload("res://ui/neon/assets/branding/app_icon_512.png")
 
@@ -86,6 +85,23 @@ static func box(fill:Color, edge:Color, radius:int, glow:=false) -> StyleBoxFlat
 		style.shadow_size=8
 	return style
 
+static func white_face(kind:String,state:String) -> StyleBoxFlat:
+	var color:=Color(LIGHT.coral if kind in ["RushCard","Ember"] else LIGHT.accent)
+	var action:=kind in ["Primary","Ember"]
+	var edge:=color if action or kind in ["ClassicCard","RushCard"] else Color("8294a8")
+	var fill:=color if action else Color.WHITE
+	if state=="disabled":
+		fill=Color("edf0f4")
+		edge=Color("bfccd7")
+	elif state in ["pressed","hover_pressed","hover"]:
+		fill=fill.darkened(.12) if action else Color("e7f5f4")
+	var face:=box(fill,edge,27)
+	face.shadow_color=Color("10274b19")
+	face.shadow_offset=Vector2(0,4)
+	face.shadow_size=7
+	face.border_width_bottom=5 if state!="pressed" else 2
+	return face
+
 static func style(palette:Theme,light:bool) -> void:
 	var tokens:Dictionary=LIGHT if light else DARK
 	for key in tokens: palette.set_color(key,"Flow",Color(tokens[key]))
@@ -109,11 +125,12 @@ static func style(palette:Theme,light:bool) -> void:
 			if state=="hover": tone=tint.lightened(.14)
 			if state in ["pressed","hover_pressed"]: tone=tint.darkened(.19)
 			if state=="disabled": tone=Color("c2c9d7") if light else Color("96a2b5")
-			palette.set_stylebox(state,type,skin_box((PEARL if light else GLASS) if state=="disabled" else skin,tone))
+			palette.set_stylebox(state,type,white_face(type,state) if light else skin_box((PEARL if light else GLASS) if state=="disabled" else skin,tone))
 		for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color"]:
-			palette.set_color(state,type,Color("0a2638") if primary else text)
+			palette.set_color(state,type,(Color.WHITE if light else Color("0a2638")) if primary else text)
 		palette.set_color("font_disabled_color",type,Color(tokens.muted))
-		var icon_tint:=Color("416484") if light or primary else Color.WHITE
+		if light: palette.set_color("icon_disabled_color",type,Color("4d6580"))
+		var icon_tint:=Color("345479") if light or primary else Color.WHITE
 		for key in ["icon_normal_color","icon_pressed_color","icon_hover_color","icon_focus_color"]:
 			palette.set_color(key,type,icon_tint)
 	set_keyboard_focus(palette,keyboard_focus)
@@ -138,10 +155,11 @@ static func backdrop(host:Control) -> void:
 	var plane:=image(host,"Atmosphere",DARK_BG)
 	host.move_child(plane,0)
 	plane.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	plane.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	place(plane,Rect2(-.12,-.12,1.24,1.24))
 	var update:=func():
-		plane.texture=LIGHT_BG if host.get_theme_color("bg","Flow").get_luminance()>.5 else DARK_BG
+		plane.visible=host.get_theme_color("bg","Flow").get_luminance()<=.5
 	host.theme_changed.connect(update)
+	host.visibility_changed.connect(update)
 	update.call()
 
 static func image(parent:Control,id:String,texture:Texture2D) -> TextureRect:

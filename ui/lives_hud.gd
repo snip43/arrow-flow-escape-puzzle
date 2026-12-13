@@ -17,7 +17,7 @@ func _draw() -> void:
 		Vector2(8,-12),Vector2(13,-9),Vector2(14,-4),Vector2(12,1),Vector2(0,13)
 	])
 	for i in Economy.ATTEMPT_LIVES:
-		draw_set_transform(Vector2(size.x-15-(Economy.ATTEMPT_LIVES-1-i)*36,size.y/2))
+		draw_set_transform(Vector2(18+i*42,size.y/2))
 		if i < lives:
 			draw_colored_polygon(shape.slice(0,-1),get_theme_color("coral","Flow"))
 		draw_polyline(shape,get_theme_color("coral" if i<lives else "muted","Flow"),2.5,true)

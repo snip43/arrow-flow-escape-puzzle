@@ -47,10 +47,11 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 		band(button,entry[2],float(entry[2])+.135,0,128)
 	var level:Label=layout.get_node("Heading" if rush else "Level")
 	var wallet:Label=layout.get_node("RushWallet" if rush else "Wallet")
-	band(level,.153,.488,0,128)
+	band(level,.14,.445,0,128)
+	level.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	level.add_theme_font_size_override("font_size",46)
-	band(wallet,.50,.682,0,128)
+	level.add_theme_font_size_override("font_size",41)
+	band(wallet,.45,.705,0,128)
 	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	wallet.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	var tier:Label
@@ -69,13 +70,15 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 		tier=layout.get_node("Tier")
 		track=layout.get_node("Track")
 	band(layout.get_node("Lives"),0,.15,144,207)
-	band(tier,.16,.47,144,207)
+	band(tier,.31,.69,144,207)
+	tier.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	tier.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	tier.add_theme_font_size_override("font_size",36)
 	var count:Label=layout.get_node("Info" if rush else "Count")
-	band(count,.49,1,144,207)
+	band(count,.69,1,144,207)
+	count.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	count.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	count.add_theme_font_size_override("font_size",36)
+	count.add_theme_font_size_override("font_size",32)
 	band(track,0,1,220,238)
 	var advice_labels:Array[Label]=[]
 	for key in (["Instruction","ActiveEffects"] if rush else ["Tutorial","SaveNotice"]):

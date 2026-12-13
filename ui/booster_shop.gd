@@ -47,21 +47,25 @@ func _ready() -> void:
 	layout.add_child(header)
 	Art.back_icon(back_button)
 	back_button.custom_minimum_size=Vector2(Art.BACK_SIZE,Art.BACK_SIZE)
-	header.add_child(back_button)
+	var leading:=Control.new()
+	leading.custom_minimum_size=Vector2(265,Art.BACK_SIZE)
+	header.add_child(leading)
+	leading.add_child(back_button)
+	back_button.size=back_button.custom_minimum_size
 	var title := label_for(Text.label("shop"), 64)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	header.add_child(title)
 	header.add_child(wallet)
 	wallet.add_theme_font_size_override("font_size", 44)
-	wallet.custom_minimum_size.x=150
+	wallet.custom_minimum_size.x=265
 	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.add_theme_font_size_override("font_size", 34)
 	layout.add_child(notice)
 	layout.add_child(filters)
 	filters.add_theme_constant_override("separation",18)
-	for mode in ["All","Shared","Rush"]:
+	for mode in ["All","Classic","Rush"]:
 		var tab:=Button.new()
 		tab.text=mode
 		tab.custom_minimum_size.y=106
@@ -75,17 +79,9 @@ func _ready() -> void:
 	scroll.follow_focus = true
 	scroll.add_child(list)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 12)
+	list.add_theme_constant_override("separation", 21)
 	add_section("shop_common", COMMON)
 	add_section("shop_rush", RUSH)
-	var video:=Button.new()
-	video.text=Text.label("video_coins_pending")
-	video.icon=Art.glyph("video")
-	video.disabled=true
-	video.custom_minimum_size.y=108
-	video.add_theme_font_size_override("font_size",34)
-	list.add_child(video)
-	list.move_child(video,0)
 	var center:=CenterContainer.new()
 	center.name="QuotePanel"
 	layout.add_child(center)
@@ -135,8 +131,29 @@ func label_for(caption: String, font_size: int) -> Label:
 	return label
 
 func add_section(key: String, ids: Array) -> void:
-	var subtitle:=label_for(Text.label(key),38)
+	var common:=key=="shop_common"
+	var subtitle:=Control.new()
 	list.add_child(subtitle)
+	subtitle.custom_minimum_size.y=86 if common else 114
+	var top:=6 if common else 34
+	var icon:=Art.image(subtitle,"Icon",Art.glyph("classic" if common else "rush"))
+	card_band(icon,.01,.082,top,top+72)
+	var caption:=label_for(Text.label(key),46)
+	subtitle.add_child(caption)
+	caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	card_band(caption,.10,.77,top,top+72)
+	var line:=Panel.new()
+	subtitle.add_child(line)
+	card_band(line,.73,.99,top+34,top+39)
+	var tint:=func():
+		var color:=get_theme_color("accent" if common else "coral","Flow")
+		caption.add_theme_color_override("font_color",color)
+		caption.add_theme_color_override("font_outline_color",color)
+		caption.add_theme_constant_override("outline_size",1)
+		line.add_theme_stylebox_override("panel",Art.box(color,color,2))
+		icon.self_modulate=Color("35706c" if common else "d85238") if get_theme_color("bg","Flow").get_luminance()>.5 else Color.WHITE
+	theme_changed.connect(tint)
+	tint.call()
 	var grid:=GridContainer.new()
 	sections[key]=[subtitle,grid]
 	grid.columns=2
@@ -154,7 +171,7 @@ func add_section(key: String, ids: Array) -> void:
 		cards[id]=button
 		var image:=Art.image(button,"Art",Art.booster(id))
 		card_band(image,.20,.80,15,143)
-		var title:=label_for(Text.label(id),36)
+		var title:=label_for(Text.label(id),33)
 		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		title.name="Title"
 		titles[id]=title
@@ -178,9 +195,11 @@ func add_section(key: String, ids: Array) -> void:
 func set_filter(mode:String) -> void:
 	active_filter=mode
 	for tab in filters.get_children():
-		tab.theme_type_variation=&"Primary" if tab.text==mode else &"Quiet"
-	for node in sections.shop_rush: node.visible=mode!="Shared"
-	for node in sections.shop_common: node.visible=mode!="Rush"
+		tab.theme_type_variation=(&"Ember" if mode=="Rush" else &"Primary") if tab.text==mode else &"Quiet"
+	sections.shop_common[0].visible=mode=="All"
+	sections.shop_rush[0].visible=mode=="All"
+	sections.shop_common[1].visible=mode!="Rush"
+	sections.shop_rush[1].visible=mode!="Classic"
 	scroll.scroll_vertical=0
 
 func card_band(control: Control, left: float, right: float, top: float, bottom: float, anchor_y := 0.0) -> void:
@@ -234,8 +253,11 @@ func refresh(message := "") -> void:
 		elif bag[item]>=Inventory.CAP: question.text+="\n"+Text.label("shop_limit")
 		quote_caption.text=tr("Buy · %d") % Inventory.ITEMS[item][0]
 		confirm.tooltip_text=quote_caption.text
+		if get_theme_color("bg","Flow").get_luminance()>.5:
+			quote_caption.add_theme_color_override("font_color",get_theme_color("muted","Flow") if missing>0 or bag[item]>=Inventory.CAP or locked else Color.WHITE)
+		else: quote_caption.add_theme_color_override("font_color",Color("102942") if missing<=0 and bag[item]<Inventory.CAP and not locked else Color.WHITE)
 		confirm.disabled = locked or cards[item].disabled or coins<Inventory.ITEMS[item][0] or bag[item]>=Inventory.CAP
-		quote_caption.add_theme_color_override("font_color",get_theme_color("muted","Flow") if confirm.disabled else Color("103443"))
+
 
 func can_interact() -> bool:
 	return is_visible_in_tree() and not mouse_dragged and permitted.is_valid() and permitted.call()

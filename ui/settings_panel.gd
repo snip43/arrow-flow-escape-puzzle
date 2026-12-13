@@ -20,14 +20,12 @@ func _ready() -> void:
 	$Layout/Rows.offset_left=20
 	$Layout/Rows.offset_right=-20
 	art.top_back($Layout/Back)
-	var logo:=art.image(layout,"Logo",art.LOGO)
-	art.place(logo,Rect2(.30,.025,.40,.092))
 	$Layout/Title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	$Layout/Title.add_theme_font_size_override("font_size",72)
-	$Layout/Rows.anchor_top=.235
-	$Layout/Rows.anchor_bottom=.235
-	$Layout/Title.anchor_top=.12
-	$Layout/Title.anchor_bottom=.12
+	$Layout/Title.add_theme_font_size_override("font_size",62)
+	$Layout/Rows.anchor_top=.135
+	$Layout/Rows.anchor_bottom=.135
+	preload("res://ui/neon/game_frame.gd").band($Layout/Title,.14,.86,0,124)
+	$Layout/Title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	var version:=Label.new()
 	version.name="Version"
 	layout.add_child(version)
@@ -49,6 +47,9 @@ func _ready() -> void:
 		symbol.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		symbol.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		row.add_child(symbol)
+		var recolor:=func(): symbol.self_modulate=Color("356080") if get_theme_color("bg","Flow").get_luminance()>.5 else Color.WHITE
+		theme_changed.connect(recolor)
+		recolor.call()
 		var label := Label.new()
 		label.text = LABELS[key]
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL

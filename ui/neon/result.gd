@@ -59,6 +59,7 @@ func bind_button(key:String,caption:String,y:float,enabled:bool,primary:=false) 
 
 func present(won:bool,level:int,coins:String,can_next:bool,offer_continue:bool,can_continue:bool,stats:String) -> void:
 	color=get_theme_color("bg","Flow")
+	$Atmosphere.visible=color.get_luminance()<.5
 	art.texture=null if won else Heart
 	for star in stars: star.visible=won
 	heading.add_theme_color_override("font_color",get_theme_color("gold" if won else "coral","Flow"))

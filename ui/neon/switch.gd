@@ -23,4 +23,4 @@ func _draw() -> void:
 	draw_line(left,right,tone,2*r,true)
 	draw_circle(left,r,tone)
 	draw_circle(right,r,tone)
-	draw_circle(left.lerp(right,position_ratio),r*.79,get_theme_color("paper","Flow"))
+	draw_circle(left.lerp(right,position_ratio),r*.79,Color.WHITE)

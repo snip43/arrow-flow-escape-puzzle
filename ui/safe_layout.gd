@@ -9,8 +9,8 @@ static func mobile_margins(logical_size: Vector2, window: Rect2, safe: Rect2) ->
 	var scale := logical_size / window.size
 	var leading := (visible.position - window.position) * scale
 	var trailing := (window.end - visible.end) * scale
-	return Vector4(maxf(margins.x,leading.x),maxf(margins.y,leading.y),
-		maxf(margins.z,trailing.x),maxf(margins.w,trailing.y))
+	return Vector4(maxf(margins.x,leading.x),maxf(margins.y,leading.y+22),
+		maxf(margins.z,trailing.x),maxf(margins.w,trailing.y+12))
 
 static func apply(screen: Control, layout: Control, max_width := 0.0) -> void:
 	var margins := Vector4(48,44,48,44)

@@ -12,35 +12,37 @@ var nav:={}
 var progress_tween:Tween
 
 func _ready() -> void:
-	var logo:=Neon.image(self,"Brand",Neon.LOGO)
-	Neon.place(logo,Rect2(.07,.06,.86,.141))
-	var hero:=Neon.image(self,"Emblem",Neon.EMBLEM)
-	Neon.place(hero,Rect2(.32,.211,.36,.153))
-	var breathe:=hero.create_tween().set_loops()
-	breathe.tween_property(hero,"self_modulate",Color(.84,.94,1),1.9)
-	breathe.tween_property(hero,"self_modulate",Color.WHITE,1.9)
+	var brand:=HBoxContainer.new()
+	brand.name="Brand"
+	brand.alignment=BoxContainer.ALIGNMENT_CENTER
+	brand.add_theme_constant_override("separation",28)
+	add_child(brand)
+	Neon.place(brand,Rect2(0,.08,1,.13))
+	for word in ["ARROW","FLOW"]:
+		var mark:=card_label(brand,word,word,119)
+		mark.add_theme_constant_override("outline_size",4)
 	var wallet:=Coins.new()
 	wallet.name="Wallet"
 	wallet.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	wallet.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	wallet.add_theme_font_size_override("font_size",37)
 	add_child(wallet)
-	Neon.place(wallet,Rect2(.72,.0,.255,.053))
-	Neon.place(label("Progress",35),Rect2(.03,.377,.94,.038))
+	Neon.place(wallet,Rect2(.61,.0,.37,.06))
+	Neon.place(label("Progress",35),Rect2(.03,.237,.94,.05))
 	var track:=ProgressBar.new()
 	track.name="Track"
 	track.show_percentage=false
 	add_child(track)
-	Neon.place(track,Rect2(.16,.421,.68,.011))
+	Neon.place(track,Rect2(.14,.299,.72,.012))
 	var play:=button("Play","Continue","Primary",52)
 	play.text=""
 	play_caption=Neon.centered_caption(play,Neon.glyph("play"))
 	play_caption.add_theme_color_override("font_color",Color("0d3640"))
-	Neon.place(play,Rect2(.045,.448,.91,.087))
-	for data in [["Classic","Classic","classic",.02,.55],["Rush","Rush","rush",.505,.55],["Timed","Time attack","clock",.02,.677],["Opposite","In reverse","reverse",.505,.677]]:
+	Neon.place(play,Rect2(.025,.351,.95,.103))
+	for data in [["Classic","Classic","classic",.02,.498],["Rush","Rush","rush",.505,.498],["Timed","Time attack","clock",.02,.68],["Opposite","In reverse","reverse",.505,.68]]:
 		var key:String=data[0]
 		var card:=button(key,"",{"Classic":"ClassicCard","Rush":"RushCard","Timed":"TimedCard","Opposite":"ReverseCard"}[key],42)
-		Neon.place(card,Rect2(data[3],data[4],.475,.117),4)
+		Neon.place(card,Rect2(data[3],data[4],.475,.161),4)
 		var icon:=Neon.image(card,"Icon",Neon.glyph(data[2]))
 		Neon.place(icon,Rect2(.06,.13,.18,.74))
 		var title:=card_label(card,"Title",data[1],39)
@@ -52,12 +54,8 @@ func _ready() -> void:
 		card.disabled=key in ["Timed","Opposite"]
 		mode_buttons[key]=card
 		mode_counts[key]=count
-	var video:=button("Video","+100 Coins · Video soon","Quiet",34)
-	video.icon=Neon.glyph("video")
-	video.disabled=true
-	Neon.place(video,Rect2(.03,.802,.94,.075))
 	var notice:=label("SaveNotice",27)
-	Neon.place(notice,Rect2(.01,.878,.98,.026))
+	Neon.place(notice,Rect2(.01,.846,.98,.052))
 	notice.hide()
 	nav=preload("res://ui/neon/navigation.gd").build(self,"Home",true)
 	$Home.focus_mode=Control.FOCUS_NONE
@@ -107,6 +105,19 @@ func refresh(classic:int,rush:int,mode:String) -> void:
 	mode_counts.Timed.text=tr("Soon")
 	mode_counts.Opposite.text=tr("Soon")
 	var light:=get_theme_color("bg","Flow").get_luminance()>.5
-	$Wallet.add_theme_stylebox_override("normal",Neon.box(get_theme_color("surface","Flow"),get_theme_color("gold","Flow"),25))
+	var ink:=get_theme_color("coral" if mode=="rush" else "accent","Flow")
+	for mark in $Brand.get_children():
+		var tone:=get_theme_color("paper" if mark.name=="ARROW" else "accent","Flow")
+		mark.add_theme_color_override("font_color",tone)
+		mark.add_theme_color_override("font_outline_color",tone)
+	$Play.theme_type_variation=&"Ember" if mode=="rush" else &"Primary"
+	play_caption.add_theme_color_override("font_color",Color.WHITE if light else Color("0d263b"))
+	play_caption.get_node("../Symbol").self_modulate=Color.WHITE if light else Color("0d263b")
+	$Progress.add_theme_color_override("font_color",ink)
+	$Track.add_theme_stylebox_override("fill",Neon.box(ink,ink,10))
 	for key in mode_buttons:
-		mode_buttons[key].get_node("Icon").self_modulate=Color("456181") if light else Color.WHITE
+		var tone:=get_theme_color({"Classic":"accent","Rush":"coral"}.get(key,"muted"),"Flow")
+		mode_buttons[key].get_node("Title").add_theme_color_override("font_color",tone)
+		var tint:=Color.WHITE
+		if light: tint=Color({"Classic":"35706c","Rush":"d85238"}.get(key,"557383"))
+		mode_buttons[key].get_node("Icon").self_modulate=tint

@@ -1,5 +1,6 @@
 extends Control
 
+signal restart_requested
 signal levels_requested
 const Progress := preload("res://game/rush_progress.gd")
 var progress: Progress
@@ -65,7 +66,7 @@ func _ready() -> void:
 	board.gesture_cancelled.connect(cancel_ghost)
 	attempt.feedback.connect(on_feedback)
 	$Layout/Footer/Back.pressed.connect(navigate.bind("back"))
-	$Layout/Footer/Restart.pressed.connect(navigate.bind("restart"))
+	$Layout/Footer/Restart.pressed.connect(restart_requested.emit)
 	$Layout/HeaderSettings.pressed.connect(navigate.bind("settings"))
 	$Layout/Next.pressed.connect(navigate.bind("next"))
 	resized.connect(layout_board)
@@ -178,8 +179,8 @@ func publish_win(ticket: int, retry := false) -> void:
 	if saved: outcome.emit(true)
 	refresh()
 
-func freeze(value: bool) -> void:
-	if value: cancel_ghost()
+func freeze(value: bool,keep_selection:=false) -> void:
+	if value and not keep_selection: cancel_ghost()
 	external_pause=value
 	value=value or panel.visible or recovery_failed
 	if value == attempt.paused: return
@@ -217,11 +218,11 @@ func refresh() -> void:
 	if $Layout.has_node("RushTrack"):
 		$Layout/RushTrack.max_value=attempt.total
 		$Layout/RushTrack.value=cleared
-	$Layout/Heading.text=tr("LEVEL %d") % (attempt.index+1)
+	$Layout/Heading.text=tr("Level %d") % (attempt.index+1)
 	$Layout/Tier.text=preload("res://ui/neon/catalog.gd").rush_tier(attempt.index+1)
 	$Layout/Info.text=tr("%d / %d cleared") % [cleared,attempt.total]
 	$Layout/Lives.set_lives(attempt.lives)
-	var message := "Wait for the red arrow to pass."
+	var message := ""
 	if attempt.index == 0:
 		message = "Tap the straight up arrow when the top lane is clear." if "A" in attempt.model.ids() else "Follow each tip. Check its path and time the tail."
 	if not advice.is_empty(): message = advice
@@ -243,7 +244,6 @@ func refresh() -> void:
 	if store != null:
 		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}),store.last_snapshot.get("revision",0))
 		coins.set_balance(store.last_snapshot.get("coins",0))
-		coins.add_theme_font_size_override("font_size",28 if coins.text.length()>12 else 36)
 	show_effects()
 	if attempt.state in [attempt.State.WON,attempt.State.LOST]:
 		var won:bool=attempt.state==attempt.State.WON
