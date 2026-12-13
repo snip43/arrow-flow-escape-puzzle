@@ -9,6 +9,9 @@ const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
 const ASSIST_FORMAT := "arrow_flow_classic_v5"
 const RUSH_FORMAT := "arrow_flow_rush_v6"
 const RushState := preload("res://game/rush_paid_state.gd")
+# Ephemeral replay inputs, never a second durable checkpoint. On cold
+# launch the two-slot profile already contains the entire settled group.
+var _rush_group := {}
 var rush_clock:=preload("res://game/rush_clock.gd").new()
 const Inventory := preload("res://game/booster_inventory.gd")
 const Guard := preload("res://game/profile_write_guard.gd")
@@ -327,6 +330,7 @@ func rush_board() -> Dictionary:
 	return last_snapshot.get("inventory",{}).get("rush_use",{}).get("board",{}).duplicate(true)
 
 func resume_rush() -> Dictionary:
+	_rush_group={}
 	var board:=rush_board()
 	if board.is_empty() or needs_reload or spending_blocked or not rush_clock.acquire(directory): return {}
 	var record: Dictionary=last_snapshot.inventory.rush_use
@@ -366,7 +370,14 @@ func consume_rush(item: String, token: Dictionary, before: Dictionary, expected:
 	if not save_profile(expected.count,expected.coins,expected,expected.get("checkpoint",{}),bag,true):
 		if active.is_empty(): rush_clock.release()
 		return false
-	return attach_committed_clock(receipt,after)
+	if not attach_committed_clock(receipt,after): return false
+	_rush_group={}
+	if item in ["ghost","portal"]: _begin_group(before,target,item)
+	return true
+
+func _begin_group(before:Dictionary, target:String, kind:String) -> void:
+	_rush_group={"base":before.duplicate(true),"kind":kind,"moves":[{"id":target,"tick":before.tick}],
+		"identity":rush_clock.identity,"revision":last_snapshot.revision}
 
 func rush_turn(before: Dictionary, target: String, expected: Dictionary) -> bool:
 	if needs_reload or spending_blocked or last_snapshot!=expected: return false
@@ -377,6 +388,27 @@ func rush_turn(before: Dictionary, target: String, expected: Dictionary) -> bool
 	var after:=RushState.after_launch(before,target)
 	if after.is_empty(): return false
 	if active==after: return verifies_snapshot()
+	if not _commit_turn(after,expected): return false
+	if after.tick>before.tick: _begin_group(before,target,"ordinary")
+	else: _rush_group={}
+	return true
+
+func rush_parallel_turn(live:RushState.Attempt, target:String, expected:Dictionary) -> bool:
+	if needs_reload or spending_blocked or last_snapshot!=expected or _rush_group.is_empty(): return false
+	if rush_clock.lock.is_empty() or rush_clock.stream==null or _rush_group.revision!=expected.revision: return false
+	var active:=rush_board()
+	if active.is_empty() or rush_clock.tick!=active.tick or live.tick>=active.tick: return false
+	var receipt:String=expected.inventory.rush_use.receipt
+	if _rush_group.identity!=rush_clock.identity or rush_clock.identity!=rush_clock.key(receipt,active): return false
+	var after:=RushState.parallel_projection(_rush_group,live,target)
+	if not _commit_turn(after,expected): return false
+	_rush_group.moves.append({"id":target,"tick":live.tick})
+	_rush_group.revision=last_snapshot.revision
+	_rush_group.identity=rush_clock.identity
+	return true
+
+func _commit_turn(after:Dictionary, expected:Dictionary) -> bool:
+	if after.is_empty() or after.tick>RushState.TICK_LIMIT: return false
 	var receipt: String=last_snapshot.inventory.rush_use.receipt
 	if not rush_clock.prepare(directory,receipt,after):return false
 	if not save_rush_board(after,expected):return false
@@ -406,6 +438,7 @@ func clear_rush(expected: Dictionary) -> bool:
 	if needs_reload or last_snapshot!=expected: return false
 	if rush_board().is_empty(): return true
 	if rush_clock.lock.is_empty() or not save_rush_board({},expected):return false
+	_rush_group={}
 	rush_clock.close_file()
 	prune_rush_clocks()
 	rush_clock.release()

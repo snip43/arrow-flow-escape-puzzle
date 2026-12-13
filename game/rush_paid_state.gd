@@ -20,6 +20,9 @@ static func phases(a: Attempt) -> Array:
 
 static func snapshot(a: Attempt) -> Dictionary:
 	if a.state not in [a.State.ACTIVE,a.State.WON,a.State.LOST]: return {}
+	return _fields(a)
+
+static func _fields(a: Attempt) -> Dictionary:
 	var board := {"mode":"rush","board":Boards.IDS[a.index],"remaining":a.model.ids(),"lives":a.lives,
 		"tick":a.tick,"phase_delay":a.phase_delay_halves,"phases":phases(a),
 		"freeze":a.freeze_ticks,"slow":a.slow_ticks,"shield":a.shield,"state":int(a.state)}
@@ -108,7 +111,7 @@ static func projection(before: Dictionary, item: String, target := "", receipt :
 				a.hint_id=target
 				a.hint_window=a.tick+int(plan.wait)
 			else:
-				a.launch(target,a.generation)
+				a.launch_portal(target)
 				while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
 				if a.lives!=before.lives or target in a.model.ids(): return {}
 	elif item=="ghost":
@@ -121,9 +124,36 @@ static func after_launch(before: Dictionary, target: String) -> Dictionary:
 	var a:=Attempt.new()
 	if not restore(a,before) or a.state!=a.State.ACTIVE or not target in a.model.ids(): return {}
 	a.launch(target,a.generation)
-	# Replay this single launch until the real collision/exit code settles.
+	return settle(a)
+
+static func settle(a: Attempt) -> Dictionary:
 	while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
 	return snapshot(a)
+
+# Reconstruct only the currently overlapping group from its authorized base.
+# The UI supplies a tick and a target, never the state to be persisted.
+static func parallel_projection(group:Dictionary, live:Attempt, target:String) -> Dictionary:
+	if live.paused or live.state!=Attempt.State.MOVING or live.tick<group.moves.back().tick: return {}
+	var a:=Attempt.new()
+	if not restore(a,group.base) or a.state!=Attempt.State.ACTIVE: return {}
+	for i in group.moves.size():
+		var move:Dictionary=group.moves[i]
+		a.advance(float(move.tick-a.tick)/a.HZ)
+		if i==0 and group.kind=="ghost":
+			if not a.launch_ghost(move.id): return {}
+		elif i==0 and group.kind=="portal":
+			a.launch_portal(move.id)
+		else:
+			a.launch(move.id,a.generation,true)
+	a.advance(float(live.tick-a.tick)/a.HZ)
+	if a.state!=Attempt.State.MOVING or a.flights.keys()!=live.flights.keys() or _fields(a)!=_fields(live): return {}
+	for id in a.flights:
+		var f:Dictionary=a.flights[id]
+		var other:Dictionary=live.flights[id]
+		if f.start_tick!=other.start_tick or f.ghost!=other.ghost or f.shielded!=other.shielded or f.portal!=other.portal: return {}
+	if target not in a.model.ids() or a.model.intersects_flight(target,a.flights): return {}
+	a.launch(target,a.generation,true)
+	return settle(a)
 
 static func idle(before: Dictionary, tick: int) -> Dictionary:
 	if before.state!=Attempt.State.ACTIVE or tick<before.tick or tick>TICK_LIMIT: return {}

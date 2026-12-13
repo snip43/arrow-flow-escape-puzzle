@@ -130,18 +130,22 @@ func on_tap(id: String) -> void:
 		else: erase_selected(id)
 		return
 	if not id in attempt.model.ids() or attempt.flights.has(id): return
-	# FIX2 commits the projected end tick of a paid flight before it starts.
-	if (paid and attempt.state==attempt.State.MOVING) or attempt.model.intersects_flight(id,attempt.flights):
+	if attempt.model.intersects_flight(id,attempt.flights):
 		strip.show_wait()
 		return
 	if paid:
-		if attempt.state!=attempt.State.ACTIVE:return
-		if not store.rush_turn(PaidState.snapshot(attempt),id,store.last_snapshot):
+		var committed:bool
+		if attempt.state==attempt.State.MOVING:
+			committed=store.rush_parallel_turn(attempt,id,store.last_snapshot)
+		elif attempt.state==attempt.State.ACTIVE:
+			committed=store.rush_turn(PaidState.snapshot(attempt),id,store.last_snapshot)
+		else: return
+		if not committed:
 			write_refused()
 			return
 		profile_changed.emit()
 	logical_block = not attempt.model.can_exit(id)
-	attempt.launch(id,attempt.generation,not paid)
+	attempt.launch(id,attempt.generation,true)
 	logical_block = false
 	refresh()
 
@@ -353,9 +357,7 @@ func select_item(item:String,from_strip:=false) -> void:
 	profile_changed.emit()
 	if item=="portal":
 		close_panel()
-		attempt.shared=true
-		attempt.extended=true
-		attempt.launch(target,attempt.generation)
+		attempt.launch_portal(target)
 		cue.emit(item)
 		refresh()
 		return

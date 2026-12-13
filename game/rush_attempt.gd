@@ -32,10 +32,19 @@ var freeze_ticks := 0
 var slow_ticks := 0
 var phase_delay_halves := 0
 var shield := false
-var shield_flight := false
+# HUD indicators only. Collision immunity belongs to a particular flight.
+var shield_flight: bool:
+	get:
+		for flight in flights.values():
+			if flight.shielded: return true
+		return false
 var extended := false
 var pulse_ticks := 0
-var ghost_flight := false
+var ghost_flight: bool:
+	get:
+		for flight in flights.values():
+			if flight.ghost: return true
+		return false
 var shared := false
 var erased := []
 var hint_id := ""
@@ -82,8 +91,14 @@ func launch_ghost(id: String) -> bool:
 	if not can_activate("ghost") or not model.can_exit(id): return false
 	launch(id,generation)
 	extended=true
-	ghost_flight=true
+	flights[id].ghost=true
 	return true
+
+func launch_portal(id: String) -> void:
+	shared=true
+	extended=true
+	launch(id,generation)
+	flights[id].portal=true
 
 func reset(board_index: int) -> void:
 	flights.clear()
@@ -98,10 +113,8 @@ func reset(board_index: int) -> void:
 	slow_ticks=0
 	phase_delay_halves=0
 	shield=false
-	shield_flight=false
 	extended=false
 	pulse_ticks=0
-	ghost_flight=false
 	shared=false
 	erased=[]
 	clear_hint()
@@ -133,8 +146,9 @@ func launch(id: String, ticket: int, parallel:=false) -> void:
 	flights[id]=model.flight(id)
 	flights[id].start_tick=tick
 	moving = id
-	shield_flight = false
-	ghost_flight = false
+	flights[id].shielded=false
+	flights[id].ghost=false
+	flights[id].portal=false
 	motion = flights[id].motion
 	start_tick = tick
 	distance = 0
@@ -155,7 +169,11 @@ func settle(id:String) -> void:
 
 func penalty(id: String) -> void:
 	lives -= 1
-	if lives==0: flights.clear()
+	if lives==0:
+		# A paid targeted exit was already guaranteed by its receipt.
+		for key in flights:
+			if flights[key].ghost or flights[key].portal: model.remove(key)
+		flights.clear()
 	settle(id)
 	flash = id
 	flash_until = tick + 36
@@ -204,7 +222,7 @@ func advance(delta: float) -> void:
 			var limit:=rail.travel+0.75
 			var next:=minf(limit,float(tick-flight.start_tick)*EXIT_SPEED/HZ)
 			var duration:float=(next-flight.distance)/EXIT_SPEED
-			var hit:=not (intangible or ghost_flight or shield_flight) and patrol.swept(rail,flight.distance,previous_phase,duration,EXIT_SPEED,0.0,rate)
+			var hit:bool=not (intangible or flight.ghost or flight.shielded) and patrol.swept(rail,flight.distance,previous_phase,duration,EXIT_SPEED,0.0,rate)
 			if hit and not shield:
 				penalty(id)
 			else:
@@ -212,15 +230,13 @@ func advance(delta: float) -> void:
 				if moving==id: distance=next
 				if hit:
 					shield=false
-					shield_flight=true
+					flight.shielded=true
 					feedback.emit("shield")
 					if paused or generation!=epoch: break
 				if next>=limit:
 					if id==hint_id: clear_hint()
 					model.remove(id)
 					settle(id)
-					shield_flight=false
-					ghost_flight=false
 					feedback.emit("victory" if state==State.WON else "exit")
 			if paused or generation!=epoch or state!=State.MOVING: break
 		if state in [State.WON,State.LOST]: break

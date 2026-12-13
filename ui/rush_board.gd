@@ -68,7 +68,7 @@ func _draw() -> void:
 		var batch:=Strokes.new()
 		for flight in attempt.flights.values():
 			var path:PackedVector2Array=flight.motion.section(flight.distance)
-			var flight_color:=get_theme_color("ghost","Flow") if attempt.ghost_flight else get_theme_color("mint","Flow")
+			var flight_color:=get_theme_color("ghost","Flow") if flight.ghost else get_theme_color("mint","Flow")
 			paint(batch,track.strokes(path,(path[-1]-path[-2]).normalized()),track.PLAYER_RADIUS,flight_color)
 		if attempt.pulse_ticks==0:
 			paint(batch,track.shape(attempt.phase_time()),track.radius,red)
