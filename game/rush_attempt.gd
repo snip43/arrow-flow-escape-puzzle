@@ -12,6 +12,7 @@ enum State { ACTIVE, MOVING, WON, LOST, CLOSED }
 signal feedback(key: String)
 var model := Model.new()
 var patrol: Patrol
+var flights := {}
 var motion: Motion
 var state := State.CLOSED
 var lives := 3
@@ -85,6 +86,7 @@ func launch_ghost(id: String) -> bool:
 	return true
 
 func reset(board_index: int) -> void:
+	flights.clear()
 	generation += 1
 	index = board_index
 	var board: Dictionary = Boards.BOARDS[index]
@@ -115,32 +117,49 @@ func reset(board_index: int) -> void:
 	state = State.ACTIVE
 
 func close() -> void:
+	flights.clear()
 	generation += 1
 	state = State.CLOSED
 	motion = null
 	moving = ""
 
-func launch(id: String, ticket: int) -> void:
-	if paused or ticket != generation or state != State.ACTIVE or not id in model.ids(): return
+func launch(id: String, ticket: int, parallel:=false) -> void:
+	if paused or ticket != generation or not id in model.ids(): return
+	if state!=State.ACTIVE and not (parallel and state==State.MOVING): return
+	if model.intersects_flight(id,flights): return
 	if not model.can_exit(id):
 		penalty(id)
 		return
+	flights[id]=model.flight(id)
+	flights[id].start_tick=tick
 	moving = id
 	shield_flight = false
 	ghost_flight = false
-	motion = Motion.new(model.path_for(id),model.size)
+	motion = flights[id].motion
 	start_tick = tick
 	distance = 0
 	state = State.MOVING
 
+func settle(id:String) -> void:
+	flights.erase(id)
+	if flights.is_empty():
+		motion=null
+		moving=""
+		distance=0
+		state=State.WON if model.ids().is_empty() else State.ACTIVE
+	else:
+		moving=flights.keys().back()
+		motion=flights[moving].motion
+		distance=flights[moving].distance
+		start_tick=flights[moving].start_tick
+
 func penalty(id: String) -> void:
-	motion = null
-	moving = ""
-	distance = 0
 	lives -= 1
+	if lives==0: flights.clear()
+	settle(id)
 	flash = id
 	flash_until = tick + 36
-	state = State.LOST if lives == 0 else State.ACTIVE
+	if lives==0: state=State.LOST
 	if state==State.LOST: clear_hint()
 	if state == State.LOST: defeat_flash_left = 0.3
 	feedback.emit("blocked")
@@ -178,27 +197,30 @@ func advance(delta: float) -> void:
 			if hint_ticks==0: clear_hint()
 		if tick >= flash_until: flash = ""
 		if state != State.MOVING: continue
-		# Keep the original snake on its rail until its last stroke clears the track.
-		var limit := motion.travel + 0.75
-		var next := minf(limit, float(tick-start_tick)*EXIT_SPEED/HZ)
-		var duration := (next-distance)/EXIT_SPEED
-		var hit := not (intangible or ghost_flight or shield_flight) and patrol.swept(motion,distance,previous_phase,duration,EXIT_SPEED,0.0,rate)
-		if hit and not shield:
-			penalty(moving)
-		else:
-			distance = next
-			if hit:
-				shield=false
-				shield_flight=true
-				feedback.emit("shield")
-				if paused or generation!=epoch: break
-			if distance >= limit:
-				if moving==hint_id: clear_hint()
-				model.remove(moving)
-				moving = ""
-				motion = null
-				shield_flight=false
-				ghost_flight=false
-				state = State.WON if model.ids().is_empty() else State.ACTIVE
-				feedback.emit("victory" if state == State.WON else "exit")
+		# One patrol interval per tick, shared by every launch in input order.
+		for id in flights.keys():
+			var flight:Dictionary=flights[id]
+			var rail:Motion=flight.motion
+			var limit:=rail.travel+0.75
+			var next:=minf(limit,float(tick-flight.start_tick)*EXIT_SPEED/HZ)
+			var duration:float=(next-flight.distance)/EXIT_SPEED
+			var hit:=not (intangible or ghost_flight or shield_flight) and patrol.swept(rail,flight.distance,previous_phase,duration,EXIT_SPEED,0.0,rate)
+			if hit and not shield:
+				penalty(id)
+			else:
+				flight.distance=next
+				if moving==id: distance=next
+				if hit:
+					shield=false
+					shield_flight=true
+					feedback.emit("shield")
+					if paused or generation!=epoch: break
+				if next>=limit:
+					if id==hint_id: clear_hint()
+					model.remove(id)
+					settle(id)
+					shield_flight=false
+					ghost_flight=false
+					feedback.emit("victory" if state==State.WON else "exit")
+			if paused or generation!=epoch or state!=State.MOVING: break
 		if state in [State.WON,State.LOST]: break

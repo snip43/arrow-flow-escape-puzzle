@@ -90,6 +90,7 @@ static func install(layout:Control,board:Control,rush:bool) -> void:
 		var line:=ceili(label.get_theme_font("font").get_height(label.get_theme_font_size("font_size")))
 		var bottom:=248+maxi(97,2*line+label.get_theme_constant("line_spacing"))
 		for advice in advice_labels: band(advice,0,1,248,bottom)
+		band(layout.get_node("MovementNotice"),0,1,248,bottom)
 		board.offset_top=bottom+13
 	layout.theme_changed.connect(reserve_advice)
 	reserve_advice.call()

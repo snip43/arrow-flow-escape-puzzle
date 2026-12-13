@@ -366,7 +366,7 @@ func open_settings() -> void:
 		rush.hide()
 	elif screen == Screen.GAME:
 		game.invalidate_purchase_input()
-		if game.state == game.Attempt.EXITING: game.animation.pause()
+		if game.state == game.Attempt.EXITING: game.pause_flights(true)
 		game.hide()
 		game.process_mode = Node.PROCESS_MODE_DISABLED
 	else:
@@ -396,7 +396,7 @@ func close_settings() -> void:
 	elif screen == Screen.GAME:
 		game.process_mode = Node.PROCESS_MODE_INHERIT
 		game.show()
-		if game.state == game.Attempt.EXITING: game.animation.play()
+		if game.state == game.Attempt.EXITING: game.pause_flights(false)
 		game.get_node("Layout/HeaderSettings").grab_focus()
 	else:
 		$Layout.show()
@@ -862,7 +862,7 @@ func update_notice() -> void:
 			var info: Label = game.get_node("Layout/Failed/Panel/Description")
 			info.text = "Restart for free to try again." if resume.disabled else tr("Resume this board with %d life.") % Economy.CONTINUE_LIVES
 		hint.disabled = blocked or session.coins < Economy.HINT or game.hint_candidate().is_empty()
-		var strip_blocked:bool=blocked or game.recovery_locked or game.level_id==1 or game.state!=game.Attempt.ACTIVE
+		var strip_blocked:bool=blocked or game.recovery_locked or game.level_id==1 or game.state not in [game.Attempt.ACTIVE,game.Attempt.EXITING]
 		game.strip.visible = game.state in [game.Attempt.ACTIVE,game.Attempt.EXITING]
 		game.strip.offset_bottom=-154 if hint.visible else -10
 		game.strip.offset_top=game.strip.offset_bottom-212
@@ -943,7 +943,7 @@ func request_back() -> void:
 			$Layout.hide()
 		else:
 			game.invalidate_purchase_input()
-			if game.state == game.Attempt.EXITING: game.animation.pause()
+			if game.state == game.Attempt.EXITING: game.pause_flights(true)
 			game.hide()
 			game.process_mode = Node.PROCESS_MODE_DISABLED
 		confirmation.show()
@@ -963,7 +963,7 @@ func restore_after_confirmation() -> void:
 	if screen == Screen.GAME:
 		game.process_mode = Node.PROCESS_MODE_INHERIT
 		game.show()
-		if game.state == game.Attempt.EXITING: game.animation.play()
+		if game.state == game.Attempt.EXITING: game.pause_flights(false)
 		game.get_node("%Back").grab_focus()
 	else:
 		$Layout.show()
@@ -1070,9 +1070,9 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED] and is_node_ready():
 		if shop.visible and not shop.item.is_empty() and (suspended or unfocused): shop.cancel_quote()
 		if is_instance_valid(rush): rush.freeze(suspended or unfocused or settings.visible or shop.visible)
-		if is_instance_valid(game) and game.assisted_animation:
-			if suspended or unfocused or settings.visible or confirmation.visible: game.animation.pause()
-			else: game.animation.play()
+		if is_instance_valid(game) and game.state==game.Attempt.EXITING:
+			if suspended or unfocused or settings.visible or confirmation.visible: game.pause_flights(true)
+			else: game.pause_flights(false)
 		feedback.set_foreground(not suspended and not unfocused)
 		update_notice()
 	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_WM_CLOSE_REQUEST] and is_node_ready() and dirty:

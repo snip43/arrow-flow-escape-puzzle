@@ -117,8 +117,7 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	$Layout/Overlay/Reward.hide()
 	level_id = id
 	generation += 1
-	if animation:
-		animation.kill()
+	cancel_flights()
 	board.reset_visuals()
 	board.reset_view()
 	board.model = model
@@ -136,8 +135,26 @@ func rebuild_level(id: int, discard_saved := false) -> bool:
 	attempt_changed.emit()
 	return true
 
+func cancel_flights() -> void:
+	for flight in board.flights.values(): flight.tween.kill()
+	board.flights.clear()
+	if animation: animation.kill()
+	strip.set_moving(false)
+	strip.clear_wait()
+
+func pause_flights(value:bool) -> void:
+	var tweens:=[animation] if assisted_animation else []
+	for flight in board.flights.values(): tweens.append(flight.tween)
+	for tween in tweens:
+		if value: tween.pause()
+		else: tween.play()
+
 func move(id: String) -> void:
-	if purchase_pending or recovery_locked or state != Attempt.ACTIVE or model.path_for(id).is_empty():
+	if purchase_pending or recovery_locked or assisted_animation or state not in [Attempt.ACTIVE,Attempt.EXITING] or model.path_for(id).is_empty():
+		return
+	if board.flights.has(id): return
+	if model.intersects_flight(id,board.flights):
+		strip.show_wait()
 		return
 	if choosing_eraser:
 		eraser_selected.emit(id)
@@ -151,6 +168,7 @@ func move(id: String) -> void:
 			$Layout/Lives.set_lives(lives)
 			if lives == 0:
 				state = Attempt.FAILED
+				cancel_flights()
 				invalidate_purchase_input()
 				board.hinted = ""
 				hint_seconds = 0.0
@@ -162,31 +180,45 @@ func move(id: String) -> void:
 		if generation == ticket: gameplay_feedback.emit("blocked")
 		return
 	hint_ticket = -1
-	board.reset_visuals(false)
 	state = Attempt.EXITING
-	board.locked = true
-	if hint_seconds<=0.0 or board.hinted==id:
+	strip.set_moving(true)
+	# Legacy untimed hints must remain valid if an obstacle is tapped
+	# before this exit commits the first removal to the checkpoint.
+	if hint_seconds>0.0 and board.hinted==id:
 		board.hinted = ""
 		hint_seconds = 0.0
+	var flight:=model.flight(id)
+	board.flights[id]=flight
+	animation=create_tween()
+	flight.tween=animation
+	var travel:float=flight.motion.travel
+	animation.tween_method(advance_flight.bind(id),0.0,travel,travel/SPEED)
+	animation.tween_callback(finish_move.bind(id,generation))
 	attempt_changed.emit()
-	board.motion = board.Motion.new(model.path_for(id), model.size)
-	board.exiting = id
-	animation = create_tween()
-	animation.tween_method(board.advance, 0.0, board.motion.travel, board.motion.travel / SPEED)
-	animation.tween_callback(finish_move.bind(id, generation))
+
+func advance_flight(value:float,id:String) -> void:
+	board.flights[id].distance=value
+	board.queue_redraw()
 
 func finish_move(id: String, ticket: int) -> void:
-	if state != Attempt.EXITING or ticket != generation or board.exiting != id:
+	if state != Attempt.EXITING or ticket != generation or not board.flights.has(id):
 		return
 	var removed := model.remove(id)
-	board.reset_visuals(false)
+	if hint_seconds<=0.0: board.hinted=""
+	board.flights.erase(id)
+	board.queue_redraw()
 	complete.visible = removed and model.ids().is_empty()
-	state = Attempt.WON if complete.visible else Attempt.ACTIVE
+	if board.flights.is_empty():
+		strip.set_moving(false)
+		state = Attempt.WON if complete.visible else Attempt.ACTIVE
+	else:
+		animation=board.flights.values().back().tween
 	%Next.visible = complete.visible and level_id < 100
 	if removed:
 		removed_ids.append(id)
 		update_progress()
 	if complete.visible:
+		strip.clear_wait()
 		board.tap.clear()
 		board.set_process_input(false)
 		$Layout/Tutorial.hide()
@@ -303,6 +335,7 @@ func show_assisted_action(cp: Dictionary) -> void:
 		hint_seconds=0
 	choosing_eraser=false
 	assisted_animation=true
+	strip.set_moving(true)
 	state=Attempt.EXITING
 	board.locked=true
 	animation=create_tween()
@@ -341,8 +374,7 @@ func leave() -> void:
 	hint_ticket = -1
 	board.hinted = ""
 	generation += 1
-	if animation:
-		animation.kill()
+	cancel_flights()
 	board.reset_visuals()
 	board.set_process_input(false)
 	process_mode = Node.PROCESS_MODE_DISABLED

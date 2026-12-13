@@ -65,3 +65,29 @@ func erase(id: String) -> bool:
 		_occupied.erase(cell)
 	_paths.erase(id)
 	return true
+
+# Keep the original cells reserved until the tail exits: a patrol hit can
+# return an arrow. Crossing exit rays also require a new tap after settlement.
+func flight(id:String) -> Dictionary:
+	var path:Array=_paths[id]
+	var cells:={}
+	for point in path: cells[point]=true
+	var step:Vector2i=path[-1]-path[-2]
+	var cell:Vector2i=path[-1]+step
+	while Rect2i(Vector2i.ZERO,size).has_point(cell):
+		cells[cell]=true
+		cell+=step
+	return {"motion":preload("res://game/arrow_motion.gd").new(path,size),"distance":0.0,"cells":cells}
+
+func intersects_flight(id:String, active:Dictionary) -> bool:
+	if active.is_empty(): return false
+	if active.has(id): return true
+	var path:Array=_paths[id]
+	var step:Vector2i=path[-1]-path[-2]
+	var cell:Vector2i=path[-1]+step
+	while Rect2i(Vector2i.ZERO,size).has_point(cell):
+		if _occupied.has(cell): return active.has(_occupied[cell])
+		for other in active.values():
+			if other.cells.has(cell): return true
+		cell+=step
+	return false

@@ -9,6 +9,8 @@ var model: Model
 var tap := Tap.new()
 var locked := false
 var exiting := ""
+var flights := {}
+
 const Motion := preload("res://game/arrow_motion.gd")
 const HIT_RADIUS := 0.38
 const SLOP := 0.24
@@ -183,7 +185,9 @@ func draw_arrows() -> void:
 	var s := spacing()
 	for id in model.ids():
 		var path := PackedVector2Array(model.path_for(id))
-		if exiting == id:
+		if flights.has(id):
+			path = flights[id].motion.section(flights[id].distance)
+		elif exiting == id:
 			path = motion.section(distance)
 		var color := get_theme_color("coral" if flashed == id else "mint","Flow")
 		var stroke := s * (0.165 if flashed == id else 0.138)

@@ -8,6 +8,24 @@ var slots: Array[Button] = []
 var expanded := false
 var items:Array = []
 var interactive := true
+var moving := false
+var wait_label := Label.new()
+var wait_timer := Timer.new()
+
+func set_moving(value:bool) -> void:
+	moving=value
+
+func clear_wait() -> void:
+	wait_timer.stop()
+	wait_label.hide()
+
+func show_wait() -> void:
+	if not wait_timer.is_stopped(): return
+	wait_label.text=tr("Wait for movement to finish")
+	wait_label.add_theme_stylebox_override("normal",Art.box(get_theme_color("bg","Flow"),get_theme_color("bg","Flow"),8))
+	wait_label.show()
+	wait_timer.start()
+
 const Art:=preload("res://ui/neon/neon.gd")
 var stock := {}
 var shown_locale := ""
@@ -17,6 +35,18 @@ var last_press_ms := -1000
 var presses := {}
 
 func _ready() -> void:
+	wait_label.name="MovementNotice"
+	wait_label.mouse_filter=MOUSE_FILTER_IGNORE
+	wait_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	wait_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	wait_label.add_theme_font_size_override("font_size",34)
+	wait_label.z_index=1
+	wait_label.hide()
+	get_parent().add_child(wait_label)
+	wait_timer.one_shot=true
+	wait_timer.wait_time=.65
+	wait_timer.timeout.connect(wait_label.hide)
+	add_child(wait_timer)
 	anchor_right = 1
 	anchor_top = 1
 	anchor_bottom = 1
@@ -34,7 +64,7 @@ func _ready() -> void:
 		button.add_theme_font_size_override("font_size",30)
 		button.expand_icon=true
 		button.add_theme_constant_override("icon_max_width",76)
-		button.button_down.connect(func(): presses[index] = revision)
+		button.button_down.connect(func(): presses[index] = [revision,moving])
 		button.pressed.connect(activate.bind(index))
 		button.clip_text = true
 		row.add_child(button)
@@ -59,10 +89,14 @@ func _ready() -> void:
 	refresh(stock)
 
 func activate(index:int) -> void:
-	var current := revision
-	var valid:bool = presses.get(index,current)==current
+	var press:Array=presses.get(index,[revision,moving])
 	presses.erase(index)
-	if not valid or not interactive or not is_visible_in_tree(): return
+	if not interactive or not is_visible_in_tree(): return
+	if moving:
+		show_wait()
+		return
+	if press[1] or press[0]!=revision: return
+	clear_wait()
 	var item:String = items[index]
 	var now := Time.get_ticks_msec()
 	if item==last_item and now-last_press_ms<400: return

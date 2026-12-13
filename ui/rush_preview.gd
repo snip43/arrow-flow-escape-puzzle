@@ -94,6 +94,7 @@ func start(index: int) -> void:
 	cancel_ghost()
 	advice = ""
 	board.reset_view()
+	strip.clear_wait()
 	attempt.reset(index)
 	board_started.emit()
 	refresh()
@@ -128,14 +129,19 @@ func on_tap(id: String) -> void:
 		if choosing_ghost: launch_selected_ghost(id)
 		else: erase_selected(id)
 		return
+	if not id in attempt.model.ids() or attempt.flights.has(id): return
+	# FIX2 commits the projected end tick of a paid flight before it starts.
+	if (paid and attempt.state==attempt.State.MOVING) or attempt.model.intersects_flight(id,attempt.flights):
+		strip.show_wait()
+		return
 	if paid:
-		if attempt.state!=attempt.State.ACTIVE or not id in attempt.model.ids():return
+		if attempt.state!=attempt.State.ACTIVE:return
 		if not store.rush_turn(PaidState.snapshot(attempt),id,store.last_snapshot):
 			write_refused()
 			return
 		profile_changed.emit()
-	logical_block = attempt.state == attempt.State.ACTIVE and not attempt.model.can_exit(id)
-	attempt.launch(id,attempt.generation)
+	logical_block = not attempt.model.can_exit(id)
+	attempt.launch(id,attempt.generation,not paid)
 	logical_block = false
 	refresh()
 
@@ -215,9 +221,11 @@ func refresh() -> void:
 	$Layout/Next.visible = attempt.state == attempt.State.WON
 	$Layout/Next.text = "Retry save" if not saved else ("Levels" if attempt.index+1 == progress.IDS.size() else "Next board")
 	$Layout/Footer/Restart.tooltip_text = tr("Replay") if saved else tr("Restart")
-	board.locked = attempt.state != attempt.State.ACTIVE
+	board.locked = attempt.state not in [attempt.State.ACTIVE,attempt.State.MOVING]
+	strip.set_moving(attempt.state==attempt.State.MOVING)
 	strip.visible=store!=null and attempt.state in [attempt.State.ACTIVE,attempt.State.MOVING]
-	strip.set_interactive(not recovery_failed and attempt.state==attempt.State.ACTIVE and not attempt.paused)
+	if attempt.state in [attempt.State.WON,attempt.State.LOST]: strip.clear_wait()
+	strip.set_interactive(not recovery_failed and not attempt.paused)
 	coins.visible = store != null
 	if store != null:
 		strip.refresh(store.last_snapshot.get("inventory",{}).get("stock",{}),store.last_snapshot.get("revision",0))

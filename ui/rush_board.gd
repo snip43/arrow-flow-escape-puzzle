@@ -8,7 +8,7 @@ func spacing() -> float:
 
 func handle_pointer(event: InputEvent) -> void:
 	if not is_visible_in_tree() or attempt == null or attempt.paused: return
-	locked = attempt.state != attempt.State.ACTIVE
+	locked = attempt.state not in [attempt.State.ACTIVE,attempt.State.MOVING]
 	super.handle_pointer(event)
 	if tap.cancelled: gesture_cancelled.emit()
 
@@ -41,7 +41,7 @@ func _draw() -> void:
 	var red := get_theme_color("patrol","Flow") if has_theme_color("patrol","Flow") else Color("#ff625f")
 	scale_px=spacing()
 	origin_px=center(Vector2.ZERO)
-	var stationary_state:=[attempt.generation,size,origin_px,scale_px,model.ids().size(),attempt.moving,attempt.flash,attempt.hint_id]
+	var stationary_state:=[attempt.generation,size,origin_px,scale_px,model.ids().size(),attempt.flights.keys(),attempt.flash,attempt.hint_id]
 	if stationary_state!=static_key:
 		static_key=stationary_state
 		var batch:=Strokes.new()
@@ -56,18 +56,18 @@ func _draw() -> void:
 			for y in model.size.y:
 				batch.dot(origin_px+Vector2(x,y)*scale_px,scale_px*.027,tint)
 		for id in model.ids():
-			if id==attempt.moving:continue
+			if attempt.flights.has(id):continue
 			var path:=PackedVector2Array(model.path_for(id))
 			var direction:Vector2=(path[-1]-path[-2]).normalized()
 			var arrow_color:=get_theme_color("gold","Flow") if attempt.hint_id==id else get_theme_color("mint","Flow")
 			paint(batch,track.strokes(path,direction),track.PLAYER_RADIUS,red if attempt.flash==id else arrow_color)
 		stationary.mesh=batch.mesh()
-	var dynamic_state:=[attempt.generation,size,origin_px,scale_px,attempt.moving,attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
+	var dynamic_state:=[attempt.generation,size,origin_px,scale_px,attempt.flights.keys(),attempt.distance,attempt.phase_time(),track.reversed,attempt.pulse_ticks>0,attempt.ghost_flight]
 	if dynamic_state!=moving_key:
 		moving_key=dynamic_state
 		var batch:=Strokes.new()
-		if not attempt.moving.is_empty():
-			var path:PackedVector2Array=attempt.motion.section(attempt.distance)
+		for flight in attempt.flights.values():
+			var path:PackedVector2Array=flight.motion.section(flight.distance)
 			var flight_color:=get_theme_color("ghost","Flow") if attempt.ghost_flight else get_theme_color("mint","Flow")
 			paint(batch,track.strokes(path,(path[-1]-path[-2]).normalized()),track.PLAYER_RADIUS,flight_color)
 		if attempt.pulse_ticks==0:
