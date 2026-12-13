@@ -127,7 +127,7 @@ func refresh(stock:Dictionary,coins:int,free_arrow:bool,hint_available:bool,noti
 		quote_caption.text=tr("Buy · %d") % price
 		confirm.tooltip_text=quote_caption.text
 		confirm.disabled=coins<price
-		quote_caption.add_theme_color_override("font_color",get_theme_color("muted","Flow") if confirm.disabled else Color("103443"))
+		quote_caption.add_theme_color_override("font_color",get_theme_color("muted","Flow") if confirm.disabled else confirm.get_theme_color("font_color","Primary"))
 		message.text=Copy.label(purchase+"_help")+"\n"+(tr("Balance · %d") % coins)
 		if coins<price: message.text+="\n"+tr("Need %d more coins") % (price-coins)
 		if notice!="": message.text+="\n"+notice

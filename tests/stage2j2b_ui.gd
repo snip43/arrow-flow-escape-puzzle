@@ -189,7 +189,7 @@ func run() -> void:
 		for i in [0,1]:
 			if labels[i].get_rect().end.y>labels[i+1].position.y+1: overlap=true
 	check(not overlap,"achievement captions clear progress")
-	check(app.collection.grid.get_child_count()==21 and app.collection.grid.get_child(0) is Panel,"inline achievements")
+	check(app.collection.grid.get_child_count()==21 and app.collection.grid.get_child(0).has_node("Art"),"inline achievements")
 	app.request_back()
 	app.open_level(1)
 	var game=app.game

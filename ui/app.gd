@@ -80,6 +80,10 @@ func _ready() -> void:
 	settings.inventory_requested.connect(open_inventory)
 	menu.get_node("Settings").pressed.connect(open_settings)
 	get_tree().quit_on_go_back = false
+	var choices:VBoxContainer=confirmation.get_node("Choices")
+	choices.draw.connect(func():
+		if restarting:
+			choices.draw_style_box(choices.get_theme_stylebox("panel","PanelContainer"),Rect2(Vector2.ZERO,choices.size).grow(34)))
 	confirmation.get_node("Choices/Stay").pressed.connect(cancel_back)
 	confirmation.get_node("Choices/Leave").pressed.connect(confirm_back)
 	menu.get_node("Rush").pressed.connect(open_rush)
@@ -205,6 +209,7 @@ func system_appearance_changed() -> void:
 		update_appearance()
 
 func update_appearance() -> void:
+	if collection.is_node_ready(): collection.cancel_effects()
 	palette = Palette.create(display.values.appearance)
 	Palette.apply(self,palette)
 	preload("res://ui/neon/neon.gd").set_keyboard_focus(palette,preload("res://ui/neon/neon.gd").keyboard_focus)
@@ -302,6 +307,7 @@ func enter_rush_board(index: int) -> void:
 	rush.store=store
 	rush.restore_paid=not pending.is_empty()
 	rush.board_started.connect(func():
+		collection.cancel_effects()
 		rush.challenge_sequence = album.begin("rush",rush.restore_paid and rush.attempt.generation==1))
 	rush.winning.connect(func():
 		album.prepare_win("rush",rush.challenge_sequence,rush.attempt.index+1,rush.attempt.lives==3,float(rush.attempt.tick)/rush.attempt.HZ,Time.get_time_dict_from_system().hour,rush.paid,rush.paid,0,rush_progress.count))
@@ -540,6 +546,7 @@ func enter_level(id: int) -> bool:
 	game.catalog = catalog
 	game.level_id = id
 	game.board_started.connect(func():
+		collection.cancel_effects()
 		var cold:bool = game.generation==1 and base_snapshot.has("checkpoint")
 		game.challenge_sequence = album.begin("classic",cold)
 		game.challenge_started = -1 if cold else Time.get_ticks_msec())
@@ -893,14 +900,19 @@ func request_restart() -> void:
 	pause_for_prompt()
 
 func pause_for_prompt() -> void:
+	collection.cancel_effects()
+	confirmation.color=Color("071329a6") if restarting else get_theme_color("bg","Flow")
+	confirmation.get_node("Choices").queue_redraw()
 	if screen==Screen.MENU: $Layout.hide()
 	elif screen==Screen.RUSH:
 		rush.freeze(true,restarting)
-		rush.hide()
+		if restarting: rush.process_mode=Node.PROCESS_MODE_DISABLED
+		else: rush.hide()
 	else:
 		if not restarting: game.invalidate_purchase_input()
 		game.pause_flights(true)
-		game.hide()
+		game.board.clear_contacts()
+		if not restarting: game.hide()
 		game.process_mode=Node.PROCESS_MODE_DISABLED
 	confirmation.show()
 	move_child(confirmation,-1)
@@ -958,6 +970,7 @@ func restore_after_confirmation() -> void:
 	restarting=false
 	confirmation.hide()
 	if screen==Screen.RUSH:
+		rush.process_mode=Node.PROCESS_MODE_INHERIT
 		rush.show()
 		rush.freeze(suspended or unfocused)
 		return

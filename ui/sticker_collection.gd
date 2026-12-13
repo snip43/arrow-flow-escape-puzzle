@@ -20,7 +20,11 @@ var timer:Tween
 const Art:=preload("res://ui/neon/neon.gd")
 var counter:=Label.new()
 var progress:=ProgressBar.new()
-var award:TextureRect
+const Medal:=preload("res://ui/neon/medal.gd")
+var award:=Medal.new()
+var active:Array[Medal]=[]
+var waiting:Array[String]=[]
+var overflow:=0
 var scroll:=preload("res://scenes/level_scroll.tscn").instantiate()
 
 func _ready() -> void:
@@ -49,7 +53,7 @@ func _ready() -> void:
 	streak.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	streak.add_theme_font_size_override("font_size",32)
 	grid.add_theme_constant_override("h_separation",16)
-	grid.add_theme_constant_override("v_separation",16)
+	grid.add_theme_constant_override("v_separation",7)
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	layout.add_child(scroll)
 	grid.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -61,7 +65,11 @@ func _ready() -> void:
 	toast.mouse_filter = MOUSE_FILTER_IGNORE
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast.add_theme_font_size_override("font_size",32)
-	award=Art.image(toast,"Award",null)
+	toast.add_child(award)
+	Art.place(award,Rect2(.018,.045,.155,.91))
+	scroll.get_v_scroll_bar().value_changed.connect(func(_v): stop_medals())
+	visibility_changed.connect(stop_medals)
+	theme_changed.connect(cancel_effects)
 	toast.hide()
 	theme_changed.connect(style_toast)
 	heading.add_theme_font_size_override("font_size",57)
@@ -80,28 +88,64 @@ func style_toast() -> void:
 	toast.add_theme_color_override("font_color",ink)
 	toast.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 
+func stop_medals() -> void:
+	for badge in active:
+		if is_instance_valid(badge): badge.stop()
+	active.clear()
+
+func replay(badge:Medal) -> void:
+	if not badge.earned or not badge.is_visible_in_tree(): return
+	active.erase(badge)
+	if active.size()>=2: active.pop_front().stop()
+	active.append(badge)
+	badge.play()
+
+func cancel_effects() -> void:
+	stop_medals()
+	if timer: timer.kill()
+	waiting.clear()
+	overflow=0
+	award.stop()
+	toast.hide()
+
+func _notification(what:int) -> void:
+	if is_node_ready() and what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		cancel_effects()
+
 func announce(keys:Array) -> void:
 	if not toast.is_inside_tree(): return
-	if timer: timer.kill()
-	var id:String = keys[0]
-	var kind := id.left(id.rfind("_"))
-	toast.text = title(kind)
-	award.texture=load("res://ui/neon/assets/stickers/%s.png" % id)
-	if keys.size()>1: toast.text += "  +%d" % (keys.size()-1)
+	for id in keys:
+		if waiting.size()<3: waiting.append(id)
+		else: overflow+=1
+	if not toast.visible: next_toast()
+
+func next_toast() -> void:
+	if waiting.is_empty():
+		toast.hide()
+		return
+	var id:String=waiting.pop_front()
+	toast.text=title(id.left(id.rfind("_")))
+	if waiting.is_empty() and overflow>0:
+		toast.text+="  +%d"%overflow
+		overflow=0
+	award.setup(id,true)
 	toast.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+	place_toast()
+	style_toast()
+	toast.get_parent().move_child(toast,-1)
+	toast.show()
+	award.play()
+	timer=create_tween()
+	toast.modulate.a=0
+	timer.tween_property(toast,"modulate:a",1.0,.12)
+	timer.tween_interval(.84)
+	timer.tween_property(toast,"modulate:a",0.0,.16)
+	timer.tween_callback(next_toast)
+
+func place_toast() -> void:
 	preload("res://ui/safe_layout.gd").apply(toast.get_parent(),toast,880)
 	toast.offset_top+=18
 	toast.offset_bottom=toast.offset_top+104
-	style_toast()
-	Art.place(award,Rect2(.025,.05,.16,.9))
-	toast.get_parent().move_child(toast,-1)
-	toast.show()
-	timer = create_tween()
-	toast.modulate.a=0
-	timer.tween_property(toast,"modulate:a",1.0,.14)
-	timer.tween_interval(1.5)
-	timer.tween_property(toast,"modulate:a",0.0,.18)
-	timer.tween_callback(toast.hide)
 
 const GOALS:={
 	"first":["Завершите любой уровень","Complete any level","完成任意关卡"],
@@ -143,6 +187,7 @@ func open(album:Album) -> void:
 	progress.add_theme_stylebox_override("fill",Art.box(gold,gold,12))
 	scroll.scroll_vertical=0
 	if not album.last_error.is_empty(): streak.text=tr(album.last_error)
+	stop_medals()
 	for card in grid.get_children(): card.free()
 	var locale:=TranslationServer.get_locale()
 	var lang:=1 if locale.begins_with("en") else (2 if locale.begins_with("zh") else 0)
@@ -151,27 +196,34 @@ func open(album:Album) -> void:
 		for threshold in Album.THRESHOLDS[key]:
 			var id:="%s_%d"%[key,threshold]
 			var unlocked:bool=row[key]>=threshold
-			var card:=Panel.new()
+			var card:=Control.new()
 			card.name=id
 			card.mouse_filter=MOUSE_FILTER_IGNORE
 			card.size_flags_horizontal=SIZE_EXPAND_FILL
-			card.custom_minimum_size.y=390
+			card.custom_minimum_size.y=410
 			grid.add_child(card)
-			var fill:=get_theme_color("surface","Flow")
-			if unlocked: fill=Color("fff9e9" if light else "282339")
-			var face:=Art.box(fill,gold if unlocked else get_theme_color("track","Flow"),28)
-			face.shadow_color=Color("23365316")
-			face.shadow_size=6
-			card.add_theme_stylebox_override("panel",face)
-			var badge:=Art.image(card,"Art",load("res://ui/neon/assets/stickers/%s.png"%id))
-			Art.place(badge,Rect2(.12,.04,.76,.40))
+			var badge:=Medal.new()
+			badge.name="Art"
+			card.add_child(badge)
+			Art.place(badge,Rect2(.18,0,.64,.515))
+			badge.setup(id,unlocked)
 			if unlocked:
 				var checkmark:=Art.image(card,"Check",Art.glyph("cleared"))
 				if light: checkmark.self_modulate=Color("056f58")
-				Art.place(checkmark,Rect2(.825,.04,.14,.15))
+				Art.place(checkmark,Rect2(.735,.045,.13,.13))
+				var tap:=Button.new()
+				tap.name="Replay"
+				tap.mouse_filter=MOUSE_FILTER_PASS
+				tap.flat=true
+				tap.tooltip_text=title(key)
+				for state in ["normal","hover","pressed","hover_pressed"]:
+					tap.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+				card.add_child(tap)
+				Art.place(tap,Rect2(.12,0,.76,.515))
+				tap.pressed.connect(replay.bind(badge))
 			var suffix:=" · %d"%threshold if Album.THRESHOLDS[key].size()>1 else ""
-			caption(card,title(key)+suffix,.44,.15,32,gold if unlocked else get_theme_color("paper","Flow"))
-			caption(card,GOALS[key][lang],.59,.22,28,get_theme_color("muted","Flow"))
-			caption(card,"%d / %d"%[mini(row[key],threshold),threshold],.81,.15,31,get_theme_color("paper","Flow"))
+			caption(card,title(key)+suffix,.515,.13,32,gold if unlocked else get_theme_color("paper","Flow"))
+			caption(card,GOALS[key][lang],.645,.225,28,get_theme_color("muted","Flow"))
+			caption(card,"%d / %d"%[mini(row[key],threshold),threshold],.87,.13,31,get_theme_color("paper","Flow"))
 	show()
 	close_button.grab_focus()

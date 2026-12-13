@@ -163,30 +163,30 @@ func add_section(key: String, ids: Array) -> void:
 	for id in ids:
 		var button:=Button.new()
 		button.name=id
-		button.custom_minimum_size.y=365
+		button.custom_minimum_size.y=308
 		button.size_flags_horizontal=SIZE_EXPAND_FILL
 		button.mouse_filter=MOUSE_FILTER_PASS
 		button.pressed.connect(quote.bind(id))
 		grid.add_child(button)
 		cards[id]=button
 		var image:=Art.image(button,"Art",Art.booster(id))
-		card_band(image,.20,.80,15,143)
+		card_band(image,.20,.80,5,125)
 		var title:=label_for(Text.label(id),33)
 		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		title.name="Title"
 		titles[id]=title
 		button.add_child(title)
-		card_band(title,.03,.97,145,200)
+		card_band(title,.03,.97,122,170)
 		counts[id]=label_for("",29)
 		counts[id].horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		button.add_child(counts[id])
-		card_band(counts[id],.03,.97,198,243)
+		card_band(counts[id],.03,.97,172,214)
 		var buy:=Button.new()
 		buy.name="Buy"
 		buy.add_theme_font_size_override("font_size",31)
 		button.add_child(buy)
 		buy.pressed.connect(quote.bind(id))
-		card_band(buy,.06,.94,250,344)
+		card_band(buy,.06,.94,216,296)
 		var price:=Art.centered_caption(buy,Art.glyph("coin"))
 		price.text=str(Inventory.ITEMS[id][0])
 		buy.tooltip_text=tr("Buy · %d") % Inventory.ITEMS[id][0]

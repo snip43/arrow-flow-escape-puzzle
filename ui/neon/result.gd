@@ -8,6 +8,8 @@ var art:TextureRect
 var heading:=Label.new()
 var detail:=Label.new()
 var reward:=Label.new()
+var coin:TextureRect
+var pill:=PanelContainer.new()
 var notice:=Label.new()
 var buttons:={}
 var celebration:=0.0
@@ -32,13 +34,26 @@ func _ready() -> void:
 	sparks.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	sparks.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	sparks.draw.connect(draw_sparks)
-	for entry in [[notice,.09,.066,30],[heading,.38,.082,67],[detail,.468,.07,37],[reward,.54,.065,43]]:
+	for entry in [[notice,.09,.066,30],[heading,.38,.082,67],[detail,.468,.07,37]]:
 		var node:Label=entry[0]
 		node.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		node.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		node.add_theme_font_size_override("font_size",entry[3])
 		add_child(node)
 		Art.place(node,Rect2(.04,entry[1],.92,entry[2]))
+	# Let the row measure the localized receipt and leave a real icon gap.
+	reward.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var center:=CenterContainer.new()
+	center.mouse_filter=MOUSE_FILTER_IGNORE
+	add_child(center)
+	Art.place(center,Rect2(.04,.54,.92,.065))
+	center.add_child(pill)
+	var row:=HBoxContainer.new()
+	row.add_theme_constant_override("separation",15)
+	pill.add_child(row)
+	coin=Art.image(row,"Coin",Art.glyph("coin"))
+	coin.custom_minimum_size=Vector2(54,54)
+	row.add_child(reward)
 	for key in ["next","video","continue","retry","home"]:
 		var btn:=Button.new()
 		btn.name=key
@@ -65,10 +80,25 @@ func present(won:bool,level:int,coins:String,can_next:bool,offer_continue:bool,c
 	heading.add_theme_color_override("font_color",get_theme_color("gold" if won else "coral","Flow"))
 	heading.text=tr("Level cleared!") if won else tr("Out of lives")
 	detail.text="%s %d   ·   %s" % [tr("Level"),level,stats]
+	coin.visible=won and coins!="" and coins!="0 Coins"
 	reward.text=tr("Reward already collected") if won and coins=="0 Coins" else coins
 	reward.add_theme_color_override("font_color",get_theme_color("gold","Flow"))
-	reward.add_theme_stylebox_override("normal",Art.box(get_theme_color("surface","Flow"),get_theme_color("gold","Flow"),24,true))
+	var style:=Art.box(get_theme_color("surface","Flow"),get_theme_color("gold","Flow"),42,true)
+	style.content_margin_left=30
+	style.content_margin_top=12
+	style.content_margin_bottom=12
+	style.content_margin_right=30
+	pill.add_theme_stylebox_override("panel",style)
+	var px:=43
+	var font:=reward.get_theme_font("font")
+	var constant_width:=style.get_minimum_size().x+(69 if coin.visible else 0)
+	var w:=constant_width+font.get_string_size(reward.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	while w>size.x*.91 and px>25:
+		px-=1
+		w=constant_width+font.get_string_size(reward.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	reward.add_theme_font_size_override("font_size",px)
 	reward.visible=won and reward.text!=""
+	pill.visible=reward.visible
 	for btn in buttons.values(): btn.hide()
 	if won:
 		bind_button("next",tr("Next level"),.63,can_next,true)
@@ -85,7 +115,7 @@ func present(won:bool,level:int,coins:String,can_next:bool,offer_continue:bool,c
 		entrance=create_tween().set_parallel(true)
 		modulate.a=0.0
 		entrance.tween_property(self,"modulate:a",1.0,.14)
-		for node in [heading,detail,reward]:
+		for node in [heading,detail,pill]:
 			node.modulate.a=0.0 if won else 1.0
 			if won: entrance.tween_property(node,"modulate:a",1.0,.18).set_delay(.68 if node==reward else .52)
 		if won:
