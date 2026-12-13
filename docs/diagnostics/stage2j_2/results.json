@@ -1,0 +1,73 @@
+{
+  "guard_matches": 44,
+  "png_zip_sha256": "7d05da22c6f41b67a8e5662b226b10d7e3ca6e0621a2bfa59ee8e353d7f139ef",
+  "source": "48a283528d59e74f710173df5cf1892af3194e66",
+  "base": "ead4da5014168507f11845d0519c20946530d244",
+  "previous": "d7480f8718ac8a0fb8c8972b459dc5c6b7e524f8",
+  "registry_count": 44,
+  "previous_differences": [
+    "game/board_model.gd",
+    "game/rush_attempt.gd",
+    "game/rush_clock.gd",
+    "game/rush_paid_state.gd",
+    "game/save_store.gd"
+  ],
+  "white_contrast": {
+    "accent": 5.36,
+    "paper": 16.75,
+    "muted": 7.86,
+    "coral": 5.3,
+    "gold": 5.91,
+    "patrol": 5.48,
+    "track": 3.13
+  },
+  "apk": "build/stage2j-2/arrow-flow-neon-2j-2.apk",
+  "sha256": "63c7dfd80c8bf317c6bddf51ffb4f2f89c445b7747e765d3276ee7e3e1e0239a",
+  "bytes": 60619451,
+  "stage2j1": "0da7d5cfc490675db77e2246127b845264a0f8efa516f8ea2bc6354adf26c277",
+  "certificate_sha256": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+  "schemes": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "package": [
+    "package: name='com.romiqolab.arrowflow' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "sdkVersion:'21'",
+    "targetSdkVersion:'34'",
+    "native-code: 'arm64-v8a' 'x86_64'"
+  ],
+  "protected_apk_entries_matched": 75,
+  "resource_remaps": 136,
+  "desktop_checks": 134,
+  "desktop_failures": 0,
+  "android_install": "not run",
+  "android_rush_crash_recovery": "PENDING mandatory",
+  "status": "PENDING OWNER VISUAL & GAMEPLAY QA",
+  "local_root": "build/stage2j-2",
+  "logs": {
+    "import_clean.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "normal_full.log": "8ac9799343c2b63b95c8ecb000fc2192e9399ae9de5c7d71d9b08ba28c9f3ffd",
+    "accept.log": "e6ae70736feef3ad99915f7d2dd39e752fe2fd7e0b0df6d51e4366930353caee",
+    "20261213-162227-export.log": "cb9c1489b262aadd4103118a44fe11c97ecd3f3c84f7b4906b9ca58ef82dcce2",
+    "20261213-162227-export-resources.tsv": "7554c6d4252edcbb1687ca4495219bf15b1959c84a455547b3349e2ee43059d9"
+  },
+  "screenshots": {
+    "screens-verified/405x720-light-achievements.png": "0edb3787bf8e065b1c6cb5313ccec78a24bb963639eedfee249038f308e95d58",
+    "screens-verified/405x720-light-Classic-hub.png": "54ed9c02541483154926690d24955cd2b7ca368a78bde2a77e1c4f0fffa31a80",
+    "screens-verified/405x720-light-Classic-levels.png": "b893de916048a084238c7ed3582f52d3296d878c1f422a1f1e79f046adc0bdc6",
+    "screens-verified/405x720-light-classic.png": "70f0b7d9b8e3538f35654a62f68ef99bef092d1731094115515656f5457d6984",
+    "screens-verified/405x720-light-home.png": "22d9b4d4b463ace1cf460b47ed782fde7619e9d8e5db03f85c96166c087b1a12",
+    "screens-verified/405x720-light-languages.png": "8013d4f8ea340693382d873515b0a7ad5d42247106e1f25a77ea41324cb8079f",
+    "screens-verified/405x720-light-restart.png": "72b666516949f7360156e8634b3b2a3691e3a60b0550c4ae750d4ac7ca0e3bf8",
+    "screens-verified/405x720-light-Rush-hub.png": "dda9a575fb9a2fb133797aa63230eb5a31f359f65b47428b3fff714c8665aad5",
+    "screens-verified/405x720-light-Rush-levels.png": "820a41767ceda0ded06dcf1eb3aebd3c203fbfaac119d00462ed8d204fa8522e",
+    "screens-verified/405x720-light-rush.png": "e786af2cb5e45711fd396b3677985628912235418f28ea0ac8f056314e10640a",
+    "screens-verified/405x720-light-settings.png": "9058176719899a9796e5a4ee684289a0d61b7efb9026a930ad78252d8527c8e2",
+    "screens-verified/405x720-light-shop-shortfall.png": "f3fe7d115845aef6e4c647454cd5f491cdd7eed7161dc7f50743a622e8163339",
+    "screens-verified/405x720-light-shop.png": "7f9ad6dc7846f93d372e84392ca9b676d8ad9f6960bcf0483febf78b9594a200",
+    "screens-verified/405x720-light-victory.png": "05e2b6ec382758ea4044f01296157a57e2c5abe217894eea411e607f14f54cac",
+    "screens-verified/414x920-dark-home-zh.png": "a89631f805f9f5e78b17d3fec7d9c1c92d725ac8351d1e91b0069ed3bd791247",
+    "screens-verified/414x920-dark-shop-en.png": "54400badb83184d6195f4e1c9d2d927504ba1ab45682257a50513131b3d05956"
+  }
+}
