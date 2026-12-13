@@ -130,30 +130,47 @@ static func settle(a: Attempt) -> Dictionary:
 	while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
 	return snapshot(a)
 
-# Reconstruct only the currently overlapping group from its authorized base.
-# The UI supplies a tick and a target, never the state to be persisted.
-static func parallel_projection(group:Dictionary, live:Attempt, target:String) -> Dictionary:
-	if live.paused or live.state!=Attempt.State.MOVING or live.tick<group.moves.back().tick: return {}
+# A journal is an ordered list of already accepted inputs, never a caller-
+# supplied result. Replay to the last input, or to the next live release.
+static func replay(group:Dictionary, until:=-1) -> Attempt:
+	if not group.get("base") is Dictionary or not group.get("moves") is Array or group.moves.is_empty(): return null
 	var a:=Attempt.new()
-	if not restore(a,group.base) or a.state!=Attempt.State.ACTIVE: return {}
+	if not restore(a,group.base) or a.state!=Attempt.State.ACTIVE: return null
+	if group.moves.size()>a.total+a.lives: return null
 	for i in group.moves.size():
-		var move:Dictionary=group.moves[i]
-		a.advance(float(move.tick-a.tick)/a.HZ)
+		var move=group.moves[i]
+		if not move is Dictionary or not move.get("id") is String or not integer(move.get("tick"),a.tick,TICK_LIMIT): return null
+		if i==0 and move.tick!=a.tick: return null
+		if i>0:
+			if not advance_group(a,int(move.tick)): return null
+		if move.id not in a.model.ids() or a.model.intersects_flight(move.id,a.flights): return null
 		if i==0 and group.kind=="ghost":
-			if not a.launch_ghost(move.id): return {}
+			if not a.launch_ghost(move.id): return null
 		elif i==0 and group.kind=="portal":
+			if not a.model.can_exit(move.id): return null
 			a.launch_portal(move.id)
 		else:
 			a.launch(move.id,a.generation,true)
-	a.advance(float(live.tick-a.tick)/a.HZ)
-	if a.state!=Attempt.State.MOVING or a.flights.keys()!=live.flights.keys() or _fields(a)!=_fields(live): return {}
+	if until>=0 and not advance_group(a,until): return null
+	return a
+
+static func advance_group(a:Attempt, to:int) -> bool:
+	if to<a.tick: return false
+	while a.state==Attempt.State.MOVING and a.tick<to: a.advance(1.0/a.HZ)
+	return a.state==Attempt.State.MOVING
+
+static func matches(group:Dictionary, live:Attempt) -> bool:
+	var a:=replay(group,live.tick)
+	if a==null or a.flights.keys()!=live.flights.keys() or _fields(a)!=_fields(live): return false
 	for id in a.flights:
 		var f:Dictionary=a.flights[id]
 		var other:Dictionary=live.flights[id]
-		if f.start_tick!=other.start_tick or f.ghost!=other.ghost or f.shielded!=other.shielded or f.portal!=other.portal: return {}
-	if target not in a.model.ids() or a.model.intersects_flight(target,a.flights): return {}
-	a.launch(target,a.generation,true)
-	return settle(a)
+		if f.start_tick!=other.start_tick or f.ghost!=other.ghost or f.shielded!=other.shielded or f.portal!=other.portal: return false
+	return true
+
+static func outcome(group:Dictionary) -> Dictionary:
+	var a:=replay(group)
+	return {} if a==null else settle(a)
 
 static func idle(before: Dictionary, tick: int) -> Dictionary:
 	if before.state!=Attempt.State.ACTIVE or tick<before.tick or tick>TICK_LIMIT: return {}

@@ -74,7 +74,9 @@ func _ready() -> void:
 	start(initial_board)
 	if restore_paid and store!=null:
 		paid=true
+		var old_revision:int=store.last_snapshot.revision
 		var recovered:=store.resume_rush()
+		if store.last_snapshot.revision!=old_revision: profile_changed.emit()
 		if recovered.is_empty() or not PaidState.restore(attempt,recovered):
 			lock_recovery()
 		elif attempt.state==attempt.State.WON:
@@ -134,22 +136,24 @@ func on_tap(id: String) -> void:
 		strip.show_wait()
 		return
 	if paid:
-		var committed:bool
-		if attempt.state==attempt.State.MOVING:
-			committed=store.rush_parallel_turn(attempt,id,store.last_snapshot)
-		elif attempt.state==attempt.State.ACTIVE:
-			committed=store.rush_turn(PaidState.snapshot(attempt),id,store.last_snapshot)
-		else: return
-		if not committed:
+		if not store.record_rush_turn(attempt,id,store.last_snapshot):
 			write_refused()
 			return
-		profile_changed.emit()
 	logical_block = not attempt.model.can_exit(id)
 	attempt.launch(id,attempt.generation,true)
 	logical_block = false
 	refresh()
 
+func finish_group() -> bool:
+	if not paid or store.rush_clock.pending.is_empty(): return true
+	if not store.finish_rush_group():
+		lock_recovery()
+		return false
+	profile_changed.emit()
+	return true
+
 func on_feedback(key: String) -> void:
+	if attempt.state!=attempt.State.MOVING and not finish_group(): return
 	if key=="shield":
 		advice="Щит сработал. Выход защищён до конца."
 		cue.emit("click")
@@ -180,6 +184,7 @@ func freeze(value: bool) -> void:
 	value=value or panel.visible or recovery_failed
 	if value == attempt.paused: return
 	attempt.paused = value
+	if value and paid and store.rush_clock.pending.is_empty(): store.rush_clock.end_write()
 	board.clear_contacts()
 	skip_resume_frame = not value
 
@@ -200,6 +205,10 @@ func _process(delta: float) -> void:
 		if not recovered.is_empty(): PaidState.restore(attempt,recovered)
 		lock_recovery()
 		return
+	# Reserve the same exclusive FIX2 writer while the paid board is ready.
+	# A busy writer is never displaced. Release on pause, exit or another spend.
+	if paid and attempt.state==attempt.State.ACTIVE and selection.is_empty() and not recovery_failed:
+		store.rush_clock.reserve(store.directory)
 	if paid:show_effects()
 	board.queue_redraw()
 
@@ -428,6 +437,7 @@ func buy_item() -> void:
 	cue.emit("click")
 
 func discard_paid() -> bool:
+	if not finish_group(): return false
 	if not paid:return true
 	var committed:=store.rush_board()
 	if committed.is_empty():return false

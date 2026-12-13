@@ -28,7 +28,7 @@ func run() -> void:
 		var accepted_a:=Time.get_ticks_usec()-first
 		var second:=release_at(r.board,"C")
 		var accepted_c:=Time.get_ticks_usec()-second
-		check(a.flights.size()==2 and store.rush_board().remaining==["B"],"two paid releases")
+		check(a.flights.size()==2 and store.rush_clock.frames==2,"two durable releases")
 		for frame in 8:
 			await RenderingServer.frame_post_draw
 			var now:=Time.get_ticks_usec()
@@ -36,6 +36,7 @@ func run() -> void:
 				if i>=2: samples.append([accepted_a,accepted_c,now-first,now-second])
 				break
 		r.set_process(false)
+		check(store.rush_board().remaining==["B"],"both exits persisted")
 		while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
 	check(samples.size()==20,"20 paired samples")
 	clean_board()

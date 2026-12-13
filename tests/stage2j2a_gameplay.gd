@@ -233,7 +233,7 @@ func rush_case() -> void:
 	mount()
 	r=app.rush
 	r.set_process(false)
-	check(r.paid and Paid.snapshot(r.attempt)==projected and store.last_snapshot.inventory.stock==paid_before.inventory.stock and store.last_snapshot.coins==200,"paid restore with same inventory and clock")
+	check(r.paid and app.base_snapshot==store.last_snapshot and Paid.snapshot(r.attempt)==projected and store.last_snapshot.inventory.stock==paid_before.inventory.stock and store.last_snapshot.coins==200,"paid restore with same inventory and clock")
 	r.on_tap("B")
 	check(not r.attempt.flights.is_empty(),"launch after recovery")
 	r.leave()

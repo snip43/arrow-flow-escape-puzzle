@@ -43,23 +43,27 @@ func fault_cases() -> void:
 		check(s.consume_rush("freeze",Store.Inventory.ticket(s.last_snapshot.revision),Paid.snapshot(a),s.last_snapshot,0),"paid")
 		a.activate("freeze")
 		var stale:=s.last_snapshot.duplicate(true)
-		check(s.rush_turn(Paid.snapshot(a),"A",s.last_snapshot),"first")
+		stale.revision-=1
+		check(s.record_rush_turn(a,"A",s.last_snapshot),"first")
 		a.launch("A",a.generation)
 		a.advance(.1)
 		var first:=s.last_snapshot.duplicate(true)
-		check(not s.rush_parallel_turn(a,"C",stale),"old revision refused")
+		check(not s.record_rush_turn(a,"C",stale),"old revision refused")
 		a.lives-=1
-		check(not s.rush_parallel_turn(a,"C",first),"altered state refused")
+		check(not s.record_rush_turn(a,"C",first),"altered state refused")
 		a.lives+=1
-		check(not s.rush_parallel_turn(a,"A",first) and not s.rush_parallel_turn(a,"B",first),"duplicate and dependent refused")
+		check(not s.record_rush_turn(a,"A",first) and not s.record_rush_turn(a,"B",first),"duplicate and dependent refused")
 		s.fault=fault
-		var ok:=s.rush_parallel_turn(a,"C",first)
+		check(s.record_rush_turn(a,"C",first),"journal confirmed")
+		var ok:=s.finish_rush_group()
 		if fault=="refused":
 			check(not ok and s.last_snapshot==first and Store.stamp(s.inspect())==first,"failed publication retains first")
 			s.fault=""
-			check(s.rush_parallel_turn(a,"C",first),"retry uses staged clock")
+			s.rush_clock.release()
+			s.restore()
+			check(s.resume_rush().get("remaining")==["B"],"retry recovers both accepted moves")
 		elif fault=="unreadable":
-			check(not ok and s.needs_reload and not s.rush_parallel_turn(a,"C",first),"ambiguous publication blocks input")
+			check(not ok and s.needs_reload and not s.record_rush_turn(a,"C",first),"ambiguous publication blocks input")
 		else: check(ok and s.last_snapshot.revision==first.revision+1,"verified rename")
 		s.rush_clock.release()
 		check(Fixture.clean(s),"fault cleanup")
@@ -76,6 +80,14 @@ func booster(item:String) -> void:
 	if item=="ghost": r.on_tap("A")
 	r._process(0)
 	check(r.paid and store.last_snapshot.inventory.stock[item]==0,"spent once "+item)
+	r._process(0)
+	if a.flights.is_empty():
+		check(store.rush_clock.writer!="","idle writer prepared")
+		r.freeze(true)
+		check(store.rush_clock.writer=="","idle writer released on pause")
+		r.freeze(false)
+		r._process(0)
+		r._process(0)
 	var before:=store.last_snapshot.duplicate(true)
 	if a.flights.is_empty(): tap_at(r.board,"A")
 	var initial:=style(r.strip)
@@ -90,9 +102,10 @@ func booster(item:String) -> void:
 	check(a.flights.size()==2 and a.flights.has(peer) and style(r.strip)==initial,"instant peer and stable HUD "+item)
 	var end:=store.rush_board()
 	var revision:int=store.last_snapshot.revision
-	check(revision==base.revision+1,"one group publication")
+	check(revision==base.revision and store.rush_clock.frames>0,"journal before publication")
 	while a.state==a.State.MOVING: a.advance(1.0/a.HZ)
-	check(Paid.snapshot(a)==end,"live matches disk "+item)
+	revision+=1
+	check(Paid.snapshot(a)==end and revision==store.last_snapshot.revision,"live matches disk "+item)
 	if item=="eraser":
 		check(r.saved and r.progress.count==1,"group victory")
 		var rev:int=r.progress.revision
@@ -120,8 +133,7 @@ func crowded() -> void:
 	var ids:=a.model.ids().filter(func(key):return a.model.can_exit(key))
 	for i in 3:
 		var id:String=ids[i]
-		if i==0: check(s.rush_turn(Paid.snapshot(a),id,s.last_snapshot),"lead")
-		else: check(s.rush_parallel_turn(a,id,s.last_snapshot),"extend "+id)
+		check(s.record_rush_turn(a,id,s.last_snapshot),"extend "+id)
 		a.launch(id,a.generation,true)
 		a.advance(.025)
 	check(a.flights.size()==3,"three paid flights")
@@ -135,6 +147,39 @@ func crowded() -> void:
 	s.rush_clock.release()
 	check(Fixture.clean(s),"cleanup triple")
 
+func damaged() -> void:
+	for point in ["prefix","checksum","torn-first"]:
+		var s:=Fixture.make_store()
+		check(Fixture.seed_profile(s,1,250),"damage fixture")
+		s.restore()
+		var a:=Attempt.new()
+		a.reset(0)
+		check(s.inventory_operation("buy","freeze",Store.Inventory.ticket(s.last_snapshot.revision)),"purchase")
+		check(s.consume_rush("freeze",Store.Inventory.ticket(s.last_snapshot.revision),Paid.snapshot(a),s.last_snapshot,0),"paid")
+		a.activate("freeze")
+		var c=s.rush_clock
+		var before:=s.last_snapshot.duplicate(true)
+		if point=="checksum":
+			check(s.record_rush_turn(a,"A",before),"first durable")
+			c.stream.seek_end(-1)
+			var byte:int=c.stream.get_8()
+			c.stream.seek_end(-1)
+			c.stream.store_8(byte^1)
+		else:
+			c.stream.seek_end()
+			if point=="prefix": c.stream.store_string("invalid")
+			else: c.stream.store_buffer(c.header(c.identity,0).slice(0,9))
+		c.stream.flush()
+		c.release()
+		s.restore()
+		if point=="torn-first":
+			check(s.resume_rush()==Paid.snapshot(a) and s.record_rush_turn(a,"A",before) and s.finish_rush_group(),"short first frame retry")
+		else:
+			check(not s.inventory_operation("buy","shield",Store.Inventory.ticket(before.revision)),"no spending against corrupt clock")
+			check(s.resume_rush().is_empty() and s.needs_reload and Store.stamp(s.inspect())==before,"reject damaged "+point)
+		c.release()
+		check(Fixture.clean(s),"damage cleanup")
+
 func run() -> void:
 	root.size=Vector2i(405,720)
 	protections()
@@ -144,6 +189,7 @@ func run() -> void:
 		quit(1 if failures else 0)
 		return
 	fault_cases()
+	damaged()
 	for item in Store.Inventory.ITEMS: await booster(item)
 	await rush_case()
 	print("Paid parallel Rush: %d checks, %d failures"%[checks,failures])

@@ -17,7 +17,7 @@ def run(engine, runtime, out):
     script = "tests/rush_parallel_process.gd"
     seed_script = "tests/rush_parallel_seed.gd"
     results = []
-    for ref, boundary in [("8e5a091", "before"), ("31aff8e", "renamed"), ("d7480f8", "presented")]:
+    for ref, boundary in [("8e5a091", "before"), ("31aff8e", "renamed"), ("d7480f8", "presented"), ("d7480f8", "torn")]:
         assert shutil.disk_usage(out).free > 7 * 2**30
         case = out / boundary
         case.mkdir()

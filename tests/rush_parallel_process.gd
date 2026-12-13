@@ -21,12 +21,15 @@ func _initialize() -> void:
 	match phase:
 		"write":
 			ok=R.restore(a,s.resume_rush()) and a.freeze_ticks==600
-			ok=ok and s.rush_turn(R.snapshot(a),"A",s.last_snapshot)
+			ok=ok and s.record_rush_turn(a,"A",s.last_snapshot)
 			if ok:
 				a.launch("A",a.generation)
 				a.advance(.05)
 				var expected:Dictionary=s.last_snapshot.duplicate(true)
-				if boundary!="before":
+				expected.revision+=1
+				if boundary=="torn":
+					expected.inventory.rush_use.board=R.after_launch(s.last_snapshot.inventory.rush_use.board,"A")
+				else:
 					var independent=R.Attempt.new()
 					independent.reset(0)
 					independent.activate("freeze")
@@ -35,15 +38,21 @@ func _initialize() -> void:
 					independent.launch("C",independent.generation,true)
 					while independent.state==independent.State.MOVING: independent.advance(1.0/120)
 					expected.inventory.rush_use.board=R.snapshot(independent)
-					expected.revision+=1
 				var out:=FileAccess.open(expected_path,FileAccess.WRITE)
 				out.store_var(expected)
 				out.close()
 				s.boundary=boundary
-				if s.rush_parallel_turn(a,"C",s.last_snapshot):
+				if boundary=="torn":
+					var clock=s.rush_clock
+					clock.stream.seek_end()
+					clock.stream.store_buffer(clock.frame_bytes(clock.pending,1).slice(0,113))
+					clock.stream.flush()
+					s.cross("torn")
+				if s.record_rush_turn(a,"C",s.last_snapshot):
 					a.launch("C",a.generation,true)
 					a.advance(.05)
 					if a.flights.size()==2: s.cross("presented")
+					s.finish_rush_group()
 			ok=false
 		"contend":
 			ok=s.resume_rush().is_empty() and s.rush_clock.lock.is_empty()

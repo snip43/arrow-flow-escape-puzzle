@@ -9,8 +9,8 @@ const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
 const ASSIST_FORMAT := "arrow_flow_classic_v5"
 const RUSH_FORMAT := "arrow_flow_rush_v6"
 const RushState := preload("res://game/rush_paid_state.gd")
-# Ephemeral replay inputs, never a second durable checkpoint. On cold
-# launch the two-slot profile already contains the entire settled group.
+# Only the authorized portal or ghost launch can start before the first
+# journal entry. Its paid solo outcome is already durable in the profile.
 var _rush_group := {}
 var rush_clock:=preload("res://game/rush_clock.gd").new()
 const Inventory := preload("res://game/booster_inventory.gd")
@@ -327,16 +327,23 @@ func consume_classic(item: String, target: String, token: Dictionary, before: Di
 	return save_profile(recipient.completed_count(),recipient.coins,expected,cp,bag,true)
 
 func rush_board() -> Dictionary:
+	if not rush_clock.pending.is_empty(): return RushState.outcome(rush_clock.pending)
+	return _paid_base()
+
+func _paid_base() -> Dictionary:
 	return last_snapshot.get("inventory",{}).get("rush_use",{}).get("board",{}).duplicate(true)
 
 func resume_rush() -> Dictionary:
 	_rush_group={}
-	var board:=rush_board()
+	var board:=_paid_base()
 	if board.is_empty() or needs_reload or spending_blocked or not rush_clock.acquire(directory): return {}
 	var record: Dictionary=last_snapshot.inventory.rush_use
 	if not rush_clock.attach(directory,record.receipt,board):
 		freeze("Rush time could not be verified. Spending is paused.")
 		return {}
+	if not rush_clock.pending.is_empty():
+		if not finish_rush_group(): return {}
+		board=_paid_base()
 	return RushState.idle(board,rush_clock.tick) if board.state==RushState.Attempt.State.ACTIVE else board
 
 func consume_rush(item: String, token: Dictionary, before: Dictionary, expected: Dictionary, unlocked_count: int, target := "") -> bool:
@@ -388,31 +395,69 @@ func rush_turn(before: Dictionary, target: String, expected: Dictionary) -> bool
 	var after:=RushState.after_launch(before,target)
 	if after.is_empty(): return false
 	if active==after: return verifies_snapshot()
-	if not _commit_turn(after,expected): return false
-	if after.tick>before.tick: _begin_group(before,target,"ordinary")
-	else: _rush_group={}
-	return true
-
-func rush_parallel_turn(live:RushState.Attempt, target:String, expected:Dictionary) -> bool:
-	if needs_reload or spending_blocked or last_snapshot!=expected or _rush_group.is_empty(): return false
-	if rush_clock.lock.is_empty() or rush_clock.stream==null or _rush_group.revision!=expected.revision: return false
-	var active:=rush_board()
-	if active.is_empty() or rush_clock.tick!=active.tick or live.tick>=active.tick: return false
 	var receipt:String=expected.inventory.rush_use.receipt
-	if _rush_group.identity!=rush_clock.identity or rush_clock.identity!=rush_clock.key(receipt,active): return false
-	var after:=RushState.parallel_projection(_rush_group,live,target)
-	if not _commit_turn(after,expected): return false
-	_rush_group.moves.append({"id":target,"tick":live.tick})
-	_rush_group.revision=last_snapshot.revision
-	_rush_group.identity=rush_clock.identity
+	if after.tick>RushState.TICK_LIMIT or not rush_clock.prepare(directory,receipt,after): return false
+	if not save_rush_board(after,expected): return false
+	_rush_group={}
+	return attach_committed_clock(receipt,after)
+
+# One profile revision per overlapping group. Every accepted release is
+# durable before presentation. The exclusive FIX2 writer spans the group.
+func record_rush_turn(live:RushState.Attempt, target:String, expected:Dictionary) -> bool:
+	if needs_reload or spending_blocked or last_snapshot!=expected or live.paused: return false
+	if target not in live.model.ids() or live.model.intersects_flight(target,live.flights): return false
+	var active:=_paid_base()
+	if active.is_empty() or live.tick>RushState.TICK_LIMIT-4096: return false
+	if rush_clock.identity!=rush_clock.key(expected.inventory.rush_use.receipt,active): return false
+	var group:Dictionary
+	if live.state==live.State.ACTIVE and rush_clock.pending.is_empty():
+		var before:=RushState.snapshot(live)
+		if live.tick<rush_clock.tick or RushState.idle(active,live.tick)!=before: return false
+		group={"base":before,"kind":"ordinary","moves":[],"identity":rush_clock.identity,"revision":expected.revision}
+	elif live.state==live.State.MOVING:
+		group=(_rush_group if rush_clock.pending.is_empty() else rush_clock.pending).duplicate(true)
+		if group.is_empty() or group.revision!=expected.revision or group.identity!=rush_clock.identity: return false
+		if not RushState.matches(group,live): return false
+	else: return false
+	group.moves.append({"id":target,"tick":live.tick})
+	group.anchor=JSON.stringify(expected).sha256_text()
+	if not rush_clock.begin_write(directory): return false
+	if not verifies_snapshot() or not rush_clock.append(group):
+		rush_clock.end_write()
+		return freeze("Rush move unconfirmed. Reopen to restore it.")
 	return true
 
-func _commit_turn(after:Dictionary, expected:Dictionary) -> bool:
-	if after.is_empty() or after.tick>RushState.TICK_LIMIT: return false
-	var receipt: String=last_snapshot.inventory.rush_use.receipt
-	if not rush_clock.prepare(directory,receipt,after):return false
-	if not save_rush_board(after,expected):return false
-	return attach_committed_clock(receipt,after)
+func finish_rush_group() -> bool:
+	if rush_clock.pending.is_empty(): return true
+	if not needs_reload and not spending_blocked and rush_clock.begin_write(directory) and _publish_group(): return true
+	rush_clock.end_write()
+	return freeze("Rush journal unconfirmed. Reopen to restore it.")
+
+func _publish_group() -> bool:
+	var group:Dictionary=rush_clock.read_group(rush_clock.frames-1)
+	if group.get("identity")!=rush_clock.identity or group.get("revision")!=last_snapshot.revision: return false
+	if group.get("anchor")!=JSON.stringify(last_snapshot).sha256_text(): return false
+	if not group.get("base") is Dictionary or not group.get("moves") is Array: return false
+	var use:Dictionary=last_snapshot.inventory.rush_use
+	var base:=RushState.decode(group.base)
+	if base.is_empty(): return false
+	group.base=base
+	var ordinary:bool=group.get("kind")=="ordinary"
+	if group.moves.size()!=rush_clock.frames+int(not ordinary): return false
+	if ordinary:
+		if base.tick<rush_clock.tick or RushState.idle(use.board,base.tick)!=base: return false
+	elif group.get("kind") in ["ghost","portal"]:
+		if group.kind!=use.item or group.moves.size()<2 or rush_clock.tick!=use.board.tick: return false
+		if not group.moves[0] is Dictionary or group.moves[0].get("id")!=use.target: return false
+		if RushState.projection(base,use.item,use.target,use.receipt)!=use.board: return false
+	else: return false
+	var after:=RushState.outcome(group)
+	if after.is_empty() or after.tick>RushState.TICK_LIMIT or not rush_clock.prepare(directory,use.receipt,after): return false
+	var bag:Dictionary=last_snapshot.inventory.duplicate(true)
+	bag.rush_use.board=after
+	if not write_profile(last_snapshot.count,last_snapshot.coins,last_snapshot,last_snapshot.get("checkpoint",{}),bag,true): return false
+	_rush_group={}
+	return attach_committed_clock(use.receipt,after)
 
 func attach_committed_clock(receipt:String,board:Dictionary) -> bool:
 	if not rush_clock.attach(directory,receipt,board):
@@ -454,8 +499,14 @@ func save_profile(count: Variant, coins: Variant, expected_base: Dictionary, che
 	notice = UNSAVED
 	if directory.is_empty() or not whole(count,0,Session.LAST) or not whole(coins,0,Economy.LIMIT): return false
 	if DirAccess.make_dir_recursive_absolute(directory)!=OK: return false
+	if rush_clock.pending.is_empty(): rush_clock.end_write()
 	var token := Guard.take(directory)
 	if token.is_empty(): return false
+	# A new writer after a crash must recover the paid group before it can
+	# spend or replace the revision to which the log belongs.
+	if rush_clock.has_journal(directory,expected_base.get("inventory",{}).get("rush_use",{})):
+		Guard.release(token)
+		return false
 	var result := write_profile(count,coins,expected_base,checkpoint,inventory,inventory_change)
 	Guard.release(token)
 	return result
