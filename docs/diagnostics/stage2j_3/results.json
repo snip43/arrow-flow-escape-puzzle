@@ -1,0 +1,197 @@
+{
+  "stage": "2J.3",
+  "base": "0f868906c68ee6549068b4b6d74073c8026a6c06",
+  "source": "7b912ca264bba8d3a20e4a2a58b9933c2f559e42",
+  "main": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+  "changed": [
+    "export_presets.cfg",
+    "project.godot",
+    "tests/stage2j2b_ui.gd",
+    "tests/stage2j3_polish.gd",
+    "ui/app.gd",
+    "ui/booster_shop.gd",
+    "ui/classic_boosters.gd",
+    "ui/neon/medal.gd",
+    "ui/neon/result.gd",
+    "ui/rush_boosters.gd",
+    "ui/sticker_collection.gd"
+  ],
+  "protected": {
+    "registry": 44,
+    "all_paths": 50,
+    "changed": 0
+  },
+  "shop": {
+    "viewport": [
+      405,
+      720
+    ],
+    "before": [
+      313,
+      365
+    ],
+    "after": [
+      316,
+      308
+    ],
+    "height_reduction_pct": 15.62
+  },
+  "profiles": {
+    "first_1": [
+      "cup",
+      "ffc749",
+      1.0
+    ],
+    "classic_10": [
+      "swing",
+      "62f5e1",
+      0.85
+    ],
+    "classic_50": [
+      "swing",
+      "65caff",
+      -1.0
+    ],
+    "classic_100": [
+      "halo",
+      "ffd460",
+      1.0
+    ],
+    "rush_10": [
+      "bolt",
+      "ffba42",
+      1.0
+    ],
+    "rush_50": [
+      "launch",
+      "ff883e",
+      1.0
+    ],
+    "rush_100": [
+      "prism",
+      "ba82ff",
+      1.0
+    ],
+    "clean_1": [
+      "wave",
+      "21dbbc",
+      1.0
+    ],
+    "unassisted_1": [
+      "wave",
+      "68d5ff",
+      -0.82
+    ],
+    "best_3": [
+      "stars",
+      "ff9751",
+      0.78
+    ],
+    "best_5": [
+      "stars",
+      "ff763b",
+      -0.9
+    ],
+    "best_10": [
+      "stars",
+      "ff56a5",
+      1.0
+    ],
+    "fast_1": [
+      "swing",
+      "5cdfff",
+      1.12
+    ],
+    "morning_1": [
+      "halo",
+      "ffc258",
+      0.82
+    ],
+    "day_1": [
+      "halo",
+      "ffdd45",
+      1.12
+    ],
+    "night_1": [
+      "stars",
+      "ae95ff",
+      -0.85
+    ],
+    "daily_best_1": [
+      "swing",
+      "50dffc",
+      0.65
+    ],
+    "daily_best_3": [
+      "stars",
+      "3fe9ce",
+      -0.66
+    ],
+    "daily_best_7": [
+      "stars",
+      "66aaff",
+      0.79
+    ],
+    "daily_best_14": [
+      "stars",
+      "bb8eff",
+      -0.95
+    ],
+    "daily_best_30": [
+      "halo",
+      "ffbd32",
+      1.18
+    ]
+  },
+  "windows": {
+    "engine": "4.3.stable.official.77dcf97d8",
+    "graphical_checks": 495,
+    "failures": 0
+  },
+  "checks": {
+    "P01": "PASS Desktop",
+    "P02": "PASS Desktop",
+    "P03": "PASS Desktop",
+    "P04": "PASS Desktop",
+    "P05": "PASS Desktop",
+    "P06": "PASS Desktop",
+    "P07": "PASS Desktop",
+    "P08": "PASS Desktop",
+    "P09": "PASS Desktop",
+    "P10": "PASS Desktop",
+    "P11": "PASS Desktop",
+    "P12": "PASS Desktop",
+    "P13": "PASS",
+    "P14": "BLOCKED DISK"
+  },
+  "android": {
+    "installation": "not run",
+    "crash_recovery": "PENDING mandatory",
+    "owner_qa": "PENDING"
+  },
+  "local_root": "build/stage2j-3",
+  "sha256": {
+    "before.log": "5ef1c342e21a64a57feefd2f97ede2614a0b266a41f5cefe820fb714dfcea938",
+    "targeted.log": "4e0244837ab0fd965bec8f4fff55d587409a8f51345ce83b0b6360103031da18",
+    "screens/405x720-light-crown-bolt.png": "6e731e1e34f7b4b5773c046a9fdc0cee44c927cfd624bd117222bfcdccca37e0",
+    "screens/405x720-light-cup-medal.png": "20e17f4a07fd81fc08704c86efce488ed771ddf6ae00e2943a29403010c85cc1",
+    "screens/405x720-light-locked.png": "f708fcadad6ace2e8917df8f8b9d5b147a3a0c9a1f9c30a64422163a9212892a",
+    "screens/405x720-light-rush-items.png": "506bf17b144559d4026f0b43dae3d2de908a26bc657244a272f94d44551599c6",
+    "screens/405x720-light-rush-reset.png": "d6e525611e22949f1371d937361b30651bb94b44edcf0c7307c491b97a047cf3",
+    "screens/405x720-light-shop.png": "b92e278f18bb297c6502c612ddd61589c9e73a04f213cc8e88e151a5101fae5c",
+    "screens/414x920-dark-classic-reset.png": "d8550a3f3b4f90d00474e859f337f8d897094363b850f62c962f881c8ae56a73",
+    "screens/414x920-dark-rocket-prism.png": "f9111d0c18b5a1af4f753f46642345f0eb66823b6728874cdb8ff98a1c5731ff",
+    "screens/414x920-dark-shield-stars.png": "47903d0ba9b3b4253a5dd32c04f7e0ee422934559938d0d70317493d2e7fa9e1",
+    "screens/414x920-dark-win.png": "c2498a6372723e31cdd4e16762633ff8c342f48dab335ab15fb4ab6784dc4f2c",
+    "screens/414x920-light-replay.png": "02ecfb46d9d078a26a9c9f3b59afaffe312579529327ac49acdbdca2aacc218f"
+  },
+  "disk_gib": {
+    "start": 5.78,
+    "after_qa": 5.652,
+    "stop": 5
+  },
+  "status": "BLOCKED DISK",
+  "apk": null,
+  "reason": "5.65 GiB free, 5 GiB floor, 2.22 GiB previous export peak",
+  "next": "P14 single export"
+}
