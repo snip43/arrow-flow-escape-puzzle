@@ -162,7 +162,7 @@
     "P11": "PASS Desktop",
     "P12": "PASS Desktop",
     "P13": "PASS",
-    "P14": "BLOCKED DISK"
+    "P14": "PASS package audit; installation not run"
   },
   "android": {
     "installation": "not run",
@@ -183,15 +183,82 @@
     "screens/414x920-dark-rocket-prism.png": "f9111d0c18b5a1af4f753f46642345f0eb66823b6728874cdb8ff98a1c5731ff",
     "screens/414x920-dark-shield-stars.png": "47903d0ba9b3b4253a5dd32c04f7e0ee422934559938d0d70317493d2e7fa9e1",
     "screens/414x920-dark-win.png": "c2498a6372723e31cdd4e16762633ff8c342f48dab335ab15fb4ab6784dc4f2c",
-    "screens/414x920-light-replay.png": "02ecfb46d9d078a26a9c9f3b59afaffe312579529327ac49acdbdca2aacc218f"
+    "screens/414x920-light-replay.png": "02ecfb46d9d078a26a9c9f3b59afaffe312579529327ac49acdbdca2aacc218f",
+    "arrow-flow-neon-2j-3.apk": "e2c0ae64706bdc914094d0daaef7095a527e261067de0e5742c732e8e5dbeb9a",
+    "20261214-094704-export-resources.tsv": "2f49fd559f688cfc05185f0fdc45f6737147b8ac27a1599dc9a630535ca10733",
+    "20261214-094704-export.err": "a742b843e9c25ef262a2c29abb8df173435c5db06bd752dfa4841da152eef566",
+    "20261214-094704-export.log": "cbe69f6455ce9852da263e433e7154a6b5fee18155817cd6c333fcf5e11370a2",
+    "20261214-095006-export-resources.tsv": "e758f2f9ffba198a99c55900cbc14de70e2f5333f5b77445fa3b3d112bf7fa9b",
+    "20261214-095006-export.log": "7ef1c3a51a7922a09ca696fe4937928c8f5f58409168b60f6d111719a4013ff4",
+    "audit.json": "29636e5875907428b6d9ce746218452eb3ec2a5d53f7d7863ab690b2ab893097",
+    "export-adb.log": "fda137b26177b1edbd88222bbdde7a22aa1a165407129b8d89a13e65b04adf90"
   },
   "disk_gib": {
     "start": 5.78,
     "after_qa": 5.652,
-    "stop": 5
+    "stop": 5,
+    "p14_before": 8.915,
+    "p14_before_final_export": 8.906,
+    "p14_min": 8.388,
+    "p14_after": 8.817,
+    "p14_after_cleanup": 8.757
   },
-  "status": "BLOCKED DISK",
-  "apk": null,
-  "reason": "5.65 GiB free, 5 GiB floor, 2.22 GiB previous export peak",
-  "next": "P14 single export"
+  "status": "PENDING OWNER VISUAL QA",
+  "apk": "build/stage2j-3/arrow-flow-neon-2j-3.apk",
+  "checkpoint": "9ad21e7cefae0c83485dac5a5c116d13fc7c9483",
+  "build_commit": "cce45ad456f7f1828012ed42f934e5ffc7356406",
+  "p14_date": "2026-12-14",
+  "p14_changes": [
+    "export_presets.cfg: include res://ui/neon/medal.gd"
+  ],
+  "p14_repeated_desktop_checks": 0,
+  "apk_audit": {
+    "sha256": "e2c0ae64706bdc914094d0daaef7095a527e261067de0e5742c732e8e5dbeb9a",
+    "bytes": 60628726,
+    "signature": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+    "schemes": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "package": [
+      "package: name='com.romiqolab.arrowflow' versionCode='2' versionName='0.1.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+      "sdkVersion:'21'",
+      "targetSdkVersion:'34'",
+      "native-code: 'arm64-v8a' 'x86_64'"
+    ],
+    "protected": 79,
+    "remaps": 137,
+    "medals": 21,
+    "versionName": "0.1.1",
+    "versionCode": 2,
+    "id": "com.romiqolab.arrowflow",
+    "zip_entries": 410,
+    "scripts": 58,
+    "manifest_diff": [
+      "versionName",
+      "versionCode"
+    ],
+    "base_apk_sha256": "63c7dfd80c8bf317c6bddf51ffb4f2f89c445b7747e765d3276ee7e3e1e0239a",
+    "update_compatible_by_metadata": true,
+    "warnings": [
+      "25 apksigner warnings for META-INF entries outside v1 coverage; v1, v2 and v3 verified",
+      "Export helper ADB log recorded two transport read errors; device QA not performed."
+    ]
+  },
+  "p14_export": {
+    "artifacts_published": 1,
+    "rejected_attempt": "Missing assets/ui/neon/medal.gd. Temporary package discarded by exporter.",
+    "gradle_heap_mib": 768,
+    "workers": 1,
+    "daemon": false,
+    "samples": 150,
+    "min_free_ram_gib": 2.715,
+    "cleanup_bytes": 15903,
+    "cleanup_free_delta_bytes": 32768
+  },
+  "drive": {
+    "apk": "https://drive.google.com/file/d/1nXJU_vPhktCLJy-fOWgiTK7zlekIC9Pw/view?usp=drivesdk",
+    "size_and_sha256_verified": true
+  }
 }
