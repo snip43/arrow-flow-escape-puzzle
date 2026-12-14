@@ -1,0 +1,123 @@
+{
+  "stage": "2K",
+  "date": "2026-12-14",
+  "status": "PENDING OWNER BALANCE DECISION",
+  "branch": "stage/2-neon-redesign",
+  "base": "eab63cac0c2db43b22b900ed0658c840e20066a6",
+  "implementation": "b0e1e0d949db3f3c07dc596ad787caf785b05119",
+  "main": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+  "menu": {
+    "status": "PASS PC",
+    "godot": "4.3.stable.official.77dcf97d8",
+    "locales": [
+      "ru",
+      "en",
+      "zh_CN"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "views": [
+      "405x720",
+      "414x920"
+    ],
+    "variants": 24,
+    "short_inset_case": "405x540",
+    "initial_failures": 1,
+    "fix": "Reserve the width of SaveNotice before wrapping",
+    "checks_passed": 196,
+    "checks_failed": 0,
+    "available": 2,
+    "previews": 4,
+    "nav": 4,
+    "profile_unchanged_on_preview": true
+  },
+  "audit": {
+    "status": "PASS",
+    "classic_solved": 100,
+    "rush_solved": 100,
+    "geometry_signatures": 200,
+    "classic55": {
+      "arrows": 17,
+      "initial": 6,
+      "near_initial": 5,
+      "waves": 5,
+      "forced": 2
+    },
+    "rush": {
+      "serial_wins": 100,
+      "parallel_wins": 100,
+      "lives": 3,
+      "boosters": 0,
+      "hz": 120,
+      "input_step_ticks": 12,
+      "phase_samples_per_arrow": 60,
+      "total_phase_samples": 148080,
+      "mean_seconds": [
+        34.42501,
+        10.148
+      ],
+      "levels_with_idle": [
+        28,
+        19
+      ],
+      "scope": "Two schedules, sampled windows, no claim of optimality"
+    },
+    "proposed_only": {
+      "classic": [
+        12,
+        32,
+        40,
+        55,
+        70,
+        85
+      ],
+      "rush": [
+        20,
+        55,
+        100
+      ]
+    }
+  },
+  "protected": {
+    "identical": 50,
+    "total": 50,
+    "manifest_sha256": "4063e670f28e8874f81effb537ac2e62d491bf7078ef19d2e644b7345225e41c",
+    "blobs": {
+      "export_presets.cfg": "9baa8edeea0c3d09c0e534fa074974c820474bf7",
+      "levels/data/catalog.json": "471ade85d6665288a6af925b37eae4c532d6d17e",
+      "levels/data/rush.json": "7f520688c06513aab7729e217098b949150f1309",
+      "levels/level_1.gd": "554b1c200aa008498ce90bdeff1232f89112ca37",
+      "levels/level_catalog.gd": "d50e70a248ffdd1b14aa1f6d3da45a44a2386953",
+      "project.godot": "6b5839c4b6296dc7d7ec73aebb15b07368f440bd"
+    }
+  },
+  "local_evidence_root": "build/stage2k",
+  "local_sha256": {
+    "405x720-dark-home-ru.png": "889f01fc942c8aa7060c0b688485c58b330cb05121a4fad34e649f87294ec754",
+    "405x720-light-home-ru.png": "eee3296ddd20a21cd49dc0b59e598c6d009fb5acc1a44761b9bdbf1d0dc59da2",
+    "414x920-dark-home-zh_CN.png": "9120dfdf1f910d3c921e7404e0ac9bf01b1ead32c3445ec4a2498342ac93724f",
+    "414x920-light-home-en.png": "58b73882b64801369bd219858706e5e7cd969ca8234aca8640dc73c07ed1433d",
+    "audit.log": "9d0942e172e790c3bd544411d9c9fe29f672aea9c797b2b5acba0227018d2eb7",
+    "audit.stdout": "36e1985cd66b19cdd738b996523f7f15c958c77d0b8ab6e1063ff3775bb8e814",
+    "home-final.log": "d5ebc692cbb6e371dc11e4e680ce2ee27ff8113fa7aa3052245c229e414afd83",
+    "home-final.stdout": "da42e540ffebf4a47004d5d31a872a02b55a6c60d80f5c5fba69284eab4753d1",
+    "home.log": "95d79e2c99fa14515a05eeb65e223bdb58ca124e51ff80a484a29118d36d0737",
+    "home.stdout": "452336020c19bf1c8733191f859208fcf7385a936922b7f0061e8e2509b86014",
+    "measured.json": "055e0b27eab21bc5a947d270d06691d9a4bc628091ce25daf87c55a002b23a38"
+  },
+  "published_sha256": {
+    "levels.csv": "de277b0c0ee123afc1ed8a380da5b1c924e20142ef174676a18dda528016fe83",
+    "FUTURE_MODES.md": "b6ed789f60a0997d0b3462b810169e53f5afa900b57c73c3f42fce24db6a7697",
+    "STAGE_2K_DIFFICULTY_AUDIT.md": "c537d8e92632b83d0afe5c8c18f2314015786413d66a8f828cb5fd62c1ffcdb5",
+    "STAGE_2K_REPORT.md": "ad090dfd87b62f0d08f5792eb7c38f50ed625aa0b20fea5ba9fa8233afef5bd2"
+  },
+  "apk_built": false,
+  "android_used": false,
+  "open_items": [
+    "Owner balance decision",
+    "2J.3 owner visual QA",
+    "Android paid Rush journal crash recovery"
+  ]
+}
