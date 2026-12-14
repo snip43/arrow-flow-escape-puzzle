@@ -26,6 +26,7 @@ var flash_until := 0
 var defeat_flash_left := 0.0
 var generation := 0
 var index := 0
+var geometry := 2
 var total := 0
 var paused := false
 var freeze_ticks := 0
@@ -100,11 +101,19 @@ func launch_portal(id: String) -> void:
 	launch(id,generation)
 	flights[id].portal=true
 
-func reset(board_index: int) -> void:
+func board_context() -> String:
+	return Boards.IDS[index]+("/v2/"+Boards.V2_ID if geometry==2 else "")
+
+func reset(board_index: int, revision:=2) -> void:
 	flights.clear()
 	generation += 1
 	index = board_index
-	var board: Dictionary = Boards.BOARDS[index]
+	geometry=revision
+	var board := Boards.at(index,geometry)
+	if board.is_empty():
+		state=State.CLOSED
+		patrol=null
+		return
 	var loaded := model.load_level(board.size,board.paths)
 	assert(loaded)
 	patrol = Patrol.new(board)

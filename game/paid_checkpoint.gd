@@ -11,11 +11,24 @@ static func catalog_id() -> String:
 	return catalog_digest
 
 var catalog := Catalog.new()
+var current := Catalog.new(2)
 var levels := {}
+
+static func geometry(value:Dictionary) -> int:
+	if not value.has("geometry"):
+		return 1 if value.get("catalog")==CATALOG_ID and catalog_id()==CATALOG_ID else 0
+	return 2 if integer(value.geometry,2,2) and value.get("catalog")==Catalog.V2_ID else 0
+
+func level_data(level:int,version:int) -> Dictionary:
+	if version not in [1,2]: return {"error":"unknown geometry"}
+	var key:=Vector2i(version,level)
+	if not levels.has(key):
+		levels[key]=(current if version==2 else catalog).get_level(level)
+	return levels[key]
 
 func apply_classic(before: Dictionary, item: String, target: String, nonce: String, receipt: String) -> Dictionary:
 	if before.get("state")!="active" or not before.get("removed") is Array: return {}
-	var data: Dictionary = catalog.get_level(before.level)
+	var data: Dictionary = level_data(before.level,geometry(before))
 	var board := Model.new()
 	if data.has("error") or not board.load_level(data.size,data.paths): return {}
 	var erased: Array = before.get("assist",{}).get("erased",[]).duplicate()
@@ -55,7 +68,8 @@ static func integer(value: Variant, low: int, high: int) -> bool:
 # Decode only stable states. Rebuild occupancy from the trusted catalogue.
 func decode(value: Dictionary, count: int) -> Dictionary:
 	var assisted := value.has("assist")
-	if value.size()!=(12 if assisted else 11) or value.get("catalog")!=CATALOG_ID or catalog_id()!=CATALOG_ID: return {}
+	var version:=geometry(value)
+	if version==0 or value.size()!=(12 if assisted else 11)+int(version==2): return {}
 	if not integer(value.get("level"),2,mini(100,count+1)): return {}
 	if not integer(value.get("errors"),0,2147483647) or not integer(value.get("lives"),0,Economy.ATTEMPT_LIVES): return {}
 	var level := int(value.level)
@@ -75,8 +89,7 @@ func decode(value: Dictionary, count: int) -> Dictionary:
 	if value.kind=="hint" and not value.used_hint: return {}
 	if value.kind=="continue" and (errors<Economy.ATTEMPT_LIVES or value.hint!=""): return {}
 	if not value.get("removed") is Array or value.removed.size()>100: return {}
-	if not levels.has(level): levels[level] = catalog.get_level(level)
-	var data: Dictionary = levels[level]
+	var data:=level_data(level,version)
 	if data.has("error") or (value.removed.size()==data.paths.size())!=won: return {}
 	var board := Model.new()
 	if not board.load_level(data.size,data.paths): return {}
@@ -87,7 +100,7 @@ func decode(value: Dictionary, count: int) -> Dictionary:
 		if not a.get("target") is String or not data.paths.has(a.target) or not value.used_hint: return {}
 		if not a.get("receipt") is String or a.receipt.length()!=64 or not a.receipt.is_valid_hex_number(false) or a.receipt[0] in ["-","+"] or a.receipt!=a.receipt.to_lower(): return {}
 		if not a.get("timed") is bool or not integer(a.get("reward"),-1,Economy.LIMIT) or (not won and a.reward!=-1): return {}
-		if won and a.reward>=0 and (count!=level or a.reward>Economy.BASE[data.tier]): return {}
+		if won and a.reward>=0 and (count!=level or a.reward>Economy.BASE[Catalog.M.TIERS[Catalog.M.tier(level)]]): return {}
 		if not a.get("erased") is Array or a.erased.size()>value.removed.size(): return {}
 		for id in a.erased:
 			if not id is String or id in erased or id not in value.removed: return {}
@@ -111,6 +124,7 @@ func decode(value: Dictionary, count: int) -> Dictionary:
 	if value.kind=="hint" and value.hint=="" and lives>0 and value.removed.is_empty(): return {}
 	var normalized := value.duplicate(true)
 	normalized.level = level
+	if version==2: normalized.geometry=2
 	normalized.errors = errors
 	if assisted: normalized.assist.reward = int(normalized.assist.reward)
 	normalized.lives = lives

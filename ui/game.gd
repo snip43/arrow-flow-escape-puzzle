@@ -36,7 +36,9 @@ const Level := preload("res://levels/level_1.gd")
 @onready var complete: Label = %Complete
 var model := Model.new()
 const SPEED := 25.0 # cells per second
-var catalog := preload("res://levels/level_catalog.gd").new()
+const Catalog := preload("res://levels/level_catalog.gd")
+var catalog := Catalog.new(2)
+var geometry := 2
 var level_id := 1
 var total := 0
 var allow_next: Callable
@@ -89,16 +91,17 @@ func restart() -> void:
 
 func load_level(id: int) -> bool:
 	if purchase_pending or state == Attempt.LEFT: return false
-	return rebuild_level(id,true)
+	return rebuild_level(id,true,geometry if generation==0 else 2)
 
-func rebuild_level(id: int, discard_saved := false) -> bool:
-	var data := catalog.get_level(id)
+func rebuild_level(id: int, discard_saved := false, version:=2) -> bool:
+	var data := (catalog if catalog.revision==version else Catalog.new(version)).get_level(id)
 	if data.has("error"):
 		push_warning(str(data.error))
 		return false
 	if discard_saved and before_reset.is_valid() and not before_reset.call(): return false
 	if not model.load_level(data.size,data.paths):
 		return false
+	geometry=version
 	hint_ticket = -1
 	continue_ticket = -1
 	state = Attempt.ACTIVE
@@ -281,6 +284,9 @@ func checkpoint(origin: String, kind: String, operation: String) -> Dictionary:
 		"origin":origin,"kind":kind,"operation":operation,"removed":removed_ids.duplicate(),
 		"lives":lives,"errors":blocked_moves,"state":"failed" if state==Attempt.FAILED else "active",
 		"used_hint":used_hint,"hint":board.hinted}
+	if geometry==2:
+		cp.geometry=2
+		cp.catalog=Catalog.V2_ID
 	if not assistance.is_empty():
 		cp.assist=assistance.duplicate(true)
 		cp.assist.timed=hint_seconds>0.0 and board.hinted!=""
@@ -288,7 +294,9 @@ func checkpoint(origin: String, kind: String, operation: String) -> Dictionary:
 
 func restore_checkpoint(cp: Dictionary) -> void:
 	# The store already validated this history against the same catalogue.
-	rebuild_level(cp.level)
+	if not rebuild_level(cp.level,false,int(cp.get("geometry",1))):
+		recovery_locked=true
+		return
 	assistance=cp.get("assist",{}).duplicate(true)
 	for id in cp.removed:
 		if id in assistance.get("erased",[]): model.erase(id)

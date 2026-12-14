@@ -7,6 +7,11 @@ const TICK_LIMIT := 2147483647
 static func integer(v: Variant, lo: int, hi: int) -> bool:
 	return typeof(v) in [TYPE_INT,TYPE_FLOAT] and v>=lo and v<=hi and floor(v)==v
 
+# The absence of both fields is the historic on-disk representation.
+static func geometry(value:Dictionary) -> int:
+	if not value.has("geometry") and not value.has("catalog"): return 1
+	return 2 if integer(value.get("geometry"),2,2) and value.get("catalog")==Boards.V2_ID else 0
+
 static func phases(a: Attempt) -> Array:
 	var result := []
 	var patrol=a.patrol
@@ -26,6 +31,9 @@ static func _fields(a: Attempt) -> Dictionary:
 	var board := {"mode":"rush","board":Boards.IDS[a.index],"remaining":a.model.ids(),"lives":a.lives,
 		"tick":a.tick,"phase_delay":a.phase_delay_halves,"phases":phases(a),
 		"freeze":a.freeze_ticks,"slow":a.slow_ticks,"shield":a.shield,"state":int(a.state)}
+	if a.geometry==2:
+		board.geometry=2
+		board.catalog=Boards.V2_ID
 	if a.extended:
 		board.reverse=a.patrol.reversed
 		board.pulse=a.pulse_ticks
@@ -39,7 +47,8 @@ static func _fields(a: Attempt) -> Dictionary:
 static func restore(a: Attempt, value: Dictionary) -> bool:
 	var extended:=value.has("reverse")
 	var shared:=value.has("erased")
-	if value.size()!=(17 if shared else (13 if extended else 11)) or value.get("mode")!="rush": return false
+	var version:=geometry(value)
+	if version==0 or value.size()!=(17 if shared else (13 if extended else 11))+2*int(version==2) or value.get("mode")!="rush": return false
 	if shared and (not extended or not value.erased is Array or not value.get("hint_id") is String or not integer(value.get("hint_ticks"),0,a.Shared.HINT_TICKS) or not integer(value.get("hint_window"),0,TICK_LIMIT)): return false
 	if extended and (typeof(value.reverse)!=TYPE_BOOL or not integer(value.get("pulse"),0,a.Effects.PULSE_SECONDS*a.HZ)): return false
 	var index:=Boards.IDS.find(value.get("board"))
@@ -53,7 +62,8 @@ static func restore(a: Attempt, value: Dictionary) -> bool:
 	if not integer(value.get("state"),a.State.ACTIVE,a.State.LOST): return false
 	var expected:=a.State.WON if value.remaining.is_empty() else (a.State.LOST if value.lives==0 else a.State.ACTIVE)
 	if int(value.state)!=expected or (expected==a.State.WON and value.lives==0): return false
-	a.reset(index)
+	if Boards.at(index,version).is_empty(): return false
+	a.reset(index,version)
 	if shared and not a.Shared.replay_erasures(a,value.erased): return false
 	if not a.Shared.remove_free_to(a.model,value.remaining): return false
 	if shared:
@@ -98,7 +108,7 @@ static func projection(before: Dictionary, item: String, target := "", receipt :
 		a.shared=true
 		if item=="eraser":
 			if receipt.length()!=64 or not receipt.is_valid_hex_number(false) or target not in a.model.ids(): return {}
-			var entry:=a.Shared.erasure(before.board,Boards.BOARDS[a.index].paths.keys(),a.model.ids(),target,receipt)
+			var entry:=a.Shared.erasure(a.board_context(),Boards.at(a.index,a.geometry).paths.keys(),a.model.ids(),target,receipt)
 			a.erased.append(entry)
 			a.model.erase(target)
 			if a.hint_id==target: a.clear_hint()
@@ -188,7 +198,10 @@ static func idle(before: Dictionary, tick: int) -> Dictionary:
 	after.slow-=slow
 	after.phase_delay+=2*frozen+slow
 	var a:=Attempt.new()
-	a.reset(Boards.IDS.find(after.board))
+	var version:=geometry(after)
+	var index:=Boards.IDS.find(after.board)
+	if Boards.at(index,version).is_empty(): return {}
+	a.reset(index,version)
 	a.tick=tick
 	if after.has("reverse"):
 		a.patrol.set_reversed(after.reverse)

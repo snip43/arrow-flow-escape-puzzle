@@ -34,7 +34,7 @@ var dirty := false
 var suspended := false
 var unfocused := false
 var base_snapshot := {}
-var catalog := Catalog.new()
+var catalog := Catalog.new(2)
 var restarting:=false
 var cards := {}
 var screen := Screen.MENU
@@ -101,11 +101,18 @@ func _ready() -> void:
 	store.restore()
 	base_snapshot = store.last_snapshot.duplicate()
 	session.restore_profile(base_snapshot)
-	album.folder = display.folder
-	album.profile_name = store.directory.get_file()
 	add_child(collection)
 	add_child(collection.toast)
 	collection.hide()
+	if store.notice==store.FUTURE:
+		# Unknown geometry must not start an attempt or reconcile a stale reward.
+		update_appearance()
+		show_menu()
+		for key in ["Classic","Rush","Play","Shop","Collection","Settings"]:
+			menu.get_node(key).disabled=true
+		return
+	album.folder = display.folder
+	album.profile_name = store.directory.get_file()
 	collection.dismissed.connect(close_collection)
 	album.unlocked.connect(collection.announce)
 	var classic_cp:Dictionary = base_snapshot.get("checkpoint",{})
@@ -499,7 +506,7 @@ func build_cards() -> void:
 	for entry in catalog.entries():
 		if tier != entry.tier:
 			tier = entry.tier
-			grid=preload("res://ui/neon/catalog.gd").group(groups,tier,{"Tutorial":"mint","Easy":"accent","Normal":"gold","Hard":"coral"}.get(tier,"paper"))
+			grid=preload("res://ui/neon/catalog.gd").group(groups,tier,{"Tutorial":"mint","Easy":"accent","Normal":"gold","Hard":"coral","Very hard":"ghost","Expert":"patrol"}.get(tier,"paper"))
 		var card := Button.new()
 		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.name = "Level%d" % entry.id
@@ -544,6 +551,7 @@ func enter_level(id: int) -> bool:
 	game.gameplay_feedback.connect(gameplay_cue.bind(game))
 	game.navigation_feedback.connect(feedback.cue.bind("click"))
 	game.catalog = catalog
+	game.geometry=int(base_snapshot.get("checkpoint",{}).get("geometry",1)) if base_snapshot.has("checkpoint") else 2
 	game.level_id = id
 	game.board_started.connect(func():
 		collection.cancel_effects()
@@ -1080,7 +1088,7 @@ func system_back() -> void:
 	request_back()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_RESUMED and is_node_ready():
+	if what == NOTIFICATION_APPLICATION_RESUMED and is_node_ready() and store.notice!=store.FUTURE:
 		album.visit(session.completed_count(),rush_progress.count,Time.get_datetime_dict_from_system())
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready() and display.values.appearance == "system":
 		update_appearance()

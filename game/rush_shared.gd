@@ -88,7 +88,7 @@ static func replay_erasures(a, history: Array) -> bool:
 		var remaining:=[]
 		for i in ids.size():
 			if row.before[i]=="1": remaining.append(ids[i])
-		if row!=erasure(a.Boards.IDS[a.index],ids,remaining,row.id,row.receipt): return false
+		if row!=erasure(a.board_context(),ids,remaining,row.id,row.receipt): return false
 		if not remove_free_to(a.model,remaining) or not a.model.erase(row.id): return false
 		receipts[row.receipt]=true
 	return true

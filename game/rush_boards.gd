@@ -28,6 +28,24 @@ const CATALOG_SIZE := 100
 static var BOARDS: Array = load_catalog()
 static var IDS: Array = BOARDS.map(func(board): return board.id)
 
+const V2_FILE := "res://levels/data/rush_v2.json"
+const V2_ID := "5d323af0cf6d9d12ecda7b12123be7742c589a9a9d8f60345cf1a4fd8663cda4"
+static var current: Array = load_current()
+
+static func at(index:int, revision:int) -> Dictionary:
+	var rows := BOARDS if revision==1 else current
+	if revision not in [1,2] or index<0 or index>=rows.size(): return {}
+	return rows[index]
+
+static func load_current() -> Array:
+	if FileAccess.get_sha256(V2_FILE)!=V2_ID: return []
+	var payload=JSON.parse_string(FileAccess.get_file_as_string(V2_FILE))
+	if not payload is Dictionary or payload.get("revision")!=2 or JSON.stringify(payload.get("intro_laps"))!="[12,8,7.6]": return []
+	var rows:=decode_catalog(payload.get("levels"))
+	if rows.size()!=CATALOG_SIZE: return []
+	for i in ORIGINAL.size(): rows[i].lap=payload.intro_laps[i]
+	return rows
+
 static func load_catalog() -> Array:
 	var parser := JSON.new()
 	var error := parser.parse(FileAccess.get_file_as_string(CATALOG_PATH))

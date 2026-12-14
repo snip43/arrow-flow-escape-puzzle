@@ -72,7 +72,7 @@ func _ready() -> void:
 	resized.connect(layout_board)
 	layout_board()
 	preload("res://ui/neon/game_frame.gd").install($Layout,board,true)
-	start(initial_board)
+	start(initial_board,int(store.rush_board().get("geometry",1)) if restore_paid and store!=null else 2)
 	if restore_paid and store!=null:
 		paid=true
 		var old_revision:int=store.last_snapshot.revision
@@ -90,7 +90,7 @@ func _exit_tree() -> void:
 func layout_board() -> void:
 	preload("res://ui/safe_layout.gd").apply(self,$Layout,1200)
 
-func start(index: int) -> void:
+func start(index: int, version:=2) -> void:
 	if progress == null or not progress.unlocked(index): return
 	if paid and not discard_paid():return
 	saved = false
@@ -98,7 +98,7 @@ func start(index: int) -> void:
 	advice = ""
 	board.reset_view()
 	strip.clear_wait()
-	attempt.reset(index)
+	attempt.reset(index,version)
 	board_started.emit()
 	refresh()
 

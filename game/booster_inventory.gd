@@ -52,7 +52,7 @@ static func decode(raw: Variant, assisted := false, rush := false, expanded := f
 			if board.is_empty() or (board.has("reverse") and not expanded) or (board.has("erased") and not shared) or (common and not board.has("erased")): return {}
 			if targeted:
 				var boards:=preload("res://game/rush_boards.gd")
-				var source:Dictionary=boards.BOARDS[boards.IDS.find(board.board)]
+				var source:Dictionary=boards.at(boards.IDS.find(board.board),int(board.get("geometry",1)))
 				if not source.paths.has(record.target): return {}
 				if record.item!="hint" and record.target in board.remaining: return {}
 				if record.item=="eraser" and (board.erased.is_empty() or board.erased[-1].receipt!=id or board.erased[-1].id!=record.target): return {}

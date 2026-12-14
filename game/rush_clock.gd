@@ -161,7 +161,9 @@ func attach(directory:String, receipt:String, board:Dictionary) -> bool:
 	if frames>0:
 		for number in frames:
 			pending=read_group(number)
-			if pending.is_empty(): return false
+			if pending.is_empty() or pending.get("identity")!=identity or not pending.get("base") is Dictionary: return false
+			for field in ["board","geometry","catalog"]:
+				if pending.base.get(field)!=board.get(field): return false
 	for index in 2:
 		stream.seek(index*WIDTH)
 		var data:=stream.get_buffer(WIDTH)

@@ -1,0 +1,20 @@
+{
+  "v1": {
+    "levels/data/catalog.json": "5401de5a357fba34ca8e0c2c03c78a1431dcc46ecf0929ab827416f4255d14ff",
+    "levels/data/rush.json": "bee0af1f6a8b348b2370941141679b967f9242f179602a6ac2f482d6ba496ad6",
+    "ORIGINAL.literal.LF": "8037554a6a62517e9c9844e4a0fcdfa1ef0a36dc0dc0fbfee76ebace2d115221"
+  },
+  "v2": {
+    "levels/data/classic_v2.json": "e94f1ab1e7919fc8516f8a86cc4ee60356af4657daf7630088f535a929ffd127",
+    "levels/data/rush_v2.json": "5d323af0cf6d9d12ecda7b12123be7742c589a9a9d8f60345cf1a4fd8663cda4"
+  },
+  "protected_lf": {
+    "game/profile_write_guard.gd": "1d673c057527efacc8a1eeb1e74ad47e9fdbbd8963edac126e8d41b84cfd18f5",
+    "game/economy.gd": "8b04929d237f4d2b0a692ddfb69de331733a3fcbf9dff51e6722fac7f1976101",
+    "game/player_profile.gd": "15e6ac7d5e97a68305f30801f8fbf59a812a985e4e80944d80ea6d95a0aaa78f",
+    "game/level_metrics.gd": "b86df18bdbe1bb6c0c093700a6c78d9afa16b3896bf4ff343195f6f70e5dda67",
+    "game/rush_progress.gd": "18d9b6f682aa4f4aed689c234162a1ebb7437e657a71c1da101e483c1b1bf500",
+    "game/sticker_album.gd": "64790a0f2eb572249cdcfca88e0e1487ca1ab848d87c94468c8e088a6246f356",
+    "tools/android/GodotApp.java": "1c449ae501791fdf63e4a75090058ada1eec5ae2c36a383b41ac690b5853af46"
+  }
+}

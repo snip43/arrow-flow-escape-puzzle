@@ -2,7 +2,8 @@ extends RefCounted
 
 const Session := preload("res://game/campaign_session.gd")
 const Economy := preload("res://game/economy.gd")
-const VERSION := 8
+const VERSION := 9
+const GEOMETRY_FORMAT := "arrow_flow_geometry_v9"
 const SHARED_FORMAT := "arrow_flow_rush_v8"
 const EXPANDED_FORMAT := "arrow_flow_rush_v7"
 const INVENTORY_FORMAT := "arrow_flow_inventory_v4"
@@ -90,6 +91,8 @@ func read_slot(path: String) -> Dictionary:
 	if parser.parse(content)!=OK or not parser.data is Dictionary: return {"state":"invalid"}
 	var row: Dictionary = parser.data
 	var version = row.get("schema_version")
+	if row.has("geometry") or row.has("layout") or row.has("binding") or row.get("format")==GEOMETRY_FORMAT:
+		if not whole(version,9,9) or not row.get("geometry") is Dictionary: return {"state":"future"}
 	if not (version is int or version is float) or not is_finite(version) or floor(version)!=version:
 		return {"state":"invalid"}
 	# Dispatch future migrations here, before decoding a version-specific payload.
@@ -99,7 +102,18 @@ func read_slot(path: String) -> Dictionary:
 	if version==6 and row.get("format")!=RUSH_FORMAT: return {"state":"future"}
 	if version==7 and row.get("format")!=EXPANDED_FORMAT: return {"state":"future"}
 	if version==8 and row.get("format")!=SHARED_FORMAT: return {"state":"future"}
-	if version>=3 and version<=VERSION:
+	if version==9:
+		# Never fall back to writing over a damaged geometry envelope.
+		if row.get("format")!=GEOMETRY_FORMAT or not whole(row.get("layout"),3,8): return {"state":"future"}
+		var decoded:=decode_profile(row,content)
+		return decoded if decoded.state=="valid" else {"state":"future"}
+	if version>=3 and version<=8:
+		var raw=row.get("inventory")
+		if raw is Dictionary and raw.get("rush_use") is Dictionary:
+			var saved=raw.rush_use.get("board")
+			if saved is Dictionary and RushState.geometry(saved)!=1: return {"state":"future"}
+		if row.has("checkpoint") and row.checkpoint is Dictionary and (row.checkpoint.has("geometry") or checkpoints.geometry(row.checkpoint)!=1):
+			return {"state":"future"}
 		return decode_profile(row,content)
 	var grammar := v1_record if version == 1 else v2_record
 	if grammar.search(content)==null or not exact_integers(content): return {"state":"invalid"}
@@ -125,31 +139,33 @@ func ordered_fields(source: Dictionary, typed: Dictionary) -> Dictionary:
 	for key in source:
 		if not typed.has(key): return {}
 		if typed[key] is Dictionary:
+			if not source[key] is Dictionary: return {}
 			result[key] = ordered_fields(source[key],typed[key])
 		else:
 			result[key] = typed[key]
 	return result
 
 func decode_profile(row: Dictionary, content: String) -> Dictionary:
+	var layout:=int(row.get("layout",row.schema_version))
 	if not whole(row.get("revision"),1,MAX_REVISION) or not row.get("campaign") is Dictionary or not row.get("wallet") is Dictionary:
 		return {"state":"invalid"}
 	var count = row.campaign.get("completed_count")
 	var coins = row.wallet.get("coins")
 	if not whole(count,0,Session.LAST) or not whole(coins,0,Economy.LIMIT): return {"state":"invalid"}
 	var state := {"state":"valid","count":int(count),"coins":int(coins),"revision":int(row.revision)}
-	if row.schema_version>=4:
+	if layout>=4:
 		var raw=row.get("inventory")
 		if not raw is Dictionary: return {"state":"invalid"}
-		var assisted: bool=row.schema_version==5 or (row.schema_version>=6 and raw.has("last_classic_use"))
-		var rush: bool=row.schema_version==6 or (row.schema_version>=7 and raw.has("rush_use"))
-		var inventory := Inventory.decode(raw,assisted,rush,row.schema_version>=7,row.schema_version==8)
+		var assisted: bool=layout==5 or (layout>=6 and raw.has("last_classic_use"))
+		var rush: bool=layout==6 or (layout>=7 and raw.has("rush_use"))
+		var inventory := Inventory.decode(raw,assisted,rush,layout>=7,layout==8)
 		if inventory.is_empty(): return {"state":"invalid"}
 		state.inventory = inventory
 	if row.has("checkpoint"):
 		if not row.checkpoint is Dictionary: return {"state":"invalid"}
 		var cp := checkpoints.decode(row.checkpoint,int(count))
 		if cp.is_empty(): return {"state":"invalid"}
-		if cp.has("assist") and (row.schema_version<5 or cp.assist.receipt!=state.inventory.get("last_classic_use","")): return {"state":"invalid"}
+		if cp.has("assist") and (layout<5 or cp.assist.receipt!=state.inventory.get("last_classic_use","")): return {"state":"invalid"}
 		state.checkpoint = cp
 	var ordered := ordered_fields(row,document(state))
 	if JSON.stringify(ordered,"",false)!=whitespace.sub(content,"",true): return {"state":"invalid"}
@@ -169,6 +185,15 @@ static func document(snapshot: Dictionary) -> Dictionary:
 			row.format=SHARED_FORMAT if row.schema_version==8 else EXPANDED_FORMAT
 		row.inventory = snapshot.inventory
 	if snapshot.has("checkpoint"): row.checkpoint = snapshot.checkpoint
+	var cp:Dictionary=snapshot.get("checkpoint",{})
+	var board:Dictionary=snapshot.get("inventory",{}).get("rush_use",{}).get("board",{})
+	if cp.has("geometry") or board.has("geometry"):
+		row.geometry={"classic":0 if cp.is_empty() else int(cp.get("geometry",1)),
+			"rush":0 if board.is_empty() else int(board.get("geometry",1))}
+		row.layout=row.schema_version
+		row.schema_version=9
+		row.format=GEOMETRY_FORMAT
+		row.binding=JSON.stringify(row).sha256_text()
 	return row
 
 func inspect() -> Dictionary:
@@ -304,14 +329,18 @@ func inventory_operation(action: String, item: String, token: Dictionary, sequen
 func consume_classic(item: String, target: String, token: Dictionary, before: Dictionary, expected: Dictionary) -> bool:
 	if item not in ["hint","portal","eraser"] or spending_blocked or needs_reload: return false
 	if not whole(before.get("level"),2,100): return false
-	var id := Inventory.receipt(token,"classic/%d/%s"%[before.level,target],item,0)
+	var version:=checkpoints.geometry(before)
+	if version==0: return false
+	var action:="classic/%d/%s"%[before.level,target]
+	if version==2: action+="/v2/"+str(before.catalog)
+	var id := Inventory.receipt(token,action,item,0)
 	if id.is_empty() or last_snapshot.is_empty(): return false
 	var bag: Dictionary = last_snapshot.get("inventory",Inventory.initial()).duplicate(true)
 	if bag.receipt==id: return verifies_snapshot()
 	if last_snapshot!=expected or token.base!=expected.revision or bag.stock[item]<1: return false
 	if before.has("assist")!=expected.get("checkpoint",{}).has("assist"): return false
 	if expected.has("checkpoint"):
-		for field in ["level","state","removed","lives","errors","origin","used_hint"]:
+		for field in ["catalog","geometry","level","state","removed","lives","errors","origin","used_hint"]:
 			if before.get(field)!=expected.checkpoint.get(field): return false
 		if before.get("assist",{}).get("erased",[])!=expected.checkpoint.get("assist",{}).get("erased",[]): return false
 	var cp := checkpoints.apply_classic(before,item,target,token.nonce,id)
@@ -354,6 +383,9 @@ func consume_rush(item: String, token: Dictionary, before: Dictionary, expected:
 	if index<0 or index>unlocked_count: return false
 	var action:="rush/"+str(before.board)
 	if item=="ghost" or shared: action+="/"+target
+	var version:=RushState.geometry(before)
+	if version==0: return false
+	if version==2: action+="/v2/"+RushState.Boards.V2_ID
 	var receipt:=Inventory.receipt(token,action,item,0)
 	if receipt.is_empty(): return false
 	var bag: Dictionary=last_snapshot.get("inventory",Inventory.initial()).duplicate(true)
@@ -523,6 +555,12 @@ func write_profile(count: Variant, coins: Variant, expected_base: Dictionary, ch
 		notice = REVISION_LIMIT
 		return false
 	if count < state.count: return false
+	# Replacing live geometry requires a separate confirmed clear first.
+	if not checkpoint.is_empty() and expected_base.has("checkpoint"):
+		if checkpoints.geometry(checkpoint)!=checkpoints.geometry(expected_base.checkpoint): return false
+	var old_board:Dictionary=expected_base.get("inventory",{}).get("rush_use",{}).get("board",{})
+	var new_board:Dictionary=inventory.get("rush_use",{}).get("board",{})
+	if not old_board.is_empty() and not new_board.is_empty() and RushState.geometry(old_board)!=RushState.geometry(new_board): return false
 	# Recheck at publication: a sibling may have become unreadable or
 	# conflicting since this process restored its base.
 	if (coins < state.coins or inventory_change) and (state.conflict or not state.invalid.is_empty()):
