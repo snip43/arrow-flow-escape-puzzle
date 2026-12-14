@@ -1,0 +1,393 @@
+{
+  "stage": "2K.2",
+  "status": "PENDING OWNER VISUAL & GAMEPLAY QA",
+  "source": "7e34c54c6f1751ce6942e540ff91f47503e10c42",
+  "base": "26963a415382996d07a505f8a8cf70506dead4d9",
+  "main": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+  "branch": "stage/2-neon-redesign",
+  "catalogs": {
+    "v2": 200,
+    "distinct_D4": 200,
+    "changed_paths_boards": [
+      89,
+      79
+    ],
+    "same_size_count_length_fill": 200,
+    "pilots": 9,
+    "arrows_sampled_rush": 2468,
+    "classic_solver": 100,
+    "comparison_sha256": "139c77951debaa050ac19587833f7954aacdc2883d7f2cf30154ae923c884bf2",
+    "hash_registry_sha256": "1e1692356f1f739f60ebfc5f1298902e31d07135fd9c0e2cd4d3f522116d8070",
+    "hash_registry_git_lf_sha256": "d9a043f61442de66239a6350b5a51fd299ebf6628511ceb5e83ec3b13a77d0c2",
+    "hash_registry_sha256_scope": "Drive / Windows (CRLF)"
+  },
+  "rush": {
+    "serial_wins": 100,
+    "parallel_wins": 100,
+    "lives": 3,
+    "boosters": 0,
+    "phases": 60,
+    "bisections": 8,
+    "min_best_seconds": 3.52578,
+    "level55_min_best": 3.7625,
+    "level55_idle": 0,
+    "zero_parallel_idle": 85,
+    "alternate": {
+      "17": {
+        "cap": 2,
+        "idle": 1.1,
+        "launches": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            12
+          ],
+          [
+            "D",
+            120
+          ],
+          [
+            "H",
+            132
+          ],
+          [
+            "C",
+            192
+          ],
+          [
+            "E",
+            264
+          ],
+          [
+            "G",
+            288
+          ],
+          [
+            "L",
+            372
+          ],
+          [
+            "Q",
+            468
+          ],
+          [
+            "N",
+            480
+          ],
+          [
+            "K",
+            564
+          ],
+          [
+            "I",
+            588
+          ],
+          [
+            "F",
+            732
+          ],
+          [
+            "J",
+            900
+          ],
+          [
+            "P",
+            912
+          ],
+          [
+            "M",
+            1164
+          ],
+          [
+            "O",
+            1464
+          ],
+          [
+            "R",
+            1488
+          ]
+        ],
+        "peak": 2,
+        "seconds": 14.2083333333333
+      },
+      "60": {
+        "cap": 2,
+        "idle": 0.8,
+        "launches": [
+          [
+            "A",
+            0
+          ],
+          [
+            "C",
+            12
+          ],
+          [
+            "F",
+            96
+          ],
+          [
+            "G",
+            156
+          ],
+          [
+            "I",
+            240
+          ],
+          [
+            "K",
+            264
+          ],
+          [
+            "D",
+            372
+          ],
+          [
+            "P",
+            444
+          ],
+          [
+            "R",
+            516
+          ],
+          [
+            "S",
+            576
+          ],
+          [
+            "V",
+            684
+          ],
+          [
+            "N",
+            708
+          ],
+          [
+            "Z",
+            888
+          ],
+          [
+            "X",
+            912
+          ],
+          [
+            "Q",
+            1068
+          ],
+          [
+            "E",
+            1140
+          ],
+          [
+            "O",
+            1272
+          ],
+          [
+            "B",
+            1440
+          ],
+          [
+            "H",
+            1452
+          ],
+          [
+            "J",
+            1620
+          ],
+          [
+            "U",
+            1704
+          ],
+          [
+            "Y",
+            1884
+          ],
+          [
+            "L",
+            2016
+          ],
+          [
+            "AA",
+            2088
+          ],
+          [
+            "AB",
+            2328
+          ],
+          [
+            "T",
+            2340
+          ],
+          [
+            "M",
+            2640
+          ],
+          [
+            "W",
+            2880
+          ]
+        ],
+        "peak": 2,
+        "seconds": 26.8916666666667
+      }
+    }
+  },
+  "pc": {
+    "compat_checks": 275,
+    "ui_checks": 97,
+    "rejection_checks": 15,
+    "failures": 0,
+    "writer_sources": {
+      "night04": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+      "fix2": "31aff8eb5d987e046a1c63007e929521de4cb1c3",
+      "j3": "eab63cac0c2db43b22b900ed0658c840e20066a6"
+    },
+    "legacy_restored_twice": [
+      "k2_night04_0f12aa84",
+      "k2_fix2_8aca0f90",
+      "k2_j3_b86a4f8b"
+    ],
+    "forced_terminations": [
+      {
+        "case": "k2_j3_b86a4f8b",
+        "source": "eab63cac0c2db43b22b900ed0658c840e20066a6",
+        "killed_pid": 31280,
+        "expected_sha256": "4aab367a073598e932016bf456b77c67f6f646b08ef7a2c3d561a3ab61275b9b",
+        "restored_twice": true
+      },
+      {
+        "case": "k2_accepted_2942afa9",
+        "source": "v2",
+        "killed_pid": 13732,
+        "expected_sha256": "6e5143229c759d971001aaa27aa6b78042ffed88ac66deec52e418502f411333",
+        "restored_twice": true
+      },
+      {
+        "case": "k2_torn_52b03332",
+        "source": "v2",
+        "killed_pid": 33588,
+        "expected_sha256": "794c254a0ef860a7cf250815714a94f6a4de3059684fcd1cc89fceae840e6f36",
+        "restored_twice": true
+      },
+      {
+        "case": "k2_before_db5d8e2a",
+        "source": "v2",
+        "killed_pid": 7924,
+        "expected_sha256": "1b06da33c3aa4fb6e6bdf6d4600538dccf580f0ab6ffd5e2aa651797a46ba21f",
+        "restored_twice": true
+      },
+      {
+        "case": "k2_published_ca5c5f77",
+        "source": "v2",
+        "killed_pid": 35084,
+        "expected_sha256": "b502de09f0ee49d085bcac314595458d75284b6f1617d603b0201cccb6e288fd",
+        "restored_twice": true
+      }
+    ]
+  },
+  "android": {
+    "debug": {
+      "sha256": "0eb04bfeee6517588d8d775cadcc7061af18579cfc019dfdd39b870929c9e390",
+      "bytes": 60706314,
+      "signature": "5e7e6b4bc0f4afa01b0260f2e0323f7a6aa2073e366e162b834dc7fa427e3c45",
+      "schemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "package": [
+        "package: name='com.romiqolab.arrowflow' versionCode='3' versionName='0.1.2' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+        "sdkVersion:'21'",
+        "targetSdkVersion:'34'",
+        "native-code: 'arm64-v8a' 'x86_64'"
+      ],
+      "protected": 70,
+      "remaps": 137,
+      "medals": 21
+    },
+    "upgrade": "metadata only",
+    "device_used": false,
+    "emulator_used": false,
+    "paid_group_crash": "PENDING separate permission and isolated profile",
+    "downgrade": "unsupported",
+    "drive": "https://drive.google.com/file/d/1MCHOEBRSQFX4ocLmHufFK-vvihms6XBO/view?usp=drivesdk",
+    "aapt_permissions_match": true,
+    "jar_meta_inf_warnings": 25
+  },
+  "resources": {
+    "samples": 79,
+    "before_bytes": 7076442112,
+    "min_measured_bytes": 6540906496,
+    "min_ram": 3504254976,
+    "logical_export_cleanup": 977114836,
+    "free_change_at_export_cleanup": 461537280,
+    "other_cleanup": {
+      "bytes": 1619527,
+      "free_before": 6987210752,
+      "free_after": 6988849152,
+      "paths": [
+        "writer_k2_fix2_8aca0f90",
+        "writer_k2_j3_b86a4f8b",
+        "writer_k2_night04_0f12aa84",
+        "writer_k2_night04_2525cea4"
+      ],
+      "files": 128
+    },
+    "export_scratch": "build/s2k2/af-export-5d8c1cc615c84173",
+    "before_import": 7010553856,
+    "before_export": 7002939392
+  },
+  "local_root": "build/stage2k-2",
+  "local_sha256": {
+    "20261214-222212-export-resources.tsv": "84742d68f59f885cec62c0706563445c85f53607a1f6dfbc47c7441f02be6655",
+    "20261214-222212-export.log": "248a2c4827260eafcd34d0937bf775f38bfb70829a3f04d9c8f6e94175252478",
+    "405x720-light-classic70.png": "5192c13514789d6875453a32a210b2eea0de5295cfbaf0f0939e2db048032c23",
+    "414x920-dark-classic100.png": "bdf36b3eca41a6315c8e1e5e39496af05c6c279c414308f72f39e6323b3a4ff4",
+    "414x920-dark-rush100.png": "cfbe78e25a446c7407675a4e202673083f3674ecca57e3ab4ee351945bc94f47",
+    "alternatives.json": "27daf519052ccbced4c9762854f6071f3aa2965e345f747f5be6c315d7343550",
+    "alternatives.log": "7fbeb19c5b961dd550a839d1d6a634330ca09996d043ed3973d8260d21f67452",
+    "arrow-flow-neon-2k-2.apk": "0eb04bfeee6517588d8d775cadcc7061af18579cfc019dfdd39b870929c9e390",
+    "audit.json": "8fdc96590c81bebca98e43323e810e8069bbd272556d914b71586a5b6fa7c373",
+    "binding-reopen.log": "be673beb40f20162c1004e0bd3109c105ef03cfd4c478820824ae7f3b3e313fd",
+    "catalog.log": "c30b7b6cd61bf190c5e953fea180613f4ca21c47b54609d263d2add626934201",
+    "checkpoints.txt": "5f1ab879b10ad7903ee15cff3372b242c16def592b290b0d559222b00bec0b1d",
+    "cleanup.json": "43f177fd9367935cd90779b03aab0a401ab82640d89bdfab75c61fd1f496f622",
+    "compat.log": "2648ce45c10c7fe29827f6c0bd01c9c661c1dd2eeac606e92f436af3ab7dcc24",
+    "export-adb.log": "9ff52780fce9c85e3bf3a74df57ef2f72f5454508b83ef13ffc1ed51be9bc1d6",
+    "fix2-reopen.log": "e511cc33d14afe03f8fc9b6d9b196195e5bfefef7f9c8a3a04d824ea9494ed24",
+    "historical-read.log": "7d03f9c4f9f7f68e786e1d5773e02e1af77f72cde1b048e452260c9d29f94564",
+    "k2_accepted_2942afa9-expected.json": "6e5143229c759d971001aaa27aa6b78042ffed88ac66deec52e418502f411333",
+    "k2_accepted_2942afa9-read.log": "9938c54ff565328ba640a2c7821d3348eb834b3fb29a58a3f07b650336cb500e",
+    "k2_accepted_2942afa9-write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "k2_accepted_2942afa9.ready": "50b63c2ff16738e455da72b22a2d3506f02cb73f66cb5982dd8f43c229913b50",
+    "k2_before_db5d8e2a-expected.json": "1b06da33c3aa4fb6e6bdf6d4600538dccf580f0ab6ffd5e2aa651797a46ba21f",
+    "k2_before_db5d8e2a-read.log": "ef22d3175ccc036dd1df3ef7ddac3130496ce58c4c003b239c0b5b5d4343548b",
+    "k2_before_db5d8e2a-write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "k2_before_db5d8e2a.ready": "2d6ee4442604779303ee01076435c386b24da01010be6fe49d01e4ab196de6ba",
+    "k2_fix2_8aca0f90-expected.json": "60936209359bb17e77f9fdc8bf3fb5b269e49d7a2ca243b59c70897b9002cc39",
+    "k2_fix2_8aca0f90-write.log": "32e6982919236102ae177617fafdc10be267ffad6dbfed022fed627de08aa361",
+    "k2_j3_b86a4f8b-expected.json": "4aab367a073598e932016bf456b77c67f6f646b08ef7a2c3d561a3ab61275b9b",
+    "k2_j3_b86a4f8b-read.log": "0ced51b7ee65b06449911667efea946f66dfafb73952d07852285fac12aa423c",
+    "k2_j3_b86a4f8b-write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "k2_j3_b86a4f8b.ready": "03826f1c0aca055d5e83e7db8de9ed908246f6c36d4f3ec1b76a1528ac787d4e",
+    "k2_night04_0f12aa84-expected.json": "656dd66fa5669c68fd9a6590220be437ab17bc5ca4fc938515e8b57a9d4f4fc7",
+    "k2_night04_0f12aa84-read.log": "35174156438f5a6259f50e437cc336c56a4cae7301d4a3178593e4484fccae9a",
+    "k2_night04_0f12aa84-write.log": "8b161e9466e549918a61c2d621480876da53ae33e36e1e24c70433ae28b33f3e",
+    "k2_night04_2525cea4-write.log": "59172b6a30bcde5eb7894492a6a121fccdb6356cdddb1a806d5694cfc0724101",
+    "k2_published_ca5c5f77-expected.json": "b502de09f0ee49d085bcac314595458d75284b6f1617d603b0201cccb6e288fd",
+    "k2_published_ca5c5f77-read.log": "b8ccb991d7501f2293adf40953bc47e2419646713468d12a85d9138bc6e56563",
+    "k2_published_ca5c5f77-write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "k2_published_ca5c5f77.ready": "e5553a7226cac10d6cdf99c455a4b1385912870af45cd68d511ec1aed3b3e5e0",
+    "k2_torn_52b03332-expected.json": "794c254a0ef860a7cf250815714a94f6a4de3059684fcd1cc89fceae840e6f36",
+    "k2_torn_52b03332-read.log": "be673beb40f20162c1004e0bd3109c105ef03cfd4c478820824ae7f3b3e313fd",
+    "k2_torn_52b03332-write.log": "552a8b7308afeeaa13d27772382204c907145770b2a7869b3a14c79bb747cffa",
+    "k2_torn_52b03332.ready": "2d47717052b5a038209380514339c88856882cb28dfd04cf1db510934aec5c5b",
+    "limited.log": "8c71454e0fed7a4b47374c8819d97806e8213503981329c08efef5a9815136ee",
+    "measured.json": "87a230c73b4f713620f81b41004a2546272c8aa6f7ab0ed67b01f4163771a5b5",
+    "rejected.log": "905370554728cee236b41370f2263e71816d47d37147e569d7ec5b1051afc428",
+    "ui.log": "b94b4e60f105c36b68b0f88caf904ea7e6053c0ec0a8ef203b511a91a7f56f25"
+  }
+}
