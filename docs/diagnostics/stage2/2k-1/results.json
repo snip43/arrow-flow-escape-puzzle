@@ -1,0 +1,176 @@
+{
+  "stage": "2K.1",
+  "status": "PENDING OWNER PILOT QA",
+  "branch": "stage/2-neon-redesign",
+  "base": "b85b71d8235b109abd5fb659b350637f1c1c1bb5",
+  "implementation_sha": "d4f58716b8a1b03d8fd2487ceaaf14be049da8f1",
+  "publication": "publication.json in RomiQo Lab / 04_QA / STAGE_2K_1",
+  "main": "8e5a09161844a0247da8fb09cf493406c60bebe4",
+  "protected_identical": 52,
+  "ui_scenes_identical": 111,
+  "geometry_signatures": 209,
+  "new_topology_fingerprints": 9,
+  "targets_met": 9,
+  "variant": "2k1",
+  "pairs": [
+    {
+      "mode": "Classic",
+      "level": 12,
+      "target": "PASS",
+      "signature": "b5dc55bd1eb9f70ebb3d4ffb5b19e557daae286803cbd25ba6fd7e23f12ba5b1",
+      "topology": "a79f2f7c7010134c",
+      "solution_replayed": true,
+      "reverse_witness": true
+    },
+    {
+      "mode": "Classic",
+      "level": 32,
+      "target": "PASS",
+      "signature": "2097f90c9508d3c49b90d1f2f4e03642e91d7a1ed6d39decd9d4eab99a63a5db",
+      "topology": "91f4b296e1c32db6",
+      "solution_replayed": true,
+      "reverse_witness": true
+    },
+    {
+      "mode": "Classic",
+      "level": 40,
+      "target": "PASS",
+      "signature": "9de641f661c773411047a68385651a41aa97d3de9824a122e65e2532715d93cc",
+      "topology": "916dd754a195d86e",
+      "solution_replayed": true,
+      "reverse_witness": true
+    },
+    {
+      "mode": "Classic",
+      "level": 55,
+      "target": "PASS",
+      "signature": "3be5a477e53595d2259c6ade78c9fe5e55cab9370fa01d69e08dda28e2383c4a",
+      "topology": "6fd48cc5c267d0e5",
+      "solution_replayed": true,
+      "reverse_witness": true
+    },
+    {
+      "mode": "Classic",
+      "level": 70,
+      "target": "PASS",
+      "signature": "c86888e7452df3c2957e265e391844317529c06aa91471448da0c518174cb81c",
+      "topology": "bacbde0416efb01d",
+      "solution_replayed": true,
+      "reverse_witness": true
+    },
+    {
+      "mode": "Classic",
+      "level": 85,
+      "target": "PASS",
+      "signature": "88804eaf952e537a56fd79731a0e8ecb77830b7fc0f5848a3f1698b945cb587e",
+      "topology": "2d886ed649e489dd",
+      "solution_replayed": true,
+      "reverse_witness": true
+    },
+    {
+      "mode": "Rush",
+      "level": 20,
+      "target": "PASS",
+      "signature": "1be1d5ccf2dac3a87b5c2b1af4c08b8d67233f1f31cbd7cbbe0ec4ff87a00901",
+      "topology": "6f2d0ce90cceb925",
+      "solution_replayed": true,
+      "lives": [
+        3,
+        3
+      ],
+      "min_best_s": 4.66054,
+      "idle_parallel_s": 0.0,
+      "peak": 7
+    },
+    {
+      "mode": "Rush",
+      "level": 55,
+      "target": "PASS",
+      "signature": "c26a451393f8666c635e430ad48ea8d622f46c4baabb4d57707c0f6c38e231d6",
+      "topology": "89988b3a5f91ae46",
+      "solution_replayed": true,
+      "lives": [
+        3,
+        3
+      ],
+      "min_best_s": 3.7625,
+      "idle_parallel_s": 0.0,
+      "peak": 7
+    },
+    {
+      "mode": "Rush",
+      "level": 100,
+      "target": "PASS",
+      "signature": "780b3fc3c404d63d402a6f2fa26fa48bb6ab7bc76805428118efe526607e1055",
+      "topology": "7d1bd436f3c86575",
+      "solution_replayed": true,
+      "lives": [
+        3,
+        3
+      ],
+      "min_best_s": 3.52578,
+      "idle_parallel_s": 0.0,
+      "peak": 8
+    }
+  ],
+  "rush": {
+    "unboosted_wins": 6,
+    "hz": 120,
+    "decision_ticks": 12,
+    "phase_samples": 39360,
+    "phases_per_lap": 240,
+    "transitions": 576,
+    "bisections": 6,
+    "side_checks": 1152,
+    "continuous_proof": false
+  },
+  "preview": {
+    "godot": "4.3.stable.official.77dcf97d8",
+    "pairs": 9,
+    "automated_taps": 18,
+    "reloads": 18,
+    "profile_writes": 0,
+    "owner_measures": null,
+    "first_pass_issues": [
+      "unused Label",
+      "shader cache"
+    ],
+    "final_log_clean": true
+  },
+  "local_dir": "build/stage2k-1/",
+  "local_sha256": {
+    "boards.json": "fa5f72e7c47ca72e88d2bcd65dcf58b4e2038a54acdab1465753e306c0cca0dc",
+    "check.log": "9d478d3e2f140191d07a4aea4619c0d86e14034704e6c9b3aa23d62ec6c7da9e",
+    "check.stdout": "630bb5169fa3d9a81cddfc65db5b378137828b0ab7bf98d284ff279cfd618d15",
+    "check100.log": "022b0b8a28f45f40d6d995feb3052c87ded9f94b6d33b40a0bfe1b4e6d1f538f",
+    "check100.stdout": "b87154b39dcc685e4a4a98a2982db0cb49f575d5b311bf7391dc67d2a9d820e8",
+    "Classic-12.png": "268d721537c8f0cd01563aeb32311e6fb21b77e1bd84ea023c55f08f2df4214b",
+    "Classic-32.png": "a883f02af0638b639028cfe5ea2a18d565155ae923e66ca5c0d28615558a22eb",
+    "Classic-40.png": "8107efc9365ff4eef2e697572d4ed7e74fc7d4dc15658400dd704c4941e7dc94",
+    "Classic-55.png": "5d9b1236dfeb6b2a883bd55f31a5936685bb22661e20cd6a780336cc3a506d31",
+    "Classic-70.png": "198d683f29ec129d7f633c01a92b83240ca6a8a1ffd8de1b5f28282bfa1d2de2",
+    "Classic-85.png": "bf28a6370c85afb16887ba5b739e089f6138345fc83f4d5e84216b620076da1f",
+    "original-windows.json": "2a7d6a106db7575159819c369cb9faba0b1ac0bd33d9e5a3bdde2965a3562691",
+    "original-windows.log": "8296c02e1a6cf381c692e00334c18090c6f908560b8388cf1786de108aa5086c",
+    "original-windows.stdout": "3696c5e002d32e7e5e4762ef78e39262b5f71df4c26a676efd6e8d7692f17d7e",
+    "pilot-windows.json": "0d56e27b985d0b7e00cb7c65efaf4b0d0421adf3d417b343bcc050cfb47052ff",
+    "pilot-windows.log": "8296c02e1a6cf381c692e00334c18090c6f908560b8388cf1786de108aa5086c",
+    "pilot-windows.stdout": "3696c5e002d32e7e5e4762ef78e39262b5f71df4c26a676efd6e8d7692f17d7e",
+    "preview-cache-error.log": "fc007c48ec8139299f83f3fc44bd799cc52b26e53795fc0a3abdf18a0d58f22d",
+    "preview-final.log": "001fd6b7c31334d96350ccff81f63da6ed417a7d5676c8bcb9bf8fb7d3c96b14",
+    "preview.log": "fe462298842eaf1e5c4daca16ab7142e314109488a0a5b6a44a1d155bb21bbe6",
+    "preview.stdout": "80ad00a8b3d3df063bd296084e2c2875fdbb3659d71b47b16e955a8b50b11c9c",
+    "Rush-100.png": "ea8d42002e93a356d2b9c263cf1c4cc2eabea494b035e58bbd60753d7d22f4a2",
+    "Rush-20.png": "0d468bfaf4c627831b4070d40243ba5e5406c7cbeef3c89a6219eba70cb7909b",
+    "Rush-55.png": "78a5488640ec0140c1598a59e79bcc2c10283232eb76da5aa980551ab12df626"
+  },
+  "comparison_sha256": "a487e819340215456415c7fd7fe2f39ed290ed397a1ed3c69417dd806059e0b5",
+  "report_sha256": "c56bf7ec1555ae91b857a7012323565a932472444eeaa7760a5ecd7e6270417e",
+  "apk_built": false,
+  "android_used": false,
+  "open_items": [
+    "owner pilot QA",
+    "2J.3 owner visual QA",
+    "Android paid Rush journal crash recovery"
+  ]
+}
