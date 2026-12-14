@@ -11,13 +11,26 @@ var mode_buttons:={}
 var nav:={}
 var progress_tween:Tween
 
+const MODES := [
+	["Classic","Classic","classic","ClassicCard"],
+	["Rush","Rush","rush","RushCard"],
+	["Timed","Time Attack","clock","TimedCard"],
+	["Opposite","HomeReverse","reverse","ReverseCard"],
+	["Mosaic","Mosaic","","TimedCard"],
+	["Infinite","Infinite","","TimedCard"],
+]
+const PREVIEW_COLORS := {
+	"Timed":["885600","ffcf69"], "Opposite":["7235af","d6a0ff"],
+	"Mosaic":["b32068","ff8ac6"], "Infinite":["185abd","77beff"],
+}
+
 func _ready() -> void:
 	var brand:=HBoxContainer.new()
 	brand.name="Brand"
 	brand.alignment=BoxContainer.ALIGNMENT_CENTER
 	brand.add_theme_constant_override("separation",28)
 	add_child(brand)
-	Neon.place(brand,Rect2(0,.08,1,.13))
+	Neon.place(brand,Rect2(0,.062,1,.125))
 	for word in ["ARROW","FLOW"]:
 		var mark:=card_label(brand,word,word,119)
 		mark.add_theme_constant_override("outline_size",4)
@@ -28,38 +41,86 @@ func _ready() -> void:
 	wallet.add_theme_font_size_override("font_size",37)
 	add_child(wallet)
 	Neon.place(wallet,Rect2(.61,.0,.37,.06))
-	Neon.place(label("Progress",35),Rect2(.03,.237,.94,.05))
+	Neon.place(label("Progress",35),Rect2(.03,.195,.94,.05))
 	var track:=ProgressBar.new()
 	track.name="Track"
 	track.show_percentage=false
 	add_child(track)
-	Neon.place(track,Rect2(.14,.299,.72,.012))
+	Neon.place(track,Rect2(.14,.254,.72,.012))
 	var play:=button("Play","Continue","Primary",52)
 	play.text=""
 	play_caption=Neon.centered_caption(play,Neon.glyph("play"))
 	play_caption.add_theme_color_override("font_color",Color("0d3640"))
-	Neon.place(play,Rect2(.025,.351,.95,.103))
-	for data in [["Classic","Classic","classic",.02,.498],["Rush","Rush","rush",.505,.498],["Timed","Time attack","clock",.02,.68],["Opposite","In reverse","reverse",.505,.68]]:
+	Neon.place(play,Rect2(.02,.292,.96,.099))
+	for data in MODES:
 		var key:String=data[0]
-		var card:=button(key,"",{"Classic":"ClassicCard","Rush":"RushCard","Timed":"TimedCard","Opposite":"ReverseCard"}[key],42)
-		Neon.place(card,Rect2(data[3],data[4],.475,.161),4)
-		var icon:=Neon.image(card,"Icon",Neon.glyph(data[2]))
-		Neon.place(icon,Rect2(.06,.13,.18,.74))
+		var card:=button(key,"",data[3],42)
+		var icon:=Neon.image(card,"Icon",null if data[2]=="" else Neon.glyph(data[2]))
+		Neon.place(icon,Rect2(.055,.13,.19,.74))
+		if data[2]=="": icon.draw.connect(draw_preview.bind(icon,key))
 		var title:=card_label(card,"Title",data[1],39)
-		Neon.place(title,Rect2(.28,.13,.70,.42))
-		var count:=card_label(card,"Detail","",30)
+		Neon.place(title,Rect2(.285,.14,.69,.40))
+		var count:=card_label(card,"Detail","",32)
 		count.theme_type_variation=&"Caption"
-		Neon.place(count,Rect2(.28,.54,.70,.30))
-		icon.self_modulate=Color("ffd47c") if key=="Timed" else (Color("d7a1ff") if key=="Opposite" else Color.WHITE)
-		card.disabled=key in ["Timed","Opposite"]
+		Neon.place(count,Rect2(.285,.54,.69,.30))
+		if PREVIEW_COLORS.has(key):
+			card.disabled=true
+			card.focus_mode=Control.FOCUS_NONE
 		mode_buttons[key]=card
 		mode_counts[key]=count
 	var notice:=label("SaveNotice",27)
-	Neon.place(notice,Rect2(.01,.846,.98,.052))
+	notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	# Establish the wrapping width before the first translated warning arrives.
+	notice.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	notice.offset_left=10
+	notice.offset_right=-10
+	notice.offset_top=-Neon.NAV_HEIGHT-110
+	notice.offset_bottom=-Neon.NAV_HEIGHT-20
 	notice.hide()
 	nav=preload("res://ui/neon/navigation.gd").build(self,"Home",true)
 	$Home.focus_mode=Control.FOCUS_NONE
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	get_parent().resized.connect(arrange)
+	notice.visibility_changed.connect(arrange)
+	arrange()
 	refresh(0,0,"classic")
+
+func arrange() -> void:
+	# Work inside the safe layout. On very short windows fit the whole canvas.
+	var bounds:Vector2=get_parent().size
+	if bounds.x<=0 or bounds.y<=0: return
+	var fit:=minf(1.0,minf(bounds.y/1360.0,bounds.x/940.0))
+	scale=Vector2.ONE*fit
+	size=Vector2(maxf(940,bounds.x),bounds.y/fit)
+	position=Vector2((bounds.x-size.x*fit)*.5,0)
+	var gap:=20.0
+	var bottom:=size.y-Neon.NAV_HEIGHT-gap
+	if $SaveNotice.visible:
+		bottom-=90
+	var top:=ceilf($Play.get_rect().end.y)+gap*1.5
+	var cell:=Vector2(floorf((size.x-3*gap)/2),floorf((bottom-top-2*gap)/3))
+	for i in MODES.size():
+		var card:Button=mode_buttons[MODES[i][0]]
+		card.size=cell
+		card.position=Vector2(gap,top)+Vector2(i%2,floori(i/2.0))*(cell+Vector2.ONE*gap)
+
+func draw_preview(icon:TextureRect,key:String) -> void:
+	var unit:=minf(icon.size.x,icon.size.y)
+	if key=="Mosaic":
+		# Four separate tesserae, with the last one turned.
+		for i in 4:
+			var center:=Vector2(-.21 if i%2==0 else .21,-.21 if i<2 else .21)
+			icon.draw_set_transform(icon.size*.5+center*unit,.38 if i==3 else 0.0)
+			var tile:=Rect2(Vector2.ONE*(-.16*unit),Vector2.ONE*(.32*unit))
+			icon.draw_rect(tile,Color(1,1,1,.25+i*.16))
+			icon.draw_rect(tile,Color.WHITE,false,.038*unit,true)
+	else:
+		var path:=PackedVector2Array()
+		for i in 97:
+			var t:=TAU*i/96
+			path.append(icon.size*.5+Vector2(.43*cos(t),.22*sin(2*t))*unit)
+		icon.draw_polyline(path,Color(1,1,1,.2),.135*unit,true)
+		icon.draw_polyline(path,Color.WHITE,.075*unit,true)
 
 func label(id:String,font_size:int) -> Label:
 	var node:=card_label(self,id,"",font_size)
@@ -102,8 +163,6 @@ func refresh(classic:int,rush:int,mode:String) -> void:
 	$Play.tooltip_text=play_caption.text
 	mode_counts.Classic.text="%d / 100" % classic
 	mode_counts.Rush.text="%d / 100" % rush
-	mode_counts.Timed.text=tr("Soon")
-	mode_counts.Opposite.text=tr("Soon")
 	var light:=get_theme_color("bg","Flow").get_luminance()>.5
 	var ink:=get_theme_color("coral" if mode=="rush" else "accent","Flow")
 	for mark in $Brand.get_children():
@@ -116,8 +175,16 @@ func refresh(classic:int,rush:int,mode:String) -> void:
 	$Progress.add_theme_color_override("font_color",ink)
 	$Track.add_theme_stylebox_override("fill",Neon.box(ink,ink,10))
 	for key in mode_buttons:
-		var tone:=get_theme_color({"Classic":"accent","Rush":"coral"}.get(key,"muted"),"Flow")
-		mode_buttons[key].get_node("Title").add_theme_color_override("font_color",tone)
+		var tone:=get_theme_color("accent" if key=="Classic" else "coral","Flow")
 		var tint:=Color.WHITE
-		if light: tint=Color({"Classic":"35706c","Rush":"d85238"}.get(key,"557383"))
+		if PREVIEW_COLORS.has(key):
+			mode_counts[key].text=tr("Coming soon")
+			tone=Color(PREVIEW_COLORS[key][0 if light else 1])
+			if key in ["Mosaic","Infinite"]: tint=tone
+			elif light: tint=Color("af9073") if key=="Timed" else Color("ae8ed2")
+		elif light:
+			tint=Color("35706c" if key=="Classic" else "d87155")
+		else:
+			tone=Color("40efdf" if key=="Classic" else "ff906b")
+		mode_buttons[key].get_node("Title").add_theme_color_override("font_color",tone)
 		mode_buttons[key].get_node("Icon").self_modulate=tint

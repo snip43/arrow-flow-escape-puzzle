@@ -27,8 +27,9 @@ const MESSAGES := {
 	"Next level":["Следующий уровень","下一关"], "Level":["Уровень","关卡"], "Main menu":["Главное меню","主菜单"],
 	"Continue with video · soon":["Продолжить за видео · скоро","观看视频继续 · 即将推出"], "Version":["Версия","版本"],
 	"Best streak":["Лучшая серия","最佳连胜"],
-	"Home":["Главная","主页"], "Time attack":["На время","限时"], "In reverse":["Наоборот","反向"],
-	"Soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 монет · Видео скоро","+100 金币 · 视频即将推出"],
+	"Home":["Главная","主页"], "Time Attack":["На время","限时"],
+	"Mosaic":["Мозаика","马赛克"], "Infinite":["Бесконечный","无限"],
+	"Coming soon":["Скоро","即将推出"], "+100 Coins · Video soon":["+100 монет · Видео скоро","+100 金币 · 视频即将推出"],
 	"Hint not purchased. Please retry.":["Не удалось купить подсказку. Повторите попытку.","未能购买提示，请重试。"],
 	"Continue not purchased. Please retry.":["Не удалось купить продолжение. Повторите попытку.","未能购买继续机会，请重试。"],
 	"Return to Levels. An unfinished board starts over on re-entry.":["Вернуться к уровням. Незавершённое поле начнётся заново.","返回关卡列表。再次进入时将重新开始未完成的关卡。"],
@@ -109,6 +110,8 @@ static func install(locale:String) -> void:
 		for lang in ["ru","en","zh_CN"]:
 			var catalog := Translation.new()
 			catalog.locale = lang
+			# Reverse is also a booster, with a different Russian name.
+			catalog.add_message("HomeReverse",{"ru":"Наоборот","en":"Reverse","zh_CN":"反向"}[lang])
 			for key in MESSAGES:
 				var result:String = key if lang == "en" else MESSAGES[key][0 if lang=="ru" else 1]
 				catalog.add_message(key,result)
